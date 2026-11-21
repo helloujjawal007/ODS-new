@@ -105,7 +105,7 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
   const safeCustomCompliance = escapeHtml(payload.customComplianceNotes || "");
   const safeCustomComm = escapeHtml(payload.customCommunicationNotes || "");
 
-  const subject = `[New Client Inquiry] ${payload.service} — ${payload.name} (${payload.company || "Individual"})`;
+  const subject = `[New Client Inquiry] ${payload.service} - ${payload.name} (${payload.company || "Individual"})`;
 
   const html = `
 <!DOCTYPE html>
@@ -136,7 +136,7 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
 <body>
   <div class="card">
     <div class="header">
-      <h1>Cloud Consultancy — New Project Inquiry</h1>
+      <h1>Cloud Consultancy: New Project Inquiry</h1>
       <p>Target Recipient: ${NOTIFICATION_EMAIL} | Submitted: ${submittedTime}</p>
     </div>
     
@@ -225,7 +225,7 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
   `;
 
   const text = `
-Cloud Consultancy — New Project Inquiry
+Cloud Consultancy: New Project Inquiry
 ========================================
 Recipient: ${NOTIFICATION_EMAIL}
 Date: ${submittedTime}
@@ -331,7 +331,7 @@ export async function sendNewsletterNotification(payload: NewsletterPayload) {
 <body>
   <div class="card">
     <div class="header">
-      <h1>Cloud Consultancy — New Newsletter Subscriber</h1>
+      <h1>Cloud Consultancy: New Newsletter Subscriber</h1>
     </div>
     <div class="content">
       <p style="margin-top:0; font-size:14px; color:#475569;">
@@ -364,7 +364,7 @@ export async function sendNewsletterNotification(payload: NewsletterPayload) {
   `;
 
   const text = `
-Cloud Consultancy — New Newsletter Subscriber
+Cloud Consultancy: New Newsletter Subscriber
 ==============================================
 Recipient: ${NOTIFICATION_EMAIL}
 Email: ${payload.email}

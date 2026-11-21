@@ -14,15 +14,14 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Agile Software Development Process & Sprints",
-  description: "A transparent, milestone-driven development lifecycle from technical scoping and Figma component systems to sprint engineering, Core Web Vitals optimization, and launch support.",
-  alternates: {
-    canonical: "/process/"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Engineering Process & Sprints",
+  description: "A transparent, milestone-driven development process from technical scoping and architecture to sprint engineering, performance audits, and launch.",
+  path: "/process/",
+  image: "/images/cloud_team_office.jpg"
+});
 
 export default function ProcessPage() {
   const steps = [
@@ -88,17 +87,17 @@ export default function ProcessPage() {
     },
     {
       number: "05",
-      title: "Zero-Downtime Launch & Continuous Maintenance",
+      title: "Production Launch & Continuous Maintenance",
       duration: "Ongoing",
       icon: Rocket,
-      desc: "Production cutover, automated DNS validation, Google Search Console indexing, 30-day zero-defect warranty, and transition to ongoing maintenance retainers.",
+      desc: "Production cutover, automated DNS validation, Google Search Console indexing, 30-day warranty, and transition to ongoing maintenance retainers.",
       linkText: "Inquire about ongoing maintenance & 24/7 SLAs",
       linkHref: "/contact/",
       deliverables: [
-        "Zero-downtime DNS migration and SSL certificate provisioning",
+        "Smooth DNS migration and SSL certificate provisioning",
         "Google Search Console sitemap indexing & verification",
         "Full source code, Figma files, and cloud credential handover",
-        "30 days complimentary zero-defect warranty",
+        "30 days complimentary engineering warranty",
         "Ongoing monthly site maintenance, 24/7 uptime monitoring & SLAs"
       ]
     }
@@ -108,11 +107,12 @@ export default function ProcessPage() {
     { value: "2 Weeks", label: "Focused Sprint Cadence" },
     { value: "100%", label: "On-Time Milestones" },
     { value: "0", label: "Scope Creep Surprises" },
-    { value: "30 Days", label: "Zero-Defect Warranty" }
+    { value: "30 Days", label: "Engineering Warranty" }
   ];
 
   const breadcrumbs = [{ label: "Process" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Process", url: "/process/" }
   ]);
 
@@ -123,7 +123,7 @@ export default function ProcessPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
-        {/* ================= HERO BANNER SECTION (MATCHING EXACT SCREENSHOT STRUCTURE) ================= */}
+        {/* Hero Section */}
         <section className="my-10 lg:my-14 border-b border-[#E2E8F0] pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content Column */}
@@ -131,7 +131,7 @@ export default function ProcessPage() {
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
                 <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-                  Delivery Methodology · Zero Technical Surprises
+                  Delivery Methodology · Transparent Milestones
                 </span>
               </div>
 
@@ -157,7 +157,7 @@ export default function ProcessPage() {
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>Zero Scope Creep Guarantee</span>
+                  <span>Strict Scope Control</span>
                 </span>
               </div>
 
@@ -211,7 +211,7 @@ export default function ProcessPage() {
                     </span>
                   </div>
                   <span className="text-[11px] font-mono text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-[3px] font-medium">
-                    Zero-Downtime Guarantee
+                    Reliable Deployment Guarantee
                   </span>
                 </div>
               </div>

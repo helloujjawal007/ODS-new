@@ -7,13 +7,13 @@ import {
   ArrowRight, 
   Bookmark 
 } from "lucide-react";
-import { BLOG_POSTS, getBlogPostBySlug, getRelatedPosts } from "@/lib/blog-data";
+import { BLOG_POSTS, getBlogPostBySlug, getRelatedPosts, calculateReadingTime } from "@/lib/blog-data";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd, SITE_CONFIG } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -34,42 +34,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const metaTitle = post.metaTitle || post.title;
-  const ogImageUrl = post.coverImage.startsWith("http")
-    ? post.coverImage
-    : `${SITE_CONFIG.url}${post.coverImage}`;
 
-  return {
+  return buildMetadata({
     title: metaTitle,
     description: post.excerpt,
-    authors: [{ name: post.author?.name || "Anjali" }],
-    alternates: {
-      canonical: `/blog/${post.slug}/`
+    path: `/blog/${post.slug}/`,
+    image: {
+      url: post.coverImage,
+      width: 1200,
+      height: 630,
+      alt: post.title
     },
-    openGraph: {
-      type: "article",
-      title: metaTitle,
-      description: post.excerpt,
-      url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
-      siteName: SITE_CONFIG.name,
-      locale: "en_US",
-      publishedTime: new Date(post.publishedAt).toISOString(),
-      authors: [post.author?.name || "Anjali"],
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: post.title
-        }
-      ]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: metaTitle,
-      description: post.excerpt,
-      images: [ogImageUrl]
-    }
-  };
+    type: "article",
+    publishedTime: new Date(post.publishedAt).toISOString(),
+    authors: [post.author?.name || "Anjali"]
+  });
 }
 
 function renderFormattedText(text: string): React.ReactNode {
@@ -176,6 +155,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Blog", url: "/blog/" },
     { name: post.title, url: `/blog/${post.slug}/` }
   ]);
@@ -183,13 +163,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   const relatedPosts = getRelatedPosts(post, 3);
   const matchedService = SERVICES.find((s) => s.slug === post.pillar);
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => {
-    if (post.pillar === "salesforce") return p.slug === "innotech-salesforce-lwc";
-    if (post.pillar === "shopify-bigcommerce-development") return p.slug === "aeterna-luxury-ecommerce";
-    if (post.pillar === "website-development") return p.slug === "finvantage-portal";
-    if (post.pillar === "seo") return p.slug === "cloudsphere-seo-overhaul";
-    if (post.pillar === "ios-app-development") return p.slug === "auramed-ios-telehealth";
-    if (post.pillar === "cross-platform-app-development" || post.pillar === "android-app-development") return p.slug === "urbanrider-cross-platform";
-    if (post.pillar === "ui-ux-design") return p.slug === "zenith-product-design-system";
+    if (post.pillar === "salesforce") return p.slug === "b2b-salesforce-quoting-automation";
+    if (post.pillar === "shopify-bigcommerce-development") return p.slug === "specialty-apparel-shopify-store";
+    if (post.pillar === "website-development") return p.slug === "fintech-portfolio-dashboard";
+    if (post.pillar === "seo") return p.slug === "saas-technical-seo-architecture";
+    if (post.pillar === "ios-app-development") return p.slug === "telehealth-ios-consultation-app";
+    if (post.pillar === "cross-platform-app-development" || post.pillar === "android-app-development") return p.slug === "fleet-mobility-cross-platform-app";
+    if (post.pillar === "ui-ux-design") return p.slug === "modular-analytics-design-system";
     return p.category.toLowerCase().includes(post.category.toLowerCase().slice(0, 5));
   });
 
@@ -237,7 +217,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <span className="text-[#94A3B8]">·</span>
               <span className="font-mono text-[#64748B]">{post.publishedAt}</span>
               <span className="text-[#94A3B8]">·</span>
-              <span className="font-mono text-[#64748B]">{post.readingTime}</span>
+              <span className="font-mono text-[#64748B]">{calculateReadingTime(post.content)}</span>
             </div>
 
             <div className="text-[11px] text-[#2563EB] font-mono font-medium bg-[#EFF6FF] px-2 py-0.5 rounded-[4px] border border-[#BFDBFE]">
@@ -290,7 +270,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     Salesforce Engineering & Architecture
                   </h4>
                   <p className="text-xs text-[#475569] leading-relaxed mb-3">
-                    Certified Apex, LWC, multi-cloud API sync, and zero-governor-limit enterprise CRM infrastructure.
+                    Certified Apex, LWC, multi-cloud API sync, and governor-safe enterprise CRM infrastructure.
                   </p>
                   <Link
                     href="/salesforce/"
@@ -391,11 +371,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                         />
                       </div>
                       {caption && (
-                        <figcaption className="px-4 py-2.5 text-xs text-[#475569] bg-white border-t border-[#E2E8F0] flex items-center justify-between">
+                        <figcaption className="px-4 py-2.5 text-xs text-[#475569] bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
                           <span className="font-medium">{caption}</span>
-                          <span className="font-mono text-[10px] text-[#94A3B8] uppercase tracking-wider">
-                            Cloud Consultancy Engineering Note
-                          </span>
+                          <div className="flex items-center space-x-1.5">
+                            <span className="text-[#CBD5E1] hidden sm:inline">·</span>
+                            <span className="font-mono text-[10px] text-[#94A3B8] uppercase tracking-wider">
+                              Cloud Consultancy Engineering Note
+                            </span>
+                          </div>
                         </figcaption>
                       )}
                     </figure>
@@ -437,10 +420,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               if (paragraph.startsWith("- ")) {
                 const items = paragraph.split("\n- ").map((item) => item.replace(/^- /, ""));
                 return (
-                  <ul key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569]">
+                  <ul key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569] list-none">
                     {items.map((it, iIdx) => (
-                      <li key={iIdx} className="flex items-start space-x-2">
-                        <span className="text-[#2563EB] mt-1 font-bold">•</span>
+                      <li key={iIdx} className="flex items-start space-x-2 list-none">
+                        <span className="text-[#2563EB] mt-1 font-bold shrink-0">•</span>
                         <span>{renderFormattedText(it)}</span>
                       </li>
                     ))}
@@ -451,10 +434,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               if (paragraph.startsWith("1. ") || paragraph.startsWith("2. ")) {
                 const items = paragraph.split("\n").filter((l) => l.trim().length > 0);
                 return (
-                  <ol key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569]">
+                  <ol key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569] list-none">
                     {items.map((it, iIdx) => (
-                      <li key={iIdx} className="flex items-start space-x-2">
-                        <span className="font-mono text-[#2563EB] font-bold text-xs">{iIdx + 1}.</span>
+                      <li key={iIdx} className="flex items-start space-x-2 list-none">
+                        <span className="font-mono text-[#2563EB] font-bold text-xs shrink-0">{iIdx + 1}.</span>
                         <span>{renderFormattedText(it.replace(/^\d+\.\s*/, ""))}</span>
                       </li>
                     ))}
@@ -557,7 +540,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={rPost.coverImage}
-                        alt={rPost.title}
+                        alt=""
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"

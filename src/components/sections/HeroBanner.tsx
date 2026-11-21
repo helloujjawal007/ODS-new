@@ -23,7 +23,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     question: "Need a Web Platform?",
     statement: "Full-Stack Development That Scales",
     description:
-      "We architect and engineer high-performance web platforms and cloud-native applications built to scale effortlessly. Pay only for what your project requires with 100% ownership of code, designs, and cloud infrastructure from day one.",
+      "We architect and engineer high-performance web platforms and cloud-native applications built to scale with traffic. Pay only for what your project requires with 100% ownership of code, designs, and cloud infrastructure from day one.",
     image: "/images/hero_web_engineering.jpg",
     imageAlt: "Cloud Consultancy senior software engineers reviewing web architecture",
     captionTitle: "Cloud architecture & web platforms",
@@ -35,7 +35,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     question: "Need a Better CRM?",
     statement: "Salesforce Engineering That Works",
     description:
-      "Custom Salesforce implementations, CRM architecture, seamless third-party API integrations, and workflow automation. Designed to streamline your sales operations with zero vendor lock-in and transparent milestone delivery.",
+      "Custom Salesforce implementations, CRM architecture, reliable third-party API integrations, and workflow automation. Designed to streamline your sales operations with no vendor lock-in and transparent milestone delivery.",
     image: "/images/hero_crm_salesforce.jpg",
     imageAlt: "Cloud Consultancy Salesforce CRM integration and automation dashboard",
     captionTitle: "Salesforce CRM engineering & integration",

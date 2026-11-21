@@ -7,24 +7,19 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import PortfolioFilterList from "@/components/portfolio/PortfolioFilterList";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_CONFIG, getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Web Application Case Studies & Production Portfolio",
+export const metadata: Metadata = buildMetadata({
+  title: "Engineering Case Studies & Portfolio",
   description: "Explore representative client work and measurable business outcomes across Next.js platforms, custom Shopify stores, and native mobile apps.",
-  alternates: {
-    canonical: "/portfolio/"
-  },
-  openGraph: {
-    title: "Web Application Case Studies & Production Portfolio",
-    description: "Explore representative client work and measurable business outcomes across Next.js platforms, custom Shopify stores, and native mobile apps.",
-    url: `${SITE_CONFIG.url}/portfolio/`
-  }
-};
+  path: "/portfolio/",
+  image: "/images/portfolio_projects.jpg"
+});
 
 export default function PortfolioPage() {
   const breadcrumbs = [{ label: "Selected Work" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Work", url: "/portfolio/" }
   ]);
 
@@ -42,7 +37,7 @@ export default function PortfolioPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
-        {/* ================= HERO BANNER SECTION (MATCHING EXACT SCREENSHOT STRUCTURE) ================= */}
+        {/* Hero */}
         <section className="my-10 lg:my-14 border-b border-[#E2E8F0] pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content Column */}

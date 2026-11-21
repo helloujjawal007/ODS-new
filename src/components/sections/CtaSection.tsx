@@ -14,7 +14,7 @@ export default function CtaSection({
   description = "We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises.",
   primaryCtaText = "Tell us about your project",
   primaryCtaHref = "/contact/",
-  badgeText = "Availability: New projects starting this month"
+  badgeText = "Direct Engineering Consultation"
 }: CtaSectionProps) {
   return (
     <section className="py-20 bg-[#F8FAFC]">
@@ -24,9 +24,9 @@ export default function CtaSection({
             {badgeText}
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#0F172A] tracking-tight max-w-2xl mx-auto leading-snug">
+          <p className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#0F172A] tracking-tight max-w-2xl mx-auto leading-snug">
             {title}
-          </h2>
+          </p>
 
           <p className="text-[#475569] text-sm sm:text-base max-w-xl mx-auto mt-4 leading-relaxed font-sans">
             {description}

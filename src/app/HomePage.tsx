@@ -9,17 +9,13 @@ import HeroBanner from "@/components/sections/HeroBanner";
 import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
 import CtaSection from "@/components/sections/CtaSection";
-import { SITE_CONFIG } from "@/lib/seo-config";
+import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Cloud Consultancy | Cloud Architecture, Web & App Engineering"
-  },
-  description: SITE_CONFIG.description,
-  alternates: {
-    canonical: "/"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Cloud Architecture & Web Engineering",
+  description: "Senior software engineering studio for Next.js platforms, Salesforce CRM, mobile apps, and technical SEO. Direct engineer collaboration and clean code.",
+  path: "/"
+});
 
 export default function HomePage() {
   const latestPosts = [...BLOG_POSTS]
@@ -135,7 +131,7 @@ export default function HomePage() {
                 <div className="relative aspect-[16/10] bg-[#F1F5F9]">
                   <Image
                     src={item.image}
-                    alt={item.title}
+                    alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
                     className="object-cover"
@@ -217,7 +213,7 @@ export default function HomePage() {
                   <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                     <Image
                       src={post.coverImage}
-                      alt={post.title}
+                      alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"

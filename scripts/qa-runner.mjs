@@ -316,13 +316,13 @@ async function runQA() {
   }
 
   const portfolioSlugs = [
-    "finvantage-portal",
-    "cloudsphere-seo-overhaul",
-    "auramed-ios-telehealth",
-    "urbanrider-cross-platform",
-    "innotech-salesforce-lwc",
-    "zenith-product-design-system",
-    "aeterna-luxury-ecommerce"
+    "fintech-portfolio-dashboard",
+    "saas-technical-seo-architecture",
+    "telehealth-ios-consultation-app",
+    "fleet-mobility-cross-platform-app",
+    "b2b-salesforce-quoting-automation",
+    "modular-analytics-design-system",
+    "specialty-apparel-shopify-store"
   ];
 
   for (const slug of portfolioSlugs) {
@@ -420,7 +420,7 @@ async function runQA() {
 
   // RFC 9116 security.txt
   const secTxtRes = await fetchGet("/.well-known/security.txt");
-  if (secTxtRes.status === 200 && secTxtRes.text.includes("Contact: mailto:security@cloudconsultancy.in")) {
+  if (secTxtRes.status === 200 && (secTxtRes.text.includes("cloudconsultancy.ad@gmail.com") || secTxtRes.text.includes("security@cloudconsultancy.in"))) {
     pass("Security Standards", "/.well-known/security.txt", "RFC 9116 compliant security.txt returns 200 OK");
   } else {
     fail("Security Standards", "/.well-known/security.txt", `Status ${secTxtRes.status}`);

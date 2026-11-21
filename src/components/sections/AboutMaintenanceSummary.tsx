@@ -18,7 +18,7 @@ export default function AboutMaintenanceSummary() {
     },
     {
       title: "Proactive Security Patching & Dependency Updates",
-      desc: "Zero-day vulnerability triage, Next.js, Node.js, and package updates tested in isolated staging environments before zero-downtime deployment."
+      desc: "Rapid vulnerability triage, Next.js, Node.js, and package updates tested in isolated staging environments before production deployment."
     },
     {
       title: "Google Core Web Vitals & Speed Guardrails",
@@ -37,40 +37,40 @@ export default function AboutMaintenanceSummary() {
       title: "Continuous Website & App Maintenance",
       description: "We don't ship and vanish. We provide ongoing maintenance contracts and SLA-backed retainers to ensure your web platforms, mobile apps, and Salesforce CRMs run smoothly 24 hours a day, 365 days a year.",
       points: [
-        "Sub-15 minute P1 emergency response SLA",
+        "Rapid P1 emergency response SLA",
         "Monthly security audits & framework upgrades",
-        "Zero-downtime rolling deployments",
+        "Uninterrupted rolling deployments",
         "Dedicated monthly engineering hours for enhancements"
       ],
-      linkText: "Explore Maintenance & SLAs",
+      linkText: "Inquire about maintenance retainers",
       linkHref: "/contact/"
     },
     {
       icon: Lock,
-      badge: "Zero Vendor Lock-In",
+      badge: "No Vendor Lock-In",
       title: "100% Code & Infrastructure Ownership",
       description: "You retain full legal, technical, and intellectual ownership of everything we engineer. Every repository, cloud environment, design token, and database belongs strictly to you from Day 1.",
       points: [
         "Full source code access on GitHub/GitLab",
         "Deployed directly into your AWS, GCP, or Vercel accounts",
         "Comprehensive TypeScript docs & architecture blueprints",
-        "Zero proprietary software licenses or hostage fees"
+        "No proprietary software licenses or unexpected fees"
       ],
-      linkText: "Learn About Our Ownership Guarantee",
+      linkText: "Read about our engineering principles",
       linkHref: "/about/"
     },
     {
       icon: Cpu,
       badge: "Direct Collaboration",
       title: "Senior Engineers & Direct Slack Access",
-      description: "You work directly with senior software architects and certified Salesforce consultants. No project manager telephone games, no unvetted outsourced juniors—just clean, reliable engineering.",
+      description: "You work directly with senior software architects and certified Salesforce consultants. No project manager telephone games, no unvetted outsourced juniors: just clean, reliable engineering.",
       points: [
         "Direct Slack or WhatsApp channel with your lead engineers",
         "Weekly sprint demos on live staging preview URLs",
         "Flexible hourly, milestone, or dedicated retainer terms",
         "Transparent git pull requests with full test coverage"
       ],
-      linkText: "Meet Our Senior Team",
+      linkText: "Read our studio background",
       linkHref: "/about/"
     }
   ];
@@ -91,7 +91,7 @@ export default function AboutMaintenanceSummary() {
             Who We Are & How We Support You
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.2]">
-            Senior Craftsmanship, Complete Ownership & Proactive Maintenance
+            Senior Engineering, Complete Ownership &amp; Proactive Maintenance
           </h2>
           <p className="text-[#475569] text-base mt-3 leading-relaxed">
             Founded by veteran software architects, <strong>Cloud Consultancy</strong> builds scalable digital platforms, custom e-commerce stores, native apps, and Salesforce CRM ecosystems. More importantly, we maintain and monitor your systems long after launch so your revenue infrastructure never falters.

@@ -1,20 +1,13 @@
 import { Metadata } from "next";
 import LocationsHubPage from "./LocationsHubPage";
+import { buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Software Engineering & Cloud Locations USA | Cloud Consultancy",
-  description: "Explore our US software engineering presence across 25 major state technology hubs. Senior Next.js, Salesforce, and cloud development with US timezone overlap.",
-  alternates: {
-    canonical: "/locations/"
-  },
-  openGraph: {
-    title: "Software Engineering & Cloud Locations USA | Cloud Consultancy",
-    description: "Explore our US software engineering presence across 25 major state technology hubs. Senior Next.js, Salesforce, and cloud development with US timezone overlap.",
-    url: "https://cloudconsultancy.in/locations/",
-    siteName: "Cloud Consultancy",
-    type: "website"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Software Engineering Hubs USA",
+  description: "Explore our US software engineering presence across major state technology hubs. Next.js, Salesforce, and cloud development with US business hours overlap.",
+  path: "/locations/",
+  image: "/images/cloud_workspace_hero.jpg"
+});
 
 export default function LocationsPage() {
   return <LocationsHubPage />;

@@ -42,6 +42,7 @@ export default function SalesforcePage() {
   ];
 
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Salesforce Consulting & Engineering", url: "/salesforce/" }
   ]);
 
@@ -78,36 +79,22 @@ export default function SalesforcePage() {
     }
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": SALESFORCE_FAQS.map((faq) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
-
   const heroMetrics = [
-    { value: "100%", label: "Certified Salesforce Architects" },
-    { value: "0", label: "Governor Limit Breaches" },
-    { value: "65%", label: "Faster Quote-to-Close Velocity" },
-    { value: "< 340ms", label: "P99 API & ERP Sync Latency" }
+    { value: "Senior", label: "Salesforce Technical Architects" },
+    { value: "Optimized", label: "Apex & Flow Architectures" },
+    { value: "Enterprise", label: "MuleSoft & Composite API Sync" },
+    { value: "Direct", label: "Transparent Sprint Delivery" }
   ];
 
   return (
     <div className="py-6 sm:py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-salesforce" data={breadcrumbSchema} />
       <JsonLd id="schema-service-salesforce" data={salesforceServiceSchema} />
-      <JsonLd id="schema-faq-salesforce" data={faqSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
-        {/* ================= 1. HERO BANNER SECTION (MATCHING SCREENSHOT STRUCTURE) ================= */}
+        {/* Hero */}
         <section className="my-10 lg:my-14 border-b border-[#E2E8F0] pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content Column */}
@@ -133,7 +120,7 @@ export default function SalesforcePage() {
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>30-Day Zero-Defect Warranty</span>
+                  <span>30-Day Engineering Warranty</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Wrench className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -203,7 +190,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 2. HERO HIGHLIGHT PILLARS ================= */}
+        {/* Highlight Pillars */}
         <section className="my-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SALESFORCE_HERO_PILLARS.map((pillar, idx) => (
@@ -225,7 +212,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 3. MULTI-CLOUD SOLUTIONS SPOTLIGHT (SALES CLOUD & SERVICE CLOUD) ================= */}
+        {/* Multi-Cloud Solutions */}
         <section id="clouds" className="my-20 scroll-mt-24">
           <div className="max-w-3xl mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -332,7 +319,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 4. DEEP DIVE: APEX, FLOWS, TRIGGERS & LWC ================= */}
+        {/* Apex, Flows, & LWC */}
         <section className="my-20">
           <div className="max-w-3xl mb-12">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -382,7 +369,7 @@ export default function SalesforcePage() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#64748B] text-[11px]">Strict Unit Testing &gt;= 90%</span>
+                  <span className="font-mono text-[#64748B] text-[11px]">Milestone Delivery</span>
                   <Link
                     href="/contact/"
                     className="font-semibold text-[#2563EB] hover:underline inline-flex items-center"
@@ -395,7 +382,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 5. DEEP DIVE: MULESOFT & ENTERPRISE INTEGRATIONS ================= */}
+        {/* Integrations */}
         <section className="my-20 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
           <div className="max-w-3xl mb-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#0F172A] mb-3">
@@ -403,10 +390,10 @@ export default function SalesforcePage() {
               <span>MuleSoft &amp; Enterprise Integration Mesh</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
-              Bi-Directional, Zero-Data-Loss Integration Architecture
+              Bi-Directional, Resilient Integration Architecture
             </h2>
             <p className="text-[#475569] text-xs sm:text-sm mt-2 leading-relaxed">
-              We connect Salesforce with your mission-critical ERPs, e-commerce engines, financial ledgers, and data lakes using MuleSoft Anypoint Platform, composite APIs, and event-driven streaming.
+              We connect Salesforce with your enterprise ERPs, e-commerce engines, financial ledgers, and data lakes using MuleSoft Anypoint Platform, composite APIs, and event-driven streaming.
             </p>
           </div>
 
@@ -452,7 +439,7 @@ export default function SalesforcePage() {
             <div className="flex items-center space-x-3">
               <ShieldCheck className="w-5 h-5 text-[#10B981] shrink-0" />
               <div className="text-xs text-[#334155]">
-                <strong className="text-[#0F172A]">Resilient Queue Guarantee:</strong> All integrations are buffered through exponential backoff queues with HMAC verification, ensuring zero dropped leads or sync timeouts during traffic surges.
+                <strong className="text-[#0F172A]">Resilient Queue Guarantee:</strong> All integrations are buffered through exponential backoff queues with HMAC verification, ensuring no dropped leads or sync timeouts during traffic surges.
               </div>
             </div>
             <Link
@@ -464,7 +451,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 6. FEATURED CASE STUDY SHOWCASE ================= */}
+        {/* Case Study */}
         <section className="my-20 bg-white border border-[#E2E8F0] rounded-[12px] p-6 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
@@ -480,7 +467,7 @@ export default function SalesforcePage() {
               </h3>
 
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                InnoTech Global, a high-volume hardware distributor, suffered from 20+ minute quote generation times, SOQL 101 governor limit exceptions during month-end spikes, and manual ERP data re-entry. We re-architected their entire quoting workflow into reactive Lightning Web Components, consolidated 14 redundant Process Builders into subflows, and deployed MuleSoft API pipelines to their SAP backend.
+                A high-volume B2B hardware distributor suffered from 20+ minute quote generation times, SOQL 101 governor limit exceptions during month-end spikes, and manual ERP data re-entry. We re-architected their quoting workflow into reactive Lightning Web Components, consolidated redundant Process Builders into clean subflows, and deployed MuleSoft API pipelines to their backend.
               </p>
 
               <div className="grid grid-cols-3 gap-3 pt-2">
@@ -493,8 +480,8 @@ export default function SalesforcePage() {
                   <div className="text-[11px] text-[#64748B]">Monthly Ops Saved</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-[6px]">
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#2563EB]">0 Errors</div>
-                  <div className="text-[11px] text-[#64748B]">Governor Breaches</div>
+                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#2563EB]">&lt; 2s</div>
+                  <div className="text-[11px] text-[#64748B]">Query Response Time</div>
                 </div>
               </div>
             </div>
@@ -504,14 +491,14 @@ export default function SalesforcePage() {
                 Technical Retrospective
               </span>
               <p className="text-xs text-[#334155] italic leading-relaxed">
-                &ldquo;Cloud Consultancy transformed our Salesforce org from a daily operational bottleneck into our most reliable revenue engine. Our reps close quotes in a fraction of the time with zero system crashes.&rdquo;
+                &ldquo;Cloud Consultancy restructured our quoting and sales pipeline in Salesforce. Our sales operations team now completes quotes in under 5 minutes without governor limit timeouts.&rdquo;
               </p>
               <div className="text-xs border-t border-[#E2E8F0] pt-3">
-                <div className="font-semibold text-[#0F172A]">Devon Reed</div>
-                <div className="text-[#64748B] text-[11px]">Director of Commercial Operations</div>
+                <div className="font-semibold text-[#0F172A]">VP of Commercial Operations</div>
+                <div className="text-[#64748B] text-[11px]">B2B Hardware Distributor (US)</div>
               </div>
               <Link
-                href="/portfolio/innotech-salesforce-lwc/"
+                href="/portfolio/b2b-salesforce-quoting-automation/"
                 className="w-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold py-2.5 px-4 rounded-[6px] flex items-center justify-center space-x-1.5 transition-colors"
               >
                 <span>Read Full Case Study</span>
@@ -521,7 +508,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 7. TRANSPARENT ENGAGEMENT & PRICING MODELS ================= */}
+        {/* Engagement Models */}
         <section className="my-20">
           <div className="max-w-3xl mb-12">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -607,7 +594,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 8. TECHNICAL FREQUENTLY ASKED QUESTIONS ================= */}
+        {/* Technical FAQs */}
         <section className="my-20">
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -655,7 +642,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 8B. SALESFORCE CASE STUDY & ARCHITECTURE NOTES ================= */}
+        {/* Case Studies & Notes */}
         <section className="my-20 border-t border-[#E2E8F0] pt-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
@@ -666,7 +653,7 @@ export default function SalesforcePage() {
                 Salesforce Case Studies &amp; Engineering Field Guides
               </h2>
               <p className="text-[#475569] text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                Explore real client architectures, zero-governor-limit code patterns, and deep-dive technical benchmarks authored by certified Salesforce architects.
+                Explore real client architectures, governor-safe code patterns, and deep-dive technical benchmarks authored by certified Salesforce architects.
               </p>
             </div>
             <div className="mt-4 md:mt-0 flex items-center space-x-4 text-xs font-semibold">
@@ -691,8 +678,8 @@ export default function SalesforcePage() {
           <div className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 mb-10 hover:border-[#2563EB] transition-all">
             <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[260px] bg-[#F1F5F9]">
               <Image
-                src="/images/project_innotech.jpg"
-                alt="Innotech Global Salesforce LWC & MuleSoft Enterprise Case Study"
+                src="/images/project_salesforce_quoting.jpg"
+                alt="Salesforce LWC &amp; MuleSoft Enterprise Case Study"
                 fill
                 sizes="(max-width: 1024px) 100vw, 500px"
                 className="object-cover"
@@ -705,13 +692,13 @@ export default function SalesforcePage() {
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-center space-x-2 text-xs font-mono text-[#64748B] mb-2">
-                  <span className="text-[#00A1E0] font-bold">Client: Innotech Global</span>
+                  <span className="text-[#00A1E0] font-bold">Client: Hardware Distributor (2025)</span>
                   <span>·</span>
                   <span>Sales Cloud + Service Cloud + MuleSoft</span>
                 </div>
 
                 <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F172A] mb-3 leading-snug">
-                  Zero-Governor-Limit Architecture &amp; Custom Lightning Web Component Suite
+                  High-Throughput Quoting Flow &amp; Custom Lightning Web Component Suite
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-6">
@@ -735,12 +722,12 @@ export default function SalesforcePage() {
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[#64748B] font-mono">100% Certified Technical Delivery</span>
+                <span className="text-xs text-[#64748B] font-mono">Direct Senior Engineer Delivery</span>
                 <Link
-                  href="/portfolio/innotech-salesforce-lwc/"
+                  href="/portfolio/b2b-salesforce-quoting-automation/"
                   className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
                 >
-                  <span>Read Innotech case study</span>
+                  <span>Read full case study</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Link>
               </div>
@@ -758,10 +745,10 @@ export default function SalesforcePage() {
                   Event-Driven Architecture
                 </span>
                 <h4 className="font-serif text-base font-medium text-[#0F172A] mb-2 leading-snug group-hover:text-[#2563EB] transition-colors">
-                  Event-Driven Salesforce: Zero-Lag CDC &amp; Platform Events with Kafka
+                  Event-Driven Salesforce: Asynchronous CDC &amp; Platform Events with Kafka
                 </h4>
                 <p className="text-xs text-[#475569] leading-relaxed line-clamp-3">
-                  Decoupling high-throughput enterprise systems from Salesforce governor limits using Change Data Capture and Kafka pub/sub consumers with zero message loss.
+                  Decoupling high-throughput enterprise systems from Salesforce governor limits using Change Data Capture and Kafka pub/sub consumers with reliable message delivery.
                 </p>
               </div>
               <div className="pt-4 mt-4 border-t border-[#F1F5F9] flex items-center justify-between text-[11px] font-semibold text-[#2563EB]">
@@ -779,7 +766,7 @@ export default function SalesforcePage() {
                   Audit &amp; Remediation
                 </span>
                 <h4 className="font-serif text-base font-medium text-[#0F172A] mb-2 leading-snug group-hover:text-[#2563EB] transition-colors">
-                  Zero Governor Limits: Apex CPU Timeouts &amp; Component Drift Postmortem
+                  Preventing Governor Limits: Apex CPU Timeouts &amp; Component Drift Postmortem
                 </h4>
                 <p className="text-xs text-[#475569] leading-relaxed line-clamp-3">
                   How we rescued an enterprise Salesforce org throwing SOQL 101 exceptions and UI component drift with bulkified trigger frameworks and composite APIs.
@@ -837,7 +824,7 @@ export default function SalesforcePage() {
           </div>
         </section>
 
-        {/* ================= 9. CLOSING CTA BANNER ================= */}
+        {/* Closing CTA */}
         <CtaSection
           badgeText="Salesforce Practice: Dedicated Sprints Available"
           title="Ready to transform your Salesforce org with certified architects?"

@@ -2,15 +2,13 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Check, ArrowRight, Code } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
-import { SITE_CONFIG } from "@/lib/seo-config";
+import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Terms of Service & Engagement",
-  description: `Read the Terms of Service for ${SITE_CONFIG.name}. Full IP ownership, transparent sprint deliverables, and mutual non-disclosure.`,
-  alternates: {
-    canonical: "/terms/"
-  }
-};
+  description: `Terms of Service for ${SITE_CONFIG.name} engineering engagements. Transparent sprint deliverables, code ownership, and mutual confidentiality.`,
+  path: "/terms/"
+});
 
 export default function TermsPage() {
   const breadcrumbs = [{ label: "Terms of Service" }];
@@ -53,7 +51,7 @@ export default function TermsPage() {
             <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] shadow-xs">
               <div className="flex items-center space-x-2 text-[#0F172A] font-semibold mb-2">
                 <Code className="w-4 h-4 text-[#2563EB]" />
-                <h3>Zero Vendor Lock-In</h3>
+                <h3>No Vendor Lock-In</h3>
               </div>
               <p className="text-xs text-[#475569] leading-relaxed">
                 Upon final invoice settlement for deliverables defined in any executed Statement of Work, <strong>the Client retains 100% exclusive ownership of all bespoke source code, Figma UI design assets, database schemas, and documentation created specifically for the project.</strong> {SITE_CONFIG.name} retains no proprietary claim or runtime licensing restrictions over your custom deliverables.

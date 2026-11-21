@@ -6,19 +6,19 @@ import { SERVICES } from "@/lib/services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Custom Web Development & Cloud Software Engineering Services",
-  description: "Senior software engineering across Next.js web development, custom Shopify stores, technical SEO, mobile applications, and UI/UX design. Clear scopes and fixed milestones.",
-  alternates: {
-    canonical: "/services/"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Software Engineering Services",
+  description: "Full-stack web development, mobile apps, Salesforce architecture, and technical SEO by senior engineers. Transparent scoping and milestone delivery.",
+  path: "/services/",
+  image: "/images/cloud_workspace_hero.jpg"
+});
 
 export default function ServicesHubPage() {
   const breadcrumbItems = [{ label: "Services" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Services", url: "/services/" }
   ]);
 
@@ -36,7 +36,7 @@ export default function ServicesHubPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
-        {/* ================= HERO BANNER SECTION (MATCHING EXACT SCREENSHOT STRUCTURE) ================= */}
+        {/* Hero */}
         <section className="my-10 lg:my-14 border-b border-[#E2E8F0] pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content Column */}
@@ -44,7 +44,7 @@ export default function ServicesHubPage() {
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
                 <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-                  Full-Stack Capabilities · Senior Craftsmanship
+                  Full-Stack Capabilities · Senior Engineering
                 </span>
               </div>
 
@@ -55,14 +55,14 @@ export default function ServicesHubPage() {
 
               {/* High-Intent Keyword-Rich Description */}
               <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
-                Scalable Next.js web applications, custom Shopify stores, native mobile apps, and technical SEO architecture engineered by senior developers with zero agency markup.
+                Scalable Next.js web applications, custom Shopify stores, native mobile apps, and technical SEO architecture engineered by senior developers with transparent milestone pricing.
               </p>
 
               {/* Trust Badges */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>30-Day Zero-Defect Warranty</span>
+                  <span>30-Day Engineering Warranty</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Wrench className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -188,7 +188,7 @@ export default function ServicesHubPage() {
               <div className="relative aspect-[16/9] bg-[#F1F5F9]">
                 <Image
                   src={service.heroImage}
-                  alt={service.title}
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                   className="object-cover"

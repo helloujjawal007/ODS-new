@@ -41,29 +41,26 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
   ];
 
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Locations", url: "/locations/" },
     { name: location.name, url: `/locations/${location.slug}/` }
   ]);
 
   const locationSchema = getLocationJsonLd(location);
-  const faqSchema = getFaqJsonLd(
-    location.faqs.map((f) => ({ question: f.q, answer: f.a }))
-  );
 
-  // Other nearby or popular locations for cross-linking (all 24 other US hubs)
-  const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
+  const ACTIVE_SLUGS = ["california", "new-york", "texas", "washington"];
+  const otherLocations = LOCATIONS.filter((l) => ACTIVE_SLUGS.includes(l.slug) && l.slug !== location.slug);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Structured Data */}
       <JsonLd id={`schema-breadcrumb-${location.slug}`} data={breadcrumbSchema} />
       <JsonLd id={`schema-service-${location.slug}`} data={locationSchema} />
-      <JsonLd id={`schema-faq-${location.slug}`} data={faqSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
-        {/* ================= 1. HERO BANNER ================= */}
+        {/* Hero */}
         <section className="my-8 lg:my-12 border-b border-[#E2E8F0] pb-12">
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-mono font-medium">
@@ -94,24 +91,24 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F8FAFC] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Users2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>Senior Staff (No Junior Offshoring)</span>
+                <span>Direct Senior Engineer Collaboration</span>
               </div>
             </div>
 
             {/* Quick Action Links */}
             <div className="pt-3 flex flex-wrap items-center gap-4">
-              <a
-                href="#scope-project"
-                className="px-6 py-3 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center space-x-2 transition-all shadow-sm"
-              >
-                <span>Scope Your {location.name} Project</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
               <Link
                 href="/contact/"
+                className="px-6 py-3 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center space-x-2 transition-all shadow-sm"
+              >
+                <span>Request Project Scope &amp; SOW</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/services/"
                 className="px-6 py-3 rounded-[6px] bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold flex items-center space-x-2 transition-colors shadow-sm"
               >
-                <span>Contact Lead Architect</span>
+                <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4 text-[#60A5FA]" />
               </Link>
             </div>
@@ -121,16 +118,17 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           <div className="mt-8 rounded-[12px] overflow-hidden border border-[#CBD5E1] shadow-sm bg-[#0A101D]">
             <Image
               src={location.images.hero}
-              alt={`Custom Software Engineering & Cloud Platform Command Center in ${location.name}`}
+              alt={`Software engineering command center in ${location.name}`}
               width={1200}
               height={675}
               priority
+              sizes="(max-width: 1200px) 100vw, 1200px"
               className="w-full h-auto object-cover"
             />
           </div>
         </section>
 
-        {/* ================= 2. EXECUTIVE ARCHITECTURE ANALYSIS & METROS ================= */}
+        {/* Architecture Analysis & Metros */}
         <section className="my-14 space-y-8">
           <div className="max-w-4xl space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
@@ -194,7 +192,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 3. SYSTEM ARCHITECTURE BLUEPRINT (2 of 3) ================= */}
+        {/* Architecture Blueprint */}
         <section className="my-16 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
           <div className="max-w-4xl space-y-3 mb-8">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#2563EB]">
@@ -213,9 +211,10 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           <div className="mb-8 rounded-[10px] overflow-hidden border border-[#CBD5E1] shadow-2xs bg-[#080F1E]">
             <Image
               src={location.images.architecture}
-              alt={`Enterprise Cloud & Salesforce Architecture Blueprint for ${location.name}`}
+              alt={`Cloud systems architecture blueprint for ${location.name}`}
               width={1200}
               height={675}
+              sizes="(max-width: 1200px) 100vw, 1200px"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -260,7 +259,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 4. REGULATORY COMPLIANCE & DATA PRIVACY ================= */}
+        {/* Regulatory Compliance */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
             <div className="max-w-3xl space-y-3 mb-6">
@@ -292,7 +291,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
                 </span>
                 <span className="flex items-center space-x-1 bg-white px-2.5 py-1 rounded-[4px] border border-[#CBD5E1]">
                   <Check className="w-3 h-3 text-[#10B981]" />
-                  <span>Zero-Trust API RBAC</span>
+                  <span>Token-Based API RBAC</span>
                 </span>
                 <span className="flex items-center space-x-1 bg-white px-2.5 py-1 rounded-[4px] border border-[#CBD5E1]">
                   <Check className="w-3 h-3 text-[#10B981]" />
@@ -303,7 +302,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 5. CORE TECHNICAL DISCIPLINES ================= */}
+        {/* Technical Disciplines */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="max-w-3xl mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
@@ -347,7 +346,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
                       disc.title.toLowerCase().includes("salesforce")
                         ? "/salesforce/"
                         : disc.title.toLowerCase().includes("mobile")
-                        ? "/services/mobile-app-development/"
+                        ? "/services/cross-platform-app-development/"
                         : disc.title.toLowerCase().includes("commerce")
                         ? "/services/shopify-bigcommerce-development/"
                         : "/services/website-development/"
@@ -363,7 +362,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 6. CASE STUDY HIGHLIGHT ================= */}
+        {/* Case Study Highlight */}
         <section className="my-16 bg-[#0F172A] text-white rounded-[12px] p-6 sm:p-10 shadow-md">
           <div className="max-w-3xl space-y-3 mb-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#1E293B] border border-[#334155] text-xs font-mono text-[#60A5FA]">
@@ -420,7 +419,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 7. TIMEZONE TELEMETRY & AGILE SPRINT FRAMEWORK (3 of 3) ================= */}
+        {/* Timezone & Sprint Framework */}
         <section className="my-16 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
           <div className="max-w-4xl space-y-3 mb-8">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#10B981]">
@@ -431,7 +430,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Guaranteed {location.name} Timezone Collaboration &amp; Service Level Agreements
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              We operate with dedicated {location.timezone} squads. You communicate directly with lead architects, review code continuously in your private GitHub repositories, and receive live demo walkthroughs every sprint.
+              Our Kolkata engineering studio maintains 4 to 5 hours of direct daily overlap with {location.timezone} business hours. You collaborate directly with senior engineers, review pull requests continuously in your private GitHub repositories, and participate in scheduled sprint reviews.
             </p>
           </div>
 
@@ -439,9 +438,10 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           <div className="mb-8 rounded-[10px] overflow-hidden border border-[#CBD5E1] shadow-2xs bg-[#080F1E]">
             <Image
               src={location.images.delivery}
-              alt={`Agile Sprint Telemetry and Delivery Dashboard for ${location.name}`}
+              alt={`Sprint telemetry dashboard for ${location.name}`}
               width={1200}
               height={675}
+              sizes="(max-width: 1200px) 100vw, 1200px"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -486,7 +486,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 8. STATE-SPECIFIC FAQS ================= */}
+        {/* State FAQs */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="max-w-3xl mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
@@ -517,7 +517,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 9. DEDICATED CLOSING CTA SECTION TO CONTACT PAGE ================= */}
+        {/* Contact CTA */}
         <section className="my-16 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[16px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden border border-[#334155]">
           <div className="max-w-4xl space-y-6 relative z-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
@@ -533,7 +533,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             </h2>
 
             <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-2xl">
-              Whether you are architecting a new Next.js 16 platform from scratch, modernizing a legacy Salesforce instance, or seeking a dedicated engineering squad with guaranteed {location.timezone} overlap, our senior solutions architects review every inquiry within 24 hours with transparent milestone scoping and fixed-cost delivery agreements.
+              Whether you are architecting a Next.js platform from scratch, modernizing a legacy Salesforce instance, or seeking direct engineering collaboration with daily {location.timezone} overlap, our senior solutions architects review every inquiry within 24 hours with transparent milestone scoping and fixed-cost delivery agreements.
             </p>
 
             {/* CRO Trust Pillars */}
@@ -556,7 +556,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
                 <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-white font-medium">Full Code Ownership</strong>
-                  <span className="text-[11px] text-[#94A3B8]">Zero vendor lock-in</span>
+                  <span className="text-[11px] text-[#94A3B8]">No vendor lock-in</span>
                 </div>
               </div>
               <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
@@ -587,22 +587,22 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* ================= 11. CROSS-LINKING TO OTHER US LOCATIONS ================= */}
+        {/* Locations Navigation */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="font-serif text-lg font-semibold text-[#0F172A]">
-                View all 25 USA locations
+                Explore Other Primary Engineering Hubs
               </h3>
               <p className="text-xs text-[#64748B] mt-0.5">
-                We provide dedicated technical squads across all primary US metropolitan hubs.
+                We provide senior technical teams with direct US business hours overlap.
               </p>
             </div>
             <Link
               href="/locations/"
               className="text-xs font-semibold text-[#2563EB] hover:underline shrink-0"
             >
-              View all 25 USA locations &rarr;
+              View all engineering hubs &rarr;
             </Link>
           </div>
 

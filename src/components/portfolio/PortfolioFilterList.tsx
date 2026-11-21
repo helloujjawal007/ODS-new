@@ -30,10 +30,12 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
   return (
     <>
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-10 font-sans">
+      <div className="flex flex-wrap items-center gap-2 mb-10 font-sans" role="group" aria-label="Filter case studies by category">
         {categories.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 rounded-[6px] text-xs font-medium transition-all ${
               selectedCategory === cat
@@ -56,7 +58,7 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
             <div className="relative aspect-[16/10] bg-[#F1F5F9]">
               <Image
                 src={project.image}
-                alt={project.title}
+                alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                 className="object-cover"

@@ -58,7 +58,7 @@ export const SALESFORCE_HERO_PILLARS = [
   },
   {
     title: "Apex, Triggers & Flows",
-    desc: "Bulkified trigger handler frameworks, reactive LWC, and zero-recursion record flows."
+    desc: "Bulkified trigger handler frameworks, reactive LWC, and recursion-guarded record flows."
   },
   {
     title: "MuleSoft & Enterprise Sync",
@@ -71,7 +71,7 @@ export const SALESFORCE_CLOUDS: SalesforceCloudSpecialty[] = [
     id: "sales-cloud",
     name: "Salesforce Sales Cloud",
     badge: "Pipeline & Revenue Ops",
-    headline: "Accelerate Lead-to-Cash with Zero Operational Friction",
+    headline: "Accelerate Lead-to-Cash with Streamlined Operations",
     description: "We configure, customize, and optimize Sales Cloud so your account executives close deals faster. We eliminate spreadsheet chaos by deploying automated lead scoring, dynamic CPQ quoting rules, territory management, and revenue forecasting that leadership trusts.",
     keyUseCases: [
       "Custom CPQ pricing rules, product bundling, and automated discount approvals",
@@ -88,7 +88,7 @@ export const SALESFORCE_CLOUDS: SalesforceCloudSpecialty[] = [
     name: "Salesforce Service Cloud",
     badge: "Omni-Channel Support & SLA",
     headline: "Omni-Channel Customer Care with Automated Case Deflection",
-    description: "Transform your support operations into an effortless customer satisfaction engine. We implement Omni-Channel routing across email, webchat, SMS, and WhatsApp, integrate telephony via Service Cloud Voice (CTI), and deploy self-service knowledge bases backed by automated milestone SLA timers.",
+    description: "Transform your support operations into an efficient customer service system. We implement Omni-Channel routing across email, webchat, SMS, and WhatsApp, integrate telephony via Service Cloud Voice (CTI), and deploy self-service knowledge bases backed by automated milestone SLA timers.",
     keyUseCases: [
       "Intelligent Omni-Channel routing prioritizing VIP cases and specialized skills",
       "Service Cloud Voice & Computer Telephony Integration (CTI) with screen pops",
@@ -103,8 +103,8 @@ export const SALESFORCE_CLOUDS: SalesforceCloudSpecialty[] = [
     id: "platform-engineering",
     name: "Apex, Triggers, Flows & LWC",
     badge: "Core Platform Engineering",
-    headline: "Enterprise-Grade Code Craftsmanship That Scales Safely",
-    description: "Salesforce is only as resilient as its underlying code architecture. Our certified technical architects design decoupled Apex trigger frameworks following enterprise patterns, build sub-second reactive Lightning Web Components (LWC), and orchestrate high-speed Flows with zero recursion or governor limit exceptions.",
+    headline: "Enterprise-Grade Apex Architecture That Scales Safely",
+    description: "Salesforce is only as resilient as its underlying code architecture. Our certified technical architects design decoupled Apex trigger frameworks following enterprise patterns, build sub-second reactive Lightning Web Components (LWC), and orchestrate high-speed Flows with recursion guards and strict governor limit controls.",
     keyUseCases: [
       "One-Trigger-Per-Object architecture with strict recursion control and handler decoupling",
       "Asynchronous Batch Apex, Queueable jobs, and scheduled data sync workers",
@@ -119,8 +119,8 @@ export const SALESFORCE_CLOUDS: SalesforceCloudSpecialty[] = [
     id: "mulesoft-integrations",
     name: "MuleSoft & Enterprise Integrations",
     badge: "API-Led Connectivity",
-    headline: "Zero-Data-Loss Bi-Directional Integration Mesh",
-    description: "Break down data silos between Salesforce and your enterprise tech stack. We architect robust API-led connectivity using MuleSoft Anypoint Platform, composite REST/GraphQL endpoints, and event-driven architectures (Platform Events & Change Data Capture) for real-time ERP, billing, and database synchronization.",
+    headline: "Resilient Bi-Directional Integration Mesh",
+    description: "Break down data silos between Salesforce and your enterprise tech stack. We architect reliable API-led connectivity using MuleSoft Anypoint Platform, composite REST/GraphQL endpoints, and event-driven architectures (Platform Events & Change Data Capture) for real-time ERP, billing, and database synchronization.",
     keyUseCases: [
       "MuleSoft Anypoint Platform System, Process, and Experience API layer design",
       "Bi-directional ERP synchronization with SAP S/4HANA, NetSuite, and Oracle",
@@ -155,12 +155,12 @@ export const SALESFORCE_CLOUDS: SalesforceCloudSpecialty[] = [
     description: "Harness the full power of modern Salesforce Data Cloud and Agentforce. We ingest, harmonize, and unify customer data across mobile apps, websites, POS terminals, and data lakes (Snowflake, BigQuery) to power real-time personalization, predictive scoring, and autonomous generative AI agent execution.",
     keyUseCases: [
       "Real-time customer identity resolution and profile unification across touchpoints",
-      "Zero-copy lakehouse federation connecting Snowflake, Google BigQuery, and Databricks",
+      "Federated lakehouse queries connecting Snowflake, Google BigQuery, and Databricks",
       "Autonomous Agentforce AI agent setup for lead qualification and customer support triage",
       "Real-time segment streaming triggering automated marketing journeys and sales alerts",
       "Einstein Copilot prompt engineering and grounded CRM data grounding"
     ],
-    coreTech: ["Salesforce Data Cloud", "Agentforce", "Einstein 1 Platform", "Zero-Copy Lakehouse"],
+    coreTech: ["Salesforce Data Cloud", "Agentforce", "Einstein 1 Platform", "Lakehouse Federation"],
     metric: { value: "100%", label: "Real-Time 360 View" }
   }
 ];
@@ -177,7 +177,7 @@ export const SALESFORCE_INTEGRATION_SYSTEMS: SalesforceIntegrationFeature[] = [
     system: "SAP & NetSuite ERP",
     category: "Financials & Inventory",
     protocol: "OData / SOAP / Webhooks",
-    description: "Sync inventory availability, customer financial credit limits, sales orders, and invoices bi-directionally with zero double-entry.",
+    description: "Sync inventory availability, customer financial credit limits, sales orders, and invoices bi-directionally with automated data entry.",
     features: ["Order-to-Cash Automation", "Credit Limit Validation", "Real-Time Inventory Allocation", "Tax & Invoice Reconciliation"]
   },
   {
@@ -199,7 +199,7 @@ export const SALESFORCE_INTEGRATION_SYSTEMS: SalesforceIntegrationFeature[] = [
     category: "Event Streaming",
     protocol: "Pub/Sub API / CDC",
     description: "High-throughput asynchronous message streaming. Stream Salesforce Change Data Capture (CDC) events to data warehouses in milliseconds.",
-    features: ["Zero Governor Impact Streaming", "Change Data Capture (CDC)", "Platform Event Ingestion", "Guaranteed At-Least-Once Delivery"]
+    features: ["Governor-Safe Asynchronous Streaming", "Change Data Capture (CDC)", "Platform Event Ingestion", "Guaranteed At-Least-Once Delivery"]
   },
   {
     system: "Next.js Web Platforms",
@@ -213,7 +213,7 @@ export const SALESFORCE_INTEGRATION_SYSTEMS: SalesforceIntegrationFeature[] = [
 export const SALESFORCE_PLATFORM_DETAILS = [
   {
     title: "Apex Architecture & Trigger Frameworks",
-    badge: "Zero Governor Exceptions",
+    badge: "Governor Limit Safe",
     description: "Enterprise pattern implementation that separates trigger orchestration from domain logic, service layers, and selector classes.",
     points: [
       "Single-Trigger-Per-Object dispatcher preventing nested trigger recursion",
@@ -241,13 +241,13 @@ export const SALESFORCE_PLATFORM_DETAILS = [
       "Lightweight Shadow DOM architecture ensuring lightning-fast client render cycles",
       "Lightning Data Service (LDS) wire adapters for automatic client-side data caching",
       "Custom multi-step guided wizards and interactive CPQ configurators",
-      "Seamless responsive layouts across Salesforce Desktop, Tablet, and Mobile apps"
+      "Consistent responsive layouts across Salesforce Desktop, Tablet, and Mobile apps"
     ]
   },
   {
     title: "DevOps & Source-Driven Development",
     badge: "SFDX & Version Controlled",
-    description: "Professional release management ensuring zero regressions and continuous delivery into production.",
+    description: "Professional release management ensuring reliable deployments and continuous delivery into production.",
     points: [
       "100% source-driven workflow using SFDX CLI and Git version control",
       "Automated CI/CD validation pipelines running full Apex test suites on every pull request",
@@ -329,10 +329,10 @@ export const SALESFORCE_FAQS = [
   },
   {
     question: "How do you handle deployments, CI/CD, and sandbox testing?",
-    answer: "We follow strict modern Salesforce DevOps practices using the SFDX CLI and Git. Code is developed in isolated developer sandboxes or scratch orgs, tested against full-copy sandboxes with automated Apex unit test suites (>= 90% coverage), and deployed via automated CI/CD pipelines (GitHub Actions / Azure DevOps) with zero production downtime."
+    answer: "We follow strict modern Salesforce DevOps practices using the SFDX CLI and Git. Code is developed in isolated developer sandboxes or scratch orgs, tested against full-copy sandboxes with automated Apex unit test suites (>= 90% coverage), and deployed via automated CI/CD pipelines (GitHub Actions / Azure DevOps) without production downtime."
   },
   {
     question: "What is your emergency SLA for production org outages?",
-    answer: "Clients on our Managed Org Retainer receive guaranteed sub-15 minute response times for critical P1 production incidents, with 24/7 on-call coverage from senior architects. For ad-hoc clients, our team typically responds within 2 to 4 business hours."
+    answer: "Clients on our Managed Org Retainer receive priority rapid response times for critical P1 production incidents, with on-call coverage from senior architects. For ad-hoc clients, our team typically responds within 2 to 4 business hours."
   }
 ];

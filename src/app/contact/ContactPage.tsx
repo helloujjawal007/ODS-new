@@ -15,19 +15,18 @@ import ContactForm from "@/components/forms/ContactForm";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import AchievementsAndCaseStudies from "@/components/sections/AchievementsAndCaseStudies";
-import { SITE_CONFIG, getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Hire Senior Software Engineers & Cloud Consultants | Contact Us",
-  description: "Send us the details of your project. We review every inquiry and reply within one business day with transparent milestone pricing and architectural assessment.",
-  alternates: {
-    canonical: "/contact/"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Our Senior Engineering Team",
+  description: "Share your project requirements. Our senior engineering team reviews every inquiry and replies within 24 hours with transparent scoping.",
+  path: "/contact/"
+});
 
 export default function ContactPage() {
   const breadcrumbs = [{ label: "Contact" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Contact", url: "/contact/" }
   ]);
 
@@ -112,7 +111,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=Hello%20Cloud%20Consultancy,%20I'd%20like%20to%20discuss%20a%20project.`}
+                  href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=Hello%20Cloud%20Consultancy%2C%20I%27d%20like%20to%20discuss%20a%20project.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2.5 text-[#0F172A] hover:text-[#2563EB] transition-colors p-3 rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE]"
@@ -186,7 +185,7 @@ export default function ContactPage() {
                 From $3,500
               </div>
               <p className="text-xs text-[#475569] leading-relaxed mb-4">
-                Ideal for new websites, Shopify stores, and focused feature redesigns. Fixed SOW with zero surprise bills.
+                Ideal for new websites, Shopify stores, and focused feature redesigns. Fixed SOW with transparent pricing and no surprises.
               </p>
               <ul className="space-y-1.5 text-xs text-[#475569] border-t border-[#E2E8F0] pt-3">
                 <li className="flex items-center space-x-1.5">

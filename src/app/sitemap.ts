@@ -45,8 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85
   }));
 
-  // Location routes with staggered creation dates (26 Oct 2026 to 21 Nov 2026)
-  const locationRoutes = LOCATIONS.map((loc) => ({
+  // Location routes - Only canonical, unique engineering hubs (California, New York, Texas, Washington)
+  const ACTIVE_LOCATION_SLUGS = ["california", "new-york", "texas", "washington"];
+  const locationRoutes = LOCATIONS.filter((loc) => ACTIVE_LOCATION_SLUGS.includes(loc.slug)).map((loc) => ({
     url: `${baseUrl}/locations/${loc.slug}/`,
     lastModified: loc.createdDate,
     changeFrequency: "weekly" as const,

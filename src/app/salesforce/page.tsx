@@ -1,19 +1,12 @@
 import { Metadata } from "next";
 import SalesforcePage from "./SalesforcePage";
-import { SITE_CONFIG } from "@/lib/seo-config";
+import { buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Salesforce Consulting, Multi-Cloud Architecture & MuleSoft Integration",
-  description: "Certified Salesforce Technical Architects delivering Sales Cloud, Service Cloud, custom Apex trigger frameworks, high-speed Flows, LWC, and MuleSoft enterprise integrations.",
-  alternates: {
-    canonical: "/salesforce/"
-  },
-  openGraph: {
-    title: "Salesforce Multi-Cloud Consulting & MuleSoft Architecture | Cloud Consultancy",
-    description: "Certified Salesforce architects delivering Sales Cloud, Service Cloud, custom Apex, high-speed Flows, LWC, and MuleSoft enterprise integrations.",
-    url: `${SITE_CONFIG.url}/salesforce/`,
-    type: "website"
-  }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Salesforce Consulting & Architecture",
+  description: "Certified Salesforce architects for Sales Cloud, Service Cloud, Apex, LWC, and MuleSoft integrations. Direct senior engineer delivery.",
+  path: "/salesforce/",
+  image: "/images/service_salesforce_support.jpg"
+});
 
 export default SalesforcePage;

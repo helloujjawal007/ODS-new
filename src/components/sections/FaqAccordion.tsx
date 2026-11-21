@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import JsonLd from "@/components/seo/JsonLd";
-import { getFaqJsonLd } from "@/lib/seo-config";
 
 interface FaqItem {
   question: string;
@@ -29,8 +27,6 @@ export default function FaqAccordion({
 
   return (
     <section className="py-16">
-      <JsonLd id="schema-faq" data={getFaqJsonLd(faqs)} />
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">

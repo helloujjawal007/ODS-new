@@ -21,7 +21,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getServiceJsonLd, getBreadcrumbJsonLd, getFaqJsonLd, SITE_CONFIG } from "@/lib/seo-config";
+import { getServiceJsonLd, getBreadcrumbJsonLd, getFaqJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -43,26 +43,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
+  return buildMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
-    alternates: {
-      canonical: `/services/${service.slug}/`
-    },
-    openGraph: {
-      title: service.metaTitle,
-      description: service.metaDescription,
-      url: `${SITE_CONFIG.url}/services/${service.slug}/`,
-      images: [
-        {
-          url: service.heroImage,
-          width: 1200,
-          height: 630,
-          alt: service.title
-        }
-      ]
+    path: `/services/${service.slug}/`,
+    image: {
+      url: service.heroImage,
+      width: 1200,
+      height: 630,
+      alt: service.title
     }
-  };
+  });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -86,33 +77,31 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   });
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Services", url: "/services/" },
     { name: service.shortTitle, url: `/services/${service.slug}/` }
   ]);
-
-  const faqJsonLd = getFaqJsonLd(service.faqs);
 
   const relatedPosts = BLOG_POSTS.filter(
     (p) => p.pillar === service.slug || p.category.toLowerCase().includes(service.category.toLowerCase())
   ).slice(0, 2);
 
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => {
-    if (service.slug === "website-development") return p.slug === "finvantage-portal";
-    if (service.slug === "shopify-bigcommerce-development") return p.slug === "aeterna-luxury-ecommerce";
-    if (service.slug === "seo") return p.slug === "cloudsphere-seo-overhaul";
-    if (service.slug === "ios-app-development") return p.slug === "auramed-ios-telehealth";
-    if (service.slug === "android-app-development" || service.slug === "cross-platform-app-development") return p.slug === "urbanrider-cross-platform";
-    if (service.slug === "ui-ux-design") return p.slug === "zenith-product-design-system";
-    if (service.slug === "plugins-extensions-development") return p.slug === "finvantage-portal";
+    if (service.slug === "website-development") return p.slug === "fintech-portfolio-dashboard";
+    if (service.slug === "shopify-bigcommerce-development") return p.slug === "specialty-apparel-shopify-store";
+    if (service.slug === "seo") return p.slug === "saas-technical-seo-architecture";
+    if (service.slug === "ios-app-development") return p.slug === "telehealth-ios-consultation-app";
+    if (service.slug === "android-app-development" || service.slug === "cross-platform-app-development") return p.slug === "fleet-mobility-cross-platform-app";
+    if (service.slug === "ui-ux-design") return p.slug === "modular-analytics-design-system";
+    if (service.slug === "plugins-extensions-development") return p.slug === "fintech-portfolio-dashboard";
     return p.category.toLowerCase().includes(service.category.toLowerCase().slice(0, 5));
   });
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
-      {/* 3 Dynamic Structured Data Schemas */}
+      {/* Dynamic Structured Data Schemas */}
       <JsonLd id={`schema-service-${service.slug}`} data={serviceJsonLd} />
       <JsonLd id={`schema-breadcrumb-${service.slug}`} data={breadcrumbJsonLd} />
-      <JsonLd id={`schema-faq-${service.slug}`} data={faqJsonLd} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -124,7 +113,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
                 <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-                  {service.category} Discipline · Senior Craftsmanship
+                  {service.category} Discipline · Senior Engineering
                 </span>
               </div>
 
@@ -140,7 +129,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>30-Day Zero-Defect Warranty</span>
+                  <span>30-Day Engineering Warranty</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Wrench className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -310,7 +299,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               Continuous Maintenance & 24/7 Production Care
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
-              We don&apos;t hand over code and walk away. Every {service.shortTitle} project is protected by our zero-defect warranty, with optional monthly retainers for ongoing optimization and 24/7 emergency care.
+              We don&apos;t hand over code and walk away. Every {service.shortTitle} project is protected by our 30-day warranty, with optional monthly retainers for ongoing optimization and 24/7 emergency care.
             </p>
           </div>
 
@@ -380,7 +369,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-4">
               <div className="text-xs text-[#475569]">
                 <span className="font-semibold text-[#0F172A] block">Need an ongoing support retainer or site maintenance?</span>
-                <span>We provide predictable monthly engineering blocks with zero vendor lock-in.</span>
+                <span>We provide predictable monthly engineering blocks with no vendor lock-in.</span>
               </div>
               <Link
                 href="/contact/"
@@ -545,7 +534,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[240px] bg-[#F1F5F9]">
                 <Image
                   src={matchedProject.image}
-                  alt={matchedProject.title}
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 450px"
                   className="object-cover"
@@ -609,7 +598,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* 8. COMPREHENSIVE FAQ ACCORDION (7 Questions + Dynamic Schema) */}
         <FaqAccordion
           faqs={service.faqs}
-          title={`${service.shortTitle} — Frequently Asked Questions`}
+          title={`${service.shortTitle}: Frequently Asked Questions`}
           subtitle={`Transparent answers regarding ${service.shortTitle} deliverables, code quality, site maintenance, SLAs, and ownership.`}
         />
 
@@ -645,7 +634,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={post.coverImage}
-                        alt={post.title}
+                        alt=""
                         fill
                         sizes="(max-width: 768px) 100vw, 550px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"

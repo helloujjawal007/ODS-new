@@ -32,7 +32,30 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const contentType = request.headers.get("content-type") || "";
+    let body: Record<string, unknown> = {};
+
+    if (contentType.includes("application/json")) {
+      body = await request.json();
+    } else if (
+      contentType.includes("application/x-www-form-urlencoded") ||
+      contentType.includes("multipart/form-data")
+    ) {
+      const formData = await request.formData();
+      formData.forEach((value, key) => {
+        body[key] = value.toString();
+      });
+    } else {
+      try {
+        body = await request.json();
+      } catch {
+        const text = await request.text();
+        const params = new URLSearchParams(text);
+        params.forEach((value, key) => {
+          body[key] = value;
+        });
+      }
+    }
 
     // 3. Honeypot anti-spam check
     if (body.honeypot && String(body.honeypot).trim().length > 0) {
@@ -109,11 +132,11 @@ export async function POST(request: Request) {
       techStack,
       customTechStack,
       customServiceNotes,
-      tier: body.tier || "growth",
-      tierLabel: body.tierLabel || body.tier,
-      addons: body.addons || [],
-      addonNames: body.addonNames || [],
-      timeline: body.timeline || "Within 1 Month",
+      tier: String(body.tier || "growth"),
+      tierLabel: body.tierLabel ? String(body.tierLabel) : (body.tier ? String(body.tier) : undefined),
+      addons: Array.isArray(body.addons) ? (body.addons as string[]) : [],
+      addonNames: Array.isArray(body.addonNames) ? (body.addonNames as string[]) : [],
+      timeline: String(body.timeline || "Within 1 Month"),
       platform,
       url,
       details,
@@ -140,6 +163,10 @@ export async function POST(request: Request) {
         },
         { status: 500 }
       );
+    }
+
+    if (!contentType.includes("application/json")) {
+      return NextResponse.redirect(new URL("/thank-you/", request.url), 303);
     }
 
     return NextResponse.json({

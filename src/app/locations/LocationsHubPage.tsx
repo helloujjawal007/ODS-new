@@ -24,16 +24,22 @@ export default function LocationsHubPage() {
 
   const breadcrumbItems = [{ label: "Locations" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Locations", url: "/locations/" }
   ]);
 
-  const regions = useMemo(() => {
-    const list = ["All", ...new Set(LOCATIONS.map((loc) => loc.region))];
-    return list;
+  const ACTIVE_SLUGS = ["california", "new-york", "texas", "washington"];
+  const activeLocations = useMemo(() => {
+    return LOCATIONS.filter((loc) => ACTIVE_SLUGS.includes(loc.slug));
   }, []);
 
+  const regions = useMemo(() => {
+    const list = ["All", ...new Set(activeLocations.map((loc) => loc.region))];
+    return list;
+  }, [activeLocations]);
+
   const filteredLocations = useMemo(() => {
-    return LOCATIONS.filter((loc) => {
+    return activeLocations.filter((loc) => {
       const matchesRegion =
         selectedRegion === "All" || loc.region === selectedRegion;
       const query = searchQuery.toLowerCase().trim();
@@ -45,7 +51,7 @@ export default function LocationsHubPage() {
         loc.targetKeywords.some((k) => k.toLowerCase().includes(query));
       return matchesRegion && matchesSearch;
     });
-  }, [searchQuery, selectedRegion]);
+  }, [activeLocations, searchQuery, selectedRegion]);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white min-h-screen">
@@ -69,7 +75,7 @@ export default function LocationsHubPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              We engineer mission-critical Next.js web applications, scalable cloud platforms, and Salesforce CRM architectures for businesses across all major US technology corridors. With guaranteed US timezone overlap, zero vendor lock-in, and milestone-based sprint delivery.
+              We engineer high-performance Next.js web applications, scalable cloud platforms, and Salesforce CRM architectures for businesses across major US technology corridors. With guaranteed US timezone overlap, no vendor lock-in, and milestone-based sprint delivery.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-[#334155]">
@@ -112,10 +118,12 @@ export default function LocationsHubPage() {
           </div>
 
           {/* Region Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none" role="group" aria-label="Filter locations by region">
             {regions.map((region) => (
               <button
                 key={region}
+                type="button"
+                aria-pressed={selectedRegion === region}
                 onClick={() => setSelectedRegion(region)}
                 className={`px-3 py-1.5 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   selectedRegion === region

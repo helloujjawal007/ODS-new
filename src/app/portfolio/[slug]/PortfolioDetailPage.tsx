@@ -9,7 +9,7 @@ import { BLOG_POSTS } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd, SITE_CONFIG } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,19 +29,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Case Study Not Found" };
   }
 
-  return {
-    title: `${project.title} | Case Study`,
+  return buildMetadata({
+    title: `${project.client} Case Study`,
     description: project.summary,
-    alternates: {
-      canonical: `/portfolio/${project.slug}/`
-    },
-    openGraph: {
-      title: `${project.title} — ${project.client}`,
-      description: project.summary,
-      url: `${SITE_CONFIG.url}/portfolio/${project.slug}/`,
-      images: [{ url: project.image }]
+    path: `/portfolio/${project.slug}/`,
+    image: {
+      url: project.image,
+      width: 1200,
+      height: 630,
+      alt: `${project.title} - ${project.client}`
     }
-  };
+  });
 }
 
 export default async function CaseStudyDetailPage({ params }: PageProps) {
@@ -58,18 +56,19 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   ];
 
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Portfolio", url: "/portfolio/" },
     { name: project.client, url: `/portfolio/${project.slug}/` }
   ]);
 
-  const isSalesforce = project.slug === "innotech-salesforce-lwc";
+  const isSalesforce = project.slug === "b2b-salesforce-quoting-automation";
   const matchedService = SERVICES.find((s) => {
-    if (project.slug === "finvantage-portal") return s.slug === "website-development";
-    if (project.slug === "cloudsphere-seo-overhaul") return s.slug === "seo";
-    if (project.slug === "auramed-ios-telehealth") return s.slug === "ios-app-development";
-    if (project.slug === "urbanrider-cross-platform") return s.slug === "cross-platform-app-development";
-    if (project.slug === "zenith-product-design-system") return s.slug === "ui-ux-design";
-    if (project.slug === "aeterna-luxury-ecommerce") return s.slug === "shopify-bigcommerce-development";
+    if (project.slug === "fintech-portfolio-dashboard") return s.slug === "website-development";
+    if (project.slug === "saas-technical-seo-architecture") return s.slug === "seo";
+    if (project.slug === "telehealth-ios-consultation-app") return s.slug === "ios-app-development";
+    if (project.slug === "fleet-mobility-cross-platform-app") return s.slug === "cross-platform-app-development";
+    if (project.slug === "modular-analytics-design-system") return s.slug === "ui-ux-design";
+    if (project.slug === "specialty-apparel-shopify-store") return s.slug === "shopify-bigcommerce-development";
     return s.title.toLowerCase().includes(project.category.toLowerCase().slice(0, 5));
   });
 
@@ -261,7 +260,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                 Sprint Delivery Process
               </span>
               <p className="text-xs text-[#475569] leading-relaxed mb-3">
-                Learn how we take projects from architectural scoping to production with zero scope creep and a 30-day warranty.
+                Learn how we take projects from architectural scoping to production with strict milestone scoping and a 30-day warranty.
               </p>
               <Link
                 href="/process/"
@@ -314,7 +313,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={rPost.coverImage}
-                        alt={rPost.title}
+                        alt=""
                         fill
                         sizes="(max-width: 768px) 100vw, 500px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"

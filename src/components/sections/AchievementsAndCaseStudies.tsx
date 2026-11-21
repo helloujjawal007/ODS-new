@@ -43,13 +43,13 @@ const ACHIEVEMENTS = [
     icon: ShieldCheck,
     stat: "100%",
     label: "Client IP & Code Ownership",
-    desc: "Zero proprietary lock-in. Full GitHub repos, Figma files, and cloud credentials transferred upon launch."
+    desc: "No proprietary lock-in. Full GitHub repos, Figma files, and cloud credentials transferred upon launch."
   },
   {
     icon: Clock,
     stat: "100%",
     label: "On-Time Milestone Delivery",
-    desc: "Transparent milestone-based contracts with guaranteed deliverables and zero hidden fee surprises."
+    desc: "Transparent milestone-based contracts with agreed deliverables and no hidden fees."
   },
   {
     icon: Sparkles,
@@ -217,7 +217,7 @@ export default function AchievementsAndCaseStudies({
           href="/process/"
           className="font-medium text-[#2563EB] hover:text-[#1D4ED8] hover:underline shrink-0 text-xs inline-flex items-center space-x-1"
         >
-          <span>See our 5-phase delivery process</span>
+          <span>See our 5-stage engineering process</span>
           <ArrowRight className="w-3 h-3" />
         </Link>
       </div>

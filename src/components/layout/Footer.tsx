@@ -63,9 +63,9 @@ export default function Footer() {
               <span className="text-xs font-mono uppercase tracking-wider text-[#94A3B8] block mb-2 font-medium">
                 Engineering Notes
               </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-normal text-white tracking-tight">
+              <p className="text-2xl sm:text-3xl font-serif font-normal text-white tracking-tight">
                 Occasional notes on web performance and SEO.
-              </h3>
+              </p>
               <p className="text-[#94A3B8] text-sm mt-1 max-w-xl">
                 Practical breakdowns of Next.js architecture, Core Web Vitals optimization, and real-world Shopify development.
               </p>
@@ -97,13 +97,13 @@ export default function Footer() {
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
                         placeholder="Your email address"
-                        className="w-full bg-[#1E293B] border border-[#334155] rounded-[6px] px-3.5 py-2.5 text-xs text-white placeholder-[#94A3B8]/70 focus:outline-none focus:border-[#2563EB] disabled:opacity-50"
+                        className="w-full bg-[#1E293B] border border-[#334155] rounded-[6px] px-3.5 py-2.5 text-xs text-white placeholder-[#94A3B8]/70 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] disabled:opacity-50"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-4 py-2.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-medium text-xs transition-all flex items-center justify-center space-x-1.5 shrink-0 shadow-sm"
+                      className="px-4 py-2.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 focus:ring-offset-[#0F172A] disabled:opacity-50 text-white font-medium text-xs transition-all flex items-center justify-center space-x-1.5 shrink-0 shadow-sm"
                     >
                       {isSubmitting ? (
                         <>
@@ -187,9 +187,9 @@ export default function Footer() {
 
           {/* Services Column with clear descriptive link text */}
           <div>
-            <h4 className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
+            <p className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
               Services
-            </h4>
+            </p>
             <ul className="space-y-2">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
@@ -211,10 +211,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/contact/"
+                  href="/services/seo/"
                   className="text-[#60A5FA] hover:text-white transition-colors flex items-center space-x-1 font-medium"
                 >
-                  <span>Site Maintenance & SLAs</span>
+                  <span>Site Maintenance &amp; SLAs</span>
                 </Link>
               </li>
             </ul>
@@ -222,18 +222,13 @@ export default function Footer() {
 
           {/* Navigation Column */}
           <div>
-            <h4 className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
+            <p className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
               Navigation
-            </h4>
+            </p>
             <ul className="space-y-2">
               <li>
-                <Link href="/salesforce/" className="text-white hover:text-[#60A5FA] transition-colors font-medium">
-                  Salesforce
-                </Link>
-              </li>
-              <li>
                 <Link href="/locations/" className="text-white hover:text-[#60A5FA] transition-colors font-medium">
-                  USA Locations
+                  Locations
                 </Link>
               </li>
               <li>
@@ -252,11 +247,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/contact/" className="text-[#94A3B8] hover:text-white transition-colors">
-                  Start a Project
-                </Link>
-              </li>
-              <li>
                 <Link href="/blog/" className="text-[#94A3B8] hover:text-white transition-colors">
                   Engineering Notes
                 </Link>
@@ -268,7 +258,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact/" className="text-[#94A3B8] hover:text-white transition-colors">
-                  Contact
+                  Contact &amp; Scoping
                 </Link>
               </li>
             </ul>
@@ -276,9 +266,9 @@ export default function Footer() {
 
           {/* Contact Details Column */}
           <div>
-            <h4 className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
+            <p className="font-mono uppercase tracking-wider text-white mb-3 text-[11px] font-semibold">
               Direct Contact
-            </h4>
+            </p>
             <div className="space-y-2.5 text-[#94A3B8]">
               <div className="flex items-start space-x-2">
                 <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />

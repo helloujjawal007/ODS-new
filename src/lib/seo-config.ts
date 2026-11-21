@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 const siteUrl = 
   process.env.NEXT_PUBLIC_SITE_URL || 
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null) || 
@@ -132,7 +134,7 @@ export function getLocationJsonLd(loc: {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": `Cloud Consultancy — ${loc.name}`,
+    "name": `Cloud Consultancy: ${loc.name}`,
     "url": `${SITE_CONFIG.url}/locations/${loc.slug}/`,
     "description": loc.metaDescription,
     "image": loc.images?.hero ? `${SITE_CONFIG.url}${loc.images.hero}` : `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
@@ -160,6 +162,92 @@ export function getLocationJsonLd(loc: {
           "description": svc.desc
         }
       }))
+    }
+  };
+}
+
+export interface MetadataInput {
+  title: string;
+  description: string;
+  path: string;
+  image?: {
+    url: string;
+    width?: number;
+    height?: number;
+    alt?: string;
+  } | string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+}
+
+export function buildMetadata({
+  title,
+  description,
+  path,
+  image,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  authors
+}: MetadataInput): Metadata {
+  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+  const normalizedPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
+  const canonicalUrl = `${SITE_CONFIG.url}${normalizedPath}`;
+
+  const cleanTitle = title.replace(/\s*\|\s*Cloud Consultancy.*$/i, "").trim();
+  const fullTitle = cleanTitle ? `${cleanTitle} | ${SITE_CONFIG.name}` : SITE_CONFIG.name;
+  const cleanDescription = description.length > 155 ? `${description.slice(0, 151).trim()}…` : description;
+
+  const defaultImageUrl = `${SITE_CONFIG.url}/images/hero_digital_tech.jpg`;
+
+  let ogImage: { url: string; width: number; height: number; alt: string };
+  if (!image) {
+    ogImage = {
+      url: defaultImageUrl,
+      width: 1200,
+      height: 630,
+      alt: fullTitle
+    };
+  } else if (typeof image === "string") {
+    ogImage = {
+      url: image.startsWith("http") ? image : `${SITE_CONFIG.url}${image}`,
+      width: 1200,
+      height: 630,
+      alt: fullTitle
+    };
+  } else {
+    ogImage = {
+      url: image.url.startsWith("http") ? image.url : `${SITE_CONFIG.url}${image.url}`,
+      width: image.width || 1200,
+      height: image.height || 630,
+      alt: image.alt || fullTitle
+    };
+  }
+
+  return {
+    title: cleanTitle,
+    description: cleanDescription,
+    alternates: {
+      canonical: normalizedPath
+    },
+    openGraph: {
+      type,
+      locale: "en_US",
+      url: canonicalUrl,
+      title: fullTitle,
+      description: cleanDescription,
+      siteName: SITE_CONFIG.name,
+      images: [ogImage],
+      ...(type === "article" && publishedTime ? { publishedTime, modifiedTime, authors } : {})
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: cleanDescription,
+      images: [ogImage.url],
+      creator: "@cloudconsultin"
     }
   };
 }

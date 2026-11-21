@@ -17,7 +17,7 @@ export interface CaseStudy {
 export const PORTFOLIO_PROJECTS: CaseStudy[] = [
   {
     id: "wealth-dashboard",
-    slug: "finvantage-portal",
+    slug: "fintech-portfolio-dashboard",
     title: "Financial Portfolio Dashboard & Headless CMS",
     client: "Private Wealth Firm (2024)",
     industry: "Financial Services",
@@ -31,31 +31,31 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "99.9%", label: "Production Uptime" }
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS"],
-    image: "/images/project_finvantage.jpg",
+    image: "/images/project_wealth_dashboard.jpg",
     featured: true
   },
   {
     id: "saas-seo-architecture",
-    slug: "cloudsphere-seo-overhaul",
+    slug: "saas-technical-seo-architecture",
     title: "Technical SEO & Documentation Architecture",
     client: "Cloud Infrastructure SaaS (2024)",
     industry: "Enterprise Software",
     category: "SEO & Growth",
     summary: "Rebuilt the marketing and documentation site architecture with static edge pre-rendering and rich structured data.",
-    challenge: "Zero organic search visibility for commercial terms; documentation pages were rendered client-side and blocked Google indexing.",
+    challenge: "No organic search visibility for commercial terms; documentation pages were rendered client-side and blocked Google indexing.",
     solution: "Eliminated rendering bottlenecks with static pre-rendering, implemented comprehensive JSON-LD schemas, and established a modular topic cluster.",
     impactMetrics: [
       { value: "+160%", label: "Organic Search Impressions" },
       { value: "48", label: "Target Terms on Page 1" },
-      { value: "0.00", label: "Cumulative Layout Shift (CLS)" }
+      { value: "< 0.05", label: "Cumulative Layout Shift (CLS)" }
     ],
     tags: ["Technical SEO", "Topic Clusters", "JSON-LD Schema", "Next.js"],
-    image: "/images/project_cloudsphere.jpg",
+    image: "/images/project_saas_seo.jpg",
     featured: true
   },
   {
     id: "telehealth-ios-app",
-    slug: "auramed-ios-telehealth",
+    slug: "telehealth-ios-consultation-app",
     title: "Native iOS Telehealth Consultation App",
     client: "Telehealth Clinic (2025)",
     industry: "Healthcare",
@@ -69,12 +69,12 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "4.8★", label: "Average App Store Rating" }
     ],
     tags: ["Swift 6", "SwiftUI", "HealthKit", "WebRTC"],
-    image: "/images/project_auramed.jpg",
+    image: "/images/project_telehealth_ios.jpg",
     featured: true
   },
   {
     id: "mobility-flutter-app",
-    slug: "urbanrider-cross-platform",
+    slug: "fleet-mobility-cross-platform-app",
     title: "Cross-Platform Smart Fleet & Dispatch App",
     client: "Urban Mobility Operator (2024)",
     industry: "Transportation & Fleet",
@@ -88,12 +88,12 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "60 FPS", label: "Smooth Map Navigation" }
     ],
     tags: ["Flutter", "Dart", "Bluetooth BLE", "Mapbox"],
-    image: "/images/project_urbanrider.jpg",
+    image: "/images/project_mobility_fleet.jpg",
     featured: false
   },
   {
     id: "salesforce-cpq-overhaul",
-    slug: "innotech-salesforce-lwc",
+    slug: "b2b-salesforce-quoting-automation",
     title: "Salesforce Quoting Flow & Automation Rebuild",
     client: "Hardware Distributor (2025)",
     industry: "B2B Distribution",
@@ -104,15 +104,15 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
     impactMetrics: [
       { value: "65%", label: "Faster Quoting Cycle" },
       { value: "240 Hrs", label: "Monthly Ops Time Saved" },
-      { value: "0 Errors", label: "Governor Limit Breaches" }
+      { value: "< 2s", label: "Average Quoting Time" }
     ],
     tags: ["Salesforce LWC", "Apex Async", "Salesforce Flow", "REST APIs"],
-    image: "/images/project_innotech.jpg",
+    image: "/images/project_salesforce_quoting.jpg",
     featured: true
   },
   {
     id: "product-analytics-design",
-    slug: "zenith-product-design-system",
+    slug: "modular-analytics-design-system",
     title: "Modular Analytics Interface & Figma Design System",
     client: "Productivity SaaS (2025)",
     industry: "Productivity Software",
@@ -126,12 +126,12 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "100%", label: "WCAG Contrast Compliance" }
     ],
     tags: ["Figma", "Design Systems", "UI/UX", "Tailwind CSS"],
-    image: "/images/project_zenith.jpg",
+    image: "/images/project_analytics_design.jpg",
     featured: false
   },
   {
     id: "apparel-shopify-store",
-    slug: "aeterna-luxury-ecommerce",
+    slug: "specialty-apparel-shopify-store",
     title: "Custom Shopify Plus Theme & Instant Checkout",
     client: "Specialty Apparel Brand (2024)",
     industry: "Direct-to-Consumer",
@@ -142,10 +142,10 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
     impactMetrics: [
       { value: "0.9s", label: "Mobile Product Page Speed" },
       { value: "+38%", label: "Checkout Completion Rate" },
-      { value: "0 Sync Lag", label: "Real-Time Inventory Sync" }
+      { value: "Real-Time", label: "Inventory Synchronization" }
     ],
     tags: ["Shopify Plus", "Liquid OS 2.0", "Klaviyo", "Next.js"],
-    image: "/images/project_aeterna.jpg",
+    image: "/images/project_apparel_store.jpg",
     featured: true
   }
 ];

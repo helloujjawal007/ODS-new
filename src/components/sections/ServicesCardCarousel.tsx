@@ -146,7 +146,7 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={s.heroImage}
-                        alt={s.title}
+                        alt=""
                         fill
                         sizes="(max-width: 768px) 310px, 370px"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"

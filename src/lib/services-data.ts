@@ -51,8 +51,8 @@ export const SERVICES: ServiceItem[] = [
     title: "High-Performance Website Development",
     shortTitle: "Web Development",
     category: "Engineering",
-    tagline: "Ultra-fast Next.js & React architectures engineered for flawless Core Web Vitals, sub-second latency, and maximum conversion rates.",
-    metaTitle: "Custom Website Development Services | Next.js & Full-Stack Agency",
+    tagline: "Fast Next.js and React architectures engineered for optimal Core Web Vitals, sub-second latency, and higher conversion rates.",
+    metaTitle: "Custom Website Development Services",
     metaDescription: "Partner with premier Next.js & full-stack web development experts. We engineer responsive, SEO-optimized, accessible digital platforms that drive revenue.",
     heroImage: "/images/service_web_dev.jpg",
     themeColor: "cyan",
@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
     deliverables: [
       {
         title: "Bespoke Next.js App Router Architecture",
-        desc: "Server-side rendered and edge-cached static pages with zero client-side layout shifts and blazing fast navigation.",
+        desc: "Server-side rendered and edge-cached static pages with no client-side layout shifts and blazing fast navigation.",
         iconName: "Code2"
       },
       {
@@ -90,7 +90,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: "Headless CMS Integration",
-        desc: "Effortless content publishing workflows via Sanity, Contentful, or Strapi with live visual preview and role-based permissions.",
+        desc: "Streamlined content publishing workflows via Sanity, Contentful, or Strapi with live visual preview and role-based permissions.",
         iconName: "Layers"
       },
       {
@@ -114,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
       { step: "02", title: "High-Fidelity UI Design", desc: "Interactive Figma design systems with component tokens." },
       { step: "03", title: "Sprint-Based Engineering", desc: "Component-driven Next.js development with strict TypeScript linting." },
       { step: "04", title: "Core Web Vitals Tuning", desc: "Image optimization, font subsetting, script debulking, and Lighthouse 95+ audit." },
-      { step: "05", title: "Launch & Continuous Maintenance", desc: "Zero-downtime DNS cutover, real-user monitoring, and ongoing SLA retainers." }
+      { step: "05", title: "Launch & Continuous Maintenance", desc: "Smooth DNS cutover, real-user monitoring, and ongoing SLA retainers." }
     ],
     caseStudy: {
       client: "FinVantage Global",
@@ -124,7 +124,7 @@ export const SERVICES: ServiceItem[] = [
       metric: "+184%",
       metricLabel: "Qualified demo requests within 60 days of launch",
       clientFeedback: {
-        quote: "The Next.js architecture has been in live production for 12 months with 100% uptime and zero regressions. Our organic signups doubled because pages load in under 600ms globally, and our internal developers love the clean TypeScript types and documentation.",
+        quote: "The Next.js architecture has been in live production for 12 months with 100% uptime and no regressions. Our organic signups doubled because pages load in under 600ms globally, and our internal developers love the clean TypeScript types and documentation.",
         author: "Julian Vance",
         role: "VP of Product Engineering",
         timeInProduction: "12+ Months in Live Production"
@@ -133,7 +133,7 @@ export const SERVICES: ServiceItem[] = [
         { label: "Production Uptime", value: "99.99%" },
         { label: "First Contentful Paint", value: "0.6s" },
         { label: "Lighthouse Mobile", value: "99/100" },
-        { label: "Zero-Downtime Releases", value: "32" }
+        { label: "Successful Releases", value: "32" }
       ]
     },
     pricingModel: {
@@ -148,7 +148,7 @@ export const SERVICES: ServiceItem[] = [
       ]
     },
     maintenanceScope: {
-      warrantyDays: "30-Day Zero-Defect Warranty",
+      warrantyDays: "30-Day Engineering Warranty",
       slaResponseTime: "< 15 Min Critical Incident SLA",
       monitoringFrequency: "60-Second Real-Time Heartbeats",
       features: [
@@ -170,7 +170,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Who owns the source code, design files, and cloud accounts?",
-        answer: "You do—100%. We believe in zero vendor lock-in. All git repositories, Figma design system files, database schemas, and cloud deployment environments (AWS, Vercel, Supabase) are registered in your name and handed over in full on Day 1."
+        answer: "You do: 100%. We believe in no vendor lock-in. All git repositories, Figma design system files, database schemas, and cloud deployment environments (AWS, Vercel, Supabase) are registered in your name and handed over in full on Day 1."
       },
       {
         question: "Can our non-technical team update website copy and blog articles?",
@@ -178,7 +178,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Do you guarantee a 90+ Google Lighthouse score?",
-        answer: "Yes. Every website we build is audited against Google's Core Web Vitals standards (LCP under 1.2s, CLS 0, INP under 100ms) across real mobile and desktop devices before zero-downtime production deployment."
+        answer: "Yes. Every website we build is audited against Google's Core Web Vitals standards (LCP under 1.2s, CLS 0, INP under 100ms) across real mobile and desktop devices before production deployment."
       },
       {
         question: "What is your emergency response SLA if our site experiences an outage?",
@@ -196,9 +196,9 @@ export const SERVICES: ServiceItem[] = [
     title: "Organic Growth & Technical SEO Services",
     shortTitle: "Search Engine Optimization",
     category: "Growth",
-    tagline: "Data-driven SEO strategies that capture high-intent search queries, dominate SERP rankings, and compound qualified organic pipeline.",
-    metaTitle: "Enterprise SEO Services & Technical Audits | Organic Growth Engineering",
-    metaDescription: "Dominate Google search results with our technical SEO audits, topic cluster architecture, programmatic SEO, and authoritative link acquisition.",
+    tagline: "Data-driven SEO strategies that capture high-intent search queries, improve SERP rankings, and compound qualified organic pipeline.",
+    metaTitle: "Enterprise Technical SEO Services",
+    metaDescription: "Improve Google search rankings with our technical SEO audits, topic cluster architecture, programmatic SEO, and authoritative link acquisition.",
     heroImage: "/images/service_seo.jpg",
     themeColor: "emerald",
     accentHex: "#10b981",
@@ -263,7 +263,7 @@ export const SERVICES: ServiceItem[] = [
     caseStudy: {
       client: "CloudSphere Security",
       industry: "Cybersecurity SaaS",
-      challenge: "Stuck on page 3 for 40+ high-value enterprise cloud keywords with zero organic lead flow and widespread Google Search Console crawl errors.",
+      challenge: "Stuck on page 3 for 40+ high-value enterprise cloud keywords with no organic lead flow and widespread Google Search Console crawl errors.",
       solution: "Executed technical sitemap restructure, programmatic glossary clusters, and rich snippet schema optimization.",
       metric: "+420%",
       metricLabel: "Organic search impressions within 90 days, landing #1 for 14 primary terms",
@@ -341,7 +341,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Android Apps",
     category: "Mobile",
     tagline: "High-performance native Android applications built with Kotlin and Jetpack Compose, delivering fluid 120Hz UI and Google Play excellence.",
-    metaTitle: "Native Android App Development Company | Kotlin & Jetpack Compose",
+    metaTitle: "Native Android App Development",
     metaDescription: "Build top-rated native Android apps. We design and engineer secure, offline-first, Material You Android experiences optimized for every screen size.",
     heroImage: "/images/service_android_app.jpg",
     themeColor: "emerald",
@@ -374,7 +374,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: "Offline-First Room SQLite Architecture",
-        desc: "Local-first data persistence with automated background synchronization and zero data loss on network drops.",
+        desc: "Local-first data persistence with automated background synchronization and resilient recovery on network drops.",
         iconName: "Database"
       },
       {
@@ -484,8 +484,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Premium iOS & iPadOS App Development",
     shortTitle: "iOS Apps",
     category: "Mobile",
-    tagline: "Elegant, fluid, and secure iOS applications crafted with Swift and SwiftUI in uncompromising harmony with Apple Human Interface Guidelines.",
-    metaTitle: "Custom iOS App Development Company | Swift & SwiftUI Agency",
+    tagline: "Clean, responsive, and secure iOS applications built with Swift and SwiftUI following Apple Human Interface Guidelines.",
+    metaTitle: "Custom iOS App Development",
     metaDescription: "Create award-winning iOS and iPadOS applications. We engineer elegant Swift and SwiftUI mobile experiences tailored for the Apple ecosystem.",
     heroImage: "/images/service_ios_app.jpg",
     themeColor: "purple",
@@ -518,7 +518,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: "Secure Apple Ecosystem Integration",
-        desc: "Seamless integration with Apple Pay, Sign in with Apple, HealthKit, CloudKit, and Keychain secure enclave storage.",
+        desc: "Direct integration with Apple Pay, Sign in with Apple, HealthKit, CloudKit, and Keychain secure enclave storage.",
         iconName: "Shield"
       },
       {
@@ -544,7 +544,7 @@ export const SERVICES: ServiceItem[] = [
     process: [
       { step: "01", title: "Apple HIG Alignment", desc: "Wireframing with Apple Human Interface Guidelines and typography." },
       { step: "02", title: "Interactive Prototype", desc: "Clickable iOS prototypes with haptic feedback and gestures." },
-      { step: "03", title: "Native Swift Development", desc: "Modular architecture with strict memory profiling and zero leaks." },
+      { step: "03", title: "Native Swift Development", desc: "Modular architecture with strict memory profiling and clean teardowns." },
       { step: "04", title: "TestFlight Beta Sprints", desc: "Internal and external beta distribution with automated crash logging." },
       { step: "05", title: "App Store Launch & Retainer", desc: "Expedited review handling, release cutover, and maintenance support." }
     ],
@@ -594,7 +594,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         question: "Do you maintain our iOS app after it is approved on the App Store?",
-        answer: "Yes. Apple releases major iOS updates every autumn, alongside ongoing privacy and SDK mandates throughout the year. Our maintenance retainers test your app on developer betas months in advance, patch deprecated APIs, and deploy updates so your users experience zero disruptions."
+        answer: "Yes. Apple releases major iOS updates every autumn, alongside ongoing privacy and SDK mandates throughout the year. Our maintenance retainers test your app on developer betas months in advance, patch deprecated APIs, and deploy updates so your users experience uninterrupted service."
       },
       {
         question: "Do you guarantee App Store approval?",
@@ -602,7 +602,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Why do you engineer in pure Swift and SwiftUI?",
-        answer: "Pure native Swift code guarantees sub-50ms touch latency, full 120Hz ProMotion support, zero third-party framework overhead, and immediate access to new iOS features like Dynamic Island and Lock Screen widgets."
+        answer: "Pure native Swift code guarantees sub-50ms touch latency, full 120Hz ProMotion support, no third-party framework overhead, and immediate access to new iOS features like Dynamic Island and Lock Screen widgets."
       },
       {
         question: "Can you implement in-app purchases and Apple Pay subscriptions?",
@@ -629,7 +629,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Cross-Platform Apps",
     category: "Mobile",
     tagline: "Single codebase, dual native performance. Ship simultaneously to iOS and Android at 40% reduced cost and 2x faster go-to-market speed.",
-    metaTitle: "Cross-Platform Mobile App Development | Flutter & React Native",
+    metaTitle: "Cross-Platform Mobile Apps",
     metaDescription: "Accelerate your launch with Flutter and React Native cross-platform apps. Single codebase, native 60+ FPS performance on iOS and Android.",
     heroImage: "/images/service_cross_platform.jpg",
     themeColor: "cyan",
@@ -667,7 +667,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: "Offline-First State Management",
-        desc: "Robust local caching (Bloc, Riverpod, or Zustand) with automated background sync and offline data access.",
+        desc: "Structured local caching (Bloc, Riverpod, or Zustand) with automated background sync and offline data access.",
         iconName: "Database"
       },
       {
@@ -687,7 +687,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     process: [
       { step: "01", title: "Framework Selection Matrix", desc: "Objective analysis to determine whether Flutter or React Native fits your product." },
-      { step: "02", title: "Unified Design System", desc: "Figma design adapted seamlessly for both iOS and Android user paradigms." },
+      { step: "02", title: "Unified Design System", desc: "Figma design adapted cleanly for both iOS and Android user paradigms." },
       { step: "03", title: "Component Engineering", desc: "Building shared screens, custom widgets, and native hardware bridges." },
       { step: "04", title: "Dual-Platform Testing", desc: "Rigorous automated testing on both iPhones and diverse Android hardware." },
       { step: "05", title: "Simultaneous Store Launch", desc: "Concurrent submission and continuous multi-platform maintenance." }
@@ -772,9 +772,9 @@ export const SERVICES: ServiceItem[] = [
     title: "Product UI/UX Design & Design Systems",
     shortTitle: "UI/UX Design",
     category: "Design",
-    tagline: "High-conversion, accessible digital interfaces and scalable Figma design systems crafted with psychological precision.",
-    metaTitle: "UI/UX Design, Interactive Wireframing & Design Systems Agency",
-    metaDescription: "Elevate your digital product with world-class UI/UX design. Interactive prototypes, design tokens, and user research that drives retention.",
+    tagline: "High-conversion, accessible digital interfaces and scalable Figma design systems crafted with measurable usability standards.",
+    metaTitle: "UI/UX Design & Design Systems",
+    metaDescription: "Elevate your digital product with human-centered UI/UX design. Interactive prototypes, design tokens, and user research that drives retention.",
     heroImage: "/images/service_ui_ux.jpg",
     themeColor: "amber",
     accentHex: "#f59e0b",
@@ -880,7 +880,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         question: "Do you offer ongoing design system maintenance?",
-        answer: "Yes. As products grow, design systems decay if new screens are built without governance. Our monthly retainers maintain and expand your Figma component library, add new responsive tokens, review engineer pull requests for design fidelity, and design new product features seamlessly."
+        answer: "Yes. As products grow, design systems decay if new screens are built without governance. Our monthly retainers maintain and expand your Figma component library, add new responsive tokens, review engineer pull requests for design fidelity, and design new product features efficiently."
       },
       {
         question: "How do you ensure developers can actually code what you design?",
@@ -915,7 +915,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "E-Commerce",
     category: "E-Commerce",
     tagline: "Custom Shopify Plus OS 2.0 and BigCommerce headless storefronts engineered for sub-second page loads, instant checkout, and maximized cart conversion.",
-    metaTitle: "Custom Shopify Plus & BigCommerce Development Agency",
+    metaTitle: "Shopify Plus & Store Development",
     metaDescription: "Scale your online brand with custom Shopify Plus and BigCommerce storefronts. Sub-second mobile speeds, bespoke cart drawers, and custom app integrations.",
     heroImage: "/images/service_shopify_bigcommerce.jpg",
     themeColor: "emerald",
@@ -943,7 +943,7 @@ export const SERVICES: ServiceItem[] = [
     deliverables: [
       {
         title: "Bespoke Shopify OS 2.0 Theme",
-        desc: "Modular Liquid sections, predictive search, instant cart drawer, and sub-second page loads with zero bloated theme code.",
+        desc: "Modular Liquid sections, predictive search, instant cart drawer, and sub-second page loads with clean, lightweight theme code.",
         iconName: "ShoppingBag"
       },
       {
@@ -973,9 +973,9 @@ export const SERVICES: ServiceItem[] = [
     process: [
       { step: "01", title: "Conversion & Catalog Audit", desc: "Analyzing checkout drop-off, catalog taxonomy, and third-party app bloat." },
       { step: "02", title: "UX & Cart Wireframing", desc: "Designing intuitive mobile product pages and friction-free cart drawers." },
-      { step: "03", title: "Liquid OS 2.0 Engineering", desc: "Writing clean, modular Shopify sections with zero render-blocking scripts." },
+      { step: "03", title: "Liquid OS 2.0 Engineering", desc: "Writing clean, modular Shopify sections without render-blocking scripts." },
       { step: "04", title: "ERP & App Integration", desc: "Wiring up Klaviyo, reviews, ERP inventory feeds, and payment gateways." },
-      { step: "05", title: "Launch & Flash Sale Retainers", desc: "Zero-downtime DNS cutover, 24/7 cart synthetics, and campaign support." }
+      { step: "05", title: "Launch & Flash Sale Retainers", desc: "Smooth DNS cutover, 24/7 cart synthetics, and campaign support." }
     ],
     caseStudy: {
       client: "Aeterna DTC Apparel",
@@ -985,7 +985,7 @@ export const SERVICES: ServiceItem[] = [
       metric: "+38%",
       metricLabel: "Checkout completion rate increase, maintaining sub-0.9s load times",
       clientFeedback: {
-        quote: "We processed $1.2M during our holiday campaign with 14,000 simultaneous shoppers on our custom Shopify OS 2.0 store. The page loaded in under 0.9s, the cart drawer never stalled, and we had zero checkout drop-offs. Cloud Consultancy's monthly maintenance keeps our store lightning fast.",
+        quote: "We processed $1.2M during our holiday campaign with 14,000 simultaneous shoppers on our custom Shopify OS 2.0 store. The page loaded in under 0.9s, the cart drawer never stalled, and we had no technical checkout drop-offs. Cloud Consultancy's monthly maintenance keeps our store lightning fast.",
         author: "Camille Laurent",
         role: "Founder & Head of DTC",
         timeInProduction: "16+ Months Peak E-Commerce Production"
@@ -1035,7 +1035,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Can you migrate all our customer accounts and order history from WooCommerce or Magento?",
-        answer: "Yes. We handle end-to-end data migrations—including customer passwords (via activation links), historical order records, product variants, and SEO 301 URL redirect maps so your search rankings are preserved."
+        answer: "Yes. We handle end-to-end data migrations, including customer passwords (via activation links), historical order records, product variants, and SEO 301 URL redirect maps so your search rankings are preserved."
       },
       {
         question: "How do you handle flash sales with massive traffic spikes?",
@@ -1058,7 +1058,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Plugins & Extensions",
     category: "Engineering",
     tagline: "Custom Chrome & Edge extensions (Manifest V3), Shopify custom apps, and resilient serverless microservices tailored for your business workflow.",
-    metaTitle: "Browser Extension & Custom Plugin Development | Manifest V3 & APIs",
+    metaTitle: "Browser Extensions & Custom Plugins",
     metaDescription: "Engineer custom Chrome/Edge browser extensions, Shopify private apps, and webhook microservices. Manifest V3 compliant, fast, and secure.",
     heroImage: "/images/service_plugins_extensions.jpg",
     themeColor: "purple",
@@ -1126,9 +1126,9 @@ export const SERVICES: ServiceItem[] = [
       challenge: "Legacy Manifest V2 extension used by 65,000 daily corporate users faced complete shutdown under Google's deprecation roadmap.",
       solution: "Migrated the entire architecture to Manifest V3 with background service workers, encrypted local storage, and automated store CI.",
       metric: "65,000+",
-      metricLabel: "Active daily users migrated with zero downtime and 100% store pass rate",
+      metricLabel: "Active daily users migrated with uninterrupted service and 100% store pass rate",
       clientFeedback: {
-        quote: "Our Chrome and Edge extension has over 65,000 active daily enterprise users. Cloud Consultancy migrated our entire codebase to Manifest V3 and maintains automated CI releases without a single store rejection. Their maintenance keeps our browser extensions flawless.",
+        quote: "Our Chrome and Edge extension has over 65,000 active daily enterprise users. Cloud Consultancy migrated our entire codebase to Manifest V3 and maintains automated CI releases without a single store rejection. Their maintenance keeps our browser extensions running reliably.",
         author: "Nathaniel Cole",
         role: "VP of Engineering",
         timeInProduction: "18+ Months Active Browser Store Deployment"
@@ -1166,11 +1166,11 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         question: "Do you maintain browser extensions after they are published to the web store?",
-        answer: "Yes. Browser vendors (Google, Microsoft, Apple) continuously update their extension security policies and API permissions. Our maintenance retainers keep your extension Manifest V3 compliant, test compatibility against upcoming Chromium Canary releases, and push updates seamlessly via automated CI/CD."
+        answer: "Yes. Browser vendors (Google, Microsoft, Apple) continuously update their extension security policies and API permissions. Our maintenance retainers keep your extension Manifest V3 compliant, test compatibility against upcoming Chromium Canary releases, and push updates smoothly via automated CI/CD."
       },
       {
         question: "Is your code fully compliant with Google Manifest V3?",
-        answer: "Yes, 100%. We engineer exclusively for Manifest V3 using modern non-persistent service workers, declarativeNetRequest APIs, and strict Content Security Policies (CSP) with zero eval or remotely hosted code."
+        answer: "Yes, 100%. We engineer exclusively for Manifest V3 using modern non-persistent service workers, declarativeNetRequest APIs, and strict Content Security Policies (CSP) with no eval or remotely hosted code."
       },
       {
         question: "Can the extension be distributed privately to our company employees only?",
@@ -1182,7 +1182,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "How do you navigate the Chrome Web Store security review process?",
-        answer: "We declare only the minimum necessary permissions in manifest.json and write comprehensive justification documentation for Google reviewers, ensuring fast approval with zero policy rejections."
+        answer: "We declare only the minimum necessary permissions in manifest.json and write comprehensive justification documentation for Google reviewers, ensuring fast approval with clean policy reviews."
       },
       {
         question: "Who owns the extension source code and developer store accounts?",
@@ -1191,6 +1191,161 @@ export const SERVICES: ServiceItem[] = [
       {
         question: "What is your turnaround time if a browser update causes an extension issue?",
         answer: "We monitor Chromium beta and canary release channels. For retained clients, we fix compatibility issues weeks before they hit stable user channels, maintaining a sub-15 minute response SLA for any store incident."
+      }
+    ]
+  },
+  {
+    id: "cloud-devops",
+    slug: "cloud-devops",
+    title: "Cloud Architecture & DevOps Engineering",
+    shortTitle: "Cloud & DevOps",
+    category: "Cloud",
+    tagline: "AWS, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, CI/CD pipeline automation, and multi-region edge deployments.",
+    metaTitle: "Cloud Architecture & DevOps Services",
+    metaDescription: "AWS, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, and CI/CD pipelines engineered by senior cloud architects.",
+    heroImage: "/images/cloud_workspace_hero.jpg",
+    themeColor: "blue",
+    accentHex: "#2563eb",
+    metrics: [
+      { value: "AWS & GCP", label: "Multi-Cloud Infrastructure" },
+      { value: "99.9% Uptime", label: "Rolling Blue/Green Releases" },
+      { value: "100%", label: "Infrastructure as Code (Terraform)" },
+      { value: "Direct", label: "Senior Cloud Architect Delivery" }
+    ],
+    problemPoints: [
+      {
+        title: "Unpredictable Cloud Costs & Idle Resources",
+        desc: "Over-provisioned VMs, unattached storage volumes, and unmonitored egress bandwidth lead to ballooning monthly AWS or GCP bills without performance gains."
+      },
+      {
+        title: "Fragile Manual Deployments",
+        desc: "Deploying code through manual server commands or undocumented scripts causes release outages, configuration drift between environments, and release anxiety."
+      },
+      {
+        title: "Single-Point-of-Failure Risk",
+        desc: "Monolithic architectures and unhedged single-availability-zone deployments risk severe downtime during cloud provider regional disruptions."
+      }
+    ],
+    deliverables: [
+      {
+        title: "Infrastructure as Code (Terraform)",
+        desc: "Reproducible, version-controlled cloud infrastructure definitions ensuring identical staging and production environments.",
+        iconName: "Cloud"
+      },
+      {
+        title: "Automated CI/CD Delivery Pipelines",
+        desc: "Automated test suites, security linting, container builds, and rolling blue/green deployment workflows via GitHub Actions.",
+        iconName: "GitPullRequest"
+      },
+      {
+        title: "Containerization & Serverless Edge",
+        desc: "Dockerized services orchestrated on AWS ECS/EKS, Google Cloud Run, and Cloudflare Workers for resilient scaling.",
+        iconName: "Cpu"
+      },
+      {
+        title: "Observability & Proactive Alerting",
+        desc: "Centralized logging, Prometheus and Grafana dashboards, and structured alert thresholds for immediate incident diagnosis.",
+        iconName: "Activity"
+      }
+    ],
+    techStack: [
+      { name: "Amazon Web Services (AWS)", category: "Cloud Provider", badge: "Core" },
+      { name: "Google Cloud Platform (GCP)", category: "Cloud Provider", badge: "Core" },
+      { name: "Cloudflare Workers & Edge", category: "Edge CDN", badge: "Speed" },
+      { name: "Terraform", category: "IaC", badge: "Automation" },
+      { name: "Docker", category: "Containers", badge: "Standard" },
+      { name: "Kubernetes / AWS ECS", category: "Orchestration", badge: "Scale" },
+      { name: "GitHub Actions", category: "CI/CD", badge: "Pipeline" },
+      { name: "PostgreSQL & Redis", category: "Data Layer", badge: "Database" },
+      { name: "Prometheus & Grafana", category: "Observability", badge: "Metrics" },
+      { name: "Nginx / Envoy", category: "Reverse Proxy", badge: "Routing" }
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Infrastructure Audit & Cost Profiling",
+        desc: "We analyze your current workloads, compute utilization, network topology, and monthly spend to pinpoint inefficiencies and security vulnerabilities."
+      },
+      {
+        step: "02",
+        title: "IaC Blueprint & Network Hardening",
+        desc: "We write clean Terraform modules for VPC networks, subnets, least-privilege IAM policies, and encrypted storage buckets."
+      },
+      {
+        step: "03",
+        title: "CI/CD Pipeline & Containerization",
+        desc: "We dockerize application services, create multi-stage build pipelines in GitHub Actions, and configure automated preview and staging environments."
+      },
+      {
+        step: "04",
+        title: "Migration, Load Testing & Runbooks",
+        desc: "We execute canary or blue/green traffic cutovers with uninterrupted database operation, verify failover mechanisms, and hand over operational runbooks."
+      }
+    ],
+    caseStudy: {
+      client: "Cloud Infrastructure SaaS",
+      industry: "Enterprise Cloud Platforms",
+      challenge: "Manual server deployments caused 45-minute production downtime windows, configuration drift across environments, and unpredictable monthly AWS bills.",
+      solution: "Engineered automated Terraform IaC modules, Dockerized microservices, and established GitHub Actions blue/green deployment pipelines.",
+      metric: "99.9%",
+      metricLabel: "Production uptime with automated rolling deployments",
+      clientFeedback: {
+        quote: "Our release cycles went from stressful midnight deployments to automated 10-minute CI/CD pipelines. Terraform gives us total confidence across environments.",
+        author: "DevOps Lead",
+        role: "Head of Infrastructure",
+        timeInProduction: "8+ Months in Live Production"
+      },
+      productionStats: [
+        { label: "Production Uptime", value: "99.9%" },
+        { label: "Deployment Duration", value: "< 10m" },
+        { label: "Cloud Cost Savings", value: "32%" },
+        { label: "Failed Deployments", value: "0" }
+      ]
+    },
+    pricingModel: {
+      startingAt: "$4,500",
+      period: "per engagement",
+      includes: [
+        "Complete Terraform IaC infrastructure codebase",
+        "Automated GitHub Actions CI/CD test and deploy pipelines",
+        "Docker containerization with multi-stage caching",
+        "VPC network segmentation and IAM security hardening",
+        "Centralized error tracking and uptime monitoring",
+        "Full documentation, architectural diagrams, and runbooks"
+      ]
+    },
+    maintenanceScope: {
+      warrantyDays: "30-Day Deployment Warranty",
+      slaResponseTime: "Priority Response SLA",
+      monitoringFrequency: "Continuous Health Probes & Telemetry",
+      features: [
+        "Monthly OS, container base image, and security patch updates",
+        "Proactive cloud spend analysis and resource right-sizing",
+        "IAM credential rotation and security posture review",
+        "Automated snapshot and database backup verification",
+        "On-call escalation support for critical infrastructure alerts"
+      ]
+    },
+    faqs: [
+      {
+        question: "Which cloud providers do you support?",
+        answer: "We primarily build on Amazon Web Services (AWS), Google Cloud Platform (GCP), and Cloudflare. We select the best provider based on your application architecture, performance requirements, and cost targets."
+      },
+      {
+        question: "How do you ensure uninterrupted service during deployments?",
+        answer: "We configure containerized blue/green or rolling deployments behind managed load balancers. New code is health-checked before any traffic is shifted, eliminating deployment downtime."
+      },
+      {
+        question: "Who retains ownership of the cloud accounts and infrastructure code?",
+        answer: "You own 100% of your cloud accounts (AWS, GCP, Cloudflare) and Git repositories from day one. We deploy through least-privilege IAM roles and never lock your infrastructure to proprietary tooling."
+      },
+      {
+        question: "Can you help optimize our monthly AWS or GCP cloud spend?",
+        answer: "Yes. We perform architectural cost audits to identify idle instances, right-size compute workloads, establish auto-scaling policies, and offload static traffic to edge CDNs, frequently reducing cloud spend by 25% to 40%."
+      },
+      {
+        question: "How do you manage infrastructure security and secrets?",
+        answer: "We follow strict security standards: least-privilege IAM roles, encrypted storage volumes at rest and in transit, private VPC subnets with NAT gateways, and automated secret injection via AWS Secrets Manager or GCP Secret Manager."
       }
     ]
   }

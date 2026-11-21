@@ -13,15 +13,14 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Boutique Software Engineering & Cloud Consulting Firm",
+export const metadata: Metadata = buildMetadata({
+  title: "Software Engineering & Cloud Consulting",
   description: "Partner directly with senior software engineers. Cloud architecture, Next.js web platforms, and custom software consulting with 100% code ownership.",
-  alternates: {
-    canonical: "/about/"
-  }
-};
+  path: "/about/",
+  image: "/images/about_team_studio.jpg"
+});
 
 export default function AboutPage() {
   const values = [
@@ -52,13 +51,13 @@ export default function AboutPage() {
       role: "Solutions & Web Architecture",
       href: "/services/website-development/",
       focus: "Next.js 16, App Router, React 19, Headless CMS & Cloudflare Edge",
-      desc: "Responsible for core structural performance, server-side caching, and robust API endpoints."
+      desc: "Responsible for core structural performance, server-side caching, and reliable API endpoints."
     },
     {
       role: "Shopify & E-Commerce Engineering",
       href: "/services/shopify-bigcommerce-development/",
       focus: "Shopify Plus, Liquid OS 2.0, BigCommerce MSF, Klaviyo & Checkout Extensions",
-      desc: "Building custom themes, seamless cart drawers, and reliable ERP inventory synchronizations."
+      desc: "Building custom themes, responsive cart drawers, and reliable ERP inventory synchronizations."
     },
     {
       role: "Mobile Applications",
@@ -78,11 +77,12 @@ export default function AboutPage() {
     { year: "2021", title: "Engineering Studio Founded", desc: "Started as a dedicated web and technical SEO engineering team." },
     { year: "2023", title: "Shopify & Mobile Expansion", desc: "Added custom Shopify OS 2.0 and cross-platform mobile app practices." },
     { year: "2024", title: "Global Client Base", desc: "Partnered with founders across the US, UK, Europe, and Asia-Pacific." },
-    { year: "2026", title: "Next.js Edge & App Standards", desc: "Pioneering Next.js 16 App Router edge-native deployments and schema automation." }
+    { year: "2026", title: "Next.js Edge & App Standards", desc: "Deploying Next.js 16 App Router edge-native systems and schema validation." }
   ];
 
   const breadcrumbs = [{ label: "About" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "About", url: "/about/" }
   ]);
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
                 <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-                  Engineering Studio · Senior Craftsmanship
+                  Engineering Studio · Hands-On Technical Partners
                 </span>
               </div>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
-                Founded by senior software engineers, <strong>Cloud Consultancy</strong> connects growing companies and enterprises directly with senior technical architects. Zero agency bloat, zero middleman account executives, and 100% intellectual property ownership from sprint one.
+                Founded by senior software engineers, <strong>Cloud Consultancy</strong> connects growing companies and enterprises directly with hands-on technical architects. Direct collaboration with experienced engineers, transparent sprint milestones, and full intellectual property ownership from day one.
               </p>
 
               {/* Trust Badges */}
@@ -131,12 +131,12 @@ export default function AboutPage() {
               {/* Metrics Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-2">
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">100%</div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Senior Craftsmanship (Zero Junior Silos)</div>
+                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">Direct</div>
+                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Senior Engineer Collaboration</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">&lt; 15m</div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Direct Slack & Phone Response SLA</div>
+                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">24h</div>
+                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Direct Inquiry Response Time</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
                   <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">20+</div>
@@ -154,7 +154,7 @@ export default function AboutPage() {
                   href="/contact/"
                   className="w-full sm:w-auto px-6 py-3 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-xs flex items-center justify-center space-x-1.5 transition-all shadow-sm"
                 >
-                  <span>Meet our senior engineers</span>
+                  <span>Speak with an engineer</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Link>
 
@@ -280,7 +280,7 @@ export default function AboutPage() {
               Led by Proven Hands-On Architects
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
-              Every client engagement is directly architected, reviewed, and overseen by proven senior engineering partners with zero junior silos.
+              Every client engagement is directly architected, reviewed, and overseen by proven senior engineering partners with direct senior oversight.
             </p>
           </div>
 
@@ -288,7 +288,7 @@ export default function AboutPage() {
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
               <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#F1F5F9] shadow-xs">
                 <Image
-                  src="/images/founder_portrait.jpg"
+                  src="/images/team_architect_vikash.jpg"
                   alt="Vikash Kumar - Founder and Principal Architect"
                   fill
                   sizes="96px"
@@ -324,8 +324,8 @@ export default function AboutPage() {
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
               <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#F1F5F9] shadow-xs">
                 <Image
-                  src="/images/cto_portrait.jpg"
-                  alt="Priya Sharma - VP of Cloud Engineering"
+                  src="/images/team_architect_priya.jpg"
+                  alt="Priya Sharma - Lead Cloud Architect"
                   fill
                   sizes="96px"
                   className="object-cover"
@@ -333,25 +333,85 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-                  VP of Cloud Engineering
+                  Lead Cloud Architect
                 </span>
                 <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Priya Sharma</h3>
                 <p className="text-xs text-[#475569] mt-2 leading-relaxed">
-                  Former principal architect overseeing zero-downtime microservices migrations, Google Core Web Vitals SLAs, and multi-region edge caching.
+                  Cloud solutions architect specializing in AWS/GCP cloud platforms, Next.js partial prerendering, and multi-region edge caching.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
                   <Link
-                    href="/services/seo/"
+                    href="/services/cloud-devops/"
                     className="text-[#2563EB] hover:underline font-semibold"
                   >
-                    Technical SEO &amp; Speed →
+                    Cloud &amp; DevOps →
                   </Link>
                   <span className="text-[#CBD5E1]">·</span>
                   <Link
                     href="/blog/"
                     className="text-[#2563EB] hover:underline font-semibold"
                   >
-                    Engineering Notes →
+                    Performance Notes →
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
+              <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#EFF6FF] shadow-xs flex items-center justify-center text-xl font-bold font-mono text-[#2563EB]">
+                RS
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
+                  Senior Mobile &amp; Systems Engineer
+                </span>
+                <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Rahul Sengupta</h3>
+                <p className="text-xs text-[#475569] mt-2 leading-relaxed">
+                  Mobile systems engineer specializing in Swift/SwiftUI, Kotlin, Flutter cross-platform architecture, and Chrome extensions.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
+                  <Link
+                    href="/services/cross-platform-app-development/"
+                    className="text-[#2563EB] hover:underline font-semibold"
+                  >
+                    Mobile Practice →
+                  </Link>
+                  <span className="text-[#CBD5E1]">·</span>
+                  <Link
+                    href="/services/plugins-extensions-development/"
+                    className="text-[#2563EB] hover:underline font-semibold"
+                  >
+                    Extensions →
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
+              <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#EFF6FF] shadow-xs flex items-center justify-center text-xl font-bold font-mono text-[#2563EB]">
+                AD
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
+                  Senior Technical Architect &amp; SEO Systems Engineer
+                </span>
+                <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Anjali Das</h3>
+                <p className="text-xs text-[#475569] mt-2 leading-relaxed">
+                  Web systems architect focusing on technical SEO graph architecture, Shopify OS 2.0 liquid themes, and OWASP security hardening.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
+                  <Link
+                    href="/services/seo/"
+                    className="text-[#2563EB] hover:underline font-semibold"
+                  >
+                    Technical SEO →
+                  </Link>
+                  <span className="text-[#CBD5E1]">·</span>
+                  <Link
+                    href="/services/shopify-bigcommerce-development/"
+                    className="text-[#2563EB] hover:underline font-semibold"
+                  >
+                    Shopify E-Commerce →
                   </Link>
                 </div>
               </div>

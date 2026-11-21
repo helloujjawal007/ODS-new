@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   Check,
@@ -24,8 +24,9 @@ const SERVICE_OPTIONS: ServiceOption[] = [
   { id: "web", name: "High-Performance Website (Next.js)", desc: "Custom App Router architecture, headless CMS & sub-second page loads" },
   { id: "salesforce", name: "Salesforce CRM Engineering & Sync", desc: "Apex, LWC, CDC streaming, and governor-limit-proof API integrations" },
   { id: "ecommerce", name: "Shopify & BigCommerce Storefront", desc: "Modern OS 2.0 Liquid themes, custom Hydrogen & Checkout Extensibility" },
-  { id: "mobile", name: "Mobile App Development (iOS & Android)", desc: "Native Swift/Kotlin and cross-platform apps with robust offline sync" },
+  { id: "mobile", name: "Mobile App Development (iOS & Android)", desc: "Native Swift/Kotlin and cross-platform apps with reliable offline sync" },
   { id: "cross", name: "Cross-Platform App (Flutter / React Native)", desc: "Shared single-codebase engineering with native 60fps performance" },
+  { id: "cloud", name: "Cloud Architecture & DevOps", desc: "AWS, GCP, Terraform IaC, Docker containers, and CI/CD automation" },
   { id: "seo", name: "Technical SEO & Speed Optimization", desc: "Structured data, Core Web Vitals remediation, and crawl budget engineering" },
   { id: "uiux", name: "UI/UX Design System & Tokens", desc: "Production-ready Figma component systems, interactive prototypes & design tokens" },
   { id: "plugins", name: "Custom Plugins & Browser Extensions", desc: "Manifest V3 extensions, custom webhooks, and third-party SaaS integrations" }
@@ -176,7 +177,7 @@ function InnerContactForm({
   };
 
   const emailBriefHref = useMemo(() => {
-    const subject = `Project Inquiry: ${formData.service} — ${formData.name || "Client"}`;
+    const subject = `Project Inquiry: ${formData.service} - ${formData.name || "Client"}`;
     const body = `Hi Cloud Consultancy Engineering Team,\n\nI would like to discuss a project:\n- Primary Service: ${formData.service}\n- Budget Range: ${formData.budget}\n- Tech Stack: ${formData.techStack.join(", ")}${formData.customTechStack ? ` (${formData.customTechStack})` : ""}\n- Timeline: ${formData.timeline}\n- Existing URL: ${formData.url || "N/A"}\n\nProject Overview:\n${formData.details || "Details to be discussed."}\n\nMy Contact Info:\n- Name: ${formData.name}\n- Company: ${formData.company}\n- Phone: ${formData.phone}\n`;
     return `mailto:cloudconsultancy.ad@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }, [formData]);
@@ -209,9 +210,9 @@ function InnerContactForm({
       </div>
 
       {/* Step Indicator */}
-      <div className="mb-8">
+      <div className="mb-8" aria-live="polite">
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2.5">
-          <span>Step {step} of 4</span>
+          <span className="font-semibold text-[#0F172A]">Step {step} of 4</span>
           <span className="text-[#2563EB] font-semibold">
             {step === 1 && "1. Service Scope"}
             {step === 2 && "2. Budget & Launch Horizon"}
@@ -219,7 +220,7 @@ function InnerContactForm({
             {step === 4 && "4. Contact Details & Next Steps"}
           </span>
         </div>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={4}>
           {[1, 2, 3, 4].map((s) => (
             <div
               key={s}
@@ -232,7 +233,7 @@ function InnerContactForm({
       </div>
 
       <form onSubmit={handleSubmit}>
-        {/* ================= STEP 1: SERVICE SELECTION ================= */}
+        {/* Step 1: Service Selection */}
         {step === 1 && (
           <div className="space-y-6">
             <div>
@@ -289,7 +290,7 @@ function InnerContactForm({
           </div>
         )}
 
-        {/* ================= STEP 2: BUDGET & TIMELINE ================= */}
+        {/* Step 2: Budget & Timeline */}
         {step === 2 && (
           <div className="space-y-6">
             <div>
@@ -371,7 +372,7 @@ function InnerContactForm({
           </div>
         )}
 
-        {/* ================= STEP 3: TECH STACK & ARCHITECTURE ================= */}
+        {/* Step 3: Tech Stack */}
         {step === 3 && (
           <div className="space-y-6">
             <div>
@@ -484,7 +485,7 @@ function InnerContactForm({
           </div>
         )}
 
-        {/* ================= STEP 4: CONTACT & WHAT HAPPENS NEXT ================= */}
+        {/* Step 4: Contact */}
         {step === 4 && (
           <div className="space-y-6">
             {/* Preferred Engagement Model */}
@@ -595,11 +596,12 @@ function InnerContactForm({
           </div>
         )}
 
-        {/* Spam Honeypot */}
-        <div className="sr-only" aria-hidden="true">
-          <label htmlFor="formHoneypot">Leave empty</label>
+        {/* Anti-spam honeypot */}
+        <div className="sr-only" aria-hidden="true" style={{ display: "none" }}>
+          <label htmlFor="formHoneypot" className="sr-only">Security token</label>
           <input
             id="formHoneypot"
+            name="honeypot"
             type="text"
             value={honeypot}
             onChange={(e) => setHoneypot(e.target.value)}
@@ -675,6 +677,101 @@ function InnerContactForm({
   );
 }
 
+function ServerFallbackForm({
+  title = "Project Inquiry & Architecture Scoper",
+  subtitle = "Tell us what you want to build. Specify your budget and tech stack, and our senior engineering leadership will review and get back to you within 24 hours."
+}: {
+  title?: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="bg-white border border-[#E2E8F0] rounded-[10px] p-6 sm:p-10 shadow-sm relative font-sans">
+      <div className="mb-6 pb-6 border-b border-[#E2E8F0]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
+          Technical Scoping &amp; Proposal Request
+        </div>
+        <h3 className="text-xl sm:text-2xl font-serif font-medium text-[#0F172A]">{title}</h3>
+        <p className="text-xs sm:text-sm text-[#475569] mt-1">{subtitle}</p>
+      </div>
+
+      <form action="/api/contact" method="POST" className="space-y-4">
+        <div>
+          <label htmlFor="fallback-name" className="block text-xs font-medium text-[#0F172A] mb-1">
+            Your Name *
+          </label>
+          <input
+            id="fallback-name"
+            name="name"
+            type="text"
+            required
+            className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#CBD5E1] text-xs text-[#0F172A] focus:outline-none focus:border-[#2563EB]"
+            placeholder="e.g. Sarah Jenkins"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="fallback-email" className="block text-xs font-medium text-[#0F172A] mb-1">
+            Work Email *
+          </label>
+          <input
+            id="fallback-email"
+            name="email"
+            type="email"
+            required
+            className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#CBD5E1] text-xs text-[#0F172A] focus:outline-none focus:border-[#2563EB]"
+            placeholder="sarah@company.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="fallback-budget" className="block text-xs font-medium text-[#0F172A] mb-1">
+            Budget Bracket
+          </label>
+          <select
+            id="fallback-budget"
+            name="budget"
+            defaultValue="$10,000 – $25,000"
+            className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#CBD5E1] text-xs text-[#0F172A] bg-white focus:outline-none focus:border-[#2563EB]"
+          >
+            <option value="under_5k">&lt; $5,000</option>
+            <option value="5k_10k">$5,000 – $10,000</option>
+            <option value="$10,000 – $25,000">$10,000 – $25,000</option>
+            <option value="25k_50k">$25,000 – $50,000</option>
+            <option value="50k_plus">$50,000+</option>
+            <option value="flexible">Flexible / Open to Scoping</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="fallback-details" className="block text-xs font-medium text-[#0F172A] mb-1">
+            Project Overview &amp; Requirements *
+          </label>
+          <textarea
+            id="fallback-details"
+            name="details"
+            rows={4}
+            required
+            className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#CBD5E1] text-xs text-[#0F172A] focus:outline-none focus:border-[#2563EB]"
+            placeholder="Describe your goals, tech stack preferences, and timeline..."
+          />
+        </div>
+
+        {/* Anti-spam honeypot */}
+        <div style={{ display: "none" }} aria-hidden="true">
+          <input type="text" name="honeypot" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full px-6 py-3.5 rounded-[6px] bg-[#2563EB] text-white font-semibold text-xs hover:bg-[#1D4ED8] transition-all shadow-sm"
+        >
+          Submit Project Brief
+        </button>
+      </form>
+    </div>
+  );
+}
+
 export default function ContactForm({
   title,
   subtitle
@@ -682,15 +779,14 @@ export default function ContactForm({
   title?: string;
   subtitle?: string;
 }) {
-  return (
-    <Suspense
-      fallback={
-        <div className="bg-white border border-[#E2E8F0] rounded-[10px] p-8 text-center text-xs text-[#64748B]">
-          Loading scoping framework...
-        </div>
-      }
-    >
-      <InnerContactForm title={title} subtitle={subtitle} />
-    </Suspense>
-  );
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return <ServerFallbackForm title={title} subtitle={subtitle} />;
+  }
+
+  return <InnerContactForm title={title} subtitle={subtitle} />;
 }

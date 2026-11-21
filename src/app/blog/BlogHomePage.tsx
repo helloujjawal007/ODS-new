@@ -12,24 +12,19 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_CONFIG, getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
-  title: "Cloud Architecture & Web Performance Engineering Notes",
+export const metadata: Metadata = buildMetadata({
+  title: "Engineering Notes & Field Guides",
   description: "Practical breakdowns of modern Next.js architectures, Core Web Vitals remediation, headless Shopify, and technical SEO engineering.",
-  alternates: {
-    canonical: "/blog/"
-  },
-  openGraph: {
-    title: "Cloud Architecture & Web Performance Engineering Notes",
-    description: "Practical breakdowns of modern Next.js architectures, Core Web Vitals remediation, headless Shopify, and technical SEO engineering.",
-    url: `${SITE_CONFIG.url}/blog/`
-  }
-};
+  path: "/blog/",
+  image: "/images/hero_digital_tech.jpg"
+});
 
 export default function BlogHomePage() {
   const breadcrumbs = [{ label: "Engineering Notes" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
     { name: "Blog", url: "/blog/" }
   ]);
 
@@ -67,7 +62,7 @@ export default function BlogHomePage() {
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>Zero Sponsored Content</span>
+                  <span>No Sponsored Content</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Terminal className="w-3.5 h-3.5 text-[#2563EB]" />

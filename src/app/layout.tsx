@@ -28,7 +28,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F172A" }
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5
@@ -37,7 +40,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Cloud Consultancy | Cloud Architecture, Web & App Engineering",
+    default: `Cloud Architecture & Web Engineering | ${SITE_CONFIG.name}`,
     template: `%s | ${SITE_CONFIG.name}`
   },
   description: SITE_CONFIG.description,
@@ -63,7 +66,7 @@ export const metadata: Metadata = {
         url: "/images/og_preview_banner.jpg",
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} — Cloud Architecture, Web & App Engineering`
+        alt: `${SITE_CONFIG.name}: Cloud Architecture, Web & App Engineering`
       }
     ]
   },

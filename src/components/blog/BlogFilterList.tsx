@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, Clock } from "lucide-react";
-import { BlogPost } from "@/lib/blog-data";
+import { BlogPost, calculateReadingTime } from "@/lib/blog-data";
 
 interface BlogFilterListProps {
   posts: BlogPost[];
@@ -49,10 +49,12 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
       {/* Search & Category Filter Bar */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 my-8 bg-white border border-[#E2E8F0] rounded-[8px] p-3.5 shadow-sm">
         {/* Categories */}
-        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto" role="group" aria-label="Filter blog posts by category">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-all ${
                 selectedCategory === cat
@@ -89,9 +91,8 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] bg-[#F1F5F9]">
               <Image
                 src={featuredPost.coverImage}
-                alt={featuredPost.title}
+                alt=""
                 fill
-                priority
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover"
               />
@@ -106,7 +107,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
                   <span>·</span>
                   <span className="flex items-center">
                     <Clock className="w-3 h-3 mr-1" />
-                    {featuredPost.readingTime}
+                    {calculateReadingTime(featuredPost.content)}
                   </span>
                 </div>
 
@@ -144,7 +145,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
             <div className="relative aspect-[16/10] bg-[#F1F5F9]">
               <Image
                 src={post.coverImage}
-                alt={post.title}
+                alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                 className="object-cover"
@@ -161,7 +162,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
                   <span>·</span>
                   <span>{post.publishedAt}</span>
                   <span>·</span>
-                  <span>{post.readingTime}</span>
+                  <span>{calculateReadingTime(post.content)}</span>
                 </div>
 
                 <h3 className="font-serif text-lg font-medium text-[#0F172A] mb-2 leading-snug">

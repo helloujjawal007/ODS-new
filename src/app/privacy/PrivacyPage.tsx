@@ -2,15 +2,13 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { FileText, Eye, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
-import { SITE_CONFIG } from "@/lib/seo-config";
+import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Privacy & Cookie Policy",
   description: `How ${SITE_CONFIG.name} collects, protects, and handles your data in accordance with global privacy principles.`,
-  alternates: {
-    canonical: "/privacy/"
-  }
-};
+  path: "/privacy/"
+});
 
 export default function PrivacyPage() {
   const breadcrumbs = [{ label: "Privacy Policy" }];
