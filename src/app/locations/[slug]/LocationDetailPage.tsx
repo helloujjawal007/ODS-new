@@ -50,8 +50,8 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
     location.faqs.map((f) => ({ question: f.q, answer: f.a }))
   );
 
-  // Other nearby or popular locations for cross-linking
-  const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug).slice(0, 6);
+  // Other nearby or popular locations for cross-linking (all 24 other US hubs)
+  const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
@@ -525,7 +525,10 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               <span>{location.name} Direct Engineering Engagement</span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-serif font-normal tracking-tight">
+            <h2
+              className="text-2xl sm:text-4xl font-serif font-normal tracking-tight text-white !text-white"
+              style={{ color: "#FFFFFF" }}
+            >
               Ready to Modernize Your {location.name} Software Infrastructure?
             </h2>
 
@@ -589,7 +592,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="font-serif text-lg font-semibold text-[#0F172A]">
-                Explore Other USA Engineering Hubs
+                View all 25 USA locations
               </h3>
               <p className="text-xs text-[#64748B] mt-0.5">
                 We provide dedicated technical squads across all primary US metropolitan hubs.
