@@ -85,7 +85,14 @@ const locationSlugs = [
   "california",
   "new-york",
   "texas",
-  "washington"
+  "washington",
+  "connecticut",
+  "south-carolina",
+  "alabama",
+  "kentucky",
+  "iowa",
+  "delaware",
+  "new-hampshire"
 ];
 
 for (const s of serviceSlugs) validStaticRoutes.add(`/services/${s}/`);

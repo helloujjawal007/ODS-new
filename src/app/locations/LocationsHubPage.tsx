@@ -88,7 +88,7 @@ export default function LocationsHubPage() {
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F1F5F9] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>25 Key USA State Hubs</span>
+                <span>{LOCATIONS.length} Key USA State Hubs</span>
               </div>
             </div>
           </div>
