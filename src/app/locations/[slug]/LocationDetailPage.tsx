@@ -48,8 +48,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
 
   const locationSchema = getLocationJsonLd(location);
 
-  const ACTIVE_SLUGS = ["california", "new-york", "texas", "washington"];
-  const otherLocations = LOCATIONS.filter((l) => ACTIVE_SLUGS.includes(l.slug) && l.slug !== location.slug);
+  const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">

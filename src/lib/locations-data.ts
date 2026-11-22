@@ -546,3 +546,7 @@ export function getLocationBySlug(slug: string): LocationData | undefined {
 export function getAllLocations(): LocationData[] {
   return LOCATIONS;
 }
+
+export function getAllSlugs(): string[] {
+  return LOCATIONS.map((loc) => loc.slug);
+}

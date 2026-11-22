@@ -61,7 +61,31 @@ const blogSlugs = [
 ];
 
 const locationSlugs = [
-  "california", "new-york", "texas", "washington"
+  "arizona",
+  "colorado",
+  "florida",
+  "georgia",
+  "illinois",
+  "indiana",
+  "maryland",
+  "massachusetts",
+  "michigan",
+  "minnesota",
+  "missouri",
+  "nevada",
+  "new-jersey",
+  "north-carolina",
+  "ohio",
+  "oregon",
+  "pennsylvania",
+  "tennessee",
+  "utah",
+  "virginia",
+  "wisconsin",
+  "california",
+  "new-york",
+  "texas",
+  "washington"
 ];
 
 for (const s of serviceSlugs) validStaticRoutes.add(`/services/${s}/`);

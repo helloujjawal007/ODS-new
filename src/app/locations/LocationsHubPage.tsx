@@ -28,18 +28,17 @@ export default function LocationsHubPage() {
     { name: "Locations", url: "/locations/" }
   ]);
 
-  const ACTIVE_SLUGS = ["california", "new-york", "texas", "washington"];
   const activeLocations = useMemo(() => {
-    return LOCATIONS.filter((loc) => ACTIVE_SLUGS.includes(loc.slug));
+    return LOCATIONS.filter((loc) => loc.region !== undefined);
   }, []);
 
   const regions = useMemo(() => {
-    const list = ["All", ...new Set(activeLocations.map((loc) => loc.region))];
+    const list = ["All", ...new Set(LOCATIONS.map((loc) => loc.region))];
     return list;
-  }, [activeLocations]);
+  }, []);
 
   const filteredLocations = useMemo(() => {
-    return activeLocations.filter((loc) => {
+    return LOCATIONS.filter((loc) => {
       const matchesRegion =
         selectedRegion === "All" || loc.region === selectedRegion;
       const query = searchQuery.toLowerCase().trim();
@@ -51,7 +50,7 @@ export default function LocationsHubPage() {
         loc.targetKeywords.some((k) => k.toLowerCase().includes(query));
       return matchesRegion && matchesSearch;
     });
-  }, [activeLocations, searchQuery, selectedRegion]);
+  }, [searchQuery, selectedRegion]);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white min-h-screen">
