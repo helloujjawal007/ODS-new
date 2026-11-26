@@ -133,7 +133,7 @@ for (const file of files) {
     if (url.startsWith("/images/") || url.startsWith("/api/") || url.startsWith("/_next/") || url.startsWith("/data/") || url.startsWith("/brand/")) {
       continue;
     }
-    if (file.endsWith("robots.ts")) continue;
+    if (file.endsWith("robots.ts") || file.endsWith("proxy.ts")) continue;
     // ignore placeholders or variable strings
     if (url.includes("${") || url.includes("{")) continue;
 

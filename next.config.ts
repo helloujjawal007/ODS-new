@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   devIndicators: false,
   experimental: {
     agentUpgrade: "security",
@@ -80,12 +81,22 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/work/:slug",
-        destination: "/portfolio/:slug/",
+        source: "/work/",
+        destination: "/portfolio/",
+        permanent: true,
+      },
+      {
+        source: "/work/:slug*",
+        destination: "/portfolio/:slug*/",
         permanent: true,
       },
       {
         source: "/pricing",
+        destination: "/contact/",
+        permanent: true,
+      },
+      {
+        source: "/pricing/",
         destination: "/contact/",
         permanent: true,
       },
