@@ -100,6 +100,41 @@ for (const s of portfolioSlugs) validStaticRoutes.add(`/portfolio/${s}/`);
 for (const s of blogSlugs) validStaticRoutes.add(`/blog/${s}/`);
 for (const s of locationSlugs) validStaticRoutes.add(`/locations/${s}/`);
 
+const cityHubPairs = [
+  { state: "new-york", city: "new-york" },
+  { state: "california", city: "los-angeles" },
+  { state: "california", city: "san-francisco" },
+  { state: "california", city: "san-diego" },
+  { state: "texas", city: "houston" },
+  { state: "texas", city: "dallas" },
+  { state: "texas", city: "austin" },
+  { state: "illinois", city: "chicago" },
+  { state: "washington", city: "seattle" },
+  { state: "florida", city: "miami" },
+  { state: "georgia", city: "atlanta" },
+  { state: "massachusetts", city: "boston" },
+  { state: "colorado", city: "denver" },
+  { state: "arizona", city: "phoenix" },
+  { state: "north-carolina", city: "charlotte" }
+];
+const cityServiceSlugs = [
+  "website-development",
+  "shopify-bigcommerce-development",
+  "salesforce-consulting",
+  "ios-app-development",
+  "android-app-development",
+  "cross-platform-app-development",
+  "ui-ux-design",
+  "plugins-extensions-development",
+  "seo-technical-seo",
+  "devops-consulting"
+];
+for (const { state, city } of cityHubPairs) {
+  for (const svc of cityServiceSlugs) {
+    validStaticRoutes.add(`/locations/${state}/${city}/${svc}/`);
+  }
+}
+
 function getAllFiles(dir, exts = [".ts", ".tsx", ".js", ".mjs", ".json", ".md"]) {
   let files = [];
   for (const item of fs.readdirSync(dir)) {

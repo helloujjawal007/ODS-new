@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LOCATIONS, getLocationBySlug, getAllSlugs } from "@/lib/locations-data";
+import { getLocationBySlug, getAllSlugs } from "@/lib/locations-data";
 import LocationDetailPage from "./LocationDetailPage";
-import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
+import { buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -3,6 +3,7 @@ import { SERVICES } from "@/lib/services-data";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { LOCATIONS } from "@/lib/locations-data";
+import { getAllCityServicePairs } from "@/lib/city-services-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -53,6 +54,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8
   }));
 
+  // City + Service routes
+  const stateDateMap = new Map(LOCATIONS.map((loc) => [loc.slug, loc.createdDate]));
+  const cityServiceRoutes = getAllCityServicePairs().map(
+    ({ stateSlug, citySlug, serviceSlug }) => ({
+      url: `${baseUrl}/locations/${stateSlug}/${citySlug}/${serviceSlug}/`,
+      lastModified: stateDateMap.get(stateSlug) || currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.75
+    })
+  );
+
   // Helper to parse blog post publishedAt to ISO string
   const parseBlogDate = (dateStr: string) => {
     try {
@@ -76,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceRoutes,
     ...portfolioRoutes,
     ...locationRoutes,
+    ...cityServiceRoutes,
     ...blogRoutes
   ];
 }

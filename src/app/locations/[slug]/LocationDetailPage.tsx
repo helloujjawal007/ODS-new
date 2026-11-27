@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LocationData, LOCATIONS } from "@/lib/locations-data";
+import { getCitiesByStateSlug } from "@/lib/cities";
+import { CITY_SERVICE_LIST } from "@/lib/city-services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   getBreadcrumbJsonLd,
-  getFaqJsonLd,
   getLocationJsonLd
 } from "@/lib/seo-config";
 import {
@@ -14,17 +15,12 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Cpu,
-  Layers,
-  Globe2,
   Check,
   Building2,
   Users2,
   Lock,
-  Code2,
   Sparkles,
   Server,
-  FileText,
   Activity,
   Flame,
   Briefcase
@@ -49,6 +45,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
   const locationSchema = getLocationJsonLd(location);
 
   const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
+  const stateCityHubs = getCitiesByStateSlug(location.slug);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
@@ -585,6 +582,50 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             </div>
           </div>
         </section>
+
+        {/* City-Specific Engineering Directories */}
+        {stateCityHubs.length > 0 && (
+          <section className="my-16 border-t border-[#E2E8F0] pt-12">
+            <div className="max-w-3xl mb-6">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
+                City Practice Directories
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
+                Dedicated Engineering Services by City in {location.name}
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              {stateCityHubs.map((city) => (
+                <div
+                  key={city.slug}
+                  className="bg-[#F8FAFC] border border-[#CBD5E1] rounded-[10px] p-6"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E2E8F0]">
+                    <h3 className="font-serif text-lg font-semibold text-[#0F172A]">
+                      {city.name}, {city.stateCode}
+                    </h3>
+                    <span className="text-xs font-mono text-[#64748B]">
+                      {city.overlapWindow}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    {CITY_SERVICE_LIST.map((svc) => (
+                      <Link
+                        key={svc.slug}
+                        href={`/locations/${city.stateSlug}/${city.slug}/${svc.slug}/`}
+                        className="px-3 py-2 rounded-[6px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between"
+                      >
+                        <span className="truncate">{svc.seoShortTitle}</span>
+                        <ArrowRight className="w-3 h-3 shrink-0 ml-1" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Locations Navigation */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">

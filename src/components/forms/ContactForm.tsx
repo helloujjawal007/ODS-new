@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import {
   Check,
@@ -772,6 +772,8 @@ function ServerFallbackForm({
   );
 }
 
+const emptySubscribe = () => () => {};
+
 export default function ContactForm({
   title,
   subtitle
@@ -779,10 +781,11 @@ export default function ContactForm({
   title?: string;
   subtitle?: string;
 }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   if (!mounted) {
     return <ServerFallbackForm title={title} subtitle={subtitle} />;
