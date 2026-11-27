@@ -16,7 +16,6 @@ import {
   Puzzle,
   LucideIcon
 } from "lucide-react";
-import { ServiceItem } from "@/lib/services-data";
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   "website-development": Code2,
@@ -29,8 +28,19 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "plugins-extensions-development": Puzzle
 };
 
+export interface ServiceCarouselCardItem {
+  slug: string;
+  shortTitle?: string;
+  title: string;
+  tagline: string;
+  category: string;
+  heroImage: string;
+  deliverables: { title: string }[];
+  techStack: { name: string }[];
+}
+
 interface ServicesCardCarouselProps {
-  services: ServiceItem[];
+  services: ServiceCarouselCardItem[];
 }
 
 export default function ServicesCardCarousel({ services }: ServicesCardCarouselProps) {
@@ -146,7 +156,7 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={s.heroImage}
-                        alt=""
+                        alt={`${s.title} engineering capability`}
                         fill
                         sizes="(max-width: 768px) 310px, 370px"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"

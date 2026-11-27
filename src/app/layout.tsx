@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_CONFIG, getOrganizationJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo-config";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -100,12 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const orgSchema = getOrganizationJsonLd();
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": SITE_CONFIG.name,
-    "url": SITE_CONFIG.url
-  };
+  const websiteSchema = getWebSiteJsonLd();
 
   return (
     <html
@@ -115,7 +110,9 @@ export default function RootLayout({
       className={`${newsreader.variable} ${publicSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
-        <meta charSet="utf-8" />
+        <link rel="alternate" type="text/plain" title="LLM Site Directory" href="/llms.txt" />
+        <JsonLd id="schema-org" data={orgSchema} />
+        <JsonLd id="schema-website" data={websiteSchema} />
       </head>
       <body
         suppressHydrationWarning
@@ -127,8 +124,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <JsonLd id="schema-org" data={orgSchema} />
-        <JsonLd id="schema-website" data={websiteSchema} />
         <Navbar />
         <main id="main-content" className="flex-1 pt-20">
           {children}

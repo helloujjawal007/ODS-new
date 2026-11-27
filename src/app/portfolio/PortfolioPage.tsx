@@ -7,7 +7,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import PortfolioFilterList from "@/components/portfolio/PortfolioFilterList";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Engineering Case Studies & Portfolio",
@@ -22,6 +22,17 @@ export default function PortfolioPage() {
     { name: "Home", url: "/" },
     { name: "Work", url: "/portfolio/" }
   ]);
+  const portfolioListSchema = getItemListJsonLd({
+    name: "Cloud Consultancy Production Case Studies",
+    description: "Verified engineering case studies across Next.js platforms, Salesforce CPQ & Kafka pipelines, custom iOS/Android mobile apps, and Shopify OS 2.0 storefronts.",
+    path: "/portfolio/",
+    items: PORTFOLIO_PROJECTS.map((project) => ({
+      name: `${project.client}: ${project.title}`,
+      url: `/portfolio/${project.slug}/`,
+      description: project.summary,
+      itemType: "CreativeWork"
+    }))
+  });
 
   const portfolioMetrics = [
     { value: "20+", label: "Shipped Production Builds" },
@@ -33,6 +44,7 @@ export default function PortfolioPage() {
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-portfolio" data={breadcrumbSchema} />
+      <JsonLd id="schema-portfolio-collection" data={portfolioListSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -155,11 +167,28 @@ export default function PortfolioPage() {
             <Link href="/blog/" className="text-[#2563EB] hover:underline">
               Engineering Notes →
             </Link>
+            <span className="text-[#CBD5E1]">·</span>
+            <Link href="/locations/" className="text-[#2563EB] hover:underline">
+              US Locations →
+            </Link>
           </div>
         </div>
 
-        {/* Interactive Filter Component */}
-        <PortfolioFilterList projects={PORTFOLIO_PROJECTS} />
+        {/* Interactive Filter Component (slim card projection) */}
+        <PortfolioFilterList
+          projects={PORTFOLIO_PROJECTS.map((p) => ({
+            id: p.id,
+            slug: p.slug,
+            title: p.title,
+            client: p.client,
+            industry: p.industry,
+            category: p.category,
+            summary: p.summary,
+            impactMetrics: p.impactMetrics.slice(0, 2),
+            tags: p.tags.slice(0, 3),
+            image: p.image
+          }))}
+        />
 
         {/* Closing CTA */}
         <CtaSection

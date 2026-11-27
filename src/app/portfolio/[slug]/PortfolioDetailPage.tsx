@@ -9,7 +9,7 @@ import { getPublishedBlogPosts } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getCaseStudyJsonLd, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -60,6 +60,8 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     { name: "Portfolio", url: "/portfolio/" },
     { name: project.client, url: `/portfolio/${project.slug}/` }
   ]);
+  const caseStudySchema = getCaseStudyJsonLd(project);
+  const siblingCaseStudies = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   const isSalesforce = project.slug === "b2b-salesforce-quoting-automation";
   const matchedService = SERVICES.find((s) => {
@@ -83,6 +85,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id={`schema-breadcrumb-${project.slug}`} data={breadcrumbSchema} />
+      <JsonLd id={`schema-casestudy-${project.slug}`} data={caseStudySchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -315,7 +318,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={rPost.coverImage}
-                        alt=""
+                        alt={rPost.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 500px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -352,6 +355,45 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                       <ArrowRight className="w-3 h-3 ml-1" />
                     </span>
                   </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Sibling Case Studies & US Locations Cross-Navigation */}
+        {siblingCaseStudies.length > 0 && (
+          <section className="my-12 border-t border-[#E2E8F0] pt-10 max-w-5xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <h3 className="font-serif text-xl font-medium text-[#0F172A]">
+                More Production Case Studies
+              </h3>
+              <div className="flex items-center gap-3 text-xs font-semibold">
+                <Link href="/portfolio/" className="text-[#2563EB] hover:underline">
+                  All Case Studies →
+                </Link>
+                <span className="text-[#CBD5E1]">·</span>
+                <Link href="/locations/" className="text-[#2563EB] hover:underline">
+                  US Delivery Hubs →
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {siblingCaseStudies.map((sib) => (
+                <Link
+                  key={sib.slug}
+                  href={`/portfolio/${sib.slug}/`}
+                  className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group"
+                >
+                  <div className="min-w-0 pr-3">
+                    <span className="text-[10px] font-mono uppercase text-[#64748B] block">
+                      {sib.client} · {sib.category}
+                    </span>
+                    <span className="font-serif text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB] line-clamp-1 block mt-0.5">
+                      {sib.title}
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
                 </Link>
               ))}
             </div>

@@ -17,13 +17,14 @@ import {
 import { SERVICES, getServiceBySlug } from "@/lib/services-data";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
+import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { getExternalLinksForService } from "@/lib/external-links";
-import { getServiceJsonLd, getBreadcrumbJsonLd, getFaqJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
+import { getServiceJsonLd, getBreadcrumbJsonLd, getFaqJsonLd, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -83,6 +84,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     { name: "Services", url: "/services/" },
     { name: service.shortTitle, url: `/services/${service.slug}/` }
   ]);
+  const faqJsonLd = getFaqJsonLd(service.faqs);
+  const cityServiceSlugMap: Record<string, string> = {
+    "seo": "seo-technical-seo",
+    "cloud-devops": "devops-consulting"
+  };
+  const mappedCityServiceSlug = cityServiceSlugMap[service.slug] || service.slug;
+  const hubCities = CITY_LIST.slice(0, 6);
+  const siblingServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
 
   const relatedPosts = getPublishedBlogPosts()
     .filter(
@@ -106,6 +115,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {/* Dynamic Structured Data Schemas */}
       <JsonLd id={`schema-service-${service.slug}`} data={serviceJsonLd} />
       <JsonLd id={`schema-breadcrumb-${service.slug}`} data={breadcrumbJsonLd} />
+      <JsonLd id={`schema-faq-${service.slug}`} data={faqJsonLd} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -538,7 +548,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[240px] bg-[#F1F5F9]">
                 <Image
                   src={matchedProject.image}
-                  alt=""
+                  alt={`${matchedProject.client}: ${matchedProject.title}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 450px"
                   className="object-cover"
@@ -638,7 +648,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={post.coverImage}
-                        alt=""
+                        alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 550px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -686,7 +696,52 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           references={getExternalLinksForService(service.slug)}
         />
 
-        {/* 11. CLOSING CTA BANNER */}
+        {/* 11. REGIONAL DELIVERY HUBS & RELATED PRACTICES (Internal Links) */}
+        <section className="my-12 border-t border-[#E2E8F0] pt-10 space-y-6">
+          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E2E8F0]">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
+                  US Regional Corridors
+                </span>
+                <h2 className="font-serif text-lg font-medium text-[#0F172A]">
+                  Dedicated {service.shortTitle} Hubs by US Metro
+                </h2>
+              </div>
+              <Link href="/locations/" className="text-xs font-semibold text-[#2563EB] hover:underline">
+                View all 32 US states &amp; 150 city hubs →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {hubCities.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/locations/${city.stateSlug}/${city.slug}/${mappedCityServiceSlug}/`}
+                  className="px-3.5 py-2.5 rounded-[6px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between"
+                >
+                  <span className="truncate">{service.shortTitle} in {city.name}, {city.stateCode}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 ml-2" />
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center gap-3 text-xs">
+              <span className="font-mono text-[11px] uppercase text-[#64748B] font-semibold">Complementary Practices:</span>
+              {siblingServices.map((sib) => (
+                <Link key={sib.slug} href={`/services/${sib.slug}/`} className="text-[#2563EB] hover:underline font-medium">
+                  {sib.shortTitle}
+                </Link>
+              ))}
+              <Link href="/salesforce/" className="text-[#0284C7] hover:underline font-semibold">
+                Salesforce Practice
+              </Link>
+              <Link href="/process/" className="text-[#2563EB] hover:underline font-medium">
+                Sprint Process
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. CLOSING CTA BANNER */}
         <CtaSection
           title={`Have a ${service.shortTitle} project or need maintenance?`}
           description="Send us the details and we'll reply within a day with an architectural review, fixed-cost proposal, or maintenance retainer plan."

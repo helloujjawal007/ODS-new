@@ -23,7 +23,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { getExternalLinksForService } from "@/lib/external-links";
-import { SITE_CONFIG, getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/seo-config";
 import {
   SALESFORCE_HERO_PILLARS,
   SALESFORCE_CLOUDS,
@@ -51,8 +51,11 @@ export default function SalesforcePage() {
   const salesforceServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${SITE_CONFIG.url}/salesforce/#service`,
+    "url": `${SITE_CONFIG.url}/salesforce/`,
     "name": "Salesforce Consulting, Custom LWC & Multi-Cloud Architecture",
     "provider": {
+      "@id": `${SITE_CONFIG.url}/#organization`,
       "@type": "ProfessionalService",
       "name": SITE_CONFIG.name,
       "url": SITE_CONFIG.url,
@@ -88,10 +91,13 @@ export default function SalesforcePage() {
     { value: "Direct", label: "Transparent Sprint Delivery" }
   ];
 
+  const faqSchema = getFaqJsonLd(SALESFORCE_FAQS);
+
   return (
     <div className="py-6 sm:py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-salesforce" data={breadcrumbSchema} />
       <JsonLd id="schema-service-salesforce" data={salesforceServiceSchema} />
+      <JsonLd id="schema-faq-salesforce" data={faqSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -804,9 +810,23 @@ export default function SalesforcePage() {
 
           {/* Process & Methodology Banner */}
           <div className="mt-10 p-5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-[#475569]">
-              <span className="font-semibold text-[#0F172A] block text-sm mb-0.5">Looking for our sprint delivery process or fixed milestone budgets?</span>
-              <span>We provide predictable 2-week sprint milestones with bi-weekly demos and 100% IP code ownership.</span>
+            <div className="text-xs text-[#475569] space-y-1.5">
+              <span className="font-semibold text-[#0F172A] block text-sm">Looking for our sprint delivery process or regional US engineering hubs?</span>
+              <span className="block">Predictable 2-week sprint milestones with bi-weekly demos and 100% IP code ownership.</span>
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-medium">
+                <Link href="/locations/new-york/new-york/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  New York Salesforce Hub →
+                </Link>
+                <Link href="/locations/california/san-francisco/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  San Francisco Hub →
+                </Link>
+                <Link href="/locations/texas/austin/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Austin Hub →
+                </Link>
+                <Link href="/services/" className="text-[#2563EB] hover:underline">
+                  All Services →
+                </Link>
+              </div>
             </div>
             <div className="flex items-center space-x-3 shrink-0">
               <Link

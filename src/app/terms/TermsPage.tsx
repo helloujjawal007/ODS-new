@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Check, ArrowRight, Code } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
-import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Service & Engagement",
@@ -12,9 +13,21 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsPage() {
   const breadcrumbs = [{ label: "Terms of Service" }];
+  const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: "Home", url: "/" },
+    { name: "Terms of Service", url: "/terms/" }
+  ]);
+  const pageSchema = getWebPageJsonLd({
+    type: "WebPage",
+    title: "Terms of Service & Engagement",
+    description: `Terms of Service for ${SITE_CONFIG.name} software engineering engagements and 100% client source-code ownership.`,
+    path: "/terms/"
+  });
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
+      <JsonLd id="schema-breadcrumb-terms" data={breadcrumbSchema} />
+      <JsonLd id="schema-webpage-terms" data={pageSchema} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
@@ -127,13 +140,19 @@ export default function TermsPage() {
               Email: {SITE_CONFIG.contact.email} <br />
               Location: {SITE_CONFIG.contact.address}, {SITE_CONFIG.contact.city}, India
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact/"
                 className="text-xs text-[#2563EB] hover:underline inline-flex items-center space-x-1 font-semibold"
               >
                 <span>Contact Engineering Team</span>
                 <ArrowRight className="w-3 h-3 ml-0.5" />
+              </Link>
+              <Link href="/privacy/" className="text-xs text-[#2563EB] hover:underline font-medium">
+                Read Privacy &amp; NDA Policy →
+              </Link>
+              <Link href="/services/" className="text-xs text-[#2563EB] hover:underline font-medium">
+                Explore Engineering Services →
               </Link>
             </div>
           </section>

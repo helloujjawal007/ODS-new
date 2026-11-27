@@ -132,9 +132,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   ];
 
   const publishedIso = new Date(getPostPublishTimestamp(post)).toISOString();
+  const articleUrl = `${SITE_CONFIG.url}/blog/${post.slug}/`;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${articleUrl}#article`,
     "headline": post.title,
     "description": post.excerpt,
     "image": `${SITE_CONFIG.url}${post.coverImage}`,
@@ -145,12 +147,14 @@ export default async function BlogPostPage({ params }: PageProps) {
       "name": post.author?.name || "Anjali Das",
       "jobTitle": post.author?.role || "Senior Technical Architect & SEO Systems Engineer",
       "worksFor": {
+        "@id": `${SITE_CONFIG.url}/#organization`,
         "@type": "Organization",
         "name": SITE_CONFIG.name,
         "url": SITE_CONFIG.url
       }
     },
     "publisher": {
+      "@id": `${SITE_CONFIG.url}/#organization`,
       "@type": "Organization",
       "name": SITE_CONFIG.name,
       "url": SITE_CONFIG.url,
@@ -161,7 +165,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${SITE_CONFIG.url}/blog/${post.slug}/`
+      "@id": articleUrl
     }
   };
 
@@ -575,7 +579,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                       <Image
                         src={rPost.coverImage}
-                        alt=""
+                        alt={rPost.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"

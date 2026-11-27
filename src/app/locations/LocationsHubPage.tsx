@@ -3,9 +3,10 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { LOCATIONS, LocationData } from "@/lib/locations-data";
+import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getItemListJsonLd } from "@/lib/seo-config";
 import {
   MapPin,
   Clock,
@@ -14,8 +15,7 @@ import {
   Search,
   Globe2,
   Sparkles,
-  Layers,
-  Code2
+  Layers
 } from "lucide-react";
 
 export default function LocationsHubPage() {
@@ -27,10 +27,17 @@ export default function LocationsHubPage() {
     { name: "Home", url: "/" },
     { name: "Locations", url: "/locations/" }
   ]);
-
-  const activeLocations = useMemo(() => {
-    return LOCATIONS.filter((loc) => loc.region !== undefined);
-  }, []);
+  const locationsListSchema = getItemListJsonLd({
+    name: "Cloud Consultancy USA Engineering Hubs",
+    description: "Software engineering and cloud consultancy hubs serving 32 US states and 15 flagship metro corridors.",
+    path: "/locations/",
+    items: LOCATIONS.map((loc) => ({
+      name: `${loc.name} Software Engineering Hub`,
+      url: `/locations/${loc.slug}/`,
+      description: loc.heroTagline,
+      itemType: "Place"
+    }))
+  });
 
   const regions = useMemo(() => {
     const list = ["All", ...new Set(LOCATIONS.map((loc) => loc.region))];
@@ -55,6 +62,7 @@ export default function LocationsHubPage() {
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white min-h-screen">
       <JsonLd id="schema-breadcrumb-locations" data={breadcrumbSchema} />
+      <JsonLd id="schema-locations-collection" data={locationsListSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -228,6 +236,66 @@ export default function LocationsHubPage() {
             </button>
           </div>
         )}
+
+        {/* FLAGSHIP US METRO CITY + SERVICE HUBS */}
+        <section className="my-14 border-t border-[#E2E8F0] pt-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
+                15 Metro Tech Corridors × 10 Disciplines
+              </span>
+              <h2 className="text-2xl font-serif font-normal text-[#0F172A]">
+                Direct City + Service Practice Directories
+              </h2>
+            </div>
+            <Link href="/services/" className="text-xs font-semibold text-[#2563EB] hover:underline">
+              Explore core services directory →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {CITY_LIST.map((city) => (
+              <div
+                key={city.slug}
+                className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={`/locations/${city.stateSlug}/${city.slug}/website-development/`}
+                    className="font-serif text-sm font-semibold text-[#0F172A] hover:text-[#2563EB]"
+                  >
+                    {city.name}, {city.stateCode}
+                  </Link>
+                  <Link
+                    href={`/locations/${city.stateSlug}/`}
+                    className="text-[10px] font-mono text-[#64748B] hover:text-[#2563EB]"
+                  >
+                    {city.stateName} →
+                  </Link>
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  <Link
+                    href={`/locations/${city.stateSlug}/${city.slug}/website-development/`}
+                    className="px-2 py-0.5 rounded-[4px] bg-white border border-[#E2E8F0] text-[#2563EB] hover:border-[#2563EB]"
+                  >
+                    Web Dev
+                  </Link>
+                  <Link
+                    href={`/locations/${city.stateSlug}/${city.slug}/salesforce-consulting/`}
+                    className="px-2 py-0.5 rounded-[4px] bg-white border border-[#E2E8F0] text-[#2563EB] hover:border-[#2563EB]"
+                  >
+                    Salesforce
+                  </Link>
+                  <Link
+                    href={`/locations/${city.stateSlug}/${city.slug}/devops-consulting/`}
+                    className="px-2 py-0.5 rounded-[4px] bg-white border border-[#E2E8F0] text-[#2563EB] hover:border-[#2563EB]"
+                  >
+                    Cloud &amp; DevOps
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* BOTTOM VALUE BANNER */}
         <section className="my-16 bg-[#0F172A] rounded-[12px] p-8 sm:p-12 text-white relative overflow-hidden">

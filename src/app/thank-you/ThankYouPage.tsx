@@ -13,7 +13,7 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd, getOrganizationJsonLd, SITE_CONFIG } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getOrganizationJsonLd, getFaqJsonLd, getWebPageJsonLd, SITE_CONFIG } from "@/lib/seo-config";
 
 const THANK_YOU_FAQS = [
   {
@@ -50,12 +50,21 @@ export default function ThankYouPage() {
   ]);
 
   const organizationSchema = getOrganizationJsonLd();
+  const thankYouPageSchema = getWebPageJsonLd({
+    type: "WebPage",
+    title: "Project Inquiry Confirmed | Cloud Consultancy",
+    description: "Confirmation page for project scoping submissions with next steps and mutual NDA FAQs.",
+    path: "/thank-you/"
+  });
+  const faqSchema = getFaqJsonLd(THANK_YOU_FAQS);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Dynamic Structured Data Schemas */}
       <JsonLd id="schema-breadcrumb-thank-you" data={breadcrumbSchema} />
       <JsonLd id="schema-org-thank-you" data={organizationSchema} />
+      <JsonLd id="schema-webpage-thank-you" data={thankYouPageSchema} />
+      <JsonLd id="schema-faq-thank-you" data={faqSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />

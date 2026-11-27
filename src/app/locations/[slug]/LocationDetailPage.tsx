@@ -9,7 +9,8 @@ import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import {
   getBreadcrumbJsonLd,
-  getLocationJsonLd
+  getLocationJsonLd,
+  getFaqJsonLd
 } from "@/lib/seo-config";
 import {
   MapPin,
@@ -45,6 +46,9 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
   ]);
 
   const locationSchema = getLocationJsonLd(location);
+  const faqSchema = getFaqJsonLd(
+    location.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+  );
 
   const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
   const stateCityHubs = getCitiesByStateSlug(location.slug);
@@ -54,6 +58,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
       {/* Structured Data */}
       <JsonLd id={`schema-breadcrumb-${location.slug}`} data={breadcrumbSchema} />
       <JsonLd id={`schema-service-${location.slug}`} data={locationSchema} />
+      <JsonLd id={`schema-faq-${location.slug}`} data={faqSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -343,10 +348,18 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
                     href={
                       disc.title.toLowerCase().includes("salesforce")
                         ? "/salesforce/"
-                        : disc.title.toLowerCase().includes("mobile")
+                        : disc.title.toLowerCase().includes("mobile") || disc.title.toLowerCase().includes("ios") || disc.title.toLowerCase().includes("android")
                         ? "/services/cross-platform-app-development/"
-                        : disc.title.toLowerCase().includes("commerce")
+                        : disc.title.toLowerCase().includes("commerce") || disc.title.toLowerCase().includes("shopify")
                         ? "/services/shopify-bigcommerce-development/"
+                        : disc.title.toLowerCase().includes("seo")
+                        ? "/services/seo/"
+                        : disc.title.toLowerCase().includes("ui") || disc.title.toLowerCase().includes("design")
+                        ? "/services/ui-ux-design/"
+                        : disc.title.toLowerCase().includes("cloud") || disc.title.toLowerCase().includes("devops")
+                        ? "/services/cloud-devops/"
+                        : disc.title.toLowerCase().includes("plugin") || disc.title.toLowerCase().includes("extension")
+                        ? "/services/plugins-extensions-development/"
                         : "/services/website-development/"
                     }
                     className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center space-x-1"
@@ -580,6 +593,19 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               >
                 <span>Explore All Engineering Practices</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Link>
+              <Link
+                href="/blog/"
+                className="px-5 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center space-x-1.5"
+              >
+                <span>Engineering Blog</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/process/"
+                className="px-5 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center space-x-1.5"
+              >
+                <span>Sprint Process</span>
               </Link>
             </div>
           </div>

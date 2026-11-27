@@ -4,10 +4,21 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CaseStudy } from "@/lib/portfolio-data";
+export interface PortfolioCardSummary {
+  id: string;
+  slug: string;
+  title: string;
+  client: string;
+  industry: string;
+  category: string;
+  summary: string;
+  impactMetrics: { value: string; label: string }[];
+  tags: string[];
+  image: string;
+}
 
 interface PortfolioFilterListProps {
-  projects: CaseStudy[];
+  projects: PortfolioCardSummary[];
 }
 
 export default function PortfolioFilterList({ projects }: PortfolioFilterListProps) {
@@ -58,7 +69,7 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
             <div className="relative aspect-[16/10] bg-[#F1F5F9]">
               <Image
                 src={project.image}
-                alt=""
+                alt={`${project.client}: ${project.title}`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                 className="object-cover"

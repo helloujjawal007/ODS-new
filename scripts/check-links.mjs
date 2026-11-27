@@ -16,6 +16,7 @@ const validStaticRoutes = new Set([
   "/blog/",
   "/robots.txt",
   "/sitemap.xml",
+  "/llms.txt",
   "/favicon.ico"
 ]);
 
@@ -189,7 +190,8 @@ for (const file of files) {
     if (url.includes("${") || url.includes("{")) continue;
 
     const cleanUrl = url.split("?")[0].split("#")[0];
-    const normalized = cleanUrl.endsWith("/") ? cleanUrl : `${cleanUrl}/`;
+    const isFileAsset = cleanUrl.endsWith(".xml") || cleanUrl.endsWith(".txt") || cleanUrl.endsWith(".ico");
+    const normalized = isFileAsset || cleanUrl.endsWith("/") ? cleanUrl : `${cleanUrl}/`;
     allFoundLinks.add(normalized);
     if (!validStaticRoutes.has(normalized)) {
       brokenLinks.push({ file, link: url, normalized });

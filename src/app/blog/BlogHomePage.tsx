@@ -12,7 +12,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Engineering Notes & Field Guides",
@@ -28,10 +28,23 @@ export default function BlogHomePage() {
     { name: "Home", url: "/" },
     { name: "Blog", url: "/blog/" }
   ]);
+  const blogCollectionSchema = getItemListJsonLd({
+    name: "Cloud Consultancy Engineering Blog",
+    description: "Technical architecture field guides covering Next.js, React 19, Edge Workers, PostgreSQL, Salesforce CRM, Mobile Engineering, and Security.",
+    path: "/blog/",
+    collectionType: "Blog",
+    items: publishedPosts.slice(0, 20).map((post) => ({
+      name: post.title,
+      url: `/blog/${post.slug}/`,
+      description: post.excerpt,
+      itemType: "BlogPosting"
+    }))
+  });
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-blog" data={breadcrumbSchema} />
+      <JsonLd id="schema-blog-collection" data={blogCollectionSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -137,9 +150,52 @@ export default function BlogHomePage() {
           </div>
         </section>
 
-        {/* Client Interactive Filter & Search Component */}
+        {/* Architecture Hubs Internal Cross-Link Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] my-8 text-xs">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] font-semibold">
+            Explore Engineering Practices:
+          </span>
+          <div className="flex flex-wrap items-center gap-3 font-medium">
+            <Link href="/services/website-development/" className="text-[#2563EB] hover:underline">
+              Web Platforms →
+            </Link>
+            <Link href="/services/cloud-devops/" className="text-[#2563EB] hover:underline">
+              Cloud &amp; DevOps →
+            </Link>
+            <Link href="/services/seo/" className="text-[#2563EB] hover:underline">
+              Technical SEO →
+            </Link>
+            <Link href="/services/shopify-bigcommerce-development/" className="text-[#2563EB] hover:underline">
+              Shopify &amp; BigCommerce →
+            </Link>
+            <Link href="/salesforce/" className="text-[#0284C7] hover:underline">
+              Salesforce CRM →
+            </Link>
+            <Link href="/portfolio/" className="text-[#2563EB] hover:underline">
+              Case Studies →
+            </Link>
+            <Link href="/locations/" className="text-[#2563EB] hover:underline">
+              US Locations →
+            </Link>
+          </div>
+        </div>
+
+        {/* Client Interactive Filter & Search Component (slim card projection) */}
         <div id="articles">
-          <BlogFilterList posts={publishedPosts} />
+          <BlogFilterList
+            posts={publishedPosts.map((p) => ({
+              slug: p.slug,
+              title: p.title,
+              excerpt: p.excerpt,
+              category: p.category,
+              author: { name: p.author?.name || "Anjali Das" },
+              publishedAt: p.publishedAt,
+              publishedAtIso: p.publishedAtIso,
+              readingTime: p.readingTime,
+              featured: p.featured,
+              coverImage: p.coverImage
+            }))}
+          />
         </div>
 
         {/* Closing CTA */}

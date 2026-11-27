@@ -371,11 +371,13 @@ export function getCityServiceJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${SITE_CONFIG.url}${canonicalPath}#service`,
     name: `${config.displayTitle} in ${city.name}, ${city.stateCode}`,
     serviceType: config.displayTitle,
     description: `${config.displayTitle} and ${config.keywordModifierLabel.toLowerCase()} delivered for companies in ${city.name}, ${city.stateName}.`,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
     provider: {
+      "@id": `${SITE_CONFIG.url}/#organization`,
       "@type": "ProfessionalService",
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,

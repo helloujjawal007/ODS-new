@@ -485,9 +485,77 @@ async function runQA() {
     fail("SEO", "sitemap.xml", `Status ${sitemapRes.status}`);
   }
 
+  const llmsRes = await fetchGet("/llms.txt");
+  if (
+    llmsRes.status === 200 &&
+    llmsRes.text.includes("# Cloud Consultancy") &&
+    llmsRes.text.includes("## Engineering Services") &&
+    llmsRes.text.includes("wcag-2-2-aa-keyboard-accessibility-react-tailwind") &&
+    !llmsRes.text.includes("terraform-modular-aws-ecs-infrastructure-ci-cd")
+  ) {
+    pass("AI / LLMs", "/llms.txt", "HTTP 200 OK markdown index with live content only");
+  } else {
+    fail("AI / LLMs", "/llms.txt", `Status ${llmsRes.status} or missing expected sections/gating`);
+  }
+
+  // Validate required JSON-LD schemas across all primary page archetypes
+  const schemaMatrix = [
+    { path: "/", expectedTypes: ["ProfessionalService", "WebSite", "WebPage", "CollectionPage"] },
+    { path: "/about/", expectedTypes: ["BreadcrumbList", "AboutPage", "Person"] },
+    { path: "/contact/", expectedTypes: ["BreadcrumbList", "ContactPage"] },
+    { path: "/services/", expectedTypes: ["BreadcrumbList", "CollectionPage", "ItemList"] },
+    { path: "/services/website-development/", expectedTypes: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/salesforce/", expectedTypes: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/portfolio/", expectedTypes: ["BreadcrumbList", "CollectionPage", "ItemList"] },
+    { path: "/portfolio/fintech-portfolio-dashboard/", expectedTypes: ["BreadcrumbList", "CreativeWork"] },
+    { path: "/process/", expectedTypes: ["BreadcrumbList", "WebPage", "HowTo"] },
+    { path: "/blog/", expectedTypes: ["BreadcrumbList", "Blog", "ItemList"] },
+    { path: "/locations/", expectedTypes: ["BreadcrumbList", "CollectionPage", "ItemList"] },
+    { path: "/locations/california/", expectedTypes: ["BreadcrumbList", "ProfessionalService", "FAQPage"] },
+    { path: "/locations/california/san-francisco/website-development/", expectedTypes: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/privacy/", expectedTypes: ["BreadcrumbList", "WebPage"] },
+    { path: "/terms/", expectedTypes: ["BreadcrumbList", "WebPage"] },
+    { path: "/thank-you/", expectedTypes: ["BreadcrumbList", "WebPage", "FAQPage"] }
+  ];
+
+  for (const check of schemaMatrix) {
+    const r = await fetchGet(check.path);
+    const scripts = [...r.text.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+    let parsedAll = "";
+    let parseOk = scripts.length > 0;
+    for (const m of scripts) {
+      try {
+        JSON.parse(m[1]);
+        parsedAll += m[1];
+      } catch {
+        parseOk = false;
+      }
+    }
+    const missingTypes = check.expectedTypes.filter((t) => !parsedAll.includes(`"${t}"`));
+    if (r.status === 200 && parseOk && missingTypes.length === 0) {
+      pass("Schema.org", check.path, `Valid JSON-LD containing ${check.expectedTypes.join(", ")}`);
+    } else {
+      fail("Schema.org", check.path, `Status ${r.status}, missing: ${missingTypes.join(", ")}`);
+    }
+  }
+
   const hasJsonLd = homeRes.text.includes('type="application/ld+json"');
-  if (hasJsonLd) pass("SEO", "JSON-LD Structured Data", "Organization and WebSite schemas present in head");
-  else fail("SEO", "JSON-LD Structured Data", "application/ld+json not found");
+  const homeHeadHtml = homeRes.text.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] || "";
+  const headJsonLdCount = (homeHeadHtml.match(/application\/ld\+json/gi) || []).length;
+  const charsetCount = (homeHeadHtml.match(/charSet="utf-8"/gi) || []).length;
+  if (hasJsonLd && headJsonLdCount >= 2) pass("SEO", "JSON-LD Structured Data", `Organization & WebSite in <head> (${headJsonLdCount} tags)`);
+  else fail("SEO", "JSON-LD Structured Data", `Found ${headJsonLdCount} JSON-LD tags in <head>`);
+
+  if (charsetCount === 1) pass("SEO", "Character Encoding", "Single UTF-8 charset declaration in <head>");
+  else fail("SEO", "Character Encoding", `Expected 1 charset meta tag, found ${charsetCount}`);
+
+  // Zero empty alt="" checks across key multi-image routes
+  for (const imgRoute of ["/", "/services/", "/services/website-development/", "/portfolio/", "/portfolio/fintech-portfolio-dashboard/", "/blog/", "/about/"]) {
+    const r = await fetchGet(imgRoute);
+    const emptyAlts = (r.text.match(/<img\b[^>]*alt=""/gi) || []).length;
+    if (emptyAlts === 0) pass("SEO Alt Text", imgRoute, "Zero images missing alt text");
+    else fail("SEO Alt Text", imgRoute, `${emptyAlts} image(s) have empty alt=""`);
+  }
 
   const hasSingleH1 = (homeRes.text.match(/<h1/g) || []).length === 1;
   if (hasSingleH1) pass("SEO", "Heading Hierarchy (H1)", "Exactly 1 H1 element on homepage");

@@ -6,7 +6,7 @@ import { SERVICES } from "@/lib/services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Software Engineering Services",
@@ -21,6 +21,25 @@ export default function ServicesHubPage() {
     { name: "Home", url: "/" },
     { name: "Services", url: "/services/" }
   ]);
+  const servicesListSchema = getItemListJsonLd({
+    name: "Cloud Consultancy Software Engineering Services",
+    description: "Full-stack Next.js development, e-commerce storefronts, native and cross-platform mobile apps, UI/UX design, Salesforce CRM, technical SEO, and cloud DevOps.",
+    path: "/services/",
+    items: [
+      ...SERVICES.map((svc) => ({
+        name: svc.title,
+        url: `/services/${svc.slug}/`,
+        description: svc.tagline,
+        itemType: "Service"
+      })),
+      {
+        name: "Salesforce Consulting & Custom LWC Architecture",
+        url: "/salesforce/",
+        description: "Certified Salesforce technical architects delivering LWC, Apex trigger frameworks, Flow automation, and MuleSoft integrations.",
+        itemType: "Service"
+      }
+    ]
+  });
 
   const hubMetrics = [
     { value: "8", label: "Core Engineering Disciplines" },
@@ -32,6 +51,7 @@ export default function ServicesHubPage() {
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-services" data={breadcrumbSchema} />
+      <JsonLd id="schema-services-collection" data={servicesListSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
@@ -174,6 +194,10 @@ export default function ServicesHubPage() {
             <Link href="/blog/" className="text-[#2563EB] hover:underline">
               Engineering Field Notes →
             </Link>
+            <span className="text-[#CBD5E1]">·</span>
+            <Link href="/locations/" className="text-[#2563EB] hover:underline">
+              US Locations Directory →
+            </Link>
           </div>
         </div>
 
@@ -188,7 +212,7 @@ export default function ServicesHubPage() {
               <div className="relative aspect-[16/9] bg-[#F1F5F9]">
                 <Image
                   src={service.heroImage}
-                  alt=""
+                  alt={`${service.title} service preview`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                   className="object-cover"

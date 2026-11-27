@@ -1,17 +1,20 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Globe2, MapPin } from "lucide-react";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { LOCATIONS } from "@/lib/locations-data";
+import { CITY_LIST } from "@/lib/cities";
 import HeroBanner from "@/components/sections/HeroBanner";
 import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
 import CtaSection from "@/components/sections/CtaSection";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import JsonLd from "@/components/seo/JsonLd";
 import { HOME_AUTHORITY_REFERENCES } from "@/lib/external-links";
-import { buildMetadata } from "@/lib/seo-config";
+import { SITE_CONFIG, buildMetadata, getWebPageJsonLd, getItemListJsonLd } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Cloud Architecture & Web Engineering",
@@ -21,6 +24,37 @@ export const metadata: Metadata = buildMetadata({
 
 export default function HomePage() {
   const latestPosts = getPublishedBlogPosts().slice(0, 3);
+  const homePageSchema = getWebPageJsonLd({
+    type: "WebPage",
+    title: "Cloud Architecture & Web Engineering",
+    description: SITE_CONFIG.description,
+    path: "/",
+    image: "/images/hero_digital_tech.jpg"
+  });
+  const corePracticesSchema = getItemListJsonLd({
+    name: "Cloud Consultancy Engineering Services",
+    description: "Full-stack Next.js platforms, Salesforce CRM, native mobile apps, technical SEO, and cloud DevOps practices.",
+    path: "/",
+    items: [
+      ...SERVICES.map((svc) => ({
+        name: svc.title,
+        url: `/services/${svc.slug}/`,
+        description: svc.tagline,
+        itemType: "Service"
+      })),
+      {
+        name: "Salesforce Consulting & Custom LWC Architecture",
+        url: "/salesforce/",
+        description: "Certified Salesforce architecture, Apex triggers, Flow automation, CPQ, and MuleSoft integrations.",
+        itemType: "Service"
+      }
+    ]
+  });
+
+  const featuredStates = LOCATIONS.filter((loc) =>
+    ["california", "new-york", "texas", "washington", "illinois", "massachusetts", "florida", "georgia"].includes(loc.slug)
+  );
+  const featuredCities = CITY_LIST.slice(0, 6);
 
   const techStack = [
     { name: "Next.js 16", desc: "App Router & SSR" },
@@ -37,6 +71,8 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
+      <JsonLd id="schema-webpage-home" data={homePageSchema} />
+      <JsonLd id="schema-itemlist-home-services" data={corePracticesSchema} />
       {/* 1. HERO SECTION (Synchronized Heading, Dynamic Paragraph & Transitioning Architecture Image) */}
       <HeroBanner />
 
@@ -92,8 +128,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SERVICES & DISCIPLINES (Interactive Scrollable Cards with Images, No Pricing - Links to Pricing) */}
-      <ServicesCardCarousel services={SERVICES} />
+      {/* 3. SERVICES & DISCIPLINES (Interactive Scrollable Cards - slim payload without FAQs) */}
+      <ServicesCardCarousel
+        services={SERVICES.map((s) => ({
+          slug: s.slug,
+          shortTitle: s.shortTitle,
+          title: s.title,
+          tagline: s.tagline,
+          category: s.category,
+          heroImage: s.heroImage,
+          deliverables: s.deliverables.slice(0, 2).map((d) => ({ title: d.title })),
+          techStack: s.techStack.slice(0, 3).map((t) => ({ name: t.name }))
+        }))}
+      />
 
       {/* 4. ABOUT & SITE MAINTENANCE SUMMARY (Senior craft, site maintenance, 100% ownership) */}
       <AboutMaintenanceSummary />
@@ -131,7 +178,7 @@ export default function HomePage() {
                 <div className="relative aspect-[16/10] bg-[#F1F5F9]">
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={`${item.client}: ${item.title}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
                     className="object-cover"
@@ -213,7 +260,7 @@ export default function HomePage() {
                   <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                     <Image
                       src={post.coverImage}
-                      alt=""
+                      alt={post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -256,7 +303,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. STANDARDS & DOCUMENTATION REFERENCES */}
+      {/* 7. REGIONAL DELIVERY CORRIDORS & SPECIALIZED HUBS (Internal Links) */}
+      <section className="py-16 border-b border-[#E2E8F0] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
+                US Delivery Corridors &amp; Practices
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A] tracking-tight">
+                Regional Engineering Hubs &amp; Specialized Directories
+              </h2>
+              <p className="text-[#475569] text-sm mt-2 max-w-2xl">
+                Explore dedicated engineering capabilities tailored to major US tech metros alongside our core delivery workflow and Salesforce architecture hub.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <Link href="/locations/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                <span>All 32 US States</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <span className="text-[#CBD5E1]">·</span>
+              <Link href="/salesforce/" className="text-[#0284C7] hover:underline">
+                Salesforce Practice →
+              </Link>
+              <span className="text-[#CBD5E1]">·</span>
+              <Link href="/process/" className="text-[#2563EB] hover:underline">
+                5-Stage Process →
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-6">
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E2E8F0]">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold flex items-center space-x-1.5">
+                  <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <span>State Engineering Hubs</span>
+                </span>
+                <Link href="/services/" className="text-[11px] font-semibold text-[#2563EB] hover:underline">
+                  All Services →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {featuredStates.map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    href={`/locations/${loc.slug}/`}
+                    className="px-3 py-2 rounded-[6px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">{loc.name}</span>
+                    <span className="font-mono text-[10px] text-[#64748B] ml-1">{loc.stateCode}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-6">
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E2E8F0]">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold flex items-center space-x-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <span>Featured City Practice Hubs</span>
+                </span>
+                <Link href="/about/" className="text-[11px] font-semibold text-[#2563EB] hover:underline">
+                  Engineering Team →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {featuredCities.map((city) => (
+                  <Link
+                    key={city.slug}
+                    href={`/locations/${city.stateSlug}/${city.slug}/website-development/`}
+                    className="px-3 py-2 rounded-[6px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between group"
+                  >
+                    <span className="truncate">{city.name}, {city.stateCode}</span>
+                    <ArrowRight className="w-3 h-3 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. STANDARDS & DOCUMENTATION REFERENCES */}
       <AuthorityReferences
         title="Platform Documentation &amp; Engineering Standards"
         subtitle="We build directly against official framework documentation and open security standards."

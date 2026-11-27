@@ -19,7 +19,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import ExternalLink from "@/components/seo/ExternalLink";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { getExternalLinksForService } from "@/lib/external-links";
-import { getBreadcrumbJsonLd } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/seo-config";
 import { SITE_METRICS } from "@/lib/site-metrics";
 import { CitySlug } from "@/lib/cities";
 import {
@@ -81,6 +81,7 @@ export default function CityServicePage({
   ]);
 
   const serviceSchema = getCityServiceJsonLd(city, config, canonicalPath);
+  const faqSchema = getFaqJsonLd(localizedFaqs);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
@@ -91,6 +92,10 @@ export default function CityServicePage({
       <JsonLd
         id={`schema-service-${citySlug}-${serviceSlug}`}
         data={serviceSchema}
+      />
+      <JsonLd
+        id={`schema-faq-${citySlug}-${serviceSlug}`}
+        data={faqSchema}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -539,6 +544,18 @@ export default function CityServicePage({
                 className="px-6 py-3 rounded-[6px] bg-[#1E293B] hover:bg-[#334155] border border-[#334155] text-white text-xs font-semibold inline-flex items-center space-x-2 transition-colors"
               >
                 <span>Explore all services</span>
+              </Link>
+              <Link
+                href="/process/"
+                className="px-5 py-3 rounded-[6px] bg-[#1E293B] hover:bg-[#334155] border border-[#334155] text-white text-xs font-semibold inline-flex items-center space-x-2 transition-colors"
+              >
+                <span>Sprint Process</span>
+              </Link>
+              <Link
+                href="/portfolio/"
+                className="px-5 py-3 rounded-[6px] bg-[#1E293B] hover:bg-[#334155] border border-[#334155] text-white text-xs font-semibold inline-flex items-center space-x-2 transition-colors"
+              >
+                <span>All Case Studies</span>
               </Link>
             </div>
           </div>

@@ -15,7 +15,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
-import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getWebPageJsonLd, getAboutLeadershipJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Software Engineering & Cloud Consulting",
@@ -87,10 +87,20 @@ export default function AboutPage() {
     { name: "Home", url: "/" },
     { name: "About", url: "/about/" }
   ]);
+  const aboutPageSchema = getWebPageJsonLd({
+    type: "AboutPage",
+    title: "About Cloud Consultancy | Software Engineering & Cloud Consulting",
+    description: "Partner directly with senior software engineers across Next.js platforms, Salesforce CRM, mobile apps, and technical SEO with 100% IP ownership.",
+    path: "/about/",
+    image: "/images/about_team_studio.jpg"
+  });
+  const leadershipSchema = getAboutLeadershipJsonLd();
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-about" data={breadcrumbSchema} />
+      <JsonLd id="schema-aboutpage" data={aboutPageSchema} />
+      <JsonLd id="schema-leadership-about" data={leadershipSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -165,6 +175,18 @@ export default function AboutPage() {
                   className="w-full sm:w-auto px-5 py-3 rounded-[6px] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-medium text-xs border border-[#CBD5E1] hover:border-[#94A3B8] transition-colors text-center"
                 >
                   Explore engineering process
+                </Link>
+                <Link
+                  href="/portfolio/"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline px-2 py-2"
+                >
+                  View Case Studies →
+                </Link>
+                <Link
+                  href="/locations/"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline px-2 py-2"
+                >
+                  US Locations →
                 </Link>
               </div>
             </div>

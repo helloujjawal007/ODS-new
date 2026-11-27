@@ -34,16 +34,27 @@ export const SITE_CONFIG = {
 };
 
 export function getOrganizationJsonLd() {
+  const orgId = `${SITE_CONFIG.url}/#organization`;
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": orgId,
     "name": SITE_CONFIG.name,
     "legalName": SITE_CONFIG.legalName,
     "url": SITE_CONFIG.url,
     "logo": `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
     "description": SITE_CONFIG.description,
+    "foundingDate": SITE_CONFIG.foundingDate,
     "email": SITE_CONFIG.contact.email,
     "telephone": SITE_CONFIG.contact.phone,
+    "areaServed": "Worldwide",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "email": SITE_CONFIG.contact.email,
+      "telephone": SITE_CONFIG.contact.phone,
+      "availableLanguage": ["English"]
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": SITE_CONFIG.contact.address,
@@ -61,19 +72,38 @@ export function getOrganizationJsonLd() {
   };
 }
 
+export function getWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_CONFIG.url}/#website`,
+    "name": SITE_CONFIG.name,
+    "url": SITE_CONFIG.url,
+    "description": SITE_CONFIG.description,
+    "publisher": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    }
+  };
+}
+
 export function getServiceJsonLd(service: {
   title: string;
   tagline: string;
   slug: string;
   heroImage: string;
 }) {
+  const serviceUrl = `${SITE_CONFIG.url}/services/${service.slug}/`;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    "url": serviceUrl,
+    "image": service.heroImage.startsWith("http") ? service.heroImage : `${SITE_CONFIG.url}${service.heroImage}`,
     "serviceType": service.title,
     "name": service.title,
     "description": service.tagline,
     "provider": {
+      "@id": `${SITE_CONFIG.url}/#organization`,
       "@type": "ProfessionalService",
       "name": SITE_CONFIG.name,
       "url": SITE_CONFIG.url
@@ -147,6 +177,7 @@ export function getLocationJsonLd(loc: {
       "sameAs": loc.wikiUrl
     },
     "provider": {
+      "@id": `${SITE_CONFIG.url}/#organization`,
       "@type": "Organization",
       "name": SITE_CONFIG.name,
       "url": SITE_CONFIG.url
@@ -163,6 +194,177 @@ export function getLocationJsonLd(loc: {
         }
       }))
     }
+  };
+}
+
+export function getWebPageJsonLd(input: {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "Blog";
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+}) {
+  const normalizedPath = input.path === "/" ? "/" : input.path.endsWith("/") ? input.path : `${input.path}/`;
+  const pageUrl = `${SITE_CONFIG.url}${normalizedPath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type || "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    "url": pageUrl,
+    "name": input.title,
+    "description": input.description,
+    "isPartOf": {
+      "@id": `${SITE_CONFIG.url}/#website`
+    },
+    "publisher": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    },
+    ...(input.image
+      ? {
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": input.image.startsWith("http") ? input.image : `${SITE_CONFIG.url}${input.image}`
+          }
+        }
+      : {})
+  };
+}
+
+export function getItemListJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  collectionType?: "CollectionPage" | "Blog";
+  items: { name: string; url: string; description?: string; itemType?: string }[];
+}) {
+  const normalizedPath = input.path === "/" ? "/" : input.path.endsWith("/") ? input.path : `${input.path}/`;
+  const pageUrl = `${SITE_CONFIG.url}${normalizedPath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": input.collectionType || "CollectionPage",
+    "@id": `${pageUrl}#collection`,
+    "url": pageUrl,
+    "name": input.name,
+    "description": input.description,
+    "isPartOf": {
+      "@id": `${SITE_CONFIG.url}/#website`
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": input.items.length,
+      "itemListElement": input.items.map((item, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": item.name,
+        "url": item.url.startsWith("http") ? item.url : `${SITE_CONFIG.url}${item.url}`,
+        ...(item.description
+          ? {
+              "item": {
+                "@type": item.itemType || "Thing",
+                "name": item.name,
+                "description": item.description,
+                "url": item.url.startsWith("http") ? item.url : `${SITE_CONFIG.url}${item.url}`
+              }
+            }
+          : {})
+      }))
+    }
+  };
+}
+
+export function getAboutLeadershipJsonLd() {
+  const members = [
+    {
+      name: "Vikash Kumar",
+      jobTitle: "Founder & Principal Architect",
+      description: "Specializes in scalable cloud platforms, Next.js App Router architectures, and enterprise Salesforce CRM integrations."
+    },
+    {
+      name: "Priya Sharma",
+      jobTitle: "Lead Cloud Architect",
+      description: "Specializes in AWS/GCP cloud platforms, Next.js partial prerendering, relational databases, and multi-region edge caching."
+    },
+    {
+      name: "Rahul Sengupta",
+      jobTitle: "Senior Mobile & Systems Engineer",
+      description: "Specializes in Swift/SwiftUI, Kotlin Jetpack Compose, Flutter cross-platform architecture, and browser extensions."
+    },
+    {
+      name: "Anjali Das",
+      jobTitle: "Senior Technical Architect & SEO Systems Engineer",
+      description: "Focuses on technical SEO graph architecture, Shopify OS 2.0 storefronts, accessibility, and web security hardening."
+    }
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_CONFIG.url}/about/#leadership`,
+    "name": "Cloud Consultancy Engineering Leadership",
+    "itemListElement": members.map((member, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Person",
+        "name": member.name,
+        "jobTitle": member.jobTitle,
+        "description": member.description,
+        "worksFor": {
+          "@id": `${SITE_CONFIG.url}/#organization`
+        }
+      }
+    }))
+  };
+}
+
+export function getCaseStudyJsonLd(project: {
+  slug: string;
+  title: string;
+  client: string;
+  industry: string;
+  summary: string;
+  image: string;
+  tags?: string[];
+  techStack?: string[];
+}) {
+  const projectUrl = `${SITE_CONFIG.url}/portfolio/${project.slug}/`;
+  const keywords = (project.tags || project.techStack || []).join(", ");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${projectUrl}#case-study`,
+    "url": projectUrl,
+    "name": project.title,
+    "headline": `${project.client}: ${project.title}`,
+    "description": project.summary,
+    "image": project.image.startsWith("http") ? project.image : `${SITE_CONFIG.url}${project.image}`,
+    "genre": project.industry,
+    ...(keywords ? { keywords } : {}),
+    "author": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    },
+    "publisher": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    }
+  };
+}
+
+export function getProcessHowToJsonLd(
+  steps: { number: string; title: string; desc: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${SITE_CONFIG.url}/process/#howto`,
+    "name": "Cloud Consultancy 5-Stage Software Engineering Process",
+    "description": "Milestone-driven software architecture, UI/UX design, sprint engineering, Core Web Vitals tuning, and continuous maintenance.",
+    "step": steps.map((step, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": `${step.number}. ${step.title}`,
+      "text": step.desc,
+      "url": `${SITE_CONFIG.url}/process/#stage-${step.number}`
+    }))
   };
 }
 

@@ -16,7 +16,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
-import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getWebPageJsonLd, getProcessHowToJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Engineering Process & Sprints",
@@ -117,10 +117,20 @@ export default function ProcessPage() {
     { name: "Home", url: "/" },
     { name: "Process", url: "/process/" }
   ]);
+  const processPageSchema = getWebPageJsonLd({
+    type: "WebPage",
+    title: "Engineering Process & Sprints",
+    description: "Milestone-driven software development process from technical scoping and UI design to sprint delivery, QA, and ongoing maintenance.",
+    path: "/process/",
+    image: "/images/cloud_team_office.jpg"
+  });
+  const howToSchema = getProcessHowToJsonLd(steps);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-process" data={breadcrumbSchema} />
+      <JsonLd id="schema-webpage-process" data={processPageSchema} />
+      <JsonLd id="schema-howto-process" data={howToSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -228,7 +238,8 @@ export default function ProcessPage() {
             return (
               <div
                 key={step.number}
-                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-8 shadow-sm hover:border-[#2563EB] transition-all"
+                id={`stage-${step.number}`}
+                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-8 shadow-sm hover:border-[#2563EB] transition-all scroll-mt-28"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="md:w-5/12">

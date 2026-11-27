@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { 
   Mail, 
   Phone, 
@@ -9,13 +10,14 @@ import {
   Check,
   CreditCard,
   FileCheck,
-  Zap
+  Zap,
+  ArrowRight
 } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import AchievementsAndCaseStudies from "@/components/sections/AchievementsAndCaseStudies";
-import { SITE_CONFIG, getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
+import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Our Senior Engineering Team",
@@ -29,10 +31,17 @@ export default function ContactPage() {
     { name: "Home", url: "/" },
     { name: "Contact", url: "/contact/" }
   ]);
+  const contactPageSchema = getWebPageJsonLd({
+    type: "ContactPage",
+    title: "Contact Our Senior Engineering Team",
+    description: "Share your project requirements and technical stack. Senior architects review every inquiry within 24 hours.",
+    path: "/contact/"
+  });
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-contact" data={breadcrumbSchema} />
+      <JsonLd id="schema-contactpage" data={contactPageSchema} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
@@ -147,6 +156,51 @@ export default function ContactPage() {
               <span>
                 All inquiries and project details are held strictly confidential under mutual NDA by default.
               </span>
+            </div>
+
+            {/* Pre-Call Engineering Links */}
+            <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-5 shadow-sm">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] font-semibold mb-3">
+                Before Your Scoping Call
+              </div>
+              <ul className="space-y-2 text-xs font-medium">
+                <li>
+                  <Link href="/services/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>Services &amp; Capabilities Directory</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/salesforce/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>Salesforce Architecture Practice</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/process/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>5-Stage Sprint Engineering Process</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/portfolio/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>Production Case Studies</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/locations/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>US Regional Timezone Hubs</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
+                    <span>Architecture Field Notes</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </div>

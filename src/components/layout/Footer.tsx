@@ -12,9 +12,20 @@ import {
   Loader2,
   AlertCircle
 } from "lucide-react";
-import { SERVICES } from "@/lib/services-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
 import CloudLogo from "@/components/brand/CloudLogo";
+
+const FOOTER_SERVICES = [
+  { slug: "website-development", shortTitle: "Website Development" },
+  { slug: "seo", shortTitle: "SEO Services" },
+  { slug: "android-app-development", shortTitle: "Android App Development" },
+  { slug: "ios-app-development", shortTitle: "iOS App Development" },
+  { slug: "cross-platform-app-development", shortTitle: "Cross-Platform Apps" },
+  { slug: "ui-ux-design", shortTitle: "UI/UX Design" },
+  { slug: "shopify-bigcommerce-development", shortTitle: "Shopify & BigCommerce" },
+  { slug: "plugins-extensions-development", shortTitle: "Plugins & Extensions" },
+  { slug: "cloud-devops", shortTitle: "Cloud & DevOps" }
+];
 
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -191,7 +202,7 @@ export default function Footer() {
               Services
             </p>
             <ul className="space-y-2">
-              {SERVICES.map((s) => (
+              {FOOTER_SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}/`}
@@ -324,6 +335,9 @@ export default function Footer() {
             </Link>
             <Link href="/locations/" className="hover:text-white transition-colors">
               USA Locations
+            </Link>
+            <Link href="/llms.txt" className="hover:text-white transition-colors font-mono">
+              llms.txt
             </Link>
           </div>
         </div>
