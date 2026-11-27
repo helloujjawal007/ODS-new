@@ -42,22 +42,22 @@ export default function ContactPage() {
           <div className="flex items-center space-x-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
-              Inquiry &amp; Estimates · Direct Senior Architect Access
+              Technical Scoping &amp; Direct Senior Architect Access
             </span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15]">
-            Hire Senior Software Engineers &amp; Cloud Consultants
+            Discuss Your Tech Stack With Senior Software Engineers
           </h1>
 
           <p className="text-[#475569] text-base sm:text-lg mt-3 leading-relaxed max-w-2xl">
-            Fill out the brief questionnaire below or reach out directly via WhatsApp or email. A senior engineer on our team will review your requirements and reply within one business day with an architectural assessment and milestone-based proposal.
+            Share your architecture requirements, preferred tech stack, and timeline below or message us directly via WhatsApp or email. A senior engineer on our team reviews every inquiry within one business day.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-4">
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
               <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
-              <span>1-Day Guaranteed Reply SLA</span>
+              <span>1-Day Reply SLA</span>
             </span>
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -65,7 +65,7 @@ export default function ContactPage() {
             </span>
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
               <FileCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-              <span>Fixed Milestone Proposals</span>
+              <span>Tech Stack &amp; Architecture Roadmap</span>
             </span>
           </div>
         </div>

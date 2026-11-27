@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, Clock } from "lucide-react";
-import { BlogPost, calculateReadingTime } from "@/lib/blog-data";
+import { BlogPost, calculateReadingTime, getPostPublishTimestamp } from "@/lib/blog-data";
 
 interface BlogFilterListProps {
   posts: BlogPost[];
@@ -17,6 +17,8 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
   const categories = [
     "All",
     "Web Development",
+    "Performance",
+    "Security",
     "E-Commerce",
     "Plugins & Extensions",
     "Technical SEO",
@@ -26,7 +28,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
 
   // Strictly enforce descending order by publication date
   const sortedPosts = [...posts].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    (a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a)
   );
 
   const filteredPosts = sortedPosts.filter((post) => {

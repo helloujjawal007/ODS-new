@@ -1,3 +1,5 @@
+import { AUTHOR_DIRECTORY, RAW_SCHEDULED_BLOG_POSTS } from "./scheduled-blog-posts";
+
 export interface BlogInlineImage {
   src: string;
   alt: string;
@@ -16,6 +18,7 @@ export interface BlogPost {
     avatar?: string;
   };
   publishedAt: string;
+  publishedAtIso?: string;
   readingTime: string;
   featured: boolean;
   coverImage: string;
@@ -31,7 +34,7 @@ export function calculateReadingTime(content: string): string {
   return `${minutes} min read`;
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+const LEGACY_BLOG_POSTS: BlogPost[] = [
   {
   "slug": "salesforce-platform-events-change-data-capture-kafka",
     "metaTitle": "Salesforce CDC & Kafka Guide",
@@ -111,7 +114,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "publishedAt": "October 26, 2026",
     "readingTime": "7 min read",
     "featured": false,
-    "coverImage": "/images/blog_security_headers_hardening.jpg",
+    "coverImage": "/images/blog_security_headers_csp.jpg",
     "pillar": "website-development",
     "toc": [
       {
@@ -622,50 +625,110 @@ export const BLOG_POSTS: BlogPost[] = [
 }
 ];
 
+const IST_OFFSET = "+05:30";
+
+export function getPostPublishTimestamp(post: BlogPost): number {
+  if (post.publishedAtIso) {
+    const parsedIso = Date.parse(post.publishedAtIso);
+    if (!Number.isNaN(parsedIso)) {
+      return parsedIso;
+    }
+  }
+  const parsedWithIst = Date.parse(`${post.publishedAt} 00:00:00 GMT${IST_OFFSET}`);
+  if (!Number.isNaN(parsedWithIst)) {
+    return parsedWithIst;
+  }
+  return Date.parse(post.publishedAt) || 0;
+}
+
+const SCHEDULED_BLOG_POSTS: BlogPost[] = RAW_SCHEDULED_BLOG_POSTS.map((raw) => {
+  const { authorName, ...rest } = raw;
+  return {
+    ...rest,
+    author: AUTHOR_DIRECTORY[authorName],
+    readingTime: calculateReadingTime(rest.content)
+  };
+});
+
+export const BLOG_POSTS: BlogPost[] = [...SCHEDULED_BLOG_POSTS, ...LEGACY_BLOG_POSTS].sort(
+  (a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a)
+);
+
+export function isPostPublished(post: BlogPost, referenceNow: Date = new Date()): boolean {
+  return getPostPublishTimestamp(post) <= referenceNow.getTime();
+}
+
+export function getPublishedBlogPosts(referenceNow: Date = new Date()): BlogPost[] {
+  return BLOG_POSTS.filter((post) => isPostPublished(post, referenceNow));
+}
+
+export function getScheduledBlogPosts(referenceNow: Date = new Date()): BlogPost[] {
+  return BLOG_POSTS.filter((post) => !isPostPublished(post, referenceNow)).sort(
+    (a, b) => getPostPublishTimestamp(a) - getPostPublishTimestamp(b)
+  );
+}
+
+export function getPublishedBlogPostBySlug(
+  slug: string,
+  referenceNow: Date = new Date()
+): BlogPost | undefined {
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  if (!post || !isPostPublished(post, referenceNow)) {
+    return undefined;
+  }
+  return post;
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
 
-export function getRelatedPosts(currentPost: BlogPost, limit = 3): BlogPost[] {
-  const candidates = BLOG_POSTS.filter((p) => p.slug !== currentPost.slug).map((candidate) => {
-    let score = 0;
-    if (candidate.category === currentPost.category) score += 10;
-    if (candidate.pillar === currentPost.pillar) score += 8;
+export function getRelatedPosts(
+  currentPost: BlogPost,
+  limit = 3,
+  referenceNow: Date = new Date()
+): BlogPost[] {
+  const candidates = getPublishedBlogPosts(referenceNow)
+    .filter((p) => p.slug !== currentPost.slug)
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.category === currentPost.category) score += 10;
+      if (candidate.pillar === currentPost.pillar) score += 8;
 
-    const isEng1 = ["Web Development", "Performance", "Plugins & Extensions"].includes(currentPost.category);
-    const isEng2 = ["Web Development", "Performance", "Plugins & Extensions"].includes(candidate.category);
-    if (isEng1 && isEng2) score += 5;
+      const isEng1 = ["Web Development", "Performance", "Plugins & Extensions"].includes(currentPost.category);
+      const isEng2 = ["Web Development", "Performance", "Plugins & Extensions"].includes(candidate.category);
+      if (isEng1 && isEng2) score += 5;
 
-    const isCrm1 = currentPost.category === "Enterprise CRM" || currentPost.pillar.includes("salesforce");
-    const isCrm2 = candidate.category === "Enterprise CRM" || candidate.pillar.includes("salesforce");
-    if (isCrm1 && isCrm2) score += 7;
+      const isCrm1 = currentPost.category === "Enterprise CRM" || currentPost.pillar.includes("salesforce");
+      const isCrm2 = candidate.category === "Enterprise CRM" || candidate.pillar.includes("salesforce");
+      if (isCrm1 && isCrm2) score += 7;
 
-    const isSeo1 = currentPost.category === "Technical SEO" || currentPost.category === "Performance";
-    const isSeo2 = candidate.category === "Technical SEO" || candidate.category === "Performance";
-    if (isSeo1 && isSeo2) score += 5;
+      const isSeo1 = currentPost.category === "Technical SEO" || currentPost.category === "Performance";
+      const isSeo2 = candidate.category === "Technical SEO" || candidate.category === "Performance";
+      if (isSeo1 && isSeo2) score += 5;
 
-    const curWords = new Set(
-      `${currentPost.title} ${currentPost.excerpt}`
+      const curWords = new Set(
+        `${currentPost.title} ${currentPost.excerpt}`
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length > 3 && !["with", "from", "that", "this", "your", "what", "post", "2026"].includes(w))
+      );
+      const candWords = `${candidate.title} ${candidate.excerpt}`
         .toLowerCase()
         .replace(/[^a-z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter((w) => w.length > 3 && !["with", "from", "that", "this", "your", "what", "post", "2026"].includes(w))
-    );
-    const candWords = `${candidate.title} ${candidate.excerpt}`
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, " ")
-      .split(/\s+/);
-    
-    for (const w of candWords) {
-      if (curWords.has(w)) score += 2;
-    }
+        .split(/\s+/);
 
-    return { post: candidate, score };
-  });
+      for (const w of candWords) {
+        if (curWords.has(w)) score += 2;
+      }
+
+      return { post: candidate, score };
+    });
 
   candidates.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
-    return new Date(b.post.publishedAt).getTime() - new Date(a.post.publishedAt).getTime();
+    return getPostPublishTimestamp(b.post) - getPostPublishTimestamp(a.post);
   });
 
   return candidates.slice(0, limit).map((c) => c.post);

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
@@ -72,11 +72,13 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     return s.title.toLowerCase().includes(project.category.toLowerCase().slice(0, 5));
   });
 
-  const relatedBlogPosts = BLOG_POSTS.filter((b) => {
-    if (isSalesforce) return b.pillar === "salesforce";
-    if (matchedService) return b.pillar === matchedService.slug || b.category.toLowerCase().includes(project.category.toLowerCase());
-    return false;
-  }).slice(0, 2);
+  const relatedBlogPosts = getPublishedBlogPosts()
+    .filter((b) => {
+      if (isSalesforce) return b.pillar === "salesforce";
+      if (matchedService) return b.pillar === matchedService.slug || b.category.toLowerCase().includes(project.category.toLowerCase());
+      return false;
+    })
+    .slice(0, 2);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">

@@ -235,8 +235,8 @@ async function runQA() {
     email: `qa.test.${Date.now()}@cloudconsultancy.in`,
     company: 'Test Corp"><img src=x onerror=alert(1)>',
     service: "High-Performance Website (Next.js)",
-    budget: "$10,000 – $25,000",
     techStack: ["Next.js / React", "Tailwind CSS"],
+    architectureFocus: ["Core Web Vitals & Performance"],
     timeline: "Within 1 Month",
     details: "Automated penetration test brief with <b>HTML</b> and symbols: & ' \" < >."
   };
@@ -303,7 +303,15 @@ async function runQA() {
     "flutter-vs-react-native-enterprise-comparison",
     "salesforce-crm-integration-best-practices",
     "salesforce-platform-events-change-data-capture-kafka",
-    "shopify-headless-vs-liquid-os-2-architecture-guide"
+    "shopify-headless-vs-liquid-os-2-architecture-guide",
+    "react-19-server-actions-optimistic-ui-patterns",
+    "cloudflare-workers-edge-routing-signed-sessions",
+    "online-database-schema-migrations-expand-contract",
+    "end-to-end-type-safety-zod-openapi-typescript",
+    "distributed-rate-limiting-redis-token-bucket-algorithm",
+    "passkeys-webauthn-fido2-enterprise-authentication",
+    "opentelemetry-distributed-tracing-span-waterfalls",
+    "wcag-2-2-aa-keyboard-accessibility-react-tailwind"
   ];
 
   for (const slug of blogSlugs) {
@@ -312,6 +320,40 @@ async function runQA() {
       pass("Blog Slugs", `/blog/${slug}/`, "HTTP 200 OK");
     } else {
       fail("Blog Slugs", `/blog/${slug}/`, `HTTP ${res.status}`);
+    }
+  }
+
+  // Verify future scheduled drafts return HTTP 404 until their publication date arrives
+  const scheduledDraftSlugs = [
+    "terraform-modular-aws-ecs-infrastructure-ci-cd",
+    "offline-first-mobile-sync-crdts-sqlite-wal",
+    "structured-data-json-ld-knowledge-graph-seo",
+    "ios-swiftui-concurrency-actors-memory-profiling",
+    "shopify-functions-rust-wasm-checkout-extensions",
+    "android-jetpack-compose-baseline-profiles-startup",
+    "salesforce-bulk-api-2-high-volume-data-cloud",
+    "rag-hybrid-vector-search-postgresql-pgvector-production"
+  ];
+  const nowIstMs = Date.now();
+  const futureCutoffs = {
+    "terraform-modular-aws-ecs-infrastructure-ci-cd": Date.parse("2026-11-28T00:00:00+05:30"),
+    "offline-first-mobile-sync-crdts-sqlite-wal": Date.parse("2026-11-29T00:00:00+05:30"),
+    "structured-data-json-ld-knowledge-graph-seo": Date.parse("2026-11-30T00:00:00+05:30"),
+    "ios-swiftui-concurrency-actors-memory-profiling": Date.parse("2026-12-01T00:00:00+05:30"),
+    "shopify-functions-rust-wasm-checkout-extensions": Date.parse("2026-12-02T00:00:00+05:30"),
+    "android-jetpack-compose-baseline-profiles-startup": Date.parse("2026-12-03T00:00:00+05:30"),
+    "salesforce-bulk-api-2-high-volume-data-cloud": Date.parse("2026-12-04T00:00:00+05:30"),
+    "rag-hybrid-vector-search-postgresql-pgvector-production": Date.parse("2026-12-05T00:00:00+05:30")
+  };
+  for (const slug of scheduledDraftSlugs) {
+    const res = await fetchGet(`/blog/${slug}/`);
+    const shouldBeLive = nowIstMs >= futureCutoffs[slug];
+    if (shouldBeLive) {
+      if (res.status === 200) pass("Blog Schedule", `/blog/${slug}/`, "Auto-published HTTP 200 OK");
+      else fail("Blog Schedule", `/blog/${slug}/`, `Expected 200 after publish date, got ${res.status}`);
+    } else {
+      if (res.status === 404) pass("Blog Schedule", `/blog/${slug}/`, "Future scheduled draft gated at HTTP 404");
+      else fail("Blog Schedule", `/blog/${slug}/`, `Expected 404 draft gate, got ${res.status}`);
     }
   }
 

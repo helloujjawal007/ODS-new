@@ -23,8 +23,8 @@ export interface ContactInquiryPayload {
   company?: string;
   service: string;
   budget?: string;
-  customBudgetNotes?: string;
   techStack?: string[];
+  architectureFocus?: string[];
   customTechStack?: string;
   timeline?: string;
   url?: string;
@@ -91,17 +91,18 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
   const safePhone = escapeHtml(payload.phone || "Not specified");
   const safeCompany = escapeHtml(payload.company || "Individual / Not specified");
   const safeService = escapeHtml(payload.service);
-  const safeBudget = escapeHtml(payload.budget || payload.customBudgetNotes || "Flexible / To be scoped");
   const techStackList = payload.techStack && payload.techStack.length > 0
     ? payload.techStack.map((t) => escapeHtml(t)).join(", ")
     : "Not specified";
+  const focusList = payload.architectureFocus && payload.architectureFocus.length > 0
+    ? payload.architectureFocus.map((f) => escapeHtml(f)).join(", ")
+    : "General Architecture";
   const safeCustomTech = escapeHtml(payload.customTechStack || payload.customServiceNotes || "");
   const safeTimeline = escapeHtml(payload.timeline || "Flexible");
-  const safeModel = escapeHtml(payload.engagementModel || "Fixed Project Sprint");
+  const safeModel = escapeHtml(payload.engagementModel || "Focused Delivery Sprint");
   const safePlatform = escapeHtml(payload.platform || "Not specified");
   const safeUrl = escapeHtml(payload.url || "");
   const safeDetails = escapeHtml(payload.details || "");
-  const safeCustomBudget = escapeHtml(payload.customBudgetNotes || "");
   const safeCustomCompliance = escapeHtml(payload.customComplianceNotes || "");
   const safeCustomComm = escapeHtml(payload.customCommunicationNotes || "");
 
@@ -142,9 +143,9 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
     
     <div class="content">
       <div class="highlight-box">
-        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #1D4ED8; letter-spacing: 0.05em;">Client Stated Budget</div>
-        <div class="amount">${safeBudget}</div>
-        <div style="font-size: 12px; color: #475569; margin-top: 4px;"><strong>Target Timeline:</strong> ${safeTimeline} | <strong>Tech Stack:</strong> ${techStackList}</div>
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #1D4ED8; letter-spacing: 0.05em;">Primary Service &amp; Technical Stack</div>
+        <div class="amount">${safeService}</div>
+        <div style="font-size: 12px; color: #475569; margin-top: 4px;"><strong>Tech Stack:</strong> ${techStackList} | <strong>Timeline:</strong> ${safeTimeline}</div>
       </div>
 
       <div class="section-title">Client Contact Information</div>
@@ -167,15 +168,15 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
         </tr>
       </table>
 
-      <div class="section-title">Project Scope & Technical Requirements</div>
+      <div class="section-title">Project Scope &amp; Technical Requirements</div>
       <table class="grid">
         <tr>
           <td class="label">Primary Service</td>
           <td class="value"><span class="badge">${safeService}</span></td>
         </tr>
         <tr>
-          <td class="label">Budget Scope</td>
-          <td class="value"><strong>${safeBudget}</strong></td>
+          <td class="label">Architecture Priorities</td>
+          <td class="value">${focusList}</td>
         </tr>
         <tr>
           <td class="label">Selected Tech Stack</td>
@@ -187,7 +188,7 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
           <td class="value">${safeTimeline}</td>
         </tr>
         <tr>
-          <td class="label">Engagement Model</td>
+          <td class="label">Collaboration Model</td>
           <td class="value">${safeModel}</td>
         </tr>
         ${safePlatform !== "Not specified" ? `<tr><td class="label">Target Platform</td><td class="value">${safePlatform}</td></tr>` : ""}
@@ -199,18 +200,13 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
       <div class="notes-box">${safeDetails}</div>
       ` : ""}
 
-      ${safeCustomBudget ? `
-      <div class="section-title">Budget / Milestone Deadlines</div>
-      <div class="notes-box">${safeCustomBudget}</div>
-      ` : ""}
-
       ${safeCustomCompliance ? `
       <div class="section-title">Compliance / Security / Migration Notes</div>
       <div class="notes-box">${safeCustomCompliance}</div>
       ` : ""}
 
       ${safeCustomComm ? `
-      <div class="section-title">Communication & Working Preferences</div>
+      <div class="section-title">Communication &amp; Working Preferences</div>
       <div class="notes-box">${safeCustomComm}</div>
       ` : ""}
     </div>
@@ -236,19 +232,18 @@ CLIENT CONTACT:
 - Phone: ${payload.phone || "Not specified"}
 - Company: ${payload.company || "Individual"}
 
-PROJECT SCOPE & BUDGET:
+TECHNICAL SCOPE:
 - Primary Service: ${payload.service}
-- Stated Budget: ${payload.budget || payload.customBudgetNotes || "Flexible / To be scoped"}
+- Architecture Focus: ${focusList}
 - Tech Stack: ${techStackList}${safeCustomTech ? ` (${safeCustomTech})` : ""}
 - Target Timeline: ${safeTimeline}
-- Engagement Model: ${payload.engagementModel || "Fixed Project Sprint"}
+- Collaboration Model: ${payload.engagementModel || "Focused Delivery Sprint"}
 - Current URL: ${payload.url || "N/A"}
 
 PROJECT DETAILS:
 ${payload.details || "N/A"}
 
 CUSTOM SPECIFICATIONS:
-${payload.customBudgetNotes ? `Budget Notes: ${payload.customBudgetNotes}` : ""}
 ${payload.customTechStack ? `Tech Specs: ${payload.customTechStack}` : ""}
 ${payload.customComplianceNotes ? `Compliance: ${payload.customComplianceNotes}` : ""}
 ${payload.customCommunicationNotes ? `Communication: ${payload.customCommunicationNotes}` : ""}
@@ -263,7 +258,7 @@ ${payload.customCommunicationNotes ? `Communication: ${payload.customCommunicati
     );
     console.log(`[MAILER] SUBJECT: ${subject}`);
     console.log(`[MAILER] SENDER: ${payload.name} <${payload.email}>`);
-    console.log(`[MAILER] BUDGET: ${safeBudget}`);
+    console.log(`[MAILER] SERVICE: ${safeService}`);
     return {
       success: true,
       delivered: false,

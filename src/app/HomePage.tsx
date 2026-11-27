@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import HeroBanner from "@/components/sections/HeroBanner";
 import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
@@ -20,9 +20,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function HomePage() {
-  const latestPosts = [...BLOG_POSTS]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 3);
+  const latestPosts = getPublishedBlogPosts().slice(0, 3);
 
   const techStack = [
     { name: "Next.js 16", desc: "App Router & SSR" },

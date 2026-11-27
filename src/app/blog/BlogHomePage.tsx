@@ -7,7 +7,7 @@ import {
   BookOpen, 
   Terminal
 } from "lucide-react";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";
@@ -22,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function BlogHomePage() {
+  const publishedPosts = getPublishedBlogPosts();
   const breadcrumbs = [{ label: "Engineering Notes" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -73,7 +74,7 @@ export default function BlogHomePage() {
               {/* Metrics Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-2">
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">{BLOG_POSTS.length}</div>
+                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">{publishedPosts.length}</div>
                   <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">In-Depth Technical Field Guides</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
@@ -138,7 +139,7 @@ export default function BlogHomePage() {
 
         {/* Client Interactive Filter & Search Component */}
         <div id="articles">
-          <BlogFilterList posts={BLOG_POSTS} />
+          <BlogFilterList posts={publishedPosts} />
         </div>
 
         {/* Closing CTA */}

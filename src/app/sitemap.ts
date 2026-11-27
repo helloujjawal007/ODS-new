@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/services-data";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts, getPostPublishTimestamp } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { LOCATIONS } from "@/lib/locations-data";
 import { getAllCityServicePairs } from "@/lib/city-services-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -65,20 +67,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  // Helper to parse blog post publishedAt to ISO string
-  const parseBlogDate = (dateStr: string) => {
-    try {
-      const d = new Date(dateStr);
-      return isNaN(d.getTime()) ? currentDate : d.toISOString();
-    } catch {
-      return currentDate;
-    }
-  };
-
-  // Blog routes
-  const blogRoutes = BLOG_POSTS.map((post) => ({
+  // Blog routes (excludes future scheduled drafts automatically until publish timestamp arrives)
+  const blogRoutes = getPublishedBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}/`,
-    lastModified: parseBlogDate(post.publishedAt),
+    lastModified: new Date(getPostPublishTimestamp(post)).toISOString() || currentDate,
     changeFrequency: "monthly" as const,
     priority: 0.7
   }));

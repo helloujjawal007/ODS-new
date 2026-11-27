@@ -7,7 +7,13 @@ import {
   ArrowRight, 
   Bookmark 
 } from "lucide-react";
-import { BLOG_POSTS, getBlogPostBySlug, getRelatedPosts, calculateReadingTime } from "@/lib/blog-data";
+import {
+  getPublishedBlogPosts,
+  getPublishedBlogPostBySlug,
+  getPostPublishTimestamp,
+  getRelatedPosts,
+  calculateReadingTime
+} from "@/lib/blog-data";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -23,14 +29,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
+  return getPublishedBlogPosts().map((post) => ({
     slug: post.slug
   }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
     return { title: "Article Not Found" };
@@ -49,8 +55,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alt: post.title
     },
     type: "article",
-    publishedTime: new Date(post.publishedAt).toISOString(),
-    authors: [post.author?.name || "Anjali"]
+    publishedTime: new Date(getPostPublishTimestamp(post)).toISOString(),
+    authors: [post.author?.name || "Anjali Das"]
   });
 }
 
@@ -114,7 +120,7 @@ function renderFormattedText(text: string): React.ReactNode {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -125,18 +131,19 @@ export default async function BlogPostPage({ params }: PageProps) {
     { label: post.title }
   ];
 
+  const publishedIso = new Date(getPostPublishTimestamp(post)).toISOString();
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.excerpt,
     "image": `${SITE_CONFIG.url}${post.coverImage}`,
-    "datePublished": new Date(post.publishedAt).toISOString(),
-    "dateModified": new Date(post.publishedAt).toISOString(),
+    "datePublished": publishedIso,
+    "dateModified": publishedIso,
     "author": {
       "@type": "Person",
-      "name": post.author?.name || "Anjali",
-      "jobTitle": post.author?.role || "Lead Software & Cloud Solutions Architect",
+      "name": post.author?.name || "Anjali Das",
+      "jobTitle": post.author?.role || "Senior Technical Architect & SEO Systems Engineer",
       "worksFor": {
         "@type": "Organization",
         "name": SITE_CONFIG.name,
@@ -177,6 +184,22 @@ export default async function BlogPostPage({ params }: PageProps) {
     return p.category.toLowerCase().includes(post.category.toLowerCase().slice(0, 5));
   });
 
+  const authorName = post.author?.name || "Anjali Das";
+  const authorRole = post.author?.role || "Senior Technical Architect & SEO Systems Engineer";
+  const authorInitials = authorName
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  const AUTHOR_BIOS: Record<string, string> = {
+    "Vikash Kumar": "Vikash Kumar is the Founder and Principal Architect at Cloud Consultancy, specializing in distributed systems, Salesforce event-driven pipelines, and multi-region AWS/GCP cloud infrastructure.",
+    "Priya Sharma": "Priya Sharma is Principal Full-Stack & Cloud Architect focusing on Next.js 16 App Router, React 19 server patterns, relational database tuning, and strict TypeScript API design.",
+    "Rahul Sengupta": "Rahul Sengupta is a Senior Mobile & Systems Engineer specializing in Swift/SwiftUI, Kotlin Jetpack Compose, Flutter offline sync, and Chromium extension engineering.",
+    "Anjali Das": "Anjali Das is a Senior Technical Architect & SEO Systems Engineer focusing on technical SEO architecture, WCAG accessibility, Shopify OS 2.0 storefronts, and web security hardening."
+  };
+
   return (
     <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white" itemScope itemType="https://schema.org/BlogPosting">
       <JsonLd id={`schema-article-${post.slug}`} data={articleJsonLd} />
@@ -211,12 +234,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Editorial Meta Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-b border-[#E2E8F0] py-3.5 text-xs">
             <div className="flex items-center space-x-2.5 text-[#475569]">
-              <div className="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-xs shadow-2xs">
-                A
+              <div className="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-[11px] shadow-2xs">
+                {authorInitials}
               </div>
               <div>
-                <span className="font-semibold text-[#0F172A]">By {post.author?.name || "Anjali"}</span>
-                <span className="text-[#64748B] text-[11px] ml-1.5 hidden sm:inline">· {post.author?.role || "Lead Solutions Architect"}</span>
+                <span className="font-semibold text-[#0F172A]">By {authorName}</span>
+                <span className="text-[#64748B] text-[11px] ml-1.5 hidden sm:inline">· {authorRole}</span>
               </div>
               <span className="text-[#94A3B8]">·</span>
               <span className="font-mono text-[#64748B]">{post.publishedAt}</span>
@@ -331,7 +354,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   Architecture Planning
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed mb-3">
-                  Fixed milestone budgets, sprint schedules, and dedicated senior engineering squads.
+                  Technical architecture milestones, sprint schedules, and dedicated senior engineering squads.
                 </p>
                 <div className="space-y-1.5 text-xs font-medium">
                   <Link
@@ -504,18 +527,18 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Author Bio Box - E-E-A-T Excellence */}
         <div className="max-w-3xl mx-auto my-12 p-5 sm:p-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-            A
+          <div className="w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+            {authorInitials}
           </div>
           <div className="flex-1">
             <div className="flex items-center space-x-2">
-              <h4 className="font-semibold text-sm text-[#0F172A]">Written by {post.author?.name || "Anjali"}</h4>
+              <h4 className="font-semibold text-sm text-[#0F172A]">Written by {authorName}</h4>
               <span className="text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded-[4px] border border-[#BFDBFE]">
-                {post.author?.role || "Lead Solutions Architect"}
+                {authorRole}
               </span>
             </div>
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-              Anjali is a Lead Solutions Architect at Cloud Consultancy specializing in modern Next.js 16 App Router architectures, Core Web Vitals optimization, and enterprise Salesforce CRM integrations.
+              {AUTHOR_BIOS[authorName] || `${authorName} is a senior systems engineer at Cloud Consultancy focusing on modern full-stack software architecture and cloud reliability.`}
             </p>
           </div>
         </div>

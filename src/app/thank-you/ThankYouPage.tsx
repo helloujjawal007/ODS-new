@@ -22,7 +22,7 @@ const THANK_YOU_FAQS = [
   },
   {
     question: "How quickly will a Cloud Consultancy engineer respond?",
-    answer: "We guarantee a direct response within 24 hours (one business day). You will communicate directly with a lead technical specialist who can answer architecture, pricing, and timeline questions immediately."
+    answer: "We reply within 24 hours (one business day). You will communicate directly with a lead technical specialist who can answer architecture, tech stack, and timeline questions immediately."
   },
   {
     question: "What should I prepare for our upcoming scoping discussion?",

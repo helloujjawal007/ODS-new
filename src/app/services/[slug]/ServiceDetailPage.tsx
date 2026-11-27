@@ -15,7 +15,7 @@ import {
   Lock 
 } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/lib/services-data";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
@@ -84,9 +84,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     { name: service.shortTitle, url: `/services/${service.slug}/` }
   ]);
 
-  const relatedPosts = BLOG_POSTS.filter(
-    (p) => p.pillar === service.slug || p.category.toLowerCase().includes(service.category.toLowerCase())
-  ).slice(0, 2);
+  const relatedPosts = getPublishedBlogPosts()
+    .filter(
+      (p) => p.pillar === service.slug || p.category.toLowerCase().includes(service.category.toLowerCase())
+    )
+    .slice(0, 2);
 
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => {
     if (service.slug === "website-development") return p.slug === "fintech-portfolio-dashboard";

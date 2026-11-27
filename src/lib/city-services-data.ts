@@ -6,7 +6,7 @@ import { LOCATIONS } from "./locations-data";
 import { SITE_CONFIG, buildMetadata } from "./seo-config";
 import { SITE_METRICS } from "./site-metrics";
 import { PORTFOLIO_PROJECTS } from "./portfolio-data";
-import { BLOG_POSTS } from "./blog-data";
+import { getPublishedBlogPosts } from "./blog-data";
 
 export type CityServiceSlug =
   | "website-development"
@@ -241,8 +241,9 @@ export function getResolvedCityServiceData(
     PORTFOLIO_PROJECTS.find((p) => p.slug === config.matchedPortfolioSlug) ||
     PORTFOLIO_PROJECTS[0];
 
+  const publishedBlogs = getPublishedBlogPosts();
   const matchedBlog =
-    BLOG_POSTS.find((b) => b.slug === config.matchedBlogSlug) || BLOG_POSTS[0];
+    publishedBlogs.find((b) => b.slug === config.matchedBlogSlug) || publishedBlogs[0];
 
   const problemPoints = baseService
     ? baseService.problemPoints
