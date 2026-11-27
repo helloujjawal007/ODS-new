@@ -149,7 +149,7 @@ export default function Footer() {
               <a
                 href={SITE_CONFIG.social.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
                 aria-label="GitHub profile"
               >
@@ -161,7 +161,7 @@ export default function Footer() {
               <a
                 href={SITE_CONFIG.social.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
                 aria-label="LinkedIn company page"
               >
@@ -173,7 +173,7 @@ export default function Footer() {
               <a
                 href={SITE_CONFIG.social.twitter}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
                 aria-label="X (Twitter) profile"
               >

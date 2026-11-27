@@ -13,6 +13,8 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -445,6 +447,14 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
+
+        {/* Open Standards & Engineering Benchmarks */}
+        <AuthorityReferences
+          compact
+          title="Open Standards &amp; Engineering Benchmarks"
+          subtitle="Core web, accessibility, search, and application security guidelines used across client projects."
+          references={ENGINEERING_STANDARDS_REFERENCES}
+        />
 
         {/* Closing CTA */}
         <CtaSection

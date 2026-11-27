@@ -21,6 +21,8 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { getExternalLinksForService } from "@/lib/external-links";
 import { SITE_CONFIG, getBreadcrumbJsonLd } from "@/lib/seo-config";
 import {
   SALESFORCE_HERO_PILLARS,
@@ -823,6 +825,14 @@ export default function SalesforcePage() {
             </div>
           </div>
         </section>
+
+        {/* Official Salesforce Documentation References */}
+        <AuthorityReferences
+          compact
+          title="Official Salesforce & Integration Documentation"
+          subtitle="Primary platform references our architects use for Apex, LWC, Well-Architected models, and MuleSoft API specifications."
+          references={getExternalLinksForService("salesforce")}
+        />
 
         {/* Closing CTA */}
         <CtaSection

@@ -5,6 +5,8 @@ import { getCitiesByStateSlug } from "@/lib/cities";
 import { CITY_SERVICE_LIST } from "@/lib/city-services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import {
   getBreadcrumbJsonLd,
   getLocationJsonLd
@@ -582,6 +584,22 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             </div>
           </div>
         </section>
+
+        {/* Authoritative Regional & Technical Citations */}
+        <AuthorityReferences
+          compact
+          title={`${location.name} & Technical Reference Sources`}
+          subtitle={`External geographic and technical standards referenced for ${location.name} software engineering.`}
+          references={[
+            {
+              label: `${location.name} Economy & Profile`,
+              href: location.wikiUrl,
+              source: "Wikipedia",
+              description: `Regional overview, major industries, and metropolitan context for ${location.name}.`
+            },
+            ...ENGINEERING_STANDARDS_REFERENCES.slice(0, 2)
+          ]}
+        />
 
         {/* City-Specific Engineering Directories */}
         {stateCityHubs.length > 0 && (

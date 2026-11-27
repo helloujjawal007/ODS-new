@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import ExternalLink from "@/components/seo/ExternalLink";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { getExternalLinksForService } from "@/lib/external-links";
 import { getBreadcrumbJsonLd } from "@/lib/seo-config";
 import { SITE_METRICS } from "@/lib/site-metrics";
 import { CitySlug } from "@/lib/cities";
@@ -213,6 +216,16 @@ export default function CityServicePage({
                 <strong className="text-[#0F172A]">{city.stateCode} Compliance:</strong>{" "}
                 {city.regulatoryContext}
               </p>
+              <p className="pt-1">
+                Regional reference:{" "}
+                <ExternalLink
+                  href={city.wikiUrl}
+                  policy="dofollow"
+                  className="text-[#2563EB] hover:underline font-medium"
+                >
+                  {city.name}, {city.stateCode} overview (Wikipedia)
+                </ExternalLink>
+              </p>
             </div>
           </div>
 
@@ -386,6 +399,14 @@ export default function CityServicePage({
             </div>
           </div>
         </section>
+
+        {/* Official Technical Documentation Citations */}
+        <AuthorityReferences
+          compact
+          title={`${config.seoShortTitle} Standards & Primary Docs`}
+          subtitle={`Official engineering documentation followed when building ${config.seoShortTitle.toLowerCase()} systems for ${city.name} organizations.`}
+          references={getExternalLinksForService(serviceSlug)}
+        />
 
         {/* Visible FAQs */}
         <section className="my-14 border-t border-[#E2E8F0] pt-12">

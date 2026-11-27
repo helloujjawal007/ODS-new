@@ -13,6 +13,9 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
+import ExternalLink from "@/components/seo/ExternalLink";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { getExternalLinksForBlog } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
@@ -72,16 +75,17 @@ function renderFormattedText(text: string): React.ReactNode {
           </Link>
         );
       }
+      const isNofollow = href.startsWith("nofollow:");
+      const cleanHref = isNofollow ? href.replace(/^nofollow:/, "") : href;
       return (
-        <a
+        <ExternalLink
           key={i}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={cleanHref}
+          policy={isNofollow ? "nofollow" : "dofollow"}
           className="text-[#2563EB] hover:text-[#1D4ED8] underline font-medium decoration-[#93C5FD] underline-offset-2 transition-colors"
         >
           {label}
-        </a>
+        </ExternalLink>
       );
     }
 
@@ -451,6 +455,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </p>
               );
             })}
+
+            {/* Primary External Citations */}
+            <AuthorityReferences
+              compact
+              title="Primary Documentation &amp; Technical References"
+              subtitle="Authoritative specifications referenced in this engineering note."
+              references={getExternalLinksForBlog(post.slug, post.pillar)}
+            />
 
             {/* Contextual In-Article Callout Box */}
             <div className="my-10 p-5 sm:p-6 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] shadow-2xs">

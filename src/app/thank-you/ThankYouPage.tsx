@@ -194,7 +194,7 @@ export default function ThankYouPage() {
             <a
               href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=Hello%20Cloud%20Consultancy%2C%20I%20have%20an%20urgent%20project%20inquiry.`}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               className="px-4 py-2.5 rounded-[6px] bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-xs font-medium text-[#1D4ED8] flex items-center space-x-1.5 transition-colors"
             >
               <MessageSquare className="w-3.5 h-3.5" />

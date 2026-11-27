@@ -167,7 +167,7 @@ export default function AuditToolModal() {
                 <a
                   href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url)}`}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="text-[#2563EB] hover:text-[#1D4ED8] underline inline-flex items-center space-x-1 font-medium"
                 >
                   <span>Open directly in PageSpeed Insights</span>

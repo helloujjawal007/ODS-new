@@ -14,6 +14,8 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -278,6 +280,14 @@ export default function ProcessPage() {
             );
           })}
         </div>
+
+        {/* Engineering Benchmarks */}
+        <AuthorityReferences
+          compact
+          title="Standards Verified During Every Release"
+          subtitle="Independent web performance, accessibility, search indexing, and security criteria applied during staging QA."
+          references={ENGINEERING_STANDARDS_REFERENCES}
+        />
 
         {/* Closing CTA */}
         <CtaSection

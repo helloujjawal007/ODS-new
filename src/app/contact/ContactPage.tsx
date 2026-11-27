@@ -113,7 +113,7 @@ export default function ContactPage() {
                 <a
                   href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=Hello%20Cloud%20Consultancy%2C%20I%27d%20like%20to%20discuss%20a%20project.`}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="flex items-center space-x-2.5 text-[#0F172A] hover:text-[#2563EB] transition-colors p-3 rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE]"
                 >
                   <MessageSquare className="w-4 h-4 text-[#2563EB] shrink-0" />

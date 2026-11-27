@@ -9,7 +9,9 @@ import HeroBanner from "@/components/sections/HeroBanner";
 import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
 import CtaSection from "@/components/sections/CtaSection";
-import { SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
+import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import { HOME_AUTHORITY_REFERENCES } from "@/lib/external-links";
+import { buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Cloud Architecture & Web Engineering",
@@ -256,7 +258,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. CLOSING CTA BANNER */}
+      {/* 7. STANDARDS & DOCUMENTATION REFERENCES */}
+      <AuthorityReferences
+        title="Platform Documentation &amp; Engineering Standards"
+        subtitle="We build directly against official framework documentation and open security standards."
+        references={HOME_AUTHORITY_REFERENCES}
+      />
+
+      {/* 8. CLOSING CTA BANNER */}
       <CtaSection
         title="Have a project in mind? Send us the details and we’ll reply within a day."
         description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."
