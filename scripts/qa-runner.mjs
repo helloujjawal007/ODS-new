@@ -543,11 +543,12 @@ async function runQA() {
   const homeHeadHtml = homeRes.text.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] || "";
   const headJsonLdCount = (homeHeadHtml.match(/application\/ld\+json/gi) || []).length;
   const charsetCount = (homeHeadHtml.match(/charSet="utf-8"/gi) || []).length;
+  const hasLowercaseCharset = /<meta[^>]+charset=["']?utf-8/i.test(homeHeadHtml) && homeHeadHtml.includes("charset=utf-8");
   if (hasJsonLd && headJsonLdCount >= 2) pass("SEO", "JSON-LD Structured Data", `Organization & WebSite in <head> (${headJsonLdCount} tags)`);
   else fail("SEO", "JSON-LD Structured Data", `Found ${headJsonLdCount} JSON-LD tags in <head>`);
 
-  if (charsetCount === 1) pass("SEO", "Character Encoding", "Single UTF-8 charset declaration in <head>");
-  else fail("SEO", "Character Encoding", `Expected 1 charset meta tag, found ${charsetCount}`);
+  if (charsetCount === 1 && hasLowercaseCharset) pass("SEO", "Character Encoding", "UTF-8 charset & http-equiv Content-Type in <head>");
+  else fail("SEO", "Character Encoding", `charSetCount=${charsetCount}, hasLowercaseCharset=${hasLowercaseCharset}`);
 
   // Zero empty alt="" checks across key multi-image routes
   for (const imgRoute of ["/", "/services/", "/services/website-development/", "/portfolio/", "/portfolio/fintech-portfolio-dashboard/", "/blog/", "/about/"]) {

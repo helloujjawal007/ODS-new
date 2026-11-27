@@ -110,6 +110,7 @@ export default function RootLayout({
       className={`${newsreader.variable} ${publicSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
+        <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
         <link rel="alternate" type="text/plain" title="LLM Site Directory" href="/llms.txt" />
         <JsonLd id="schema-org" data={orgSchema} />
         <JsonLd id="schema-website" data={websiteSchema} />
