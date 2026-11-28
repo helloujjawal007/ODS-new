@@ -140,14 +140,11 @@ export default function ContactPage() {
               <h4 className="font-serif text-base font-medium text-[#0F172A] mb-1">
                 Registered Engineering Studio
               </h4>
-              <p className="text-xs text-[#475569] leading-relaxed mb-3">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 {SITE_CONFIG.contact.address} <br />
                 {SITE_CONFIG.contact.city}, West Bengal {SITE_CONFIG.contact.zip}, India <br />
                 <span className="text-[#0F172A] font-medium">Working with clients across US, UK, and worldwide.</span>
               </p>
-              <div className="text-[11px] text-[#475569] bg-[#F8FAFC] p-3 rounded-[6px] border border-[#E2E8F0]">
-                Flexible timezone overlap scheduled around your business hours.
-              </div>
             </div>
 
             {/* Privacy & NDA Note */}

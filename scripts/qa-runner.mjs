@@ -486,12 +486,17 @@ async function runQA() {
   }
 
   const llmsRes = await fetchGet("/llms.txt");
+  const llmsScheduleValid = scheduledDraftSlugs.every((slug) =>
+    nowIstMs >= futureCutoffs[slug]
+      ? llmsRes.text.includes(slug)
+      : !llmsRes.text.includes(slug)
+  );
   if (
     llmsRes.status === 200 &&
     llmsRes.text.includes("# Cloud Consultancy") &&
     llmsRes.text.includes("## Engineering Services") &&
     llmsRes.text.includes("wcag-2-2-aa-keyboard-accessibility-react-tailwind") &&
-    !llmsRes.text.includes("terraform-modular-aws-ecs-infrastructure-ci-cd")
+    llmsScheduleValid
   ) {
     pass("AI / LLMs", "/llms.txt", "HTTP 200 OK markdown index with live content only");
   } else {
