@@ -415,7 +415,7 @@ export default function CityServicePage({
 
         {/* Visible FAQs */}
         <section className="my-14 border-t border-[#E2E8F0] pt-12">
-          <div className="max-w-3xl mb-6">
+          <div className="w-full mb-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Project Scoping &amp; Logistics
             </div>

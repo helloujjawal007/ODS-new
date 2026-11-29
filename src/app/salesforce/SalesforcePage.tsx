@@ -604,7 +604,7 @@ export default function SalesforcePage() {
 
         {/* Technical FAQs */}
         <section className="my-20">
-          <div className="max-w-3xl mb-10">
+          <div className="w-full mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
               Architecture &amp; Process FAQ
             </span>

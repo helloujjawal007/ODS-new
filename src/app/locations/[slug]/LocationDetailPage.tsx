@@ -528,7 +528,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
 
         {/* State FAQs */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Comprehensive Technical &amp; Operational Inquiries
             </div>
