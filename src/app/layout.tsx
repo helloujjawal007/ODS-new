@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
+import LandingPageTracker from "@/components/analytics/LandingPageTracker";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo-config";
 
@@ -131,6 +132,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieConsent />
+        <LandingPageTracker />
       </body>
     </html>
   );

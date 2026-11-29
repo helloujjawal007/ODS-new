@@ -532,12 +532,13 @@ export default function SalesforcePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SALESFORCE_PRICING_TIERS.map((tier, idx) => (
-              <div
+              <Link
                 key={idx}
-                className={`rounded-[10px] p-6 sm:p-7 flex flex-col justify-between transition-all ${
+                href="/contact/"
+                className={`group rounded-[10px] p-6 sm:p-7 flex flex-col justify-between transition-all cursor-pointer ${
                   tier.highlighted
-                    ? "bg-white border-2 border-[#2563EB] shadow-md ring-1 ring-[#2563EB]/20 relative"
-                    : "bg-white border border-[#E2E8F0] shadow-sm hover:border-[#2563EB]"
+                    ? "bg-white border-2 border-[#2563EB] shadow-md ring-1 ring-[#2563EB]/20 relative hover:shadow-lg"
+                    : "bg-white border border-[#E2E8F0] shadow-sm hover:border-[#2563EB] hover:shadow-md"
                 }`}
               >
                 {tier.highlighted && (
@@ -585,19 +586,18 @@ export default function SalesforcePage() {
                     <span>{tier.sla}</span>
                   </div>
 
-                  <Link
-                    href="/contact/"
+                  <span
                     className={`w-full py-2.5 px-4 rounded-[6px] text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors ${
                       tier.highlighted
-                        ? "bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-xs"
-                        : "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A]"
+                        ? "bg-[#2563EB] group-hover:bg-[#1D4ED8] text-white shadow-xs"
+                        : "bg-[#F1F5F9] group-hover:bg-[#E2E8F0] text-[#0F172A]"
                     }`}
                   >
                     <span>Get Started</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -683,7 +683,10 @@ export default function SalesforcePage() {
           </div>
 
           {/* Featured Case Study Hero Card */}
-          <div className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 mb-10 hover:border-[#2563EB] transition-all">
+          <Link
+            href="/portfolio/b2b-salesforce-quoting-automation/"
+            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 mb-10 hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+          >
             <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[260px] bg-[#F1F5F9]">
               <Image
                 src="/images/project_salesforce_quoting.jpg"
@@ -705,7 +708,7 @@ export default function SalesforcePage() {
                   <span>Sales Cloud + Service Cloud + MuleSoft</span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F172A] mb-3 leading-snug">
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-3 leading-snug">
                   High-Throughput Quoting Flow &amp; Custom Lightning Web Component Suite
                 </h3>
 
@@ -731,16 +734,13 @@ export default function SalesforcePage() {
 
               <div className="flex items-center justify-between pt-2">
                 <span className="text-xs text-[#64748B] font-mono">Direct Senior Engineer Delivery</span>
-                <Link
-                  href="/portfolio/b2b-salesforce-quoting-automation/"
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
-                >
+                <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1">
                   <span>Read full case study</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </Link>
+                </span>
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* Salesforce Engineering Notes Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

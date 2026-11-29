@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { getPageSourceMetadata } from "@/lib/page-source";
 
 interface QuickConsultationFormProps {
   heading: string;
@@ -57,6 +58,8 @@ export default function QuickConsultationForm({
 
     setSubmitting(true);
     try {
+      const pageSource = getPageSourceMetadata();
+      const note = message.trim() || `Requesting consultation for ${service}`;
       const res = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -64,7 +67,9 @@ export default function QuickConsultationForm({
           name: name.trim(),
           email: email.trim(),
           service,
-          message: message.trim() || `Requesting consultation for ${service}`,
+          details: note,
+          message: note,
+          ...pageSource,
           honeypot
         })
       });

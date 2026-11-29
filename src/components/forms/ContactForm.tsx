@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { getPageSourceMetadata } from "@/lib/page-source";
 import {
   Check,
   ArrowRight,
@@ -165,11 +166,13 @@ function InnerContactForm({
     setSubmitError(null);
 
     try {
+      const pageSource = getPageSourceMetadata();
       const res = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          ...pageSource,
           honeypot
         })
       });

@@ -103,9 +103,10 @@ export default function AboutMaintenanceSummary() {
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div
+              <Link
                 key={idx}
-                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#2563EB] hover:shadow-md transition-all group"
+                href={pillar.linkHref}
+                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -134,14 +135,13 @@ export default function AboutMaintenanceSummary() {
                   </div>
                 </div>
 
-                <Link
-                  href={pillar.linkHref}
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
+                <span
+                  className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1"
                 >
                   <span>{pillar.linkText}</span>
                   <ArrowRight className="w-3 h-3 ml-0.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
+                </span>
+              </Link>
             );
           })}
         </div>

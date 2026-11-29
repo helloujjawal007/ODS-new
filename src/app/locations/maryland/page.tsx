@@ -274,47 +274,47 @@ export default function MarylandLocationPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-[10px] bg-white border border-[#E2E8F0] shadow-2xs flex flex-col justify-between space-y-4">
+            <Link
+              href="/services/cloud-devops/"
+              className="group p-6 rounded-[10px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:shadow-md shadow-2xs flex flex-col justify-between space-y-4 transition-all cursor-pointer"
+            >
               <div className="space-y-3">
                 <div className="w-9 h-9 rounded-[8px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center border border-[#BFDBFE]">
                   <Cloud className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-serif font-medium text-[#0F172A]">
+                <h3 className="text-lg font-serif font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                   Azure Cloud Services &amp; DevOps Automation
                 </h3>
                 <p className="text-xs text-[#475569] leading-relaxed">
                   Server-to-cloud migrations, Azure App Service and AKS container orchestration, Terraform Infrastructure as Code, cost right-sizing, and automated backup verification.
                 </p>
               </div>
-              <Link
-                href="/services/cloud-devops/"
-                className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center space-x-1"
-              >
+              <span className="text-xs font-semibold text-[#2563EB] group-hover:underline inline-flex items-center space-x-1">
                 <span>Explore Cloud &amp; DevOps Services</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              </span>
+            </Link>
 
-            <div className="p-6 rounded-[10px] bg-white border border-[#E2E8F0] shadow-2xs flex flex-col justify-between space-y-4">
+            <Link
+              href="/services/website-development/"
+              className="group p-6 rounded-[10px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:shadow-md shadow-2xs flex flex-col justify-between space-y-4 transition-all cursor-pointer"
+            >
               <div className="space-y-3">
                 <div className="w-9 h-9 rounded-[8px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center border border-[#BFDBFE]">
                   <Code2 className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-serif font-medium text-[#0F172A]">
+                <h3 className="text-lg font-serif font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                   Custom Software &amp; Web Platform Engineering
                 </h3>
                 <p className="text-xs text-[#475569] leading-relaxed">
                   Type-safe Next.js customer portals, internal operations dashboards, headless CMS workflows, and MODPA-aligned database architectures with full source ownership.
                 </p>
               </div>
-              <Link
-                href="/services/website-development/"
-                className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center space-x-1"
-              >
+              <span className="text-xs font-semibold text-[#2563EB] group-hover:underline inline-flex items-center space-x-1">
                 <span>Explore Website &amp; Web App Development</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              </span>
+            </Link>
           </div>
         </section>
 

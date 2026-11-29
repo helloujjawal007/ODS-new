@@ -104,10 +104,26 @@ export async function POST(request: Request) {
     const customServiceNotes = body.customServiceNotes ? sanitizeInput(body.customServiceNotes, 1000) : undefined;
     const platform = body.platform ? sanitizeInput(body.platform, 150) : undefined;
     const url = body.url ? sanitizeInput(body.url, 250) : undefined;
-    const details = body.details ? sanitizeInput(body.details, 4000) : undefined;
+    const details = body.details
+      ? sanitizeInput(body.details, 4000)
+      : body.message
+      ? sanitizeInput(body.message, 4000)
+      : undefined;
     const customComplianceNotes = body.customComplianceNotes ? sanitizeInput(body.customComplianceNotes, 1000) : undefined;
     const engagementModel = sanitizeInput(body.engagementModel || "Fixed Project Sprint", 100);
     const customCommunicationNotes = body.customCommunicationNotes ? sanitizeInput(body.customCommunicationNotes, 1000) : undefined;
+    const headerReferer = request.headers.get("referer") || "";
+    const landingPage = body.landingPage
+      ? sanitizeInput(body.landingPage, 500)
+      : headerReferer
+      ? sanitizeInput(headerReferer, 500)
+      : undefined;
+    const sourcePage = body.sourcePage
+      ? sanitizeInput(body.sourcePage, 500)
+      : headerReferer
+      ? sanitizeInput(headerReferer, 500)
+      : undefined;
+    const referrer = body.referrer ? sanitizeInput(body.referrer, 500) : undefined;
 
     // 5. Duplicate submission check (prevents double-click duplicate dispatch)
     const submissionHash = `${clientIp}:${email}:${service}:${name}`;
@@ -153,7 +169,10 @@ export async function POST(request: Request) {
         dateStyle: "full",
         timeStyle: "long"
       }),
-      userAgent
+      userAgent,
+      landingPage,
+      sourcePage,
+      referrer
     });
 
     if (!result.success) {

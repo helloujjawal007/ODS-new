@@ -237,7 +237,58 @@ export default function ProcessPage() {
         <div className="space-y-6 my-14">
           {steps.map((step) => {
             const Icon = step.icon;
-            return (
+            return step.linkHref ? (
+              <Link
+                key={step.number}
+                id={`stage-${step.number}`}
+                href={step.linkHref}
+                className="group block bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-8 shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all scroll-mt-28 cursor-pointer"
+              >
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                  <div className="md:w-5/12">
+                    <div className="flex items-center space-x-3 mb-3">
+                      <span className="font-mono text-xl font-bold text-[#2563EB]">
+                        {step.number}
+                      </span>
+                      <span className="text-xs font-mono uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2 py-0.5 rounded-[4px] font-medium">
+                        {step.duration}
+                      </span>
+                    </div>
+
+                    <h2 className="font-serif text-2xl font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2">
+                      {step.title}
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
+                      {step.desc}
+                    </p>
+
+                    {step.linkText && (
+                      <span className="inline-flex items-center text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline">
+                        <span>{step.linkText}</span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="md:w-6/12 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-5">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#64748B] font-semibold mb-3 flex items-center space-x-1.5">
+                      <Icon className="w-3.5 h-3.5 text-[#2563EB]" />
+                      <span>Key Milestone Deliverables</span>
+                    </div>
+
+                    <ul className="space-y-2 text-xs text-[#334155]">
+                      {step.deliverables.map((del, dIdx) => (
+                        <li key={dIdx} className="flex items-start space-x-2">
+                          <span className="text-[#2563EB] mt-0.5 font-bold">✓</span>
+                          <span>{del}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Link>
+            ) : (
               <div
                 key={step.number}
                 id={`stage-${step.number}`}
@@ -261,16 +312,6 @@ export default function ProcessPage() {
                     <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
                       {step.desc}
                     </p>
-
-                    {step.linkHref && step.linkText && (
-                      <Link
-                        href={step.linkHref}
-                        className="inline-flex items-center text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
-                      >
-                        <span>{step.linkText}</span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                      </Link>
-                    )}
                   </div>
 
                   <div className="md:w-6/12 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-5">

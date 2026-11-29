@@ -35,6 +35,9 @@ export interface ContactInquiryPayload {
   customComplianceNotes?: string;
   submittedAt?: string;
   userAgent?: string;
+  landingPage?: string;
+  sourcePage?: string;
+  referrer?: string;
   // Legacy compatibility fields
   tier?: string;
   tierLabel?: string;
@@ -49,6 +52,9 @@ export interface ContactInquiryPayload {
 export interface NewsletterPayload {
   email: string;
   source?: string;
+  landingPage?: string;
+  sourcePage?: string;
+  referrer?: string;
   submittedAt?: string;
 }
 
@@ -105,6 +111,9 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
   const safeDetails = escapeHtml(payload.details || "");
   const safeCustomCompliance = escapeHtml(payload.customComplianceNotes || "");
   const safeCustomComm = escapeHtml(payload.customCommunicationNotes || "");
+  const safeLandingPage = escapeHtml(payload.landingPage || "Not captured");
+  const safeSourcePage = escapeHtml(payload.sourcePage || "Not captured");
+  const safeReferrer = escapeHtml(payload.referrer || "Direct / None");
 
   const subject = `[New Client Inquiry] ${payload.service} - ${payload.name} (${payload.company || "Individual"})`;
 
@@ -209,6 +218,22 @@ export async function sendContactInquiryEmail(payload: ContactInquiryPayload) {
       <div class="section-title">Communication &amp; Working Preferences</div>
       <div class="notes-box">${safeCustomComm}</div>
       ` : ""}
+
+      <div class="section-title">Page Source &amp; Attribution (Internal Only)</div>
+      <table class="grid">
+        <tr>
+          <td class="label">Landing Page</td>
+          <td class="value"><code>${safeLandingPage}</code></td>
+        </tr>
+        <tr>
+          <td class="label">Submission Page</td>
+          <td class="value"><code>${safeSourcePage}</code></td>
+        </tr>
+        <tr>
+          <td class="label">Initial Referrer</td>
+          <td class="value">${safeReferrer}</td>
+        </tr>
+      </table>
     </div>
 
     <div class="footer">
@@ -247,6 +272,11 @@ CUSTOM SPECIFICATIONS:
 ${payload.customTechStack ? `Tech Specs: ${payload.customTechStack}` : ""}
 ${payload.customComplianceNotes ? `Compliance: ${payload.customComplianceNotes}` : ""}
 ${payload.customCommunicationNotes ? `Communication: ${payload.customCommunicationNotes}` : ""}
+
+PAGE SOURCE (INTERNAL ONLY):
+- Landing Page: ${payload.landingPage || "Not captured"}
+- Submission Page: ${payload.sourcePage || "Not captured"}
+- Initial Referrer: ${payload.referrer || "Direct / None"}
 `.trim();
 
   const transporter = getTransporter();
@@ -346,7 +376,19 @@ export async function sendNewsletterNotification(payload: NewsletterPayload) {
         </tr>
         <tr>
           <td style="padding:6px 0;"><strong>Source:</strong></td>
-          <td>${payload.source || "Website Footer (Engineering Notes)"}</td>
+          <td>${escapeHtml(payload.source || "Website Footer (Engineering Notes)")}</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0;"><strong>Landing Page:</strong></td>
+          <td><code>${escapeHtml(payload.landingPage || "Not captured")}</code></td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0;"><strong>Submission Page:</strong></td>
+          <td><code>${escapeHtml(payload.sourcePage || "Not captured")}</code></td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0;"><strong>Initial Referrer:</strong></td>
+          <td>${escapeHtml(payload.referrer || "Direct / None")}</td>
         </tr>
       </table>
     </div>
@@ -365,6 +407,9 @@ Recipient: ${NOTIFICATION_EMAIL}
 Email: ${payload.email}
 Timestamp: ${submittedTime}
 Source: ${payload.source || "Website Footer (Engineering Notes)"}
+Landing Page: ${payload.landingPage || "Not captured"}
+Submission Page: ${payload.sourcePage || "Not captured"}
+Initial Referrer: ${payload.referrer || "Direct / None"}
 `;
 
   const transporter = getTransporter();

@@ -81,10 +81,25 @@ export async function POST(request: Request) {
     }
 
     const source = sanitizeInput(body.source || "Website Footer Engineering Notes", 120);
+    const headerReferer = request.headers.get("referer") || "";
+    const landingPage = body.landingPage
+      ? sanitizeInput(body.landingPage, 500)
+      : headerReferer
+      ? sanitizeInput(headerReferer, 500)
+      : undefined;
+    const sourcePage = body.sourcePage
+      ? sanitizeInput(body.sourcePage, 500)
+      : headerReferer
+      ? sanitizeInput(headerReferer, 500)
+      : undefined;
+    const referrer = body.referrer ? sanitizeInput(body.referrer, 500) : undefined;
 
     const result = await sendNewsletterNotification({
       email,
       source,
+      landingPage,
+      sourcePage,
+      referrer,
       submittedAt: new Date().toLocaleString("en-US", {
         timeZone: "Asia/Kolkata",
         dateStyle: "full",

@@ -266,9 +266,10 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {disciplines.map((item, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col justify-between hover:border-[#2563EB] transition-all"
+                href={item.href}
+                className="group bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col justify-between hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
               >
                 <div>
                   <div className="flex items-center space-x-2 text-xs font-mono uppercase text-[#2563EB] font-semibold mb-1.5">
@@ -283,15 +284,12 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-4 mt-4 border-t border-[#F1F5F9]">
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
-                  >
+                  <span className="inline-flex items-center text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline">
                     <span>View {item.role} service capabilities</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

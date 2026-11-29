@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/seo-config";
 import CloudLogo from "@/components/brand/CloudLogo";
+import { getPageSourceMetadata } from "@/lib/page-source";
 
 const FOOTER_SERVICES = [
   { slug: "website-development", shortTitle: "Website Development" },
@@ -40,12 +41,14 @@ export default function Footer() {
     setErrorMsg(null);
 
     try {
+      const pageSource = getPageSourceMetadata();
       const res = await fetch("/api/newsletter/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: newsletterEmail,
-          source: "Website Footer (Engineering Notes)"
+          source: "Website Footer (Engineering Notes)",
+          ...pageSource
         })
       });
 

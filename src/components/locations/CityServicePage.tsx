@@ -350,11 +350,14 @@ export default function CityServicePage({
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-[#0F172A] text-white rounded-[10px] p-6 space-y-4">
+            <Link
+              href={`/portfolio/${matchedCaseStudy.slug}/`}
+              className="group block bg-[#0F172A] text-white rounded-[10px] p-6 space-y-4 border border-transparent hover:border-[#3B82F6] transition-all cursor-pointer"
+            >
               <div className="text-xs font-mono uppercase tracking-wider text-[#93C5FD]">
                 Relevant Case Study
               </div>
-              <h3 className="font-serif text-xl font-normal text-white !text-white">
+              <h3 className="font-serif text-xl font-normal text-white !text-white group-hover:text-[#93C5FD] transition-colors">
                 {matchedCaseStudy.title}
               </h3>
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
@@ -373,35 +376,32 @@ export default function CityServicePage({
                 ))}
               </div>
               <div className="pt-2">
-                <Link
-                  href={`/portfolio/${matchedCaseStudy.slug}/`}
-                  className="text-xs font-semibold text-[#93C5FD] hover:text-white inline-flex items-center space-x-1"
-                >
+                <span className="text-xs font-semibold text-[#93C5FD] group-hover:text-white inline-flex items-center space-x-1">
                   <span>Read case study: {matchedCaseStudy.title}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </span>
               </div>
-            </div>
+            </Link>
 
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-6 space-y-3">
+            <Link
+              href={`/blog/${matchedBlog.slug}/`}
+              className="group block bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-white rounded-[10px] p-6 space-y-3 transition-all cursor-pointer"
+            >
               <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold flex items-center space-x-1.5">
                 <FileCode2 className="w-3.5 h-3.5" />
                 <span>Technical Reference</span>
               </div>
-              <h3 className="font-serif text-base font-semibold text-[#0F172A]">
+              <h3 className="font-serif text-base font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                 {matchedBlog.title}
               </h3>
               <p className="text-xs text-[#475569] leading-relaxed">
                 {matchedBlog.excerpt}
               </p>
-              <Link
-                href={`/blog/${matchedBlog.slug}/`}
-                className="inline-flex items-center space-x-1 text-xs font-semibold text-[#2563EB] hover:underline"
-              >
+              <span className="inline-flex items-center space-x-1 text-xs font-semibold text-[#2563EB] group-hover:underline">
                 <span>Read engineering breakdown</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              </span>
+            </Link>
           </div>
         </section>
 
