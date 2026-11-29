@@ -544,7 +544,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </Link>
             </div>
 
-            <div className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] transition-all">
+            <Link
+              href={`/portfolio/${matchedProject.slug}/`}
+              className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+            >
               <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[240px] bg-[#F1F5F9]">
                 <Image
                   src={matchedProject.image}
@@ -596,16 +599,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     ))}
                   </div>
 
-                  <Link
-                    href={`/portfolio/${matchedProject.slug}/`}
-                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
-                  >
+                  <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1">
                     <span>Read full case study</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           </section>
         )}
 

@@ -6,7 +6,9 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import PortfolioFilterList from "@/components/portfolio/PortfolioFilterList";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { PORTFOLIO_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -188,6 +190,14 @@ export default function PortfolioPage() {
             tags: p.tags.slice(0, 3),
             image: p.image
           }))}
+        />
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-portfolio-hub"
+          faqs={PORTFOLIO_HUB_FAQS}
+          title="Case Study & Delivery FAQs"
+          subtitle="Common questions about production benchmarks, architecture walkthroughs, and post-launch support."
         />
 
         {/* Closing CTA */}

@@ -5,7 +5,9 @@ import { ArrowRight, Check, ShieldCheck, Wrench, Lock } from "lucide-react";
 import { SERVICES } from "@/lib/services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { SERVICES_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -204,18 +206,20 @@ export default function ServicesHubPage() {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-14">
           {SERVICES.map((service) => (
-            <div
+            <Link
               key={service.slug}
-              className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all"
+              href={`/services/${service.slug}/`}
+              aria-label={`${service.shortTitle} engineering scope & details`}
+              className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
             >
               {/* Visual Preview */}
-              <div className="relative aspect-[16/9] bg-[#F1F5F9]">
+              <div className="relative aspect-[16/9] bg-[#F1F5F9] overflow-hidden">
                 <Image
                   src={service.heroImage}
                   alt={`${service.title} service preview`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                   {service.category}
@@ -224,7 +228,7 @@ export default function ServicesHubPage() {
 
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h2 className="font-serif text-xl font-medium text-[#0F172A] mb-2 leading-snug">
+                  <h2 className="font-serif text-xl font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2 leading-snug">
                     {service.title}
                   </h2>
                   <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed mb-4">
@@ -249,17 +253,13 @@ export default function ServicesHubPage() {
                       From {service.pricingModel.startingAt}
                     </span>
                   </div>
-                  <Link
-                    href={`/services/${service.slug}/`}
-                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center space-x-1"
-                    aria-label={`${service.shortTitle} engineering scope & details`}
-                  >
+                  <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] inline-flex items-center space-x-1">
                     <span>{service.shortTitle} details</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -287,6 +287,14 @@ export default function ServicesHubPage() {
             </Link>
           </div>
         </div>
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-services-hub"
+          faqs={SERVICES_HUB_FAQS}
+          title="Software Consulting FAQs"
+          subtitle="Engagement models, codebase takeovers, and system integration details."
+        />
 
         {/* Closing CTA */}
         <CtaSection

@@ -14,6 +14,8 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import FaqSection from "@/components/seo/FaqSection";
+import { ABOUT_FAQS } from "@/lib/faq-data";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, getWebPageJsonLd, getAboutLeadershipJsonLd, buildMetadata } from "@/lib/seo-config";
 
@@ -308,7 +310,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
               <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#F1F5F9] shadow-xs">
                 <Image
@@ -476,6 +478,14 @@ export default function AboutPage() {
           title="Open Standards &amp; Engineering Benchmarks"
           subtitle="Core web, accessibility, search, and application security guidelines used across client projects."
           references={ENGINEERING_STANDARDS_REFERENCES}
+        />
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-about"
+          faqs={ABOUT_FAQS}
+          title="About Our Engineering Studio: FAQs"
+          subtitle="How our senior engineering team collaborates with US and global clients."
         />
 
         {/* Closing CTA */}

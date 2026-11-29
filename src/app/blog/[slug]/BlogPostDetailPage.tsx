@@ -21,6 +21,8 @@ import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import ExternalLink from "@/components/seo/ExternalLink";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import FaqSection from "@/components/seo/FaqSection";
+import { buildBlogFaqs } from "@/lib/faq-data";
 import { getExternalLinksForBlog } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, SITE_CONFIG, buildMetadata } from "@/lib/seo-config";
 
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     type: "article",
     publishedTime: new Date(getPostPublishTimestamp(post)).toISOString(),
-    authors: [post.author?.name || "Anjali Das"]
+    authors: [post.author?.name || "Anjali"]
   });
 }
 
@@ -144,7 +146,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     "dateModified": publishedIso,
     "author": {
       "@type": "Person",
-      "name": post.author?.name || "Anjali Das",
+      "name": post.author?.name || "Anjali",
       "jobTitle": post.author?.role || "Senior Technical Architect & SEO Systems Engineer",
       "worksFor": {
         "@id": `${SITE_CONFIG.url}/#organization`,
@@ -188,7 +190,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     return p.category.toLowerCase().includes(post.category.toLowerCase().slice(0, 5));
   });
 
-  const authorName = post.author?.name || "Anjali Das";
+  const authorName = post.author?.name || "Anjali";
   const authorRole = post.author?.role || "Senior Technical Architect & SEO Systems Engineer";
   const authorInitials = authorName
     .split(" ")
@@ -198,10 +200,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     .toUpperCase();
 
   const AUTHOR_BIOS: Record<string, string> = {
-    "Vikash Kumar": "Vikash Kumar is the Founder and Principal Architect at Cloud Consultancy, specializing in distributed systems, Salesforce event-driven pipelines, and multi-region AWS/GCP cloud infrastructure.",
-    "Priya Sharma": "Priya Sharma is Principal Full-Stack & Cloud Architect focusing on Next.js 16 App Router, React 19 server patterns, relational database tuning, and strict TypeScript API design.",
-    "Rahul Sengupta": "Rahul Sengupta is a Senior Mobile & Systems Engineer specializing in Swift/SwiftUI, Kotlin Jetpack Compose, Flutter offline sync, and Chromium extension engineering.",
-    "Anjali Das": "Anjali Das is a Senior Technical Architect & SEO Systems Engineer focusing on technical SEO architecture, WCAG accessibility, Shopify OS 2.0 storefronts, and web security hardening."
+    "Anjali": "Anjali is a Senior Technical Architect & SEO Systems Engineer focusing on technical SEO architecture, WCAG accessibility, Shopify OS 2.0 storefronts, and web security hardening."
   };
 
   return (
@@ -213,7 +212,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Article Header */}
-        <header className="max-w-3xl mx-auto my-8">
+        <header className="w-full my-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] font-mono mb-3">
             <span className="px-2.5 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-medium">
               {post.category}
@@ -227,11 +226,11 @@ export default async function BlogPostPage({ params }: PageProps) {
             <span>{post.publishedAt}</span>
           </div>
 
-          <h1 id="article-h1" itemProp="headline" className="text-3xl sm:text-5xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.18] mb-4">
+          <h1 id="article-h1" itemProp="headline" className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15] mb-4">
             {post.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-6">
+          <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-6 max-w-4xl">
             {post.excerpt}
           </p>
 
@@ -258,21 +257,21 @@ export default async function BlogPostPage({ params }: PageProps) {
         </header>
 
         {/* Cover Image */}
-        <div className="max-w-4xl mx-auto relative aspect-[16/9] rounded-[8px] overflow-hidden border border-[#E2E8F0] shadow-sm my-8 bg-[#F1F5F9]">
+        <div className="w-full relative aspect-[16/9] lg:aspect-[21/9] rounded-[10px] overflow-hidden border border-[#E2E8F0] shadow-sm my-8 bg-[#F1F5F9]">
           <Image
             src={post.coverImage}
             alt={post.title}
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 1000px"
+            sizes="(max-width: 1280px) 100vw, 1280px"
             className="object-cover"
           />
         </div>
 
         {/* Article Layout with Sidebar */}
-        <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 my-10">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 my-10">
           {/* Sidebar */}
-          <aside className="lg:col-span-4 order-2 lg:order-1">
+          <aside className="lg:col-span-3 order-2 lg:order-1">
             <div className="sticky top-28 space-y-5">
               <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-5 shadow-sm">
                 <div className="flex items-center space-x-1.5 text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold mb-3">
@@ -379,7 +378,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </aside>
 
           {/* Article Content */}
-          <div className="lg:col-span-8 order-1 lg:order-2 space-y-5 text-[#334155] leading-relaxed text-sm sm:text-base font-sans" itemProp="articleBody">
+          <div className="lg:col-span-9 order-1 lg:order-2 space-y-5 text-[#334155] leading-relaxed text-sm sm:text-base font-sans" itemProp="articleBody">
             {post.content.split("\n\n").map((paragraph, index) => {
               const trimmed = paragraph.trim();
 
@@ -397,7 +396,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                           src={src.trim()}
                           alt={alt || post.title}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 800px"
+                          sizes="(max-width: 1024px) 100vw, 920px"
                           className="object-cover"
                         />
                       </div>
@@ -530,7 +529,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Author Bio Box - E-E-A-T Excellence */}
-        <div className="max-w-3xl mx-auto my-12 p-5 sm:p-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="w-full my-12 p-5 sm:p-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
             {authorInitials}
           </div>
@@ -549,7 +548,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Related Articles - Card Style with Distinct Images */}
         {relatedPosts.length > 0 && (
-          <section className="my-16 border-t border-[#E2E8F0] pt-14 max-w-5xl mx-auto">
+          <section className="w-full my-16 border-t border-[#E2E8F0] pt-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
               <div>
                 <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
@@ -618,6 +617,14 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </section>
         )}
+
+        {/* Article FAQs */}
+        <FaqSection
+          schemaId={`schema-faq-${post.slug}`}
+          faqs={buildBlogFaqs(post)}
+          title="Key Takeaways &amp; FAQs"
+          subtitle={`Quick engineering answers summarizing ${post.title}.`}
+        />
 
         {/* Closing CTA */}
         <CtaSection

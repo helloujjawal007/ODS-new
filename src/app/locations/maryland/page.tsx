@@ -395,7 +395,7 @@ export default function MarylandLocationPage() {
         {/* FAQs */}
         <section className="my-14">
           <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A] mb-6">
-            Maryland IT Consulting Frequently Asked Questions
+            Maryland IT Consulting Questions &amp; Answers
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {MARYLAND_FAQS.map((faq) => (

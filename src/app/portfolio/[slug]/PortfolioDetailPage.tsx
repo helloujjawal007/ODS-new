@@ -8,7 +8,9 @@ import { SERVICES } from "@/lib/services-data";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { buildPortfolioFaqs } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getCaseStudyJsonLd, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
@@ -288,7 +290,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
         {/* Related Architecture & Engineering Field Notes */}
         {relatedBlogPosts.length > 0 && (
-          <section className="my-16 border-t border-[#E2E8F0] pt-14 max-w-5xl mx-auto">
+          <section className="my-16 border-t border-[#E2E8F0] pt-14 w-full">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
               <div>
                 <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
@@ -363,7 +365,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
         {/* Sibling Case Studies & US Locations Cross-Navigation */}
         {siblingCaseStudies.length > 0 && (
-          <section className="my-12 border-t border-[#E2E8F0] pt-10 max-w-5xl mx-auto">
+          <section className="my-12 border-t border-[#E2E8F0] pt-10 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
               <h3 className="font-serif text-xl font-medium text-[#0F172A]">
                 More Production Case Studies
@@ -399,6 +401,14 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             </div>
           </section>
         )}
+
+        {/* Case Study FAQs */}
+        <FaqSection
+          schemaId={`schema-faq-${project.slug}`}
+          faqs={buildPortfolioFaqs(project)}
+          title={`${project.client}: Project FAQs`}
+          subtitle={`Technical summary of the challenge, implementation, and outcomes for ${project.client}.`}
+        />
 
         {/* Closing CTA */}
         <CtaSection

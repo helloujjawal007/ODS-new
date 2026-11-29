@@ -641,7 +641,10 @@ export function getPostPublishTimestamp(post: BlogPost): number {
   return Date.parse(post.publishedAt) || 0;
 }
 
-const PRIMARY_BLOG_AUTHOR = AUTHOR_DIRECTORY["Anjali Das"];
+const PRIMARY_BLOG_AUTHOR = {
+  name: "Anjali",
+  role: AUTHOR_DIRECTORY["Anjali Das"].role
+};
 
 const SCHEDULED_BLOG_POSTS: BlogPost[] = RAW_SCHEDULED_BLOG_POSTS.map((raw) => {
   const { authorName, ...rest } = raw;

@@ -424,7 +424,7 @@ export default function CityServicePage({
             </h2>
           </div>
 
-          <div className="space-y-3 max-w-4xl">
+          <div className="space-y-3 w-full">
             {localizedFaqs.map((faq, idx) => (
               <details
                 key={idx}

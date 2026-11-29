@@ -11,7 +11,9 @@ import { getPublishedBlogPosts } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { BLOG_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -188,7 +190,7 @@ export default function BlogHomePage() {
               title: p.title,
               excerpt: p.excerpt,
               category: p.category,
-              author: { name: p.author?.name || "Anjali Das" },
+              author: { name: p.author?.name || "Anjali" },
               publishedAt: p.publishedAt,
               publishedAtIso: p.publishedAtIso,
               readingTime: p.readingTime,
@@ -197,6 +199,14 @@ export default function BlogHomePage() {
             }))}
           />
         </div>
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-blog-hub"
+          faqs={BLOG_HUB_FAQS}
+          title="Engineering Notes FAQs"
+          subtitle="Editorial standards, real-world benchmarks, and implementation guides."
+        />
 
         {/* Closing CTA */}
         <CtaSection

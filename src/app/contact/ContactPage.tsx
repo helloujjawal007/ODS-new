@@ -17,6 +17,8 @@ import ContactForm from "@/components/forms/ContactForm";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import AchievementsAndCaseStudies from "@/components/sections/AchievementsAndCaseStudies";
+import FaqSection from "@/components/seo/FaqSection";
+import { CONTACT_FAQS } from "@/lib/faq-data";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -209,6 +211,14 @@ export default function ContactPage() {
           subtitle="Explore measurable speed, uptime, and ROI outcomes achieved across recent production deployments."
           pageContext="contact"
           maxCaseStudies={3}
+        />
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-contact"
+          faqs={CONTACT_FAQS}
+          title="Project Scoping &amp; Contact FAQs"
+          subtitle="What to expect after submitting your brief."
         />
 
         {/* EXTENSIVE PRICING & INVESTMENT INFORMATION SECTION */}

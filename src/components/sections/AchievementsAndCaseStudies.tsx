@@ -69,7 +69,7 @@ export default function AchievementsAndCaseStudies({
   const caseStudies: CaseStudy[] = PORTFOLIO_PROJECTS.slice(0, maxCaseStudies);
 
   return (
-    <section className="my-16 pt-12 border-t border-[#E2E8F0]">
+    <section data-context={pageContext} className="my-16 pt-12 border-t border-[#E2E8F0]">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
         <div className="max-w-2xl">
@@ -125,9 +125,10 @@ export default function AchievementsAndCaseStudies({
       {/* Part 2: Featured Production Case Studies Showcase */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {caseStudies.map((study) => (
-          <article
+          <Link
             key={study.id}
-            className="bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group"
+            href={`/portfolio/${study.slug}/`}
+            className="bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
           >
             {/* Card Header Telemetry Banner */}
             <div className="bg-gradient-to-r from-[#F8FAFC] to-[#EFF6FF] border-b border-[#E2E8F0] p-4 flex items-center justify-between">
@@ -150,9 +151,7 @@ export default function AchievementsAndCaseStudies({
                 </div>
 
                 <h3 className="font-serif text-lg font-medium text-[#0F172A] mb-2 leading-snug group-hover:text-[#2563EB] transition-colors">
-                  <Link href={`/portfolio/${study.slug}/`}>
-                    {study.title}
-                  </Link>
+                  {study.title}
                 </h3>
 
                 <p className="text-xs text-[#475569] leading-relaxed line-clamp-3 mb-4">
@@ -188,20 +187,17 @@ export default function AchievementsAndCaseStudies({
 
             {/* Card Action Links */}
             <div className="px-5 sm:px-6 pb-5 pt-0 border-t border-[#F1F5F9] mt-2 flex items-center justify-between">
-              <Link
-                href={`/portfolio/${study.slug}/`}
-                className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center space-x-1"
-              >
+              <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] inline-flex items-center space-x-1">
                 <span>Read Full Case Study</span>
                 <ArrowRight className="w-3 h-3 ml-0.5" />
-              </Link>
+              </span>
 
               <span className="text-[11px] text-[#16A34A] font-medium flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3 text-[#16A34A]" />
                 <span>Production Live</span>
               </span>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
 

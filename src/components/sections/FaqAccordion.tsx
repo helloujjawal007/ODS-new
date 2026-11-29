@@ -26,17 +26,17 @@ export default function FaqAccordion({
   };
 
   return (
-    <section className="py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10">
+    <section className="py-12 w-full">
+      <div className="w-full">
+        <div className="mb-8">
           <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
             Questions & Details
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A] tracking-tight">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-[#475569] text-sm mt-2 max-w-xl mx-auto font-sans leading-relaxed">
+            <p className="text-[#475569] text-sm mt-2 max-w-2xl font-sans leading-relaxed">
               {subtitle}
             </p>
           )}

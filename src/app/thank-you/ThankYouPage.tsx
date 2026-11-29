@@ -141,7 +141,7 @@ export default function ThankYouPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-6 shadow-2xs">
               <div className="w-10 h-10 rounded-[6px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center mb-4 border border-[#BFDBFE]">
                 <Code2 className="w-5 h-5" />
@@ -190,7 +190,7 @@ export default function ThankYouPage() {
         </section>
 
         {/* Direct Expedited Contact Strip */}
-        <div className="max-w-4xl mx-auto my-12 bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="w-full my-12 bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Need Immediate Attention?

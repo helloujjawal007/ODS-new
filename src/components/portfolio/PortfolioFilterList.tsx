@@ -62,17 +62,18 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
       {/* Portfolio Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 font-sans">
         {filteredProjects.map((project) => (
-          <div
+          <Link
             key={project.id}
-            className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all"
+            href={`/portfolio/${project.slug}/`}
+            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
           >
-            <div className="relative aspect-[16/10] bg-[#F1F5F9]">
+            <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
               <Image
                 src={project.image}
                 alt={`${project.client}: ${project.title}`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                className="object-cover"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                 {project.industry}
@@ -118,15 +119,12 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
                 </div>
               </div>
 
-              <Link
-                href={`/portfolio/${project.slug}/`}
-                className="w-full py-2.5 rounded-[6px] bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#2563EB] text-xs font-semibold border border-[#CBD5E1] hover:border-[#BFDBFE] flex items-center justify-center space-x-1.5 transition-all text-center"
-              >
+              <span className="w-full py-2.5 rounded-[6px] bg-[#F8FAFC] group-hover:bg-[#EFF6FF] text-[#0F172A] group-hover:text-[#2563EB] text-xs font-semibold border border-[#CBD5E1] group-hover:border-[#BFDBFE] flex items-center justify-center space-x-1.5 transition-all text-center">
                 <span>Read case study</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1" />
-              </Link>
+              </span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </>

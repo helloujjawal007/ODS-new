@@ -5,7 +5,9 @@ import Link from "next/link";
 import { LOCATIONS, LocationData } from "@/lib/locations-data";
 import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { LOCATIONS_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd } from "@/lib/seo-config";
 import {
   MapPin,
@@ -148,9 +150,10 @@ export default function LocationsHubPage() {
         {filteredLocations.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {filteredLocations.map((loc: LocationData) => (
-              <article
+              <Link
                 key={loc.slug}
-                className="bg-white border border-[#E2E8F0] rounded-[10px] p-6 shadow-2xs hover:shadow-md hover:border-[#2563EB] transition-all flex flex-col justify-between group"
+                href={`/locations/${loc.slug}/`}
+                className="bg-white border border-[#E2E8F0] rounded-[10px] p-6 shadow-2xs hover:shadow-md hover:border-[#2563EB] transition-all flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   {/* Top Bar: State Code & Region */}
@@ -167,9 +170,7 @@ export default function LocationsHubPage() {
 
                   {/* Heading */}
                   <h2 className="text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2">
-                    <Link href={`/locations/${loc.slug}/`}>
-                      Software Engineering in {loc.name}
-                    </Link>
+                    Software Engineering in {loc.name}
                   </h2>
 
                   {/* Subtitle / Focus */}
@@ -208,15 +209,12 @@ export default function LocationsHubPage() {
 
                 {/* Card Action Link */}
                 <div className="pt-4 border-t border-[#F1F5F9]">
-                  <Link
-                    href={`/locations/${loc.slug}/`}
-                    className="w-full py-2 px-3 rounded-[6px] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#2563EB] text-xs font-semibold flex items-center justify-between transition-colors group-hover:bg-[#EFF6FF] group-hover:border-[#BFDBFE] group-hover:text-[#2563EB]"
-                  >
+                  <span className="w-full py-2 px-3 rounded-[6px] bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs font-semibold flex items-center justify-between transition-colors group-hover:bg-[#EFF6FF] group-hover:border-[#BFDBFE] group-hover:text-[#2563EB]">
                     <span>Explore {loc.name} Capabilities</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         ) : (
@@ -296,6 +294,14 @@ export default function LocationsHubPage() {
             ))}
           </div>
         </section>
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-locations-hub"
+          faqs={LOCATIONS_HUB_FAQS}
+          title="US Engineering Coverage FAQs"
+          subtitle="How our teams support US state corridors, timezone overlap, and regional privacy standards."
+        />
 
         {/* BOTTOM VALUE BANNER */}
         <section className="my-16 bg-[#0F172A] rounded-[12px] p-8 sm:p-12 text-white relative overflow-hidden">

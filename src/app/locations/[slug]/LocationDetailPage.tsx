@@ -10,8 +10,29 @@ import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import {
   getBreadcrumbJsonLd,
   getLocationJsonLd,
-  getFaqJsonLd
+  getFaqJsonLd,
+  buildMetadata
 } from "@/lib/seo-config";
+import { getLocationBySlug } from "@/lib/locations-data";
+import type { Metadata } from "next";
+
+export function buildLocationMetadata(slug: string): Metadata {
+  const location = getLocationBySlug(slug);
+  if (!location) {
+    return { title: "Location Not Found" };
+  }
+  return buildMetadata({
+    title: location.metaTitle,
+    description: location.metaDescription,
+    path: `/locations/${location.slug}/`,
+    image: {
+      url: location.images.hero,
+      width: 1200,
+      height: 675,
+      alt: `Software Engineering in ${location.name}`
+    }
+  });
+}
 import {
   MapPin,
   Clock,
@@ -504,11 +525,11 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Comprehensive Technical &amp; Operational Inquiries
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
-              Frequently Asked Questions: Software Development in {location.name}
+              Software Development Questions in {location.name}
             </h2>
           </div>
 
-          <div className="space-y-4 max-w-4xl">
+          <div className="space-y-4 w-full">
             {location.faqs.map((faq, idx) => (
               <details
                 key={idx}

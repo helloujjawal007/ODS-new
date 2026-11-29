@@ -12,7 +12,9 @@ import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
 import CtaSection from "@/components/sections/CtaSection";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
+import { HOME_FAQS } from "@/lib/faq-data";
 import { HOME_AUTHORITY_REFERENCES } from "@/lib/external-links";
 import { SITE_CONFIG, buildMetadata, getWebPageJsonLd, getItemListJsonLd } from "@/lib/seo-config";
 
@@ -171,17 +173,18 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PORTFOLIO_PROJECTS.slice(0, 3).map((item) => (
-              <div
+              <Link
                 key={item.id}
-                className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all"
+                href={`/portfolio/${item.slug}/`}
+                className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
               >
-                <div className="relative aspect-[16/10] bg-[#F1F5F9]">
+                <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                   <Image
                     src={item.image}
                     alt={`${item.client}: ${item.title}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                     {item.industry}
@@ -193,7 +196,7 @@ export default function HomePage() {
                     <span className="text-[11px] font-mono text-[#64748B] block mb-1">
                       {item.client}
                     </span>
-                    <h3 className="font-serif text-lg font-medium text-[#0F172A] mb-2 leading-snug">
+                    <h3 className="font-serif text-lg font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2 leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-xs text-[#475569] leading-relaxed line-clamp-3 mb-4">
@@ -210,16 +213,13 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    <Link
-                      href={`/portfolio/${item.slug}/`}
-                      className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
-                    >
+                    <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1">
                       <span>Read project details</span>
-                      <ArrowRight className="w-3 h-3 ml-0.5" />
-                    </Link>
+                      <ArrowRight className="w-3 h-3 ml-0.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -393,7 +393,17 @@ export default function HomePage() {
         references={HOME_AUTHORITY_REFERENCES}
       />
 
-      {/* 8. CLOSING CTA BANNER */}
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FaqSection
+          schemaId="schema-faq-home"
+          faqs={HOME_FAQS}
+          title="Frequently Asked Questions"
+          subtitle="Answers about engineering engagement models, source ownership, and sprint timelines."
+        />
+      </div>
+
+      {/* 9. CLOSING CTA BANNER */}
       <CtaSection
         title="Have a project in mind? Send us the details and we’ll reply within a day."
         description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."

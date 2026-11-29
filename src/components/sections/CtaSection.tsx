@@ -19,7 +19,7 @@ export default function CtaSection({
   return (
     <section className="py-20 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-[#E2E8F0] rounded-[12px] p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-[12px] p-8 sm:p-14 text-center w-full shadow-sm">
           <div className="inline-block text-xs font-mono uppercase tracking-wider text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-[4px] font-semibold mb-4">
             {badgeText}
           </div>

@@ -15,6 +15,8 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import FaqSection from "@/components/seo/FaqSection";
+import { PROCESS_FAQS } from "@/lib/faq-data";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, getWebPageJsonLd, getProcessHowToJsonLd, buildMetadata } from "@/lib/seo-config";
 
@@ -298,6 +300,14 @@ export default function ProcessPage() {
           title="Standards Verified During Every Release"
           subtitle="Independent web performance, accessibility, search indexing, and security criteria applied during staging QA."
           references={ENGINEERING_STANDARDS_REFERENCES}
+        />
+
+        {/* Frequently Asked Questions */}
+        <FaqSection
+          schemaId="schema-faq-process"
+          faqs={PROCESS_FAQS}
+          title="Sprint Process FAQs"
+          subtitle="Answers on two-week sprint cycles, automated testing, and IP handover."
         />
 
         {/* Closing CTA */}

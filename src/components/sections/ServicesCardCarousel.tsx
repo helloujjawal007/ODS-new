@@ -147,9 +147,11 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
             {filteredServices.map((s) => {
               const Icon = SERVICE_ICONS[s.slug] || Code2;
               return (
-                <div
+                <Link
                   key={s.slug}
-                  className="service-carousel-card w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group"
+                  href={`/services/${s.slug}/`}
+                  aria-label={`View architecture and details for ${s.title}`}
+                  className="service-carousel-card w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
                 >
                   {/* Visual Top Preview */}
                   <div>
@@ -206,16 +208,12 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
 
                 {/* Card Footer - Navigates directly to dedicated service discipline */}
                 <div className="p-5 pt-0">
-                  <Link
-                    href={`/services/${s.slug}/`}
-                    className="w-full py-2.5 px-4 rounded-[6px] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#2563EB] text-xs font-semibold flex items-center justify-between transition-all group-hover:bg-[#EFF6FF] group-hover:border-[#BFDBFE] group-hover:text-[#2563EB]"
-                    aria-label={`View architecture and details for ${s.title}`}
-                  >
+                  <span className="w-full py-2.5 px-4 rounded-[6px] bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs font-semibold flex items-center justify-between transition-all group-hover:bg-[#EFF6FF] group-hover:border-[#BFDBFE] group-hover:text-[#2563EB]">
                     <span>Explore Architecture &amp; Scope</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

@@ -104,14 +104,17 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
       {/* Featured Post Banner */}
       {selectedCategory === "All" && !searchTerm && featuredPost && (
         <div className="my-10">
-          <div className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] transition-all">
-            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] bg-[#F1F5F9]">
+          <Link
+            href={`/blog/${featuredPost.slug}/`}
+            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+          >
+            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] bg-[#F1F5F9] overflow-hidden">
               <Image
                 src={featuredPost.coverImage}
                 alt={featuredPost.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
@@ -128,7 +131,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
                   </span>
                 </div>
 
-                <h2 className="font-serif text-2xl font-medium text-[#0F172A] mb-3 leading-snug">
+                <h2 className="font-serif text-2xl font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-3 leading-snug">
                   {featuredPost.title}
                 </h2>
 
@@ -139,33 +142,31 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
 
               <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
                 <span className="text-[11px] font-mono text-[#64748B]">{featuredPost.publishedAt}</span>
-                <Link
-                  href={`/blog/${featuredPost.slug}/`}
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
-                >
+                <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1">
                   <span>Read article</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </span>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       )}
 
       {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
         {gridPosts.map((post) => (
-          <div
+          <Link
             key={post.slug}
-            className="bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all"
+            href={`/blog/${post.slug}/`}
+            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
           >
-            <div className="relative aspect-[16/10] bg-[#F1F5F9]">
+            <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
               <Image
                 src={post.coverImage}
                 alt={post.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                className="object-cover"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                 {post.category}
@@ -182,7 +183,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
                   <span>{post.readingTime}</span>
                 </div>
 
-                <h3 className="font-serif text-lg font-medium text-[#0F172A] mb-2 leading-snug">
+                <h3 className="font-serif text-lg font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors mb-2 leading-snug">
                   {post.title}
                 </h3>
 
@@ -192,16 +193,13 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
               </div>
 
               <div className="pt-4 border-t border-[#E2E8F0]">
-                <Link
-                  href={`/blog/${post.slug}/`}
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center space-x-1"
-                >
+                <span className="text-xs font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] group-hover:underline inline-flex items-center space-x-1">
                   <span>Read full breakdown</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
-                </Link>
+                </span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
