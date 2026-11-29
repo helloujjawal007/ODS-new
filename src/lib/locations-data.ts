@@ -1,6 +1,8 @@
+import { EXTRA_LOCATIONS } from "./locations-extra";
+
 // ============================================================================
-// USA LOCATIONS ARCHITECTURE DATA (32 KEY ENGINEERING HUBS)
-// Clean, human-written technical profiles for core US engineering hubs.
+// USA LOCATIONS ARCHITECTURE DATA (50 US STATES + WASHINGTON, D.C.)
+// Clean, human-written technical profiles for US engineering hubs.
 // ============================================================================
 
 export interface MetroHub {
@@ -26,7 +28,7 @@ export interface LocationData {
   slug: string;
   name: string;
   stateCode: string;
-  region: "West Coast" | "Northeast" | "South" | "Midwest" | "Mountain West";
+  region: "West Coast" | "Northeast" | "South" | "Midwest" | "Mountain West" | "Pacific";
   timezone: string;
   majorCities: string[];
   createdDate: string;
@@ -4195,12 +4197,13 @@ export const LOCATIONS: LocationData[] = [
                 "q": "Who owns the code, intellectual property, and cloud architecture?",
                 "a": "You own 100% of all intellectual property, source code, and cloud infrastructure from day one. Every commit is pushed directly to your organization GitHub or GitLab repositories with no vendor lock-in."
           },
-          {
-                "q": "What is your typical project kickoff timeline and delivery model?",
-                "a": "Following an initial technical discovery call, we deliver an architectural blueprint and milestone estimate within 2 to 3 business days. Projects run in two-week agile sprints with working staging environments delivered at each sprint completion."
-          }
+      {
+        q: "What is your typical project kickoff timeline and delivery model?",
+        a: "Following an initial technical discovery call, we deliver an architectural blueprint and milestone estimate within 2 to 3 business days. Projects run in two-week agile sprints with working staging environments delivered at each sprint completion."
+      }
     ]
   },
+  ...EXTRA_LOCATIONS
 ];
 
 export function getLocationBySlug(slug: string): LocationData | undefined {

@@ -34,7 +34,8 @@ const REGIONS = [
   "Northeast",
   "South",
   "Midwest",
-  "Mountain West"
+  "Mountain West",
+  "Pacific"
 ] as const;
 
 export default function Navbar() {
@@ -457,7 +458,7 @@ export default function Navbar() {
                         : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"
                         }`}
                     >
-                      {region === "All" ? "All (32)" : region}
+                      {region === "All" ? "All" : region}
                     </button>
                   ))}
                 </div>
@@ -673,7 +674,7 @@ export default function Navbar() {
                 }
                 className="w-full flex items-center justify-between px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold"
               >
-                <span>City + Service Hubs (150)</span>
+                <span>City + Service Hubs</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#64748B] transition-transform ${mobileSection === "city-services"
                     ? "rotate-180 text-[#2563EB]"

@@ -13,7 +13,22 @@ export type CitySlug =
   | "denver"
   | "phoenix"
   | "san-diego"
-  | "charlotte";
+  | "charlotte"
+  | "san-jose"
+  | "raleigh"
+  | "nashville"
+  | "salt-lake-city"
+  | "minneapolis"
+  | "philadelphia"
+  | "columbus"
+  | "tampa"
+  | "portland"
+  | "indianapolis"
+  | "detroit"
+  | "baltimore"
+  | "las-vegas"
+  | "pittsburgh"
+  | "kansas-city";
 
 export interface CityProfile {
   slug: CitySlug;
@@ -334,6 +349,306 @@ export const CITIES: Record<CitySlug, CityProfile> = {
       "With up to 6 hours of direct Eastern Time overlap, Charlotte teams work closely with our senior engineers on architecture reviews and production rollouts.",
     wikiUrl: "https://en.wikipedia.org/wiki/Charlotte,_North_Carolina",
     nearbyCitySlugs: ["atlanta", "miami", "new-york", "boston"]
+  },
+  "san-jose": {
+    slug: "san-jose",
+    name: "San Jose",
+    shortName: "San Jose",
+    stateSlug: "california",
+    stateName: "California",
+    stateCode: "CA",
+    region: "West Coast",
+    timezoneLabel: "Pacific Time (PT / PST / PDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:00 AM to 12:30 PM PT from our Kolkata studio)",
+    corridors: ["Downtown San Jose", "North San Jose Tech Park", "Santa Clara & Cupertino Border"],
+    sectors: ["Enterprise SaaS", "AI Infrastructure", "Cloud DevOps", "Hardware-Adjacent Software"],
+    regulatoryContext: "Built for California CCPA and CPRA privacy consent signals, Global Privacy Control headers, and strict SOC-2-ready access logging.",
+    localSummary:
+      "San Jose anchors Silicon Valley's enterprise SaaS, AI infrastructure, and semiconductor-adjacent software ecosystems, where teams demand clean TypeScript architecture, fast iteration, and reliable cloud automation.",
+    deliveryNotes:
+      "Our Kolkata engineers join morning Pacific Time standups, push directly to your GitHub or GitLab repositories, and ship verified staging builds every two weeks.",
+    wikiUrl: "https://en.wikipedia.org/wiki/San_Jose,_California",
+    nearbyCitySlugs: ["san-francisco", "los-angeles", "san-diego", "seattle"]
+  },
+  "raleigh": {
+    slug: "raleigh",
+    name: "Raleigh",
+    shortName: "Raleigh",
+    stateSlug: "north-carolina",
+    stateName: "North Carolina",
+    stateCode: "NC",
+    region: "South",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Research Triangle Park", "Downtown Raleigh", "North Hills"],
+    sectors: ["Biotech & Life Sciences", "B2B SaaS", "Cloud Engineering", "HealthTech"],
+    regulatoryContext: "Structured for strict role-based data isolation, encrypted clinical/SaaS pipelines, and North Carolina data-breach compliance.",
+    localSummary:
+      "Raleigh and Research Triangle Park combine deep life-sciences R&D with high-growth B2B SaaS companies needing fast Next.js platforms, cloud DevOps, and dependable CRM integrations.",
+    deliveryNotes:
+      "With up to 6 hours of Eastern Time morning overlap, Raleigh teams collaborate directly with our senior architects on live Slack threads and sprint demos.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Raleigh,_North_Carolina",
+    nearbyCitySlugs: ["charlotte", "atlanta", "baltimore", "new-york"]
+  },
+  "nashville": {
+    slug: "nashville",
+    name: "Nashville",
+    shortName: "Nashville",
+    stateSlug: "tennessee",
+    stateName: "Tennessee",
+    stateCode: "TN",
+    region: "South",
+    timezoneLabel: "Central Time (CT / CST / CDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:30 AM to 1:00 PM CT from our Kolkata studio)",
+    corridors: ["Downtown & The Gulch", "Cool Springs / Brentwood", "Music Row"],
+    sectors: ["Healthcare IT", "FinTech", "Logistics Software", "Media & Hospitality Tech"],
+    regulatoryContext: "Built with HIPAA-conscious access controls, Tennessee Information Protection Act (TIPA) readiness, and encrypted cloud APIs.",
+    localSummary:
+      "Nashville leads the Southeast in healthcare IT, logistics platforms, and fintech growth, requiring secure patient/provider portals, mobile apps, and scalable cloud infrastructure.",
+    deliveryNotes:
+      "Our engineers overlap daily with Central Time morning standups in Nashville, delivering clean PRs and Loom progress walkthroughs.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Nashville,_Tennessee",
+    nearbyCitySlugs: ["atlanta", "charlotte", "indianapolis", "chicago"]
+  },
+  "salt-lake-city": {
+    slug: "salt-lake-city",
+    name: "Salt Lake City",
+    shortName: "Salt Lake City",
+    stateSlug: "utah",
+    stateName: "Utah",
+    stateCode: "UT",
+    region: "Mountain West",
+    timezoneLabel: "Mountain Time (MT / MST / MDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:00 AM to 12:30 PM MT from our Kolkata studio)",
+    corridors: ["Downtown SLC", "Silicon Slopes / Lehi", "Research Park"],
+    sectors: ["B2B SaaS", "Shopify Plus E-Commerce", "FinTech", "Outdoor & Consumer Tech"],
+    regulatoryContext: "Engineered for Utah Consumer Privacy Act (UCPA) opt-out compliance, strict CSP headers, and encrypted customer records.",
+    localSummary:
+      "Salt Lake City and the Silicon Slopes corridor power fast-scaling B2B SaaS products and high-volume Shopify Plus brands where Core Web Vitals and Salesforce CRM velocity directly drive revenue.",
+    deliveryNotes:
+      "We coordinate daily during Mountain Time morning hours from Kolkata with full source code ownership and two-week sprint milestones.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Salt_Lake_City",
+    nearbyCitySlugs: ["denver", "las-vegas", "phoenix", "san-francisco"]
+  },
+  "minneapolis": {
+    slug: "minneapolis",
+    name: "Minneapolis",
+    shortName: "Minneapolis",
+    stateSlug: "minnesota",
+    stateName: "Minnesota",
+    stateCode: "MN",
+    region: "Midwest",
+    timezoneLabel: "Central Time (CT / CST / CDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:30 AM to 1:00 PM CT from our Kolkata studio)",
+    corridors: ["North Loop", "Downtown Minneapolis", "I-494 Enterprise Corridor"],
+    sectors: ["Fortune 500 Retail", "MedTech", "Salesforce & ERP", "FinTech"],
+    regulatoryContext: "Architected for Minnesota Consumer Data Privacy Act (MCDPA) compliance, enterprise RBAC, and healthcare-grade encryption.",
+    localSummary:
+      "Minneapolis hosts a dense concentration of Fortune 500 retail, medtech, and financial enterprises that depend on high-performance web platforms, Salesforce/ERP integrations, and accessible UI/UX.",
+    deliveryNotes:
+      "Our senior engineers join Central Time standups, maintain automated Playwright and unit test suites, and ship predictable two-week sprints.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Minneapolis",
+    nearbyCitySlugs: ["chicago", "kansas-city", "indianapolis", "detroit"]
+  },
+  "philadelphia": {
+    slug: "philadelphia",
+    name: "Philadelphia",
+    shortName: "Philadelphia",
+    stateSlug: "pennsylvania",
+    stateName: "Pennsylvania",
+    stateCode: "PA",
+    region: "Northeast",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Center City", "University City", "King of Prussia"],
+    sectors: ["Healthcare & Biotech", "FinTech", "B2B E-Commerce", "Enterprise SaaS"],
+    regulatoryContext: "Designed for HIPAA-conscious patient workflows, strict Content Security Policies, and Pennsylvania breach-readiness standards.",
+    localSummary:
+      "Philadelphia's biotech, healthcare, and B2B commerce organizations across Center City and University City rely on fast, accessible web apps and resilient Salesforce/ERP pipelines.",
+    deliveryNotes:
+      "With up to 6 hours of daily Eastern Time overlap, Philadelphia product leaders work directly with our senior engineers on every release.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Philadelphia",
+    nearbyCitySlugs: ["new-york", "baltimore", "pittsburgh", "boston"]
+  },
+  "columbus": {
+    slug: "columbus",
+    name: "Columbus",
+    shortName: "Columbus",
+    stateSlug: "ohio",
+    stateName: "Ohio",
+    stateCode: "OH",
+    region: "Midwest",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Short North", "Downtown Columbus", "Dublin & Easton Tech Hubs"],
+    sectors: ["InsurTech", "Retail Tech", "Logistics & Supply Chain", "Cloud & DevOps"],
+    regulatoryContext: "Structured for Ohio Data Protection Act safe-harbor alignment, encrypted customer databases, and automated security auditing.",
+    localSummary:
+      "Columbus combines major insurance, retail, and logistics enterprises with fast-growing cloud startups needing scalable Next.js portals, Shopify Plus builds, and AWS/Azure infrastructure.",
+    deliveryNotes:
+      "Our Eastern Time morning overlap supports real-time Slack pairing, live sprint demos, and transparent GitHub pull requests.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Columbus,_Ohio",
+    nearbyCitySlugs: ["pittsburgh", "indianapolis", "detroit", "chicago"]
+  },
+  "tampa": {
+    slug: "tampa",
+    name: "Tampa",
+    shortName: "Tampa",
+    stateSlug: "florida",
+    stateName: "Florida",
+    stateCode: "FL",
+    region: "South",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Water Street Tampa", "Westshore Business District", "St. Petersburg Innovation District"],
+    sectors: ["Cybersecurity", "FinTech", "Healthcare IT", "E-Commerce"],
+    regulatoryContext: "Built for Florida Digital Bill of Rights compliance, defense-in-depth API security, and encrypted multi-tenant storage.",
+    localSummary:
+      "Tampa Bay has grown rapidly in cybersecurity, fintech, and healthcare IT, where organizations demand hardened cloud architectures, fast Next.js applications, and clean CRM automation.",
+    deliveryNotes:
+      "Our senior architects overlap up to 6 hours daily with Tampa teams on Eastern Time for discovery, code reviews, and sprint demos.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Tampa,_Florida",
+    nearbyCitySlugs: ["miami", "atlanta", "charlotte", "nashville"]
+  },
+  "portland": {
+    slug: "portland",
+    name: "Portland",
+    shortName: "Portland",
+    stateSlug: "oregon",
+    stateName: "Oregon",
+    stateCode: "OR",
+    region: "West Coast",
+    timezoneLabel: "Pacific Time (PT / PST / PDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:00 AM to 12:30 PM PT from our Kolkata studio)",
+    corridors: ["Pearl District", "Central Eastside", "Silicon Forest / Hillsboro"],
+    sectors: ["DTC & Apparel E-Commerce", "B2B SaaS", "Hardware-Adjacent Software", "CleanTech"],
+    regulatoryContext: "Engineered for Oregon Consumer Privacy Act (OCPA) consent and GPC signals, strict CSP headers, and encrypted APIs.",
+    localSummary:
+      "Portland blends flagship DTC apparel brands and creative commerce with Silicon Forest SaaS and hardware-adjacent engineering teams seeking fast storefronts and maintainable TypeScript platforms.",
+    deliveryNotes:
+      "We sync daily with Pacific Time teams during Portland morning hours, pairing live Slack collaboration with asynchronous Loom demos.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Portland,_Oregon",
+    nearbyCitySlugs: ["seattle", "san-francisco", "san-jose", "salt-lake-city"]
+  },
+  "indianapolis": {
+    slug: "indianapolis",
+    name: "Indianapolis",
+    shortName: "Indianapolis",
+    stateSlug: "indiana",
+    stateName: "Indiana",
+    stateCode: "IN",
+    region: "Midwest",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Mass Ave & Downtown Indy", "Carmel Tech Corridor", "Fishers Innovation District"],
+    sectors: ["B2B SaaS", "Salesforce CRM & Marketing Cloud", "Life Sciences", "Logistics"],
+    regulatoryContext: "Aligned with Indiana Consumer Data Protection Act (INCDPA) data minimization, encryption, and enterprise CRM governance.",
+    localSummary:
+      "Indianapolis is a premier Midwest B2B SaaS and Salesforce CRM center alongside major life-sciences and logistics operators needing bulkified Apex, custom LWC, and fast Next.js portals.",
+    deliveryNotes:
+      "With full Eastern Time morning overlap, Indianapolis teams collaborate directly with our certified Salesforce and Next.js architects.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Indianapolis",
+    nearbyCitySlugs: ["chicago", "columbus", "nashville", "detroit"]
+  },
+  "detroit": {
+    slug: "detroit",
+    name: "Detroit",
+    shortName: "Detroit",
+    stateSlug: "michigan",
+    stateName: "Michigan",
+    stateCode: "MI",
+    region: "Midwest",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Downtown & Corktown", "Auburn Hills", "Ann Arbor Corridor"],
+    sectors: ["Mobility & Auto-Tech", "Manufacturing ERP & CRM", "FinTech", "Connected Fleet Apps"],
+    regulatoryContext: "Engineered for strict industrial/OEM data isolation, encrypted telematics pipelines, and role-scoped portal authentication.",
+    localSummary:
+      "Detroit and Southeast Michigan's mobility, automotive supplier, and fintech companies rely on offline-capable mobile fleet apps, modernized ERP/Salesforce bridges, and reliable cloud DevOps.",
+    deliveryNotes:
+      "Our engineers overlap daily on Eastern Time for sprint planning, pull request reviews, and live staging demonstrations.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Detroit",
+    nearbyCitySlugs: ["chicago", "columbus", "pittsburgh", "indianapolis"]
+  },
+  "baltimore": {
+    slug: "baltimore",
+    name: "Baltimore",
+    shortName: "Baltimore",
+    stateSlug: "maryland",
+    stateName: "Maryland",
+    stateCode: "MD",
+    region: "Northeast",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Inner Harbor", "Canton & Harbor East", "BWI / Columbia Tech Corridor"],
+    sectors: ["Cybersecurity", "Construction IT & Field Systems", "Healthcare Systems", "Logistics"],
+    regulatoryContext: "Built for Maryland Online Data Privacy Act (MODPA) strict data minimization, HIPAA readiness, and Azure conditional access.",
+    localSummary:
+      "Baltimore organizations across healthcare, port logistics, cybersecurity, and commercial construction depend on Azure cloud modernization, field-to-office mobile apps, and hardened Next.js web portals.",
+    deliveryNotes:
+      "With up to 6 hours of Eastern Time overlap, Baltimore leaders work directly with our senior engineers with full code and cloud ownership.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Baltimore",
+    nearbyCitySlugs: ["philadelphia", "new-york", "raleigh", "charlotte"]
+  },
+  "las-vegas": {
+    slug: "las-vegas",
+    name: "Las Vegas",
+    shortName: "Las Vegas",
+    stateSlug: "nevada",
+    stateName: "Nevada",
+    stateCode: "NV",
+    region: "Mountain West",
+    timezoneLabel: "Pacific Time (PT / PST / PDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:00 AM to 12:30 PM PT from our Kolkata studio)",
+    corridors: ["Downtown Innovation District", "Summerlin", "Henderson Tech Corridor"],
+    sectors: ["Hospitality Tech", "Event & Ticketing Platforms", "High-Traffic E-Commerce", "FinTech"],
+    regulatoryContext: "Architected for Nevada privacy opt-out laws, high-concurrency edge caching, PCI-aware checkout flows, and strict rate limiting.",
+    localSummary:
+      "Las Vegas hospitality groups, live-event platforms, and high-growth e-commerce brands require edge-cached Next.js storefronts, resilient mobile booking apps, and zero-downtime cloud infrastructure.",
+    deliveryNotes:
+      "We sync daily during Pacific Time morning hours from Kolkata, delivering load-tested web and mobile releases on two-week sprints.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Las_Vegas",
+    nearbyCitySlugs: ["los-angeles", "phoenix", "salt-lake-city", "san-diego"]
+  },
+  "pittsburgh": {
+    slug: "pittsburgh",
+    name: "Pittsburgh",
+    shortName: "Pittsburgh",
+    stateSlug: "pennsylvania",
+    stateName: "Pennsylvania",
+    stateCode: "PA",
+    region: "Northeast",
+    timezoneLabel: "Eastern Time (ET / EST / EDT)",
+    overlapWindow: "4 to 6 hours daily overlap (8:30 AM to 1:30 PM ET from our Kolkata studio)",
+    corridors: ["Bakery Square & East Liberty", "Strip District (Robotics Row)", "Oakland"],
+    sectors: ["AI & Robotics Software", "HealthTech", "Enterprise SaaS", "Industrial IoT"],
+    regulatoryContext: "Designed for encrypted telemetry ingestion, strict API authentication, and HIPAA-conscious health-tech workflows.",
+    localSummary:
+      "Pittsburgh's Strip District and Bakery Square hub unites robotics, AI, and healthcare-tech startups with established enterprises seeking clean TypeScript frontends, Python/FastAPI backends, and AWS/GCP DevOps.",
+    deliveryNotes:
+      "Our senior engineers collaborate during Eastern Time morning hours with direct GitHub PR workflows and automated test suites.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Pittsburgh",
+    nearbyCitySlugs: ["columbus", "philadelphia", "detroit", "baltimore"]
+  },
+  "kansas-city": {
+    slug: "kansas-city",
+    name: "Kansas City",
+    shortName: "Kansas City",
+    stateSlug: "missouri",
+    stateName: "Missouri",
+    stateCode: "MO",
+    region: "Midwest",
+    timezoneLabel: "Central Time (CT / CST / CDT)",
+    overlapWindow: "4 to 5 hours daily overlap (8:30 AM to 1:00 PM CT from our Kolkata studio)",
+    corridors: ["Crossroads Arts District", "Downtown KC", "Crown Center"],
+    sectors: ["FinTech", "Supply Chain & Freight Logistics", "Telecom", "B2B SaaS"],
+    regulatoryContext: "Built with encrypted financial/logistics pipelines, role-scoped CRM access, and resilient cloud failover.",
+    localSummary:
+      "Kansas City sits at the center of US freight logistics, fintech, and enterprise telecom, where organizations modernize legacy portals into fast Next.js web apps and integrated Salesforce/ERP workflows.",
+    deliveryNotes:
+      "Our Central Time overlap window supports daily standups, architecture reviews, and transparent milestone sprint deliveries.",
+    wikiUrl: "https://en.wikipedia.org/wiki/Kansas_City,_Missouri",
+    nearbyCitySlugs: ["chicago", "minneapolis", "dallas", "denver"]
   }
 };
 

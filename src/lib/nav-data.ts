@@ -2,7 +2,7 @@ export interface StateNavItem {
   slug: string;
   name: string;
   stateCode: string;
-  region: "West Coast" | "Northeast" | "South" | "Midwest" | "Mountain West";
+  region: "West Coast" | "Northeast" | "South" | "Midwest" | "Mountain West" | "Pacific";
 }
 
 export interface CityNavItem {
@@ -51,7 +51,26 @@ export const STATE_NAV_ITEMS: StateNavItem[] = [
   { slug: "kentucky", name: "Kentucky", stateCode: "KY", region: "South" },
   { slug: "iowa", name: "Iowa", stateCode: "IA", region: "Midwest" },
   { slug: "delaware", name: "Delaware", stateCode: "DE", region: "Northeast" },
-  { slug: "new-hampshire", name: "New Hampshire", stateCode: "NH", region: "Northeast" }
+  { slug: "new-hampshire", name: "New Hampshire", stateCode: "NH", region: "Northeast" },
+  { slug: "washington-dc", name: "Washington, D.C.", stateCode: "DC", region: "Northeast" },
+  { slug: "arkansas", name: "Arkansas", stateCode: "AR", region: "South" },
+  { slug: "nebraska", name: "Nebraska", stateCode: "NE", region: "Midwest" },
+  { slug: "kansas", name: "Kansas", stateCode: "KS", region: "Midwest" },
+  { slug: "idaho", name: "Idaho", stateCode: "ID", region: "Mountain West" },
+  { slug: "louisiana", name: "Louisiana", stateCode: "LA", region: "South" },
+  { slug: "oklahoma", name: "Oklahoma", stateCode: "OK", region: "South" },
+  { slug: "rhode-island", name: "Rhode Island", stateCode: "RI", region: "Northeast" },
+  { slug: "new-mexico", name: "New Mexico", stateCode: "NM", region: "Mountain West" },
+  { slug: "maine", name: "Maine", stateCode: "ME", region: "Northeast" },
+  { slug: "hawaii", name: "Hawaii", stateCode: "HI", region: "Pacific" },
+  { slug: "alaska", name: "Alaska", stateCode: "AK", region: "Pacific" },
+  { slug: "mississippi", name: "Mississippi", stateCode: "MS", region: "South" },
+  { slug: "montana", name: "Montana", stateCode: "MT", region: "Mountain West" },
+  { slug: "north-dakota", name: "North Dakota", stateCode: "ND", region: "Midwest" },
+  { slug: "south-dakota", name: "South Dakota", stateCode: "SD", region: "Midwest" },
+  { slug: "vermont", name: "Vermont", stateCode: "VT", region: "Northeast" },
+  { slug: "west-virginia", name: "West Virginia", stateCode: "WV", region: "South" },
+  { slug: "wyoming", name: "Wyoming", stateCode: "WY", region: "Mountain West" }
 ];
 
 export const CITY_NAV_ITEMS: CityNavItem[] = [
@@ -174,6 +193,126 @@ export const CITY_NAV_ITEMS: CityNavItem[] = [
     stateSlug: "north-carolina",
     stateCode: "NC",
     overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "san-jose",
+    name: "San Jose",
+    shortName: "San Jose",
+    stateSlug: "california",
+    stateCode: "CA",
+    overlapWindow: "4-5 hrs overlap (PT)"
+  },
+  {
+    slug: "raleigh",
+    name: "Raleigh",
+    shortName: "Raleigh",
+    stateSlug: "north-carolina",
+    stateCode: "NC",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "nashville",
+    name: "Nashville",
+    shortName: "Nashville",
+    stateSlug: "tennessee",
+    stateCode: "TN",
+    overlapWindow: "4-5 hrs overlap (CT)"
+  },
+  {
+    slug: "salt-lake-city",
+    name: "Salt Lake City",
+    shortName: "Salt Lake City",
+    stateSlug: "utah",
+    stateCode: "UT",
+    overlapWindow: "4-5 hrs overlap (MT)"
+  },
+  {
+    slug: "minneapolis",
+    name: "Minneapolis",
+    shortName: "Minneapolis",
+    stateSlug: "minnesota",
+    stateCode: "MN",
+    overlapWindow: "4-5 hrs overlap (CT)"
+  },
+  {
+    slug: "philadelphia",
+    name: "Philadelphia",
+    shortName: "Philadelphia",
+    stateSlug: "pennsylvania",
+    stateCode: "PA",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "columbus",
+    name: "Columbus",
+    shortName: "Columbus",
+    stateSlug: "ohio",
+    stateCode: "OH",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "tampa",
+    name: "Tampa",
+    shortName: "Tampa",
+    stateSlug: "florida",
+    stateCode: "FL",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "portland",
+    name: "Portland",
+    shortName: "Portland",
+    stateSlug: "oregon",
+    stateCode: "OR",
+    overlapWindow: "4-5 hrs overlap (PT)"
+  },
+  {
+    slug: "indianapolis",
+    name: "Indianapolis",
+    shortName: "Indianapolis",
+    stateSlug: "indiana",
+    stateCode: "IN",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "detroit",
+    name: "Detroit",
+    shortName: "Detroit",
+    stateSlug: "michigan",
+    stateCode: "MI",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "baltimore",
+    name: "Baltimore",
+    shortName: "Baltimore",
+    stateSlug: "maryland",
+    stateCode: "MD",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "las-vegas",
+    name: "Las Vegas",
+    shortName: "Las Vegas",
+    stateSlug: "nevada",
+    stateCode: "NV",
+    overlapWindow: "4-5 hrs overlap (PT)"
+  },
+  {
+    slug: "pittsburgh",
+    name: "Pittsburgh",
+    shortName: "Pittsburgh",
+    stateSlug: "pennsylvania",
+    stateCode: "PA",
+    overlapWindow: "4-6 hrs overlap (ET)"
+  },
+  {
+    slug: "kansas-city",
+    name: "Kansas City",
+    shortName: "Kansas City",
+    stateSlug: "missouri",
+    stateCode: "MO",
+    overlapWindow: "4-5 hrs overlap (CT)"
   }
 ];
 
