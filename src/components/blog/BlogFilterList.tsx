@@ -56,9 +56,9 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
   });
 
   const isDefaultView = selectedCategory === "All" && !searchTerm;
-  const featuredPost = sortedPosts.find((p) => p.featured) || sortedPosts[0];
+  const featuredPost = sortedPosts[0];
   const gridPosts = isDefaultView
-    ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
+    ? filteredPosts.filter((p) => p.slug !== featuredPost?.slug)
     : filteredPosts;
 
   return (

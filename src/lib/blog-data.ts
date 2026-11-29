@@ -641,18 +641,25 @@ export function getPostPublishTimestamp(post: BlogPost): number {
   return Date.parse(post.publishedAt) || 0;
 }
 
+const PRIMARY_BLOG_AUTHOR = AUTHOR_DIRECTORY["Anjali Das"];
+
 const SCHEDULED_BLOG_POSTS: BlogPost[] = RAW_SCHEDULED_BLOG_POSTS.map((raw) => {
   const { authorName, ...rest } = raw;
+  void authorName;
   return {
     ...rest,
-    author: AUTHOR_DIRECTORY[authorName],
+    author: PRIMARY_BLOG_AUTHOR,
     readingTime: calculateReadingTime(rest.content)
   };
 });
 
-export const BLOG_POSTS: BlogPost[] = [...SCHEDULED_BLOG_POSTS, ...LEGACY_BLOG_POSTS].sort(
-  (a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a)
-);
+export const BLOG_POSTS: BlogPost[] = [
+  ...SCHEDULED_BLOG_POSTS,
+  ...LEGACY_BLOG_POSTS.map((post) => ({
+    ...post,
+    author: PRIMARY_BLOG_AUTHOR
+  }))
+].sort((a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a));
 
 export function isPostPublished(post: BlogPost, referenceNow: Date = new Date()): boolean {
   return getPostPublishTimestamp(post) <= referenceNow.getTime();
