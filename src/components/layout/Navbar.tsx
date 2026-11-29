@@ -464,7 +464,7 @@ export default function Navbar() {
                 </div>
 
                 {/* State Links Grid */}
-                <div className="grid grid-cols-3 gap-1.5 max-h-[260px] overflow-y-auto pr-1">
+                <div className="grid grid-cols-3 gap-1.5 max-h-[396px] overflow-y-auto pr-1">
                   {filteredStates.map((state) => (
                     <Link
                       key={state.slug}
@@ -481,20 +481,28 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Right: 15 Major Cities x 10 Services Explorer */}
+              {/* Right: Major Cities x 10 Services Explorer */}
               <div className="col-span-6">
                 <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E2E8F0]">
                   <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold">
                     City + Service Hubs
                   </span>
+                  <Link
+                    href="/locations/"
+                    onClick={closeAllMenus}
+                    className="text-xs text-[#2563EB] hover:underline flex items-center font-semibold"
+                  >
+                    <span>Browse all hubs</span>
+                    <ArrowRight className="w-3 h-3 ml-1" />
+                  </Link>
                 </div>
 
-                <div className="grid grid-cols-12 gap-4">
-                  {/* 15 City Selector List */}
+                <div className="grid grid-cols-12 gap-4 items-stretch">
+                  {/* City Selector List */}
                   <div
                     role="group"
                     aria-label="Select US city"
-                    className="col-span-5 grid grid-cols-1 gap-1 max-h-[296px] overflow-y-auto pr-1"
+                    className="col-span-5 grid grid-cols-1 gap-1 max-h-[432px] overflow-y-auto pr-1"
                   >
                     {CITY_NAV_ITEMS.map((city) => {
                       const selected = activeCity.slug === city.slug;

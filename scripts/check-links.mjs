@@ -109,7 +109,26 @@ const locationSlugs = [
   "kentucky",
   "iowa",
   "delaware",
-  "new-hampshire"
+  "new-hampshire",
+  "washington-dc",
+  "arkansas",
+  "nebraska",
+  "kansas",
+  "idaho",
+  "louisiana",
+  "oklahoma",
+  "rhode-island",
+  "new-mexico",
+  "maine",
+  "hawaii",
+  "alaska",
+  "mississippi",
+  "montana",
+  "north-dakota",
+  "south-dakota",
+  "vermont",
+  "west-virginia",
+  "wyoming"
 ];
 
 for (const s of serviceSlugs) validStaticRoutes.add(`/services/${s}/`);
@@ -132,7 +151,22 @@ const cityHubPairs = [
   { state: "massachusetts", city: "boston" },
   { state: "colorado", city: "denver" },
   { state: "arizona", city: "phoenix" },
-  { state: "north-carolina", city: "charlotte" }
+  { state: "north-carolina", city: "charlotte" },
+  { state: "california", city: "san-jose" },
+  { state: "north-carolina", city: "raleigh" },
+  { state: "tennessee", city: "nashville" },
+  { state: "utah", city: "salt-lake-city" },
+  { state: "minnesota", city: "minneapolis" },
+  { state: "pennsylvania", city: "philadelphia" },
+  { state: "ohio", city: "columbus" },
+  { state: "florida", city: "tampa" },
+  { state: "oregon", city: "portland" },
+  { state: "indiana", city: "indianapolis" },
+  { state: "michigan", city: "detroit" },
+  { state: "maryland", city: "baltimore" },
+  { state: "nevada", city: "las-vegas" },
+  { state: "pennsylvania", city: "pittsburgh" },
+  { state: "missouri", city: "kansas-city" }
 ];
 const cityServiceSlugs = [
   "website-development",

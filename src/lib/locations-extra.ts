@@ -129,7 +129,7 @@ export const EXTRA_LOCATIONS: LocationData[] = [
     region: "Northeast",
     timezone: "Eastern Time (ET / EST / EDT)",
     majorCities: ["Downtown DC", "Capitol Hill", "Navy Yard", "Georgetown", "NoMa"],
-    metaTitle: "Custom Software & Cloud Consulting Washington, D.C.",
+    metaTitle: "Cloud & Web Engineering Washington, D.C.",
     metaDescription:
       "Senior Next.js web platforms, accessibility-compliant portals, Salesforce CRM, and cloud DevOps engineering for Washington, D.C. organizations.",
     h1: "Software Engineering & Cloud Consulting in Washington, D.C.",
@@ -1044,7 +1044,7 @@ export const EXTRA_LOCATIONS: LocationData[] = [
     region: "Midwest",
     timezone: "Central Time (CT / CST / CDT)",
     majorCities: ["Sioux Falls", "Rapid City", "Aberdeen", "Brookings"],
-    metaTitle: "Custom Software & FinTech Engineering South Dakota",
+    metaTitle: "FinTech & Cloud Consulting South Dakota",
     metaDescription:
       "Senior Next.js web platforms, banking & FinTech software, Salesforce CRM, and cloud DevOps for Sioux Falls and Rapid City, South Dakota.",
     h1: "Custom Software Development & Cloud Engineering in South Dakota",
@@ -1166,7 +1166,7 @@ export const EXTRA_LOCATIONS: LocationData[] = [
     region: "South",
     timezone: "Eastern Time (ET / EST / EDT)",
     majorCities: ["Charleston", "Morgantown", "Huntington", "Martinsburg"],
-    metaTitle: "Custom Software & Cloud Modernization West Virginia",
+    metaTitle: "Cloud & Web Consulting West Virginia",
     metaDescription:
       "Senior Next.js platforms, healthcare & energy operations software, cloud DevOps, and Salesforce CRM across Charleston and Morgantown, West Virginia.",
     h1: "Custom Software Development & Cloud Engineering in West Virginia",
