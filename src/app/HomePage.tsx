@@ -320,7 +320,7 @@ export default function HomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <Link href="/locations/" className="text-[#2563EB] hover:underline inline-flex items-center space-x-1">
-                <span>All 32 US States</span>
+                <span>All US Locations</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <span className="text-[#CBD5E1]">·</span>
@@ -399,7 +399,6 @@ export default function HomePage() {
           schemaId="schema-faq-home"
           faqs={HOME_FAQS}
           title="Frequently Asked Questions"
-          subtitle="Answers about engineering engagement models, source ownership, and sprint timelines."
         />
       </div>
 

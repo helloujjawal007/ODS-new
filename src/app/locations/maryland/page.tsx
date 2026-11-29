@@ -51,6 +51,11 @@ const MARYLAND_FAQS = [
     question: "How do Maryland teams collaborate with your engineers during Eastern Time business hours?",
     answer:
       "We schedule daily Eastern Time overlap for live standups, sprint reviews, and Slack or Microsoft Teams collaboration, with full source code ownership in your GitHub or Azure DevOps repositories."
+  },
+  {
+    question: "Do your Maryland software and cloud systems support MODPA privacy compliance?",
+    answer:
+      "Yes. We build data minimization, role-based access controls, encryption at rest and in transit, and consent workflows aligned with the Maryland Online Data Privacy Act (MODPA) and HIPAA where required."
   }
 ];
 

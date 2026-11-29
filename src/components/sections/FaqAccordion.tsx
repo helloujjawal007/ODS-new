@@ -16,8 +16,7 @@ interface FaqAccordionProps {
 
 export default function FaqAccordion({
   faqs,
-  title = "Frequently Asked Questions",
-  subtitle = "Common questions regarding project scoping, technical delivery, and communication."
+  title = "Frequently Asked Questions"
 }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -35,11 +34,6 @@ export default function FaqAccordion({
           <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A] tracking-tight">
             {title}
           </h2>
-          {subtitle && (
-            <p className="text-[#475569] text-sm mt-2 max-w-2xl font-sans leading-relaxed">
-              {subtitle}
-            </p>
-          )}
         </div>
 
         <div className="space-y-3 font-sans">

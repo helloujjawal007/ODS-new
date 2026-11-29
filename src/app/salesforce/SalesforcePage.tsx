@@ -611,9 +611,6 @@ export default function SalesforcePage() {
             <h2 className="text-2xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
               Frequently Asked Salesforce Questions
             </h2>
-            <p className="text-[#475569] text-xs sm:text-sm mt-2 leading-relaxed">
-              Clear answers on governor limit handling, MuleSoft architecture, code ownership, and migration from legacy Process Builders.
-            </p>
           </div>
 
           <div className="space-y-3 w-full">

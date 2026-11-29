@@ -709,7 +709,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </h2>
               </div>
               <Link href="/locations/" className="text-xs font-semibold text-[#2563EB] hover:underline">
-                View all 32 US states &amp; 150 city hubs →
+                Explore all US locations →
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

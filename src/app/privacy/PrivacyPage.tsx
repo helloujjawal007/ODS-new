@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FileText, Eye, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import FaqSection from "@/components/seo/FaqSection";
+import { PRIVACY_FAQS } from "@/lib/faq-data";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -154,6 +156,14 @@ export default function PrivacyPage() {
               </Link>
             </div>
           </section>
+        </div>
+
+        <div className="mt-12 border-t border-[#E2E8F0]">
+          <FaqSection
+            schemaId="schema-faq-privacy"
+            faqs={PRIVACY_FAQS}
+            title="Privacy &amp; Data Protection FAQs"
+          />
         </div>
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function LocationsHubPage() {
   ]);
   const locationsListSchema = getItemListJsonLd({
     name: "Cloud Consultancy USA Engineering Hubs",
-    description: "Software engineering and cloud consultancy hubs serving 32 US states and 15 flagship metro corridors.",
+    description: "Software engineering and cloud consultancy hubs serving businesses across the United States.",
     path: "/locations/",
     items: LOCATIONS.map((loc) => ({
       name: `${loc.name} Software Engineering Hub`,
@@ -98,7 +98,7 @@ export default function LocationsHubPage() {
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F1F5F9] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>{LOCATIONS.length} Key USA State Hubs</span>
+                <span>Nationwide US Coverage</span>
               </div>
             </div>
           </div>

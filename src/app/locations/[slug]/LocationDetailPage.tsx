@@ -66,9 +66,17 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
     { name: location.name, url: `/locations/${location.slug}/` }
   ]);
 
+  const locationFaqs = [
+    ...location.faqs,
+    {
+      q: `How quickly can Cloud Consultancy start an engineering sprint for ${location.name} teams?`,
+      a: `Most ${location.name} engagements kick off within 1 to 2 weeks after an initial technical discovery call, with ${location.deliveryFramework.sprintCadence.toLowerCase()}`
+    }
+  ];
+
   const locationSchema = getLocationJsonLd(location);
   const faqSchema = getFaqJsonLd(
-    location.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+    locationFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))
   );
 
   const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
@@ -530,7 +538,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
 
           <div className="space-y-4 w-full">
-            {location.faqs.map((faq, idx) => (
+            {locationFaqs.map((faq, idx) => (
               <details
                 key={idx}
                 className="group bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] p-5 transition-all open:bg-white open:border-[#2563EB]"

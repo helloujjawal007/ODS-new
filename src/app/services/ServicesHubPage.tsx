@@ -186,7 +186,7 @@ export default function ServicesHubPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3 font-medium">
             <Link href="/portfolio/" className="text-[#2563EB] hover:underline">
-              Selected Work (7 Case Studies) →
+              Selected Work &amp; Case Studies →
             </Link>
             <span className="text-[#CBD5E1]">·</span>
             <Link href="/process/" className="text-[#2563EB] hover:underline">

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Check, ArrowRight, Code } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import FaqSection from "@/components/seo/FaqSection";
+import { TERMS_FAQS } from "@/lib/faq-data";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -156,6 +158,14 @@ export default function TermsPage() {
               </Link>
             </div>
           </section>
+        </div>
+
+        <div className="mt-12 border-t border-[#E2E8F0]">
+          <FaqSection
+            schemaId="schema-faq-terms"
+            faqs={TERMS_FAQS}
+            title="Engagement &amp; Terms FAQs"
+          />
         </div>
       </div>
     </div>
