@@ -204,7 +204,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white" itemScope itemType="https://schema.org/BlogPosting">
+    <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id={`schema-article-${post.slug}`} data={articleJsonLd} />
       <JsonLd id={`schema-breadcrumb-${post.slug}`} data={breadcrumbJsonLd} />
 
@@ -226,7 +226,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <span>{post.publishedAt}</span>
           </div>
 
-          <h1 id="article-h1" itemProp="headline" className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15] mb-4">
+          <h1 id="article-h1" className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15] mb-4">
             {post.title}
           </h1>
 
@@ -378,7 +378,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </aside>
 
           {/* Article Content */}
-          <div className="lg:col-span-9 order-1 lg:order-2 space-y-5 text-[#334155] leading-relaxed text-sm sm:text-base font-sans" itemProp="articleBody">
+          <div className="lg:col-span-9 order-1 lg:order-2 space-y-5 text-[#334155] leading-relaxed text-sm sm:text-base font-sans">
             {post.content.split("\n\n").map((paragraph, index) => {
               const trimmed = paragraph.trim();
 
@@ -623,7 +623,6 @@ export default async function BlogPostPage({ params }: PageProps) {
           schemaId={`schema-faq-${post.slug}`}
           faqs={buildBlogFaqs(post)}
           title="Key Takeaways &amp; FAQs"
-          subtitle={`Quick engineering answers summarizing ${post.title}.`}
         />
 
         {/* Closing CTA */}
