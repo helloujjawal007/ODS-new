@@ -112,12 +112,21 @@ export default function MarylandLocationPage() {
     "image": `${SITE_CONFIG.url}/images/locations/location_maryland_hero.jpg`,
     "telephone": SITE_CONFIG.contact.phone,
     "email": SITE_CONFIG.contact.email,
+    "priceRange": "$$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": SITE_CONFIG.contact.address,
+      "addressLocality": SITE_CONFIG.contact.city,
+      "addressRegion": SITE_CONFIG.contact.state,
+      "postalCode": SITE_CONFIG.contact.zip,
+      "addressCountry": SITE_CONFIG.contact.country
+    },
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "Maryland",
       "sameAs": "https://en.wikipedia.org/wiki/Maryland"
     },
-    "provider": {
+    "parentOrganization": {
       "@id": `${SITE_CONFIG.url}/#organization`
     }
   };

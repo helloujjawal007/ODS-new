@@ -16,7 +16,7 @@ import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQS } from "@/lib/faq-data";
 import { HOME_AUTHORITY_REFERENCES } from "@/lib/external-links";
-import { SITE_CONFIG, buildMetadata, getWebPageJsonLd, getItemListJsonLd } from "@/lib/seo-config";
+import { SITE_CONFIG, buildMetadata, getWebPageJsonLd, getItemListJsonLd, getHomeLocalBusinessJsonLd } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Cloud Architecture & Web Engineering",
@@ -26,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function HomePage() {
   const latestPosts = getPublishedBlogPosts().slice(0, 3);
+  const localBusinessSchema = getHomeLocalBusinessJsonLd(LOCATIONS);
   const homePageSchema = getWebPageJsonLd({
     type: "WebPage",
     title: "Cloud Architecture & Web Engineering",
@@ -73,6 +74,7 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
+      <JsonLd id="schema-localbusiness-home" data={localBusinessSchema} />
       <JsonLd id="schema-webpage-home" data={homePageSchema} />
       <JsonLd id="schema-itemlist-home-services" data={corePracticesSchema} />
       {/* 1. HERO SECTION (Synchronized Heading, Dynamic Paragraph & Transitioning Architecture Image) */}

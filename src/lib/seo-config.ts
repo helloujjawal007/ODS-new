@@ -171,16 +171,21 @@ export function getLocationJsonLd(loc: {
     "telephone": SITE_CONFIG.contact.phone,
     "email": SITE_CONFIG.contact.email,
     "priceRange": "$$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": SITE_CONFIG.contact.address,
+      "addressLocality": SITE_CONFIG.contact.city,
+      "addressRegion": SITE_CONFIG.contact.state,
+      "postalCode": SITE_CONFIG.contact.zip,
+      "addressCountry": SITE_CONFIG.contact.country
+    },
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": loc.name,
       "sameAs": loc.wikiUrl
     },
-    "provider": {
-      "@id": `${SITE_CONFIG.url}/#organization`,
-      "@type": "Organization",
-      "name": SITE_CONFIG.name,
-      "url": SITE_CONFIG.url
+    "parentOrganization": {
+      "@id": `${SITE_CONFIG.url}/#organization`
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -194,6 +199,52 @@ export function getLocationJsonLd(loc: {
         }
       }))
     }
+  };
+}
+
+export function getHomeLocalBusinessJsonLd(
+  locations: { name: string; slug: string; wikiUrl: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_CONFIG.url}/#localbusiness`,
+    "name": SITE_CONFIG.name,
+    "url": SITE_CONFIG.url,
+    "image": `${SITE_CONFIG.url}/images/og_preview_banner.jpg`,
+    "logo": `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
+    "description": SITE_CONFIG.description,
+    "telephone": SITE_CONFIG.contact.phone,
+    "email": SITE_CONFIG.contact.email,
+    "priceRange": "$$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": SITE_CONFIG.contact.address,
+      "addressLocality": SITE_CONFIG.contact.city,
+      "addressRegion": SITE_CONFIG.contact.state,
+      "postalCode": SITE_CONFIG.contact.zip,
+      "addressCountry": SITE_CONFIG.contact.country
+    },
+    "sameAs": [
+      SITE_CONFIG.social.twitter,
+      SITE_CONFIG.social.linkedin,
+      SITE_CONFIG.social.github
+    ],
+    "parentOrganization": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      ...locations.map((loc) => ({
+        "@type": "AdministrativeArea",
+        "name": loc.name,
+        "url": `${SITE_CONFIG.url}/locations/${loc.slug}/`,
+        "sameAs": loc.wikiUrl
+      }))
+    ]
   };
 }
 
