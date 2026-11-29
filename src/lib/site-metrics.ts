@@ -25,7 +25,8 @@ export const FACTS = {
   timelineSummary: "2–4 weeks for focused builds; ~5 weeks for standard scopes",
 
   // Response & Support SLAs
-  inquiryResponseTime: "Within 24 Hours",
+  inquiryResponseTime: "Within 1 business day",
+  replySlaBadge: "1 Business Day Reply",
 
   // Global overlap hours from Kolkata studio (computed per US timezone)
   overlapHoursET: "4–6 Hours Daily",

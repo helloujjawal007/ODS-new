@@ -30,7 +30,8 @@ const SERVICE_OPTIONS: ServiceOption[] = [
   { id: "cloud", name: "Cloud Architecture & DevOps", desc: "AWS, GCP, Terraform IaC, Docker containers, and CI/CD automation" },
   { id: "seo", name: "Technical SEO & Speed Optimization", desc: "Structured data, Core Web Vitals remediation, and crawl budget engineering" },
   { id: "uiux", name: "UI/UX Design System & Tokens", desc: "Production-ready Figma component systems, interactive prototypes & design tokens" },
-  { id: "plugins", name: "Custom Plugins & Browser Extensions", desc: "Manifest V3 extensions, custom webhooks, and third-party SaaS integrations" }
+  { id: "plugins", name: "Custom Plugins & Browser Extensions", desc: "Manifest V3 extensions, custom webhooks, and third-party SaaS integrations" },
+  { id: "maintenance", name: "Website & App Maintenance / SLA Support", desc: "Ongoing Core Web Vitals tuning, security patches, dependency updates & SLA care" }
 ];
 
 const TECH_STACK_OPTIONS = [
@@ -241,7 +242,7 @@ function InnerContactForm({
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2.5">
           <span className="font-semibold text-[#0F172A]">Step {step} of 4</span>
           <span className="text-[#2563EB] font-semibold">
-            {step}. {STEP_TITLES[step]}
+            {" "}· {STEP_TITLES[step]}
           </span>
         </div>
         <div className="grid grid-cols-4 gap-2" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={4}>
@@ -702,7 +703,7 @@ function InnerContactForm({
 
 function ServerFallbackForm({
   title = "Project Inquiry & Technical Scoper",
-  subtitle = "Tell us what you are building. Share your preferred tech stack, integrations, and timeline, and our senior engineers will review within 24 hours."
+  subtitle = "Tell us what you are building. Share your preferred tech stack, integrations, and timeline, and our senior engineers will review within 1 business day."
 }: {
   title?: string;
   subtitle?: string;
@@ -760,8 +761,9 @@ function ServerFallbackForm({
             <option value="Shopify / OS 2.0 / Hydrogen">Shopify / BigCommerce Storefront</option>
             <option value="Salesforce (Apex / LWC)">Salesforce CRM (Apex / LWC / MuleSoft)</option>
             <option value="Flutter / React Native / Native Mobile">Mobile Apps (Swift / Kotlin / Flutter / React Native)</option>
-            <option value="AWS / GCP / Terraform">Cloud Architecture &amp; DevOps (AWS / GCP / Terraform)</option>
+            <option value="AWS / GCP / Terraform">Cloud Architecture &amp; DevOps (AWS / Azure / GCP / Terraform)</option>
             <option value="Technical SEO & Core Web Vitals">Technical SEO &amp; Core Web Vitals</option>
+            <option value="Website & App Maintenance / SLA Support">Website &amp; App Maintenance / SLA Support</option>
             <option value="Custom Stack">Other / Custom Stack</option>
           </select>
         </div>

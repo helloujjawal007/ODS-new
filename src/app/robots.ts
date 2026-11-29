@@ -12,8 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           "/admin/",
           "/_next/static/immutable/media/",
           "/*.woff2$",
-          "/*.woff$",
-          "/*?*"
+          "/*.woff$"
         ]
       }
     ],

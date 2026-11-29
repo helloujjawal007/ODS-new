@@ -22,7 +22,8 @@ const DEFAULT_SERVICES = [
   "Construction IT & Field Systems",
   "Technical SEO & Performance",
   "Salesforce CRM & Integrations",
-  "Mobile App Development (iOS / Android)"
+  "Mobile App Development (iOS / Android)",
+  "Website & App Maintenance / SLA Support"
 ];
 
 export default function QuickConsultationForm({

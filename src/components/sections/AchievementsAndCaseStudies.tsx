@@ -54,9 +54,9 @@ const ACHIEVEMENTS = [
   },
   {
     icon: Sparkles,
-    stat: "4.9 / 5.0",
-    label: "Client Retrospective Score",
-    desc: "Long-term engineering partnerships supported by standard 30-day post-launch warranty and SLAs."
+    stat: `${FACTS.warrantyDays} Days`,
+    label: "Post-Launch Warranty",
+    desc: "Long-term engineering partnerships supported by our standard 30-day post-launch defect warranty and optional SLAs."
   }
 ];
 

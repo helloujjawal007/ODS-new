@@ -39,6 +39,10 @@ export interface ServiceItem {
     warrantyDays: string;
     slaResponseTime: string;
     monitoringFrequency: string;
+    sectionIntro?: string;
+    warrantyDesc?: string;
+    slaDesc?: string;
+    monitoringDesc?: string;
     features: string[];
   };
   faqs: { question: string; answer: string }[];
@@ -203,9 +207,9 @@ export const SERVICES: ServiceItem[] = [
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
-      { value: "Page 1", label: "Rankings Secured for Target Keywords" },
-      { value: "+160%", label: "Reported Search Impression Growth" },
-      { value: "0 Error", label: "Search Console Indexing Baseline" },
+      { value: "Technical SEO", label: "Crawlability, Indexing & Schema Engineering" },
+      { value: "+160%", label: "Case Study Search Impression Growth" },
+      { value: "CWV Passing", label: "LCP, INP & Cumulative Layout Shift Audits" },
       { value: "White-Hat", label: "Google Search Essentials Aligned" }
     ],
     problemPoints: [
@@ -292,9 +296,14 @@ export const SERVICES: ServiceItem[] = [
       ]
     },
     maintenanceScope: {
-      warrantyDays: "Ongoing Ranking Retention",
-      slaResponseTime: "Same-Day Technical Response",
-      monitoringFrequency: "Continuous Crawler Telemetry",
+      warrantyDays: "Continuous Index Monitoring",
+      slaResponseTime: "Within 1 Business Day",
+      monitoringFrequency: "Weekly Search Console & CWV Audits",
+      sectionIntro:
+        "Search visibility requires ongoing technical stewardship after launch. Every SEO engagement includes Search Console diagnostics, structured data validation, and Core Web Vitals regression monitoring.",
+      warrantyDesc: "Ongoing canonical, sitemap, and JSON-LD schema verification across your site releases.",
+      slaDesc: "Direct engineer review within 1 business day for crawl drops or indexing anomalies.",
+      monitoringDesc: "Scheduled Search Console diagnostics and Core Web Vitals checks before rankings slip.",
       features: [
         "Weekly Google Search Console crawl anomaly triage",
         "Core Web Vitals latency auditing on target landing pages",
@@ -306,15 +315,15 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         question: "Do you provide ongoing monthly SEO maintenance and monitoring?",
-        answer: "Yes. Search engine optimization is an ongoing discipline, not a one-time project. Our monthly SEO retainers actively monitor algorithm shifts, patch indexing anomalies in Google Search Console, refresh content against competitor moves, and audit Core Web Vitals to maintain top SERP positions."
+        answer: "Yes. Search engine optimization is an ongoing discipline, not a one-time project. Our monthly SEO retainers actively monitor algorithm shifts, patch indexing anomalies in Google Search Console, refresh content against competitor moves, and audit Core Web Vitals to maintain search visibility."
       },
       {
         question: "How long does it take to see tangible SEO results?",
-        answer: "Technical fixes, sitemap re-indexing, and schema wins frequently yield visibility jumps in 3 to 6 weeks. Significant organic keyword climbs to Page 1 and inbound pipeline compounding typically mature between months 3 and 6."
+        answer: "Technical fixes, sitemap re-indexing, and schema wins frequently yield visibility jumps in 3 to 6 weeks. Significant organic keyword climbs in competitive search categories and inbound pipeline compounding typically mature between months 3 and 6."
       },
       {
         question: "Do you use white-hat, Google-compliant SEO methods?",
-        answer: "Exclusively 100% white-hat. We strictly adhere to Google Search Essentials guidelines. We never use spammy automated links or private blog networks that could trigger algorithmic penalties."
+        answer: "Strictly white-hat. We adhere closely to Google Search Essentials guidelines. We never use spammy automated links or private blog networks that could trigger algorithmic penalties."
       },
       {
         question: "How do you integrate SEO changes directly into our codebase?",
@@ -1200,16 +1209,16 @@ export const SERVICES: ServiceItem[] = [
     title: "Cloud Architecture & DevOps Engineering",
     shortTitle: "Cloud & DevOps",
     category: "Cloud",
-    tagline: "AWS, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, CI/CD pipeline automation, and multi-region edge deployments.",
+    tagline: "AWS, Azure, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, CI/CD pipeline automation, and multi-region edge deployments.",
     metaTitle: "Cloud Architecture & DevOps Services",
-    metaDescription: "AWS, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, and CI/CD pipelines engineered by senior cloud architects.",
+    metaDescription: "AWS, Azure, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, and CI/CD pipelines engineered by senior cloud architects.",
     heroImage: "/images/cloud_workspace_hero.jpg",
     themeColor: "blue",
     accentHex: "#2563eb",
     metrics: [
-      { value: "AWS & GCP", label: "Multi-Cloud Infrastructure" },
+      { value: "AWS · Azure · GCP", label: "Multi-Cloud Infrastructure" },
       { value: "99.9% Uptime", label: "Rolling Blue/Green Releases" },
-      { value: "100%", label: "Infrastructure as Code (Terraform)" },
+      { value: "Terraform IaC", label: "Version-Controlled Infrastructure" },
       { value: "Direct", label: "Senior Cloud Architect Delivery" }
     ],
     problemPoints: [
@@ -1250,11 +1259,12 @@ export const SERVICES: ServiceItem[] = [
     ],
     techStack: [
       { name: "Amazon Web Services (AWS)", category: "Cloud Provider", badge: "Core" },
+      { name: "Microsoft Azure", category: "Cloud Provider", badge: "Core" },
       { name: "Google Cloud Platform (GCP)", category: "Cloud Provider", badge: "Core" },
       { name: "Cloudflare Workers & Edge", category: "Edge CDN", badge: "Speed" },
       { name: "Terraform", category: "IaC", badge: "Automation" },
       { name: "Docker", category: "Containers", badge: "Standard" },
-      { name: "Kubernetes / AWS ECS", category: "Orchestration", badge: "Scale" },
+      { name: "Kubernetes / AWS ECS / AKS", category: "Orchestration", badge: "Scale" },
       { name: "GitHub Actions", category: "CI/CD", badge: "Pipeline" },
       { name: "PostgreSQL & Redis", category: "Data Layer", badge: "Database" },
       { name: "Prometheus & Grafana", category: "Observability", badge: "Metrics" },
@@ -1280,10 +1290,15 @@ export const SERVICES: ServiceItem[] = [
         step: "04",
         title: "Migration, Load Testing & Runbooks",
         desc: "We execute canary or blue/green traffic cutovers with uninterrupted database operation, verify failover mechanisms, and hand over operational runbooks."
+      },
+      {
+        step: "05",
+        title: "Ongoing Observability & Cost Optimization",
+        desc: "We monitor telemetry dashboards, maintain security patch cadences, and continually right-size cloud compute and storage resources."
       }
     ],
     caseStudy: {
-      client: "Cloud Infrastructure SaaS (2024)",
+      client: "Enterprise SaaS Infrastructure (2024)",
       industry: "Enterprise Cloud Platforms",
       challenge: "Manual server deployments caused 45-minute production downtime windows, configuration drift across environments, and unpredictable monthly AWS bills.",
       solution: "Engineered automated Terraform IaC modules, Dockerized microservices, and established GitHub Actions blue/green deployment pipelines.",
@@ -1291,8 +1306,8 @@ export const SERVICES: ServiceItem[] = [
       metricLabel: "Production uptime with automated rolling deployments",
       clientFeedback: {
         quote: "Our release cycles went from stressful midnight deployments to automated 10-minute CI/CD pipelines. Terraform gives us total confidence across environments.",
-        author: "DevOps Lead",
-        role: "Head of Infrastructure",
+        author: "VP of Platform Engineering",
+        role: "Enterprise SaaS Infrastructure",
         timeInProduction: "8+ Months in Live Production"
       },
       productionStats: [
@@ -1329,7 +1344,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         question: "Which cloud providers do you support?",
-        answer: "We primarily build on Amazon Web Services (AWS), Google Cloud Platform (GCP), and Cloudflare. We select the best provider based on your application architecture, performance requirements, and cost targets."
+        answer: "We build and manage cloud infrastructure across Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP), and Cloudflare. We select the best provider based on your application architecture, compliance needs, and cost targets."
       },
       {
         question: "How do you ensure uninterrupted service during deployments?",
@@ -1337,7 +1352,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Who retains ownership of the cloud accounts and infrastructure code?",
-        answer: "You own 100% of your cloud accounts (AWS, GCP, Cloudflare) and Git repositories from day one. We deploy through least-privilege IAM roles and never lock your infrastructure to proprietary tooling."
+        answer: "You receive direct repository and cloud account access (AWS, Azure, GCP, Cloudflare) from Day 1, with full IP transfer of all Terraform modules and deployment scripts upon final payment. We deploy through least-privilege IAM roles and never lock your infrastructure to proprietary tooling."
       },
       {
         question: "Can you help optimize our monthly AWS or GCP cloud spend?",

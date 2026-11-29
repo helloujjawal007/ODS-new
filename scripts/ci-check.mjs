@@ -18,7 +18,17 @@ const BANNED_PATTERNS = [
   "99.98%",
   "100% Certified",
   "speed diagnostic tool",
-  "www.cloudconsultancy.in"
+  "www.cloudconsultancy.in",
+  "Direct PagerDuty",
+  "1-Day Reply SLA",
+  "Response Guaranteed",
+  "4.9 / 5.0",
+  "Rankings Secured",
+  "Exclusively 100% white-hat",
+  "\"0 Error\"",
+  "\"DevOps Lead\"",
+  "|| \"Anjali\"",
+  "\"/*?*\""
 ];
 
 function walkFiles(dir, exts = [".ts", ".tsx"]) {
@@ -101,6 +111,36 @@ if ((!seoConfig.includes("canonical: normalizedPath") && !seoConfig.includes("ca
 const servicesHub = fs.readFileSync("src/app/services/ServicesHubPage.tsx", "utf8");
 if (!servicesHub.includes("String(SERVICES.length)")) {
   failures.push("[FACTS] ServicesHubPage must derive discipline count from SERVICES.length");
+}
+
+// Verify Footer "Site Maintenance & SLAs" does not point to /services/seo/
+const footer = fs.readFileSync("src/components/layout/Footer.tsx", "utf8");
+if (/href="\/services\/seo\/"[\s\S]{0,200}Site Maintenance/.test(footer)) {
+  failures.push("[LINK] Footer Site Maintenance & SLAs must not link to /services/seo/");
+}
+
+// Verify ContactForm includes Cloud & DevOps and Maintenance options
+const contactForm = fs.readFileSync("src/components/forms/ContactForm.tsx", "utf8");
+if (!contactForm.includes("Cloud Architecture & DevOps") || !contactForm.includes("Website & App Maintenance / SLA Support")) {
+  failures.push("[FORM] ContactForm must include Cloud Architecture & DevOps and Maintenance options");
+}
+
+// Verify BlogPostDetailPage uses tokenizeContentBlocks and every blog post has balanced code fences & no leaked ## inside prose lines
+const blogDetail = fs.readFileSync("src/app/blog/[slug]/BlogPostDetailPage.tsx", "utf8");
+if (!blogDetail.includes("tokenizeContentBlocks") || blogDetail.includes("AUTHOR_BIOS")) {
+  failures.push("[BLOG] BlogPostDetailPage must use tokenizeContentBlocks and unified author records");
+}
+for (const blogFile of ["src/lib/blog-data.ts", "src/lib/scheduled-blog-posts.ts"]) {
+  const raw = fs.readFileSync(blogFile, "utf8");
+  const fenceMatches = raw.match(/```/g) || [];
+  if (fenceMatches.length % 2 !== 0) {
+    failures.push(`[BLOG] ${blogFile}: unbalanced code fence count (${fenceMatches.length})`);
+  }
+}
+
+// Verify buildMetadata does not truncate descriptions with ellipsis
+if (seoConfig.includes("slice(0, 151)")) {
+  failures.push("[SEO] buildMetadata must not truncate descriptions mid-word with ellipsis");
 }
 
 console.log("=== CI GUARDRAILS CHECK ===");

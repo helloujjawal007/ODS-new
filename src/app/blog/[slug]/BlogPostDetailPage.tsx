@@ -12,7 +12,7 @@ import {
   getPublishedBlogPostBySlug,
   getPostPublishTimestamp,
   getRelatedPosts,
-  calculateReadingTime
+  PRIMARY_BLOG_AUTHOR
 } from "@/lib/blog-data";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
@@ -58,8 +58,46 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     type: "article",
     publishedTime: new Date(getPostPublishTimestamp(post)).toISOString(),
-    authors: [post.author?.name || "Anjali"]
+    authors: [post.author?.name || PRIMARY_BLOG_AUTHOR.name]
   });
+}
+
+type ContentBlock =
+  | { type: "code"; code: string; lang: string }
+  | { type: "block"; text: string };
+
+function tokenizeContentBlocks(content: string): ContentBlock[] {
+  const blocks: ContentBlock[] = [];
+  const fenceRegex = /^[ \t]*```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)^[ \t]*```/gm;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  const pushProse = (prose: string) => {
+    for (const part of prose.split(/\n{2,}/)) {
+      const trimmed = part.trim();
+      if (trimmed) {
+        blocks.push({ type: "block", text: trimmed });
+      }
+    }
+  };
+
+  while ((match = fenceRegex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      pushProse(content.slice(lastIndex, match.index));
+    }
+    blocks.push({
+      type: "code",
+      lang: match[1] || "",
+      code: match[2].replace(/\n$/, "")
+    });
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < content.length) {
+    pushProse(content.slice(lastIndex));
+  }
+
+  return blocks;
 }
 
 function renderFormattedText(text: string): React.ReactNode {
@@ -146,8 +184,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     "dateModified": publishedIso,
     "author": {
       "@type": "Person",
-      "name": post.author?.name || "Anjali",
-      "jobTitle": post.author?.role || "Senior Technical Architect & SEO Systems Engineer",
+      "name": post.author?.name || PRIMARY_BLOG_AUTHOR.name,
+      "jobTitle": post.author?.role || PRIMARY_BLOG_AUTHOR.role,
       "worksFor": {
         "@id": `${SITE_CONFIG.url}/#organization`,
         "@type": "Organization",
@@ -190,8 +228,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     return p.category.toLowerCase().includes(post.category.toLowerCase().slice(0, 5));
   });
 
-  const authorName = post.author?.name || "Anjali";
-  const authorRole = post.author?.role || "Senior Technical Architect & SEO Systems Engineer";
+  const authorName = post.author?.name || PRIMARY_BLOG_AUTHOR.name;
+  const authorRole = post.author?.role || PRIMARY_BLOG_AUTHOR.role;
+  const authorBio = post.author?.bio || PRIMARY_BLOG_AUTHOR.bio;
   const authorInitials = authorName
     .split(" ")
     .map((part) => part[0])
@@ -199,9 +238,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     .slice(0, 2)
     .toUpperCase();
 
-  const AUTHOR_BIOS: Record<string, string> = {
-    "Anjali": "Anjali is a Senior Technical Architect & SEO Systems Engineer focusing on technical SEO architecture, WCAG accessibility, Shopify OS 2.0 storefronts, and web security hardening."
-  };
+  const contentBlocks = tokenizeContentBlocks(post.content);
 
   return (
     <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
@@ -247,7 +284,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <span className="text-[#94A3B8]">·</span>
               <span className="font-mono text-[#64748B]">{post.publishedAt}</span>
               <span className="text-[#94A3B8]">·</span>
-              <span className="font-mono text-[#64748B]">{calculateReadingTime(post.content)}</span>
+              <span className="font-mono text-[#64748B]">{post.readingTime}</span>
             </div>
 
             <div className="text-[11px] text-[#2563EB] font-mono font-medium bg-[#EFF6FF] px-2 py-0.5 rounded-[4px] border border-[#BFDBFE]">
@@ -379,8 +416,19 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Article Content */}
           <div className="lg:col-span-9 order-1 lg:order-2 space-y-5 text-[#334155] leading-relaxed text-sm sm:text-base font-sans">
-            {post.content.split("\n\n").map((paragraph, index) => {
-              const trimmed = paragraph.trim();
+            {contentBlocks.map((entry, index) => {
+              if (entry.type === "code") {
+                return (
+                  <pre
+                    key={index}
+                    className="bg-[#0F172A] text-[#F8FAFC] p-4 rounded-[6px] font-mono text-xs overflow-x-auto border border-[#1E293B] my-4"
+                  >
+                    <code>{entry.code}</code>
+                  </pre>
+                );
+              }
+
+              const trimmed = entry.text;
 
               if (trimmed.startsWith("![")) {
                 const match = trimmed.match(/!\[([^\]]*)\]\(([^)"\s]+)(?:\s+"([^"]*)")?\)/);
@@ -416,8 +464,20 @@ export default async function BlogPostPage({ params }: PageProps) {
                 }
               }
 
-              if (paragraph.startsWith("## ")) {
-                const headingText = paragraph.replace("## ", "").trim();
+              if (trimmed.startsWith("### ")) {
+                const subheadingText = trimmed.replace(/^###\s+/, "").trim();
+                return (
+                  <h3
+                    key={index}
+                    className="font-serif text-xl font-normal text-[#0F172A] pt-4 pb-0.5"
+                  >
+                    {subheadingText}
+                  </h3>
+                );
+              }
+
+              if (trimmed.startsWith("## ")) {
+                const headingText = trimmed.replace(/^##\s+/, "").trim();
                 const matchingToc = post.toc.find(
                   (t) => t.title.toLowerCase().includes(headingText.toLowerCase().slice(0, 10))
                 );
@@ -434,21 +494,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                 );
               }
 
-              if (paragraph.startsWith("```")) {
-                const lines = paragraph.split("\n");
-                const codeBody = lines.slice(1, -1).join("\n");
-                return (
-                  <pre
-                    key={index}
-                    className="bg-[#0F172A] text-[#F8FAFC] p-4 rounded-[6px] font-mono text-xs overflow-x-auto border border-[#1E293B] my-4"
-                  >
-                    <code>{codeBody}</code>
-                  </pre>
-                );
-              }
-
-              if (paragraph.startsWith("- ")) {
-                const items = paragraph.split("\n- ").map((item) => item.replace(/^- /, ""));
+              if (trimmed.startsWith("- ")) {
+                const items = trimmed
+                  .split("\n")
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((item) => item.replace(/^- /, ""));
                 return (
                   <ul key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569] list-none">
                     {items.map((it, iIdx) => (
@@ -461,14 +512,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 );
               }
 
-              if (paragraph.startsWith("1. ") || paragraph.startsWith("2. ")) {
-                const items = paragraph.split("\n").filter((l) => l.trim().length > 0);
+              if (/^\d+\.\s/.test(trimmed)) {
+                const items = trimmed.split("\n").filter((l) => l.trim().length > 0);
                 return (
                   <ol key={index} className="space-y-1.5 my-3 pl-2 text-xs sm:text-sm text-[#475569] list-none">
                     {items.map((it, iIdx) => (
                       <li key={iIdx} className="flex items-start space-x-2 list-none">
                         <span className="font-mono text-[#2563EB] font-bold text-xs shrink-0">{iIdx + 1}.</span>
-                        <span>{renderFormattedText(it.replace(/^\d+\.\s*/, ""))}</span>
+                        <span>{renderFormattedText(it.trim().replace(/^\d+\.\s*/, ""))}</span>
                       </li>
                     ))}
                   </ol>
@@ -477,7 +528,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               return (
                 <p key={index} className="text-[#334155] text-xs sm:text-sm leading-relaxed">
-                  {renderFormattedText(paragraph)}
+                  {renderFormattedText(trimmed)}
                 </p>
               );
             })}
@@ -541,7 +592,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </span>
             </div>
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-              {AUTHOR_BIOS[authorName] || `${authorName} is a senior systems engineer at Cloud Consultancy focusing on modern full-stack software architecture and cloud reliability.`}
+              {authorBio}
             </p>
           </div>
         </div>
@@ -590,7 +641,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                     <div className="p-4 sm:p-5">
                       <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || "Anjali"}</span>
+                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || PRIMARY_BLOG_AUTHOR.name}</span>
                         <span>·</span>
                         <span>{rPost.readingTime}</span>
                       </div>
@@ -627,7 +678,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Closing CTA */}
         <CtaSection
-          title="Have a project in mind? Send us the details and we’ll reply within a day."
+          title="Have a project in mind? Send us the details and we’ll reply within 1 business day."
           description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."
           primaryCtaText="Tell us about your project"
           primaryCtaHref="/contact/"

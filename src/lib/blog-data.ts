@@ -15,6 +15,7 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
+    bio?: string;
     avatar?: string;
   };
   publishedAt: string;
@@ -641,9 +642,10 @@ export function getPostPublishTimestamp(post: BlogPost): number {
   return Date.parse(post.publishedAt) || 0;
 }
 
-const PRIMARY_BLOG_AUTHOR = {
-  name: "Anjali Das",
-  role: AUTHOR_DIRECTORY["Anjali Das"].role
+export const PRIMARY_BLOG_AUTHOR = {
+  name: AUTHOR_DIRECTORY["Anjali Das"].name,
+  role: AUTHOR_DIRECTORY["Anjali Das"].role,
+  bio: AUTHOR_DIRECTORY["Anjali Das"].bio
 };
 
 const SCHEDULED_BLOG_POSTS: BlogPost[] = RAW_SCHEDULED_BLOG_POSTS.map((raw) => {

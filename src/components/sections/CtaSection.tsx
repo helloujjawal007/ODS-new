@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, CheckCircle2, Clock, Flame, ShieldCheck } from "lucide-react";
+import { FACTS } from "@/lib/site-metrics";
 
 interface CtaSectionProps {
   title?: string;
@@ -10,7 +11,7 @@ interface CtaSectionProps {
 }
 
 export default function CtaSection({
-  title = "Have a project in mind? Send us the details and we’ll reply within a day.",
+  title = "Have a project in mind? Send us the details and we’ll reply within 1 business day.",
   description = "We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises.",
   primaryCtaText = "Tell us about your project",
   primaryCtaHref = "/contact/",
@@ -42,7 +43,7 @@ export default function CtaSection({
               <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
                 <Check className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-white font-medium">1-Day Reply SLA</strong>
+                  <strong className="block text-white font-medium">{FACTS.replySlaBadge}</strong>
                   <span className="text-[11px] text-[#94A3B8]">Direct senior architect review</span>
                 </div>
               </div>

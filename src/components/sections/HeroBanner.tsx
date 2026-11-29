@@ -23,7 +23,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     question: "Need a Web Platform?",
     statement: "Full-Stack Development That Scales",
     description:
-      "We architect and engineer high-performance web platforms and cloud-native applications built to scale with traffic. Pay only for what your project requires with 100% ownership of code, designs, and cloud infrastructure from day one.",
+      "We architect and engineer high-performance web platforms and cloud-native applications built to scale with traffic. Pay only for what your project requires with Day 1 repository access and full IP transfer upon final payment.",
     image: "/images/hero_web_engineering.jpg",
     imageAlt: "Cloud Consultancy senior software engineers reviewing web architecture",
     captionTitle: "Cloud architecture & web platforms",

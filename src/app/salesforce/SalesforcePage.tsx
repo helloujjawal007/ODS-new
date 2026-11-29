@@ -312,7 +312,7 @@ export default function SalesforcePage() {
 
                 <div className="border-t border-[#E2E8F0] pt-4 space-y-3">
                   <div className="text-[11px] text-[#64748B]">
-                    Ready to modernize {selectedCloud.name}? Our certified architects review your org schema and requirements within 24 hours.
+                    Ready to modernize {selectedCloud.name}? Our senior architects review your org schema and requirements within 1 business day.
                   </div>
                   <Link
                     href="/contact/"

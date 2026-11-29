@@ -16,7 +16,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Do we own 100% of the source code and cloud infrastructure?",
     answer:
-      "Yes. All GitHub repositories, Figma design systems, Terraform modules, and cloud accounts stay under your organization's full ownership from day one."
+      "Yes. All GitHub repositories, Figma design systems, Terraform modules, and cloud accounts stay in your organization's accounts with Day 1 repository access and full intellectual property transfer upon final payment."
   },
   {
     question: "How quickly can an engineering sprint start?",
@@ -54,7 +54,7 @@ export const ABOUT_FAQS: FaqEntry[] = [
   {
     question: "Do we retain full intellectual property and repository ownership?",
     answer:
-      "Yes. Code is committed directly to your organization's GitHub or GitLab repositories and deployed into your own AWS, Azure, GCP, or Vercel accounts."
+      "Yes. Code is committed directly to your organization's GitHub or GitLab repositories from Day 1 and deployed into your own AWS, Azure, GCP, or Vercel accounts, with full IP transfer upon final payment."
   }
 ];
 

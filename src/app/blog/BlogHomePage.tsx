@@ -190,7 +190,7 @@ export default function BlogHomePage() {
               title: p.title,
               excerpt: p.excerpt,
               category: p.category,
-              author: { name: p.author?.name || "Anjali" },
+              author: { name: p.author?.name || "Anjali Das" },
               publishedAt: p.publishedAt,
               publishedAtIso: p.publishedAtIso,
               readingTime: p.readingTime,

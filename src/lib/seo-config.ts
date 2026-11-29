@@ -435,6 +435,19 @@ export interface MetadataInput {
   authors?: string[];
 }
 
+function normalizeMetaDescription(raw: string): string {
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (clean.length <= 172) return clean;
+  const firstPeriod = clean.indexOf(". ");
+  if (firstPeriod >= 75 && firstPeriod <= 165) {
+    return clean.slice(0, firstPeriod + 1);
+  }
+  const cut = clean.slice(0, 165);
+  const lastSpace = cut.lastIndexOf(" ");
+  const trimmed = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\u2014\s]+$/, "");
+  return trimmed.endsWith(".") ? trimmed : `${trimmed}.`;
+}
+
 export function buildMetadata({
   title,
   description,
@@ -451,7 +464,7 @@ export function buildMetadata({
 
   const cleanTitle = title.replace(/\s*\|\s*Cloud Consultancy.*$/i, "").trim();
   const fullTitle = cleanTitle ? `${cleanTitle} | ${SITE_CONFIG.name}` : SITE_CONFIG.name;
-  const cleanDescription = description.length > 155 ? `${description.slice(0, 151).trim()}…` : description;
+  const cleanDescription = normalizeMetaDescription(description);
 
   const defaultImageUrl = `${SITE_CONFIG.url}/images/hero_digital_tech.jpg`;
 

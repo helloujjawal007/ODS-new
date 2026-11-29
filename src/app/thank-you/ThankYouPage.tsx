@@ -13,6 +13,7 @@ import {
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import JsonLd from "@/components/seo/JsonLd";
+import { FACTS } from "@/lib/site-metrics";
 import { getBreadcrumbJsonLd, getOrganizationJsonLd, getFaqJsonLd, getWebPageJsonLd, SITE_CONFIG } from "@/lib/seo-config";
 
 const THANK_YOU_FAQS = [
@@ -22,7 +23,7 @@ const THANK_YOU_FAQS = [
   },
   {
     question: "How quickly will a Cloud Consultancy engineer respond?",
-    answer: "We reply within 24 hours (one business day). You will communicate directly with a lead technical specialist who can answer architecture, tech stack, and timeline questions immediately."
+    answer: `We reply ${FACTS.inquiryResponseTime.toLowerCase()}. You will communicate directly with a lead technical specialist who can answer architecture, tech stack, and timeline questions.`
   },
   {
     question: "What should I prepare for our upcoming scoping discussion?",
@@ -34,7 +35,7 @@ const THANK_YOU_FAQS = [
   },
   {
     question: "What if our project is urgent or experiencing an active production outage?",
-    answer: "For urgent launch deadlines, critical software defects, or immediate cloud architecture emergencies, reach out directly to our engineering leadership via WhatsApp at +91 91425 90800 or email cloudconsultancy.ad@gmail.com for expedited same-day dispatch."
+    answer: "For urgent launch deadlines, critical software defects, or immediate cloud architecture emergencies, reach out directly to our engineering leadership via WhatsApp at +91 91425 90800 or email cloudconsultancy.ad@gmail.com for priority triage."
   }
 ];
 
@@ -75,7 +76,7 @@ export default function ThankYouPage() {
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] mb-6 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold">
-              Inquiry Confirmed · 24-Hour SLA Active
+              Inquiry Confirmed · {FACTS.replySlaBadge}
             </span>
           </div>
 
@@ -85,7 +86,7 @@ export default function ThankYouPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15]">
-            Thank you, we will get back to you in 24 hours.
+            Thank you, we will get back to you {FACTS.inquiryResponseTime.toLowerCase()}.
           </h1>
 
           <p className="text-[#475569] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl mx-auto">
@@ -96,7 +97,7 @@ export default function ThankYouPage() {
           <div className="flex flex-wrap items-center justify-center gap-2 pt-6">
             <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-mono text-[#334155]">
               <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
-              <span>&lt; 24h Response Guaranteed</span>
+              <span>{FACTS.replySlaBadge}</span>
             </span>
             <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-mono text-[#334155]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -134,7 +135,7 @@ export default function ThankYouPage() {
               Next Milestones
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
-              What Happens During the Next 24 Hours
+              What Happens Next ({FACTS.inquiryResponseTime})
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-2">
               Our direct engineer engagement model ensures you speak with the technical specialists who actually build your systems.

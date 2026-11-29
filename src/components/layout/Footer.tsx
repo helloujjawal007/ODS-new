@@ -225,7 +225,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/seo/"
+                  href="/services/#maintenance"
                   className="text-[#60A5FA] hover:text-white transition-colors flex items-center space-x-1 font-medium"
                 >
                   <span>Site Maintenance &amp; SLAs</span>

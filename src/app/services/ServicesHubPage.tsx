@@ -266,7 +266,7 @@ export default function ServicesHubPage() {
         </div>
 
         {/* Continuous Website & App Maintenance Banner */}
-        <div className="bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] p-6 sm:p-8 mb-16 shadow-2xs">
+        <div id="maintenance" className="scroll-mt-24 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] p-6 sm:p-8 mb-16 shadow-2xs">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[11px] font-mono font-medium">
@@ -300,7 +300,7 @@ export default function ServicesHubPage() {
 
         {/* Closing CTA */}
         <CtaSection
-          title="Have a project in mind? Send us the details and we’ll reply within a day."
+          title="Have a project in mind? Send us the details and we’ll reply within 1 business day."
           description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."
           primaryCtaText="Tell us about your project"
           primaryCtaHref="/contact/"

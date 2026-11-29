@@ -40,7 +40,7 @@ export default function AboutPage() {
     },
     {
       title: "100% Code Ownership",
-      desc: "You retain full intellectual property ownership of your GitHub repositories, Figma master files, and deployment accounts from day one.",
+      desc: "You receive direct Day 1 access to your GitHub repositories, Figma master files, and deployment accounts, with full intellectual property transfer upon final payment.",
       icon: Target
     },
     {
@@ -123,7 +123,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
-                Founded by senior software engineers, <strong>Cloud Consultancy</strong> connects growing companies and enterprises directly with hands-on technical architects. Direct collaboration with experienced engineers, transparent sprint milestones, and full intellectual property ownership from day one.
+                Founded by senior software engineers, <strong>Cloud Consultancy</strong> connects growing companies and enterprises directly with hands-on technical architects. Direct collaboration with experienced engineers, transparent sprint milestones, Day 1 repository access, and full intellectual property transfer upon final payment.
               </p>
 
               {/* Trust Badges */}

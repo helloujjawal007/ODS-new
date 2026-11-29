@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LocationData, LOCATIONS } from "@/lib/locations-data";
+import { FACTS } from "@/lib/site-metrics";
 import { getCitiesByStateSlug } from "@/lib/cities";
 import { CITY_SERVICE_LIST } from "@/lib/city-services-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -573,7 +574,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             </h2>
 
             <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-2xl">
-              Whether you are architecting a Next.js platform from scratch, modernizing a legacy Salesforce instance, or seeking direct engineering collaboration with daily {location.timezone} overlap, our senior solutions architects review every inquiry within 24 hours with transparent milestone scoping and fixed-cost delivery agreements.
+              Whether you are architecting a Next.js platform from scratch, modernizing a legacy Salesforce instance, or seeking direct engineering collaboration with daily {location.timezone} overlap, our senior solutions architects review every inquiry {FACTS.inquiryResponseTime.toLowerCase()} with transparent milestone scoping and fixed-cost delivery agreements.
             </p>
 
             {/* CRO Trust Pillars */}
@@ -581,7 +582,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
                 <Check className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-white font-medium">1-Day Reply SLA</strong>
+                  <strong className="block text-white font-medium">{FACTS.replySlaBadge}</strong>
                   <span className="text-[11px] text-[#94A3B8]">Direct senior architect review</span>
                 </div>
               </div>

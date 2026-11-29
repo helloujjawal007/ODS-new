@@ -15,6 +15,7 @@ import {
   Lock 
 } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/lib/services-data";
+import { FACTS } from "@/lib/site-metrics";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { CITY_LIST } from "@/lib/cities";
@@ -313,7 +314,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               Continuous Maintenance & 24/7 Production Care
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
-              We don&apos;t hand over code and walk away. Every {service.shortTitle} project is protected by our 30-day warranty, with optional monthly retainers for ongoing optimization and 24/7 emergency care.
+              {service.maintenanceScope.sectionIntro ||
+                `We don\u2019t hand over code and walk away. Every ${service.shortTitle} project is protected by our ${FACTS.warrantyDays}-day defect warranty, with optional monthly retainers for ongoing optimization and SLA support.`}
             </p>
           </div>
 
@@ -324,12 +326,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-sm font-medium text-[#0F172A]">Included Warranty</h3>
+                  <h3 className="font-serif text-sm font-medium text-[#0F172A]">Included Coverage</h3>
                   <div className="font-mono font-bold text-sm text-[#2563EB] mt-0.5">
                     {service.maintenanceScope.warrantyDays}
                   </div>
                   <p className="text-[11px] text-[#64748B] mt-1">
-                    Full post-launch coverage for any bug, defect, or platform inconsistency.
+                    {service.maintenanceScope.warrantyDesc ||
+                      "Full post-launch coverage for any functional defect or platform regression from the agreed scope."}
                   </p>
                 </div>
               </div>
@@ -344,7 +347,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     {service.maintenanceScope.slaResponseTime}
                   </div>
                   <p className="text-[11px] text-[#64748B] mt-1">
-                    Direct PagerDuty escalation and fast triage for critical production anomalies.
+                    {service.maintenanceScope.slaDesc ||
+                      "Direct engineering escalation and fast triage for critical production anomalies."}
                   </p>
                 </div>
               </div>
@@ -359,7 +363,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     {service.maintenanceScope.monitoringFrequency}
                   </div>
                   <p className="text-[11px] text-[#64748B] mt-1">
-                    Continuous synthetic pings detecting latency spikes before end-users notice.
+                    {service.maintenanceScope.monitoringDesc ||
+                      "Scheduled availability checks and error monitoring to catch regressions early."}
                   </p>
                 </div>
               </div>
@@ -511,7 +516,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[6px] text-xs">
             <span className="text-[#475569]">
-              Every {service.shortTitle} project is executed in milestone-driven 2-week sprints with 100% code ownership.
+              Every {service.shortTitle} project is executed in milestone-driven 2-week sprints with {FACTS.ipTerms.toLowerCase()}.
             </span>
             <Link
               href="/process/"
@@ -660,7 +665,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
                     <div className="p-5">
                       <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                        <span className="text-[#0F172A] font-medium">By {post.author?.name || "Anjali"}</span>
+                        <span className="text-[#0F172A] font-medium">By {post.author?.name || "Anjali Das"}</span>
                         <span>·</span>
                         <span>{post.readingTime}</span>
                       </div>
@@ -744,7 +749,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* 12. CLOSING CTA BANNER */}
         <CtaSection
           title={`Have a ${service.shortTitle} project or need maintenance?`}
-          description="Send us the details and we'll reply within a day with an architectural review, fixed-cost proposal, or maintenance retainer plan."
+          description="Send us the details and we'll reply within 1 business day with an architectural review, fixed-cost proposal, or maintenance retainer plan."
           primaryCtaHref="/contact/"
         />
       </div>

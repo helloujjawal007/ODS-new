@@ -19,11 +19,12 @@ import JsonLd from "@/components/seo/JsonLd";
 import AchievementsAndCaseStudies from "@/components/sections/AchievementsAndCaseStudies";
 import FaqSection from "@/components/seo/FaqSection";
 import { CONTACT_FAQS } from "@/lib/faq-data";
+import { FACTS } from "@/lib/site-metrics";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Our Senior Engineering Team",
-  description: "Share your project requirements. Our senior engineering team reviews every inquiry and replies within 24 hours with transparent scoping.",
+  description: "Share your project requirements. Our senior engineering team reviews every inquiry and replies within 1 business day with transparent scoping.",
   path: "/contact/"
 });
 
@@ -36,7 +37,7 @@ export default function ContactPage() {
   const contactPageSchema = getWebPageJsonLd({
     type: "ContactPage",
     title: "Contact Our Senior Engineering Team",
-    description: "Share your project requirements and technical stack. Senior architects review every inquiry within 24 hours.",
+    description: "Share your project requirements and technical stack. Senior architects review every inquiry within 1 business day.",
     path: "/contact/"
   });
 
@@ -62,13 +63,13 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-[#475569] text-base sm:text-lg mt-3 leading-relaxed max-w-2xl">
-            Share your architecture requirements, preferred tech stack, and timeline below or message us directly via WhatsApp or email. A senior engineer on our team reviews every inquiry within one business day.
+            Share your architecture requirements, preferred tech stack, and timeline below or message us directly via WhatsApp or email. A senior engineer on our team reviews every inquiry {FACTS.inquiryResponseTime.toLowerCase()}.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-4">
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
               <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
-              <span>1-Day Reply SLA</span>
+              <span>{FACTS.replySlaBadge}</span>
             </span>
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -345,7 +346,7 @@ export default function ContactPage() {
               <div>
                 <div className="font-mono font-bold text-sm text-[#0F172A] mb-1">30% Production Handover</div>
                 <p className="leading-relaxed">
-                  Due upon final DNS cutover and 100% intellectual property transfer of repositories, Figma, and keys.
+                  Final milestone invoice at production launch, with {FACTS.ipTerms.toLowerCase()} for repositories, Figma files, and keys.
                 </p>
               </div>
             </div>

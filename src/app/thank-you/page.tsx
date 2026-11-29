@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo-config";
 export const metadata: Metadata = {
   ...buildMetadata({
     title: "Thank You for Contacting Us",
-    description: "Thank you for reaching out to Cloud Consultancy. Your inquiry has been received and our senior engineering team will respond within 24 hours.",
+    description: "Thank you for reaching out to Cloud Consultancy. Your inquiry has been received and our senior engineering team will respond within 1 business day.",
     path: "/thank-you/"
   }),
   robots: {

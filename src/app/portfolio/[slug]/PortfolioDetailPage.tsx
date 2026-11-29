@@ -332,7 +332,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
                     <div className="p-5">
                       <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || "Anjali"}</span>
+                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || "Anjali Das"}</span>
                         <span>·</span>
                         <span className="flex items-center">
                           <Clock className="w-3 h-3 mr-1 text-[#64748B]" />
