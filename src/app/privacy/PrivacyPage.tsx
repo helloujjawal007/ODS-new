@@ -13,6 +13,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/privacy/"
 });
 
+const POLICY_LAST_UPDATED = "November 30, 2026";
+
 export default function PrivacyPage() {
   const breadcrumbs = [{ label: "Privacy Policy" }];
   const breadcrumbSchema = getBreadcrumbJsonLd([
@@ -42,7 +44,7 @@ export default function PrivacyPage() {
             Privacy & Cookie Policy
           </h1>
           <p className="text-[#64748B] text-xs font-mono mt-2">
-            Last Updated: January 1, 2026 · Effective Immediately
+            Last Updated: {POLICY_LAST_UPDATED} · Effective Immediately · Controller: {SITE_CONFIG.legalName} (Kolkata, India)
           </p>
         </div>
 
@@ -72,23 +74,23 @@ export default function PrivacyPage() {
                   <FileText className="w-4 h-4 text-[#2563EB]" />
                   <h4>Information You Provide</h4>
                 </div>
-                <ul className="text-xs space-y-1.5 text-[#475569]">
-                  <li>• Name, email address, and phone / WhatsApp number</li>
-                  <li>• Company name, existing website URL, and project specifications</li>
-                  <li>• Estimated project budget brackets and target launch milestones</li>
-                  <li>• Project brief notes and architectural requirements</li>
+                <ul className="list-disc pl-4 text-xs space-y-1.5 text-[#475569]">
+                  <li>Name, email address, and phone / WhatsApp number</li>
+                  <li>Company name, existing website URL, and project specifications</li>
+                  <li>Preferred tech stack, timeline, and collaboration model</li>
+                  <li>Project brief notes and architectural requirements</li>
                 </ul>
               </div>
 
               <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] shadow-xs">
                 <div className="flex items-center space-x-2 text-[#0F172A] font-semibold mb-2">
                   <Eye className="w-4 h-4 text-[#2563EB]" />
-                  <h4>Technical & Diagnostic Data</h4>
+                  <h4>Technical &amp; Diagnostic Data</h4>
                 </div>
-                <ul className="text-xs space-y-1.5 text-[#475569]">
-                  <li>• Anonymized Core Web Vitals telemetry (LCP, CLS, INP)</li>
-                  <li>• Browser type, device category, and referral source</li>
-                  <li>• URLs submitted to our live speed diagnostic tool</li>
+                <ul className="list-disc pl-4 text-xs space-y-1.5 text-[#475569]">
+                  <li>Anonymized Core Web Vitals telemetry (LCP, CLS, INP)</li>
+                  <li>Browser type, device category, and session landing page URL</li>
+                  <li>Server security logs used for rate limiting and spam protection</li>
                 </ul>
               </div>
             </div>

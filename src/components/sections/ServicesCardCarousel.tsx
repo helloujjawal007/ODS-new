@@ -150,7 +150,7 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}/`}
-                  aria-label={`View architecture and details for ${s.title}`}
+                  aria-label={`Explore ${s.title} architecture & scope`}
                   className="service-carousel-card w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
                 >
                   {/* Visual Top Preview */}

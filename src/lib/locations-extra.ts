@@ -31,9 +31,9 @@ const DEFAULT_DELIVERY = {
   sprintCadence:
     "Two-week agile sprints with async Loom progress walkthroughs, live sprint demos on Zoom, and continuous staging preview deployments.",
   testCoverage:
-    "Automated test coverage across unit tests (Jest/Vitest), integration suites, and end-to-end browser workflows (Playwright).",
+    "Automated test coverage across unit tests (Jest/Vitest), integration suites, and end-to-end browser workflows (Playwright) targeting 90% coverage.",
   codeOwnership:
-    "100% intellectual property, repository, and infrastructure ownership transferred to your business from Day 1 with direct repository access.",
+    "Direct repository and infrastructure access from Day 1, with full intellectual property transfer upon final payment per our Terms of Service.",
   incidentSla:
     "Documented response SLAs for high-severity production incidents backed by automated uptime and synthetic monitoring."
 };
@@ -106,12 +106,12 @@ function buildLocation(input: CompactLocationInput): LocationData {
         a: `Operating from our Kolkata engineering studio, we provide ${input.timezoneOverlap}. We join your morning standups, coordinate via Slack or Microsoft Teams, and share recorded Loom walkthroughs for all milestone pull requests.`
       },
       {
-        q: `How do you address ${input.name} security and privacy regulations in your code?`,
-        a: `For ${input.name} deployments, we engineer privacy and security controls aligned with ${input.statuteName}, including encrypted data storage, strict Content Security Policies, least-privilege IAM, and audit logging.`
+        q: `How do you work with ${input.name} teams on security and privacy requirements?`,
+        a: `We work alongside your compliance and legal teams to implement technical safeguards relevant to ${input.statuteName}, including encrypted data storage, strict Content Security Policies, least-privilege IAM, and audit logging.`
       },
       {
         q: "Who owns the code, intellectual property, and cloud architecture?",
-        a: "You own 100% of all intellectual property, source code, and cloud infrastructure from day one. Every commit is pushed directly to your organization's GitHub or GitLab repositories with zero vendor lock-in."
+        a: "Commits push directly into your organization's GitHub or GitLab repositories from Day 1, and full intellectual property ownership transfers upon final invoice payment per our Terms of Service."
       },
       {
         q: "What is your typical project kickoff timeline and delivery model?",

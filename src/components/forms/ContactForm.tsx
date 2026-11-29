@@ -82,6 +82,13 @@ const ENGAGEMENT_MODELS = [
   { id: "advisory", title: "Architecture & Code Audit", subtitle: "Deep-dive technical review and refactoring roadmap" }
 ];
 
+const STEP_TITLES: Record<number, string> = {
+  1: "Service Scope",
+  2: "Tech Stack & Platform",
+  3: "Timeline & Architecture Priorities",
+  4: "Contact Details & Next Steps"
+};
+
 function InnerContactForm({
   title = "Project Inquiry & Technical Scoper",
   subtitle = "Tell us what you are building. Select your target stack, architecture priorities, and timeline, and our senior engineers will reply within 24 hours."
@@ -226,14 +233,15 @@ function InnerContactForm({
       </div>
 
       {/* Step Indicator */}
-      <div className="mb-8" aria-live="polite">
+      <div
+        className="mb-8"
+        aria-live="polite"
+        aria-label={`Step ${step} of 4: ${STEP_TITLES[step]}`}
+      >
         <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2.5">
           <span className="font-semibold text-[#0F172A]">Step {step} of 4</span>
           <span className="text-[#2563EB] font-semibold">
-            {step === 1 && "1. Service Scope"}
-            {step === 2 && "2. Tech Stack & Platform"}
-            {step === 3 && "3. Timeline & Architecture Priorities"}
-            {step === 4 && "4. Contact Details & Next Steps"}
+            {step}. {STEP_TITLES[step]}
           </span>
         </div>
         <div className="grid grid-cols-4 gap-2" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={4}>
@@ -801,6 +809,19 @@ function ServerFallbackForm({
           Submit Technical Brief
         </button>
       </form>
+
+      <noscript>
+        <div className="mt-4 p-3 rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#1E3A8A]">
+          JavaScript is disabled. You can submit the form above directly, or reach our engineering team at{" "}
+          <a href="mailto:cloudconsultancy.ad@gmail.com" className="underline font-semibold">
+            cloudconsultancy.ad@gmail.com
+          </a>{" "}
+          or{" "}
+          <a href="https://wa.me/919142590800" className="underline font-semibold">
+            WhatsApp (+91 91425 90800)
+          </a>.
+        </div>
+      </noscript>
     </div>
   );
 }

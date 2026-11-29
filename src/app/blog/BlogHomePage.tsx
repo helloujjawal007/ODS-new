@@ -93,8 +93,8 @@ export default function BlogHomePage() {
                   <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">In-Depth Technical Field Guides</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">100/100</div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Target Core Web Vitals Goal</div>
+                  <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">95+ / Pass</div>
+                  <div className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">Lighthouse &amp; Core Web Vitals Target</div>
                 </div>
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3 shadow-2xs">
                   <div className="text-xl sm:text-2xl font-mono font-bold text-[#0F172A]">&lt; 1.2s</div>

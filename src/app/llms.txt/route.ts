@@ -16,7 +16,7 @@ export async function GET() {
   const lines: string[] = [
     `# ${SITE_CONFIG.name}`,
     "",
-    `> ${SITE_CONFIG.description} Headquartered in ${SITE_CONFIG.contact.city}, ${SITE_CONFIG.contact.country}, serving engineering teams worldwide with daily US timezone overlap, strict TypeScript architectures, Core Web Vitals optimization, and 100% client IP ownership.`,
+    `> ${SITE_CONFIG.description} Delivered from ${SITE_CONFIG.contact.city}, ${SITE_CONFIG.contact.country} with 4–5 hours of daily US timezone overlap, strict TypeScript architectures, Core Web Vitals optimization, Day 1 repository access, and full IP transfer upon final payment.`,
     "",
     `- Canonical Website: ${baseUrl}/`,
     `- Contact Email: ${SITE_CONFIG.contact.email}`,
@@ -30,7 +30,7 @@ export async function GET() {
     `- [Salesforce Practice](${baseUrl}/salesforce/): Certified Salesforce consulting, LWC, Apex triggers, Flow automation, CPQ, and MuleSoft integrations.`,
     `- [Selected Work & Case Studies](${baseUrl}/portfolio/): Production engineering case studies with verified performance and reliability metrics.`,
     `- [5-Stage Engineering Process](${baseUrl}/process/): Scoping, Figma component tokens, bi-weekly sprints, Core Web Vitals QA, and ongoing maintenance.`,
-    `- [US Engineering Locations](${baseUrl}/locations/): Dedicated US state and city service corridors across PST, MST, CST, and EST timezones.`,
+    `- [US Engineering Locations](${baseUrl}/locations/): Delivered from Kolkata with 4–5 hours of daily US overlap across PST, MST, CST, and EST timezones.`,
     `- [Engineering Blog](${baseUrl}/blog/): Architecture field notes, security hardening guides, and production performance benchmarks.`,
     `- [About Our Team](${baseUrl}/about/): Leadership bios, direct senior engineer access model, and studio principles.`,
     `- [Contact & Technical Scoping](${baseUrl}/contact/): Tech-stack scoping intake form with 24-hour senior architect response.`,

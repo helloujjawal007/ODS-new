@@ -297,13 +297,13 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             <div className="max-w-3xl space-y-3 mb-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-mono text-[#1D4ED8]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Regional Data Privacy &amp; Governance</span>
+                <span>Security &amp; Compliance Collaboration</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
-                Engineering for {location.name} Compliance: {location.statuteName}
+                Supporting {location.name} Teams on {location.statuteName}
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                {location.statuteSummary}
+                We work with your legal and compliance teams to implement technical safeguards relevant to {location.statuteName}. {location.statuteSummary}
               </p>
             </div>
 
@@ -344,7 +344,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Disciplines We Deliver to {location.name} Clients
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
-              Every deliverable is written in modern TypeScript, rigorously unit tested (&gt;=90% coverage), and deployed directly into your cloud infrastructure with 100% intellectual property ownership.
+              Every deliverable is written in modern TypeScript, automated-tested toward our 90% coverage target, and committed directly into your repositories with full IP transfer upon final payment.
             </p>
           </div>
 
@@ -508,10 +508,10 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
 
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-4 shadow-2xs">
               <div className="text-[11px] font-mono text-[#64748B] uppercase tracking-wider mb-1 font-semibold">
-                100% Code Ownership
+                Repository &amp; IP Ownership
               </div>
               <p className="text-xs text-[#334155] leading-relaxed">
-                {location.deliveryFramework.codeOwnership}
+                Direct GitHub/GitLab repository access from Day 1, with full IP transfer upon final payment.
               </p>
             </div>
 
@@ -640,20 +640,12 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
           </div>
         </section>
 
-        {/* Authoritative Regional & Technical Citations */}
+        {/* Authoritative Technical Citations */}
         <AuthorityReferences
           compact
-          title={`${location.name} & Technical Reference Sources`}
-          subtitle={`External geographic and technical standards referenced for ${location.name} software engineering.`}
-          references={[
-            {
-              label: `${location.name} Economy & Profile`,
-              href: location.wikiUrl,
-              source: "Wikipedia",
-              description: `Regional overview, major industries, and metropolitan context for ${location.name}.`
-            },
-            ...ENGINEERING_STANDARDS_REFERENCES.slice(0, 2)
-          ]}
+          title="Engineering Standards &amp; Primary Documentation"
+          subtitle={`Official framework and web standards referenced when building software systems for ${location.name} teams.`}
+          references={ENGINEERING_STANDARDS_REFERENCES}
         />
 
         {/* City-Specific Engineering Directories */}

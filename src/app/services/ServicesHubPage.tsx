@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Wrench, Lock } from "lucide-react";
-import { SERVICES } from "@/lib/services-data";
+import { SERVICES, getLowestServiceStartingPrice } from "@/lib/services-data";
+import { FACTS } from "@/lib/site-metrics";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/seo/FaqSection";
@@ -43,11 +44,12 @@ export default function ServicesHubPage() {
     ]
   });
 
+  const lowestStartingPrice = getLowestServiceStartingPrice();
   const hubMetrics = [
-    { value: "8", label: "Core Engineering Disciplines" },
-    { value: "< 1.2s", label: "Target LCP Page Load Speed" },
-    { value: "100%", label: "Client Code & IP Ownership" },
-    { value: "20+", label: "Production Builds Shipped" }
+    { value: String(SERVICES.length), label: "Core Engineering Disciplines" },
+    { value: FACTS.targetLcp, label: "Target LCP Page Load Speed" },
+    { value: FACTS.warrantyDays + " Days", label: "Post-Launch Defect Warranty" },
+    { value: FACTS.projectsShipped, label: "Production Builds Shipped" }
   ];
 
   return (
@@ -84,7 +86,7 @@ export default function ServicesHubPage() {
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>30-Day Engineering Warranty</span>
+                  <span>{FACTS.warrantyPeriod}</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Wrench className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -92,7 +94,7 @@ export default function ServicesHubPage() {
                 </span>
                 <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-mono text-[#334155]">
                   <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>100% Code &amp; Asset Ownership</span>
+                  <span>{FACTS.ipBadge}</span>
                 </span>
               </div>
 
@@ -142,7 +144,7 @@ export default function ServicesHubPage() {
                   <div>
                     <span className="text-[10px] uppercase font-mono block">Discipline Packages</span>
                     <span className="font-mono font-semibold text-[#0F172A]">
-                      From $2,000 per project
+                      From {lowestStartingPrice} per project
                     </span>
                   </div>
                   <span className="text-[11px] font-mono text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-[3px] font-medium">
@@ -163,7 +165,7 @@ export default function ServicesHubPage() {
             <div>
               <div className="flex items-center space-x-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#0284C7] font-semibold">Specialized Practice</span>
-                <span className="text-[10px] bg-white border border-[#BAE6FD] text-[#0369A1] px-2 py-0.5 rounded-[4px] font-mono">100% Certified</span>
+                <span className="text-[10px] bg-white border border-[#BAE6FD] text-[#0369A1] px-2 py-0.5 rounded-[4px] font-mono">Salesforce Architects</span>
               </div>
               <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Looking for Salesforce Consulting &amp; Custom LWC Architecture?</h3>
               <p className="text-xs text-[#475569] mt-1">Our comprehensive Salesforce practice now lives on a dedicated hub with cloud breakdowns, code audits, and transparent pricing.</p>
@@ -209,7 +211,7 @@ export default function ServicesHubPage() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}/`}
-              aria-label={`${service.shortTitle} engineering scope & details`}
+              aria-label={`Explore ${service.title} architecture & scope`}
               className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
             >
               {/* Visual Preview */}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SITE_METRICS } from "@/lib/site-metrics";
 import { 
   Wrench, 
   CheckCircle2, 
@@ -48,10 +49,10 @@ export default function AboutMaintenanceSummary() {
     {
       icon: Lock,
       badge: "No Vendor Lock-In",
-      title: "100% Code & Infrastructure Ownership",
-      description: "You retain full legal, technical, and intellectual ownership of everything we engineer. Every repository, cloud environment, design token, and database belongs strictly to you from Day 1.",
+      title: "Day 1 Repo Access & Full IP Transfer",
+      description: "Code is committed directly to your repositories from Day 1, and full legal and intellectual property ownership of bespoke deliverables transfers cleanly upon final payment.",
       points: [
-        "Full source code access on GitHub/GitLab",
+        "Direct source code access on GitHub/GitLab from Day 1",
         "Deployed directly into your AWS, GCP, or Vercel accounts",
         "Comprehensive TypeScript docs & architecture blueprints",
         "No proprietary software licenses or unexpected fees"
@@ -76,10 +77,10 @@ export default function AboutMaintenanceSummary() {
   ];
 
   const telemetryStats = [
-    { value: "99.98%", label: "Monitored Production Uptime" },
+    { value: SITE_METRICS.uptimeTrackRecord, label: "Monitored Production Uptime" },
     { value: "< 15 Min", label: "Critical Incident Response SLA" },
-    { value: "100%", label: "Code & Asset Ownership" },
-    { value: "20+", label: "Maintained Live Deployments" }
+    { value: SITE_METRICS.warrantyDays + " Days", label: "Post-Launch Defect Warranty" },
+    { value: SITE_METRICS.projectsShipped, label: "Maintained Live Deployments" }
   ];
 
   return (

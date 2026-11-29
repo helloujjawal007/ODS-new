@@ -84,17 +84,17 @@ export default function LocationsHubPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              We engineer high-performance Next.js web applications, scalable cloud platforms, and Salesforce CRM architectures for businesses across major US technology corridors. With guaranteed US timezone overlap, no vendor lock-in, and milestone-based sprint delivery.
+              Delivered from our Kolkata engineering studio with 4–5 hours of daily US timezone overlap, we build Next.js web applications, cloud platforms, and Salesforce CRM architectures across major US technology corridors with Day 1 repo access and milestone-based sprint delivery.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-[#334155]">
               <div className="flex items-center space-x-1.5 bg-[#F1F5F9] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>PST, MST, CST &amp; EST Squads</span>
+                <span>4–5 Hrs Daily US Overlap (PST–EST)</span>
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F1F5F9] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                <span>100% Client Code &amp; IP Ownership</span>
+                <span>Day 1 Repo Access &amp; IP Transfer</span>
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F1F5F9] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />

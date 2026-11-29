@@ -11,6 +11,7 @@ import {
   Server
 } from "lucide-react";
 import { PORTFOLIO_PROJECTS, CaseStudy } from "@/lib/portfolio-data";
+import { FACTS } from "@/lib/site-metrics";
 
 interface AchievementsAndCaseStudiesProps {
   title?: string;
@@ -23,14 +24,14 @@ interface AchievementsAndCaseStudiesProps {
 const ACHIEVEMENTS = [
   {
     icon: Trophy,
-    stat: "20+",
+    stat: FACTS.projectsShipped,
     label: "Production Deployments",
     desc: "Shipped custom web portals, mobile apps, and Salesforce systems for growing businesses and startup teams."
   },
   {
     icon: Zap,
-    stat: "99.98%",
-    label: "Production Uptime SLA",
+    stat: FACTS.uptimeTrackRecord,
+    label: "Production Uptime Target",
     desc: "Rigorous automated testing, sub-second Core Web Vitals, and continuous telemetry monitoring."
   },
   {
@@ -41,15 +42,15 @@ const ACHIEVEMENTS = [
   },
   {
     icon: ShieldCheck,
-    stat: "100%",
-    label: "Client IP & Code Ownership",
-    desc: "No proprietary lock-in. Full GitHub repos, Figma files, and cloud credentials transferred upon launch."
+    stat: "Day 1 Repo",
+    label: "Full IP on Final Payment",
+    desc: "No proprietary lock-in. Direct GitHub/GitLab access from Day 1 with full IP transfer upon final payment."
   },
   {
     icon: Clock,
-    stat: "100%",
-    label: "On-Time Milestone Delivery",
-    desc: "Transparent milestone-based contracts with agreed deliverables and no hidden fees."
+    stat: "SOW Milestones",
+    label: "Milestone-Based Delivery",
+    desc: "Transparent milestone schedules agreed in the SOW with written change-request governance."
   },
   {
     icon: Sparkles,

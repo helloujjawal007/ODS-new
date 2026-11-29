@@ -4,7 +4,6 @@ import { SALESFORCE_CLOUDS, SALESFORCE_FAQS, SALESFORCE_HERO_PILLARS } from "./s
 import { CITIES, CITY_LIST, CityProfile, CitySlug } from "./cities";
 import { LOCATIONS } from "./locations-data";
 import { SITE_CONFIG, buildMetadata } from "./seo-config";
-import { SITE_METRICS } from "./site-metrics";
 import { PORTFOLIO_PROJECTS } from "./portfolio-data";
 import { getPublishedBlogPosts } from "./blog-data";
 
@@ -315,8 +314,8 @@ export function getResolvedCityServiceData(
       answer: `We schedule ${city.overlapWindow}. Engineers commit directly to your organization's Git repository, respond to Slack or Microsoft Teams messages in real time during your morning block, and walk through sprint demos every two weeks.`
     },
     {
-      question: `How do you handle ${city.stateCode} data privacy and code ownership for ${city.name} businesses?`,
-      answer: `${city.regulatoryContext} You keep ${SITE_METRICS.clientCodeOwnership} ownership of all custom code, repositories, and cloud infrastructure from day one, backed by a standard mutual NDA.`
+      question: `How do you collaborate with ${city.name} teams on ${city.stateCode} privacy and code ownership?`,
+      answer: `We work with your compliance team to implement requested technical controls (such as encryption, access controls, and consent hooks). You get direct repository access from Day 1 with full IP transfer upon final payment under a standard mutual NDA.`
     },
     ...baseFaqs
   ];

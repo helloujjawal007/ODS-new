@@ -50,7 +50,7 @@ export default function ProcessPage() {
       duration: "Weeks 1 – 2",
       icon: Layers,
       desc: "Designing responsive, accessible interfaces in Figma with modular component tokens for desktop, tablet, and mobile viewports.",
-      linkText: "View our UI/UX design service & Zenith design system",
+      linkText: "View our UI/UX design service & component token system",
       linkHref: "/services/ui-ux-design/",
       deliverables: [
         "Responsive wireframes and high-fidelity screens",

@@ -583,7 +583,7 @@ Inside our [Technical SEO Architecture Practice](/services/seo/) and projects li
 
 ## Canonical @id Anchoring Across Routes
 
-Assign an immutable URI fragment such as \`https://www.cloudconsultancy.in/#organization\` to the root company entity, then link \`Service\`, \`Person\`, \`WebPage\`, and \`BlogPosting\` blocks back to that identifier by reference. When an engineer writes a guide, \`author.worksFor\` connects straight back to the verified company node without duplicating addresses across 500 pages.
+Assign an immutable URI fragment such as \`https://cloudconsultancy.in/#organization\` to the root company entity, then link \`Service\`, \`Person\`, \`WebPage\`, and \`BlogPosting\` blocks back to that identifier by reference. When an engineer writes a guide, \`author.worksFor\` connects straight back to the verified company node without duplicating addresses across 500 pages.
 
 \`\`\`ts
 export function buildLinkedArticleSchema(postUrl: string, headline: string, authorName: string) {
@@ -592,7 +592,7 @@ export function buildLinkedArticleSchema(postUrl: string, headline: string, auth
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://www.cloudconsultancy.in/#organization",
+        "@id": "https://cloudconsultancy.in/#organization",
         name: "Cloud Consultancy"
       },
       {
@@ -600,7 +600,7 @@ export function buildLinkedArticleSchema(postUrl: string, headline: string, auth
         "@id": \`\${postUrl}#article\`,
         headline,
         mainEntityOfPage: { "@id": postUrl },
-        publisher: { "@id": "https://www.cloudconsultancy.in/#organization" },
+        publisher: { "@id": "https://cloudconsultancy.in/#organization" },
         author: { "@type": "Person", name: authorName }
       }
     ]

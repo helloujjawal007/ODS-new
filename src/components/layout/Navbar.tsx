@@ -47,6 +47,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement | null>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement | null>(null);
+  const locationsButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
@@ -68,8 +70,11 @@ export default function Navbar() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        const prevMega = activeMega;
         setActiveMega(null);
         setIsOpen(false);
+        if (prevMega === "services") servicesButtonRef.current?.focus();
+        if (prevMega === "locations") locationsButtonRef.current?.focus();
       }
     };
 
@@ -178,6 +183,11 @@ export default function Navbar() {
     <header
       ref={headerRef}
       onMouseLeave={() => setActiveMega(null)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setActiveMega(null);
+        }
+      }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled || activeMega
         ? "bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-xs py-3.5"
         : "bg-white/90 backdrop-blur-sm py-4 border-b border-[#E2E8F0]/60"
@@ -204,11 +214,9 @@ export default function Navbar() {
             className="hidden lg:flex items-center space-x-1 font-sans text-sm"
           >
             {/* Services Mega Menu Trigger */}
-            <div
-              onMouseEnter={() => setActiveMega("services")}
-              onFocus={() => setActiveMega("services")}
-            >
+            <div onMouseEnter={() => setActiveMega("services")}>
               <button
+                ref={servicesButtonRef}
                 type="button"
                 aria-expanded={activeMega === "services"}
                 aria-haspopup="true"
@@ -230,11 +238,9 @@ export default function Navbar() {
             </div>
 
             {/* Locations Mega Menu Trigger */}
-            <div
-              onMouseEnter={() => setActiveMega("locations")}
-              onFocus={() => setActiveMega("locations")}
-            >
+            <div onMouseEnter={() => setActiveMega("locations")}>
               <button
+                ref={locationsButtonRef}
                 type="button"
                 aria-expanded={activeMega === "locations"}
                 aria-haspopup="true"

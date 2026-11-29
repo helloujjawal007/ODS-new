@@ -5,7 +5,10 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import FaqSection from "@/components/seo/FaqSection";
 import { TERMS_FAQS } from "@/lib/faq-data";
+import { FACTS } from "@/lib/site-metrics";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
+
+const TERMS_LAST_UPDATED = "November 30, 2026";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Service & Engagement",
@@ -42,7 +45,7 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="text-[#64748B] text-xs font-mono mt-2">
-            Last Updated: January 1, 2026 · Governing all engineering statements of work
+            Last Updated: {TERMS_LAST_UPDATED} · Governing all engineering statements of work
           </p>
         </div>
 
@@ -61,15 +64,15 @@ export default function TermsPage() {
           {/* 2. Client IP Ownership */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F172A]">
-              2. 100% Intellectual Property Ownership
+              2. Repository Access &amp; Intellectual Property Ownership
             </h2>
             <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] shadow-xs">
               <div className="flex items-center space-x-2 text-[#0F172A] font-semibold mb-2">
                 <Code className="w-4 h-4 text-[#2563EB]" />
-                <h3>No Vendor Lock-In</h3>
+                <h3>Day 1 Repo Access, Full IP Transfer on Final Payment</h3>
               </div>
               <p className="text-xs text-[#475569] leading-relaxed">
-                Upon final invoice settlement for deliverables defined in any executed Statement of Work, <strong>the Client retains 100% exclusive ownership of all bespoke source code, Figma UI design assets, database schemas, and documentation created specifically for the project.</strong> {SITE_CONFIG.name} retains no proprietary claim or runtime licensing restrictions over your custom deliverables.
+                Source code is committed directly into your designated GitHub or GitLab repositories from Day 1 for full visibility. Upon final invoice settlement for deliverables defined in an executed Statement of Work, <strong>the Client retains 100% exclusive ownership of all bespoke source code, Figma UI design assets, database schemas, and documentation created specifically for the project.</strong> {SITE_CONFIG.name} retains no proprietary claim or runtime licensing restrictions over your custom deliverables.
               </p>
             </div>
           </section>
@@ -77,44 +80,32 @@ export default function TermsPage() {
           {/* 3. Statements of Work */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F172A]">
-              3. Scope of Work & Milestone Delivery
+              3. Scope of Work &amp; Milestone Delivery
             </h2>
             <p className="text-[#475569]">
               All engineering services are executed under mutually agreed Statements of Work detailing:
             </p>
-            <ul className="space-y-1.5 text-[#475569] text-xs pl-2">
-              <li className="flex items-start space-x-2">
-                <span className="text-[#2563EB] mt-0.5 font-bold">•</span>
-                <span>Architecture specifications, repository access, and technology stack versions.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <span className="text-[#2563EB] mt-0.5 font-bold">•</span>
-                <span>Sprint milestone deliverables and formal acceptance criteria.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <span className="text-[#2563EB] mt-0.5 font-bold">•</span>
-                <span>Timeline schedules, review cycles, and target deployment dates.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <span className="text-[#2563EB] mt-0.5 font-bold">•</span>
-                <span>Quality standards and Core Web Vitals performance benchmarks.</span>
-              </li>
+            <ul className="list-disc pl-5 space-y-1.5 text-[#475569] text-xs">
+              <li>Architecture specifications, repository access, and technology stack versions.</li>
+              <li>Sprint milestone deliverables, written change-request process, and formal acceptance criteria.</li>
+              <li>Timeline schedules, review cycles, and target deployment dates.</li>
+              <li>Quality standards and Core Web Vitals performance benchmarks.</li>
             </ul>
           </section>
 
           {/* 4. Performance Standards */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F172A]">
-              4. Quality Standards & Warranty
+              4. Quality Standards &amp; {FACTS.warrantyDays}-Day Warranty
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-2">
               <div className="p-4 rounded-[8px] bg-white border border-[#E2E8F0] shadow-xs">
                 <div className="flex items-center space-x-2 text-[#0F172A] font-semibold mb-1 text-xs">
                   <Check className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <h4>Core Web Vitals Compliance</h4>
+                  <h4>Core Web Vitals Baseline</h4>
                 </div>
                 <p className="text-xs text-[#475569]">
-                  All bespoke web development projects must meet Google Core Web Vitals thresholds on standard baseline environments before final sign-off.
+                  Bespoke web development deliverables are audited against Google Core Web Vitals thresholds on standard baseline environments before final sign-off.
                 </p>
               </div>
 
@@ -124,9 +115,27 @@ export default function TermsPage() {
                   <h4>Post-Launch Warranty</h4>
                 </div>
                 <p className="text-xs text-[#475569]">
-                  Every custom deployment includes 30 to 60 days of complimentary bug-fixing warranty covering any functional regressions from the approved specification.
+                  Every custom deployment includes {FACTS.warrantyDays} days of complimentary bug-fixing warranty covering any functional regressions from the approved specification.
                 </p>
               </div>
+            </div>
+          </section>
+
+          {/* 5. Payment, Liability & Governing Law */}
+          <section className="space-y-3">
+            <h2 className="font-serif text-xl text-[#0F172A]">
+              5. Payment Terms, Limitation of Liability &amp; Governing Law
+            </h2>
+            <div className="space-y-2 text-xs text-[#475569] leading-relaxed">
+              <p>
+                <strong>Payment Terms:</strong> Engagements are billed against agreed SOW sprint milestones or monthly retainers, with invoices payable within 14 calendar days unless specified otherwise in an executed SOW.
+              </p>
+              <p>
+                <strong>Limitation of Liability:</strong> To the maximum extent permitted by law, {SITE_CONFIG.legalName}&apos;s aggregate liability arising out of or related to any SOW shall not exceed the total fees paid by the Client under that SOW during the preceding three (3) months.
+              </p>
+              <p>
+                <strong>Governing Law:</strong> Unless otherwise mutually agreed in a signed Master Services Agreement, these Terms are governed by the laws of India, with exclusive jurisdiction in the courts of Kolkata, West Bengal.
+              </p>
             </div>
           </section>
 

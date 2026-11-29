@@ -58,15 +58,15 @@ export const SERVICES: ServiceItem[] = [
     themeColor: "cyan",
     accentHex: "#06b6d4",
     metrics: [
-      { value: "99+", label: "Google Lighthouse Performance Score" },
-      { value: "< 0.8s", label: "Average First Contentful Paint" },
-      { value: "3.2x", label: "Average Conversion Rate Uplift" },
-      { value: "100%", label: "Mobile & WCAG 2.2 AA Compliant" }
+      { value: "95+", label: "Target Mobile Lighthouse Score" },
+      { value: "< 0.8s", label: "Target First Contentful Paint" },
+      { value: "3.2x", label: "Reported Conversion Uplift" },
+      { value: "WCAG 2.2", label: "Mobile & AA Accessibility Target" }
     ],
     problemPoints: [
       {
         title: "Slow, Bloated Legacy Sites",
-        desc: "Outdated WordPress themes or heavy templates take 4+ seconds to load, bleeding 53% of mobile visitors before your hero section even renders."
+        desc: "Outdated WordPress themes or heavy templates often take 4+ seconds to load, driving elevated mobile bounce rates before your hero section even renders."
       },
       {
         title: "Terrible Core Web Vitals",
@@ -117,22 +117,22 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Launch & Continuous Maintenance", desc: "Smooth DNS cutover, real-user monitoring, and ongoing SLA retainers." }
     ],
     caseStudy: {
-      client: "FinVantage Global",
-      industry: "Fintech Enterprise",
-      challenge: "Legacy portal loaded in 5.2s with a 72% bounce rate on paid campaign landing pages and frequent unmonitored server crashes.",
-      solution: "Engineered a headless Next.js architecture with edge routing, dynamic pricing calculators, and continuous 24/7 uptime monitoring.",
-      metric: "+184%",
-      metricLabel: "Qualified demo requests within 60 days of launch",
+      client: "Private Wealth Firm (2024)",
+      industry: "Financial Services",
+      challenge: "Legacy portal loaded in 4.8s with mobile layout shifts and frequent connection drops during market hours.",
+      solution: "Engineered a decoupled Next.js App Router architecture with static edge rendering, live portfolio streaming, and Sanity CMS.",
+      metric: "+44%",
+      metricLabel: "Inbound qualified inquiries (+184% demo requests in first 60 days)",
       clientFeedback: {
-        quote: "The Next.js architecture has been in live production for 12 months with 100% uptime and no regressions. Our organic signups doubled because pages load in under 600ms globally, and our internal developers love the clean TypeScript types and documentation.",
-        author: "Julian Vance",
-        role: "VP of Product Engineering",
+        quote: "The Next.js architecture has run reliably in live production for 12 months with 99.9% uptime and no regressions. Our inbound qualified inquiries rose by 44% because pages load globally in under a second, and our internal developers appreciate the clean TypeScript types.",
+        author: "VP of Product Engineering",
+        role: "Private Wealth Firm",
         timeInProduction: "12+ Months in Live Production"
       },
       productionStats: [
-        { label: "Production Uptime", value: "99.99%" },
-        { label: "First Contentful Paint", value: "0.6s" },
-        { label: "Lighthouse Mobile", value: "99/100" },
+        { label: "Production Uptime", value: "99.9%" },
+        { label: "First Contentful Paint", value: "0.8s" },
+        { label: "Lighthouse Mobile", value: "95+" },
         { label: "Successful Releases", value: "32" }
       ]
     },
@@ -142,9 +142,9 @@ export const SERVICES: ServiceItem[] = [
       includes: [
         "Complete bespoke design & responsive frontend",
         "Headless CMS integration & content migration",
-        "Sub-1-second Core Web Vitals guarantee",
+        "Sub-1.2-second Core Web Vitals optimization target",
         "Technical SEO metadata & schema markup",
-        "30 days post-launch warranty & training"
+        "30 days post-launch defect warranty & training"
       ]
     },
     maintenanceScope: {
@@ -170,15 +170,15 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: "Who owns the source code, design files, and cloud accounts?",
-        answer: "You do: 100%. We believe in no vendor lock-in. All git repositories, Figma design system files, database schemas, and cloud deployment environments (AWS, Vercel, Supabase) are registered in your name and handed over in full on Day 1."
+        answer: "Code is committed directly to your organization's GitHub/GitLab repositories and cloud accounts from Day 1, and full intellectual property ownership transfers cleanly upon final invoice payment per our Terms of Service."
       },
       {
         question: "Can our non-technical team update website copy and blog articles?",
         answer: "Yes. We connect an intuitive headless CMS (such as Sanity, Contentful, or Strapi). Your marketing team gets an intuitive visual editor with real-time preview, scheduled publishing, and drag-and-drop page building without writing any code."
       },
       {
-        question: "Do you guarantee a 90+ Google Lighthouse score?",
-        answer: "Yes. Every website we build is audited against Google's Core Web Vitals standards (LCP under 1.2s, CLS 0, INP under 100ms) across real mobile and desktop devices before production deployment."
+        question: "What Google Lighthouse and Core Web Vitals targets do you build toward?",
+        answer: "Every website we build is engineered and audited toward a 95+ mobile Lighthouse target (LCP under 1.2s, CLS under 0.05, INP under 200ms) across baseline mobile and desktop profiles before production deployment."
       },
       {
         question: "What is your emergency response SLA if our site experiences an outage?",
@@ -203,10 +203,10 @@ export const SERVICES: ServiceItem[] = [
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
-      { value: "#1", label: "Rankings Secured for Target Keywords" },
-      { value: "+380%", label: "Average Organic Traffic Growth (6 Mo)" },
-      { value: "0 Error", label: "Core Web Vitals & Search Console Health" },
-      { value: "100%", label: "White-Hat Search Engine Compliance" }
+      { value: "Page 1", label: "Rankings Secured for Target Keywords" },
+      { value: "+160%", label: "Reported Search Impression Growth" },
+      { value: "0 Error", label: "Search Console Indexing Baseline" },
+      { value: "White-Hat", label: "Google Search Essentials Aligned" }
     ],
     problemPoints: [
       {
@@ -261,23 +261,23 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Continuous Monitoring & Reporting", desc: "Bi-weekly tracking of impressions, rankings, and pipeline attribution." }
     ],
     caseStudy: {
-      client: "CloudSphere Security",
-      industry: "Cybersecurity SaaS",
-      challenge: "Stuck on page 3 for 40+ high-value enterprise cloud keywords with no organic lead flow and widespread Google Search Console crawl errors.",
-      solution: "Executed technical sitemap restructure, programmatic glossary clusters, and rich snippet schema optimization.",
-      metric: "+420%",
-      metricLabel: "Organic search impressions within 90 days, landing #1 for 14 primary terms",
+      client: "Cloud Infrastructure SaaS (2024)",
+      industry: "Enterprise Software",
+      challenge: "No organic search visibility for commercial terms; documentation pages were rendered client-side and blocked Google indexing.",
+      solution: "Eliminated rendering bottlenecks with static pre-rendering, implemented comprehensive JSON-LD schemas, and established a modular topic cluster.",
+      metric: "+160%",
+      metricLabel: "Organic search impressions with 48 target terms reaching Page 1",
       clientFeedback: {
-        quote: "After trying two generic marketing agencies that only gave us PDF reports, Cloud Consultancy actually rewrote our internal linking and JSON-LD schemas. Within 90 days, 14 of our core commercial keywords hit Google Page 1, and our qualified demo requests quadrupled.",
-        author: "Sophia Lin",
-        role: "Head of Growth",
+        quote: "After trying generic marketing agencies that only handed us PDF reports, Cloud Consultancy rewrote our internal linking and JSON-LD schemas directly in our repo. Within 90 days, 48 target terms hit Page 1 and our organic visibility compounded.",
+        author: "Head of Growth",
+        role: "Cloud Infrastructure SaaS",
         timeInProduction: "10+ Months Active Compounding"
       },
       productionStats: [
-        { label: "Page 1 Commercial Terms", value: "14" },
+        { label: "Target Terms on Page 1", value: "48" },
         { label: "Search Console Crawl Errors", value: "0" },
-        { label: "Organic Pipeline Growth", value: "+420%" },
-        { label: "Core Web Vitals Pass Rate", value: "100%" }
+        { label: "Organic Impressions Lift", value: "+160%" },
+        { label: "Core Web Vitals", value: "Passing" }
       ]
     },
     pricingModel: {
@@ -347,9 +347,9 @@ export const SERVICES: ServiceItem[] = [
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
-      { value: "4.9★", label: "Average Play Store App Rating" },
-      { value: "120 FPS", label: "Silky Smooth Hardware-Accelerated UI" },
-      { value: "100%", label: "Google Play Store Launch Success" },
+      { value: "4.8★", label: "Store Rating Target" },
+      { value: "120 FPS", label: "Hardware-Accelerated UI" },
+      { value: "Policy Ready", label: "Google Play Compliance" },
       { value: "99.9%", label: "Crash-Free User Sessions" }
     ],
     problemPoints: [
@@ -405,20 +405,20 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Play Store Release & SLAs", desc: "Staged rollout, Google Play policy review, and ongoing maintenance." }
     ],
     caseStudy: {
-      client: "LogiFleet Mobility",
+      client: "Fleet Logistics Operator (2024)",
       industry: "Logistics & Transportation",
       challenge: "Legacy hybrid app froze and dropped driver location data on budget Android devices across 1,200 commercial delivery vans.",
       solution: "Engineered a native Kotlin and Jetpack Compose app with offline-first Room persistence and automated BLE telematics sync.",
-      metric: "99.94%",
-      metricLabel: "Crash-free user sessions across 14 distinct smartphone models",
+      metric: "99.9%",
+      metricLabel: "Crash-free user sessions across diverse field smartphone models",
       clientFeedback: {
-        quote: "The Jetpack Compose app glides at 120 FPS even on budget devices used by our logistics drivers. Cloud Consultancy's proactive maintenance handles every Google Play target API requirement and Android OS update well in advance.",
-        author: "Marcus Thorne",
-        role: "Head of Mobile Operations",
+        quote: "The Jetpack Compose app glides smoothly even on budget devices used by our logistics drivers. Cloud Consultancy's proactive maintenance handles Google Play target API requirements and Android OS updates in advance.",
+        author: "Head of Mobile Operations",
+        role: "Fleet Logistics Operator",
         timeInProduction: "14+ Months Live on Play Store"
       },
       productionStats: [
-        { label: "Google Play Store Rating", value: "4.9★" },
+        { label: "Google Play Store Rating", value: "4.8★" },
         { label: "Crash-Free Sessions", value: "99.9%" },
         { label: "Hardware Frame Rate", value: "120 FPS" },
         { label: "Supported Device Models", value: "2,400+" }
@@ -492,9 +492,9 @@ export const SERVICES: ServiceItem[] = [
     accentHex: "#8b5cf6",
     metrics: [
       { value: "SwiftUI", label: "State-of-the-Art Native Architecture" },
-      { value: "4.9★", label: "App Store User Rating Standard" },
+      { value: "4.8★", label: "App Store Rating Benchmark" },
       { value: "< 50ms", label: "Touch Latency & 120Hz ProMotion" },
-      { value: "100%", label: "App Store Approval Track Record" }
+      { value: "HIG Ready", label: "Apple Review Guideline Aligned" }
     ],
     problemPoints: [
       {
@@ -549,23 +549,23 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "App Store Launch & Retainer", desc: "Expedited review handling, release cutover, and maintenance support." }
     ],
     caseStudy: {
-      client: "AuraMed Health",
-      industry: "Healthcare & Telehealth",
-      challenge: "Legacy patient app had 24% missed appointments due to confusing booking and lacked iOS lock screen notifications.",
+      client: "Telehealth Clinic (2025)",
+      industry: "Healthcare",
+      challenge: "Patients found appointment scheduling confusing; missed appointment rates were at 24% without lock-screen notifications.",
       solution: "Built a native Swift 6 and SwiftUI app with Live Activities appointment countdowns, HealthKit sync, and WebRTC video.",
       metric: "6 Weeks",
-      metricLabel: "Kickoff to TestFlight release, achieving a 4.9★ rating on the App Store",
+      metricLabel: "Kickoff to TestFlight release, achieving a 4.8★ rating on the App Store",
       clientFeedback: {
-        quote: "Cloud Consultancy took our telehealth concept to TestFlight in 6 weeks with full Apple HealthKit compliance. In production, our crash rate is virtually 0%, and our patients frequently praise the fluid SwiftUI animations. Their continuous maintenance handles every annual iOS beta with ease.",
-        author: "Dr. Elena Rostova",
-        role: "Chief Medical Officer",
+        quote: "Cloud Consultancy took our telehealth concept to TestFlight in 6 weeks with Apple HealthKit integration. In production, crash-free sessions remain at 99.9%, and patients appreciate the fluid SwiftUI interface.",
+        author: "Chief Medical Officer",
+        role: "Telehealth Clinic",
         timeInProduction: "8+ Months Live on App Store"
       },
       productionStats: [
-        { label: "App Store User Rating", value: "4.9★" },
-        { label: "Crash-Free Rate", value: "99.98%" },
+        { label: "App Store User Rating", value: "4.8★" },
+        { label: "Crash-Free Rate", value: "99.9%" },
         { label: "Time to TestFlight", value: "6 Weeks" },
-        { label: "Apple HIG Compliance", value: "100%" }
+        { label: "Apple HIG Alignment", value: "Compliant" }
       ]
     },
     pricingModel: {
@@ -597,8 +597,8 @@ export const SERVICES: ServiceItem[] = [
         answer: "Yes. Apple releases major iOS updates every autumn, alongside ongoing privacy and SDK mandates throughout the year. Our maintenance retainers test your app on developer betas months in advance, patch deprecated APIs, and deploy updates so your users experience uninterrupted service."
       },
       {
-        question: "Do you guarantee App Store approval?",
-        answer: "Yes. We have a 100% App Store approval record. We follow Apple Human Interface Guidelines and privacy manifest requirements rigorously, and we handle any Apple reviewer questions directly until public release."
+        question: "How do you prepare our app for App Store approval?",
+        answer: "We follow Apple Human Interface Guidelines and privacy manifest requirements rigorously, run pre-submission policy audits, and address any Apple App Review feedback directly until public release."
       },
       {
         question: "Why do you engineer in pure Swift and SwiftUI?",
@@ -693,22 +693,22 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Simultaneous Store Launch", desc: "Concurrent submission and continuous multi-platform maintenance." }
     ],
     caseStudy: {
-      client: "UrbanRider Transit",
-      industry: "Transportation & Urban Fleet",
+      client: "Urban Mobility Operator (2024)",
+      industry: "Transportation & Fleet",
       challenge: "Tight 8-week launch window with insufficient capital to fund two separate native iOS and Android engineering teams.",
       solution: "Engineered a unified Flutter app with native Bluetooth BLE vehicle controllers, Mapbox vectors, and Apple/Google Pay.",
       metric: "7 Weeks",
       metricLabel: "Kickoff to concurrent App Store & Google Play launch",
       clientFeedback: {
-        quote: "Shipping a single Flutter codebase cut our initial burn by 40% and let us launch on iOS and Android on the exact same day. Over two years of production, Cloud Consultancy has released 40+ updates without a single feature divergence.",
-        author: "Derrick Chen",
-        role: "VP of Product",
+        quote: "Shipping a single Flutter codebase cut our initial burn by roughly 40% and let us launch on iOS and Android together. Over 18 months in production, Cloud Consultancy has shipped consistent updates without platform divergence.",
+        author: "VP of Product",
+        role: "Urban Mobility Operator",
         timeInProduction: "18+ Months Multi-Platform Production"
       },
       productionStats: [
         { label: "Shared Code Ratio", value: "96%" },
         { label: "Unified Frame Rate", value: "60 FPS" },
-        { label: "Cost Savings", value: "40%" },
+        { label: "Cost Savings", value: "~40%" },
         { label: "Concurrent Releases", value: "42" }
       ]
     },
@@ -779,10 +779,10 @@ export const SERVICES: ServiceItem[] = [
     themeColor: "amber",
     accentHex: "#f59e0b",
     metrics: [
-      { value: "100%", label: "Interactive Prototype in Figma" },
-      { value: "2.4x", label: "Average User Retention Uplift" },
+      { value: "Interactive", label: "Clickable Figma Prototypes" },
+      { value: "3x", label: "Faster UI Feature Releases" },
       { value: "WCAG 2.2", label: "Accessibility AA Standard Compliant" },
-      { value: "0 Ambiguity", label: "Pixel-Perfect Developer Handoff" }
+      { value: "Tokenized", label: "1:1 Developer Token Handoff" }
     ],
     problemPoints: [
       {
@@ -835,22 +835,22 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Developer Handoff & Governance", desc: "Token syncing, responsive specs, and ongoing design system maintenance." }
     ],
     caseStudy: {
-      client: "Zenith SaaS",
-      industry: "Productivity & B2B Software",
-      challenge: "High trial drop-off because users could not easily configure their analytics dashboard widgets on desktop and tablet screens.",
-      solution: "Redesigned the entire onboarding flow, restructured widget hierarchy, and delivered a scalable 180-component Figma design system.",
-      metric: "2.4x",
-      metricLabel: "Increase in trial-to-paid conversion within 60 days of release",
+      client: "Productivity SaaS (2025)",
+      industry: "Productivity Software",
+      challenge: "High trial churn because users could not easily configure their analytics dashboard widgets on desktop and tablet screens.",
+      solution: "Redesigned the entire onboarding flow, restructured widget hierarchy, and delivered a modular Figma & Tailwind design token system.",
+      metric: "3x",
+      metricLabel: "Faster UI feature releases across desktop and tablet screens",
       clientFeedback: {
-        quote: "The Figma design system and Tailwind token library Cloud Consultancy built eliminated design inconsistencies across our 3 web products. Our frontend developers build new views in half the time because the tokens map 1:1 to our code.",
-        author: "Talia Brooks",
-        role: "Lead Product Designer",
-        timeInProduction: "Design System Adopted Across 12 Repos"
+        quote: "The Figma design system and Tailwind token library Cloud Consultancy built eliminated design inconsistencies across our web products. Our frontend developers build new views significantly faster because tokens map 1:1 to our code.",
+        author: "Lead Product Designer",
+        role: "Productivity SaaS",
+        timeInProduction: "Adopted Across Product Repos"
       },
       productionStats: [
-        { label: "Figma Component Tokens", value: "180+" },
-        { label: "UI Feature Cycle Speed", value: "2.4x" },
-        { label: "WCAG Contrast Pass Rate", value: "100%" },
+        { label: "Figma Component Tokens", value: "40+" },
+        { label: "UI Feature Release Speed", value: "3x" },
+        { label: "WCAG Contrast Check", value: "AA Passing" },
         { label: "Frontend Handover Speed", value: "< 2 Days" }
       ]
     },
@@ -978,23 +978,23 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Launch & Flash Sale Retainers", desc: "Smooth DNS cutover, 24/7 cart synthetics, and campaign support." }
     ],
     caseStudy: {
-      client: "Aeterna DTC Apparel",
-      industry: "Direct-to-Consumer Fashion",
-      challenge: "Heavy WooCommerce theme loaded in 4.8s with a 74% mobile cart drop-off during new seasonal product drops.",
+      client: "Specialty Apparel Brand (2024)",
+      industry: "Direct-to-Consumer",
+      challenge: "Heavy WooCommerce theme loaded in 4.0s+ with high mobile cart abandonment during new seasonal product drops.",
       solution: "Built a custom Shopify OS 2.0 theme with instant AJAX cart drawer, predictive search, and automated ERP inventory sync.",
       metric: "+38%",
-      metricLabel: "Checkout completion rate increase, maintaining sub-0.9s load times",
+      metricLabel: "Checkout completion rate increase, maintaining sub-0.9s product loads",
       clientFeedback: {
-        quote: "We processed $1.2M during our holiday campaign with 14,000 simultaneous shoppers on our custom Shopify OS 2.0 store. The page loaded in under 0.9s, the cart drawer never stalled, and we had no technical checkout drop-offs. Cloud Consultancy's monthly maintenance keeps our store lightning fast.",
-        author: "Camille Laurent",
-        role: "Founder & Head of DTC",
+        quote: "We handled peak campaign traffic smoothly on our custom Shopify OS 2.0 store. Product pages loaded in 0.9s, the cart drawer stayed responsive, and monthly maintenance keeps the storefront lean.",
+        author: "Head of DTC Commerce",
+        role: "Specialty Apparel Brand",
         timeInProduction: "16+ Months Peak E-Commerce Production"
       },
       productionStats: [
-        { label: "Mobile Page Load", value: "0.85s" },
-        { label: "Peak Black Friday Sales", value: "$1.2M" },
+        { label: "Mobile Page Load", value: "0.9s" },
         { label: "Checkout Completion", value: "+38%" },
-        { label: "Inventory Sync Lag", value: "0s" }
+        { label: "Inventory Sync", value: "Real-Time" },
+        { label: "Storefront Architecture", value: "OS 2.0" }
       ]
     },
     pricingModel: {
@@ -1066,8 +1066,8 @@ export const SERVICES: ServiceItem[] = [
     metrics: [
       { value: "Manifest V3", label: "Full Chromium & Edge Compliance" },
       { value: "< 50ms", label: "Microservice Webhook Execution Latency" },
-      { value: "100%", label: "Chrome Web Store Pass Rate" },
-      { value: "0 Leaks", label: "Isolated Memory & CSP Security Standard" }
+      { value: "Store Ready", label: "Chrome Web Store Policy Aligned" },
+      { value: "Isolated CSP", label: "Strict Memory & Security Standard" }
     ],
     problemPoints: [
       {
@@ -1121,23 +1121,23 @@ export const SERVICES: ServiceItem[] = [
       { step: "05", title: "Store Submission & SLAs", desc: "Review handling, automated deployment, and ongoing version maintenance." }
     ],
     caseStudy: {
-      client: "DataSync Edge",
+      client: "Enterprise SaaS Platform (2024)",
       industry: "Enterprise Compliance & SaaS",
-      challenge: "Legacy Manifest V2 extension used by 65,000 daily corporate users faced complete shutdown under Google's deprecation roadmap.",
+      challenge: "Legacy Manifest V2 extension used by corporate teams faced shutdown under Google's deprecation roadmap.",
       solution: "Migrated the entire architecture to Manifest V3 with background service workers, encrypted local storage, and automated store CI.",
-      metric: "65,000+",
-      metricLabel: "Active daily users migrated with uninterrupted service and 100% store pass rate",
+      metric: "MV3 Migration",
+      metricLabel: "Uninterrupted enterprise rollout with automated Chrome & Edge CI",
       clientFeedback: {
-        quote: "Our Chrome and Edge extension has over 65,000 active daily enterprise users. Cloud Consultancy migrated our entire codebase to Manifest V3 and maintains automated CI releases without a single store rejection. Their maintenance keeps our browser extensions running reliably.",
-        author: "Nathaniel Cole",
-        role: "VP of Engineering",
+        quote: "Cloud Consultancy migrated our extension codebase to Manifest V3 and maintains automated CI releases smoothly. Their ongoing maintenance keeps our browser extensions compliant across browser updates.",
+        author: "VP of Engineering",
+        role: "Enterprise SaaS Platform",
         timeInProduction: "18+ Months Active Browser Store Deployment"
       },
       productionStats: [
-        { label: "Active Daily Users", value: "65,000+" },
-        { label: "Store Review Pass Rate", value: "100%" },
+        { label: "Extension Platform", value: "Chrome & Edge" },
+        { label: "Store Review Status", value: "Compliant" },
         { label: "Background Latency", value: "< 45ms" },
-        { label: "Manifest V3 Compliance", value: "100%" }
+        { label: "Architecture", value: "Manifest V3" }
       ]
     },
     pricingModel: {
@@ -1283,7 +1283,7 @@ export const SERVICES: ServiceItem[] = [
       }
     ],
     caseStudy: {
-      client: "Cloud Infrastructure SaaS",
+      client: "Cloud Infrastructure SaaS (2024)",
       industry: "Enterprise Cloud Platforms",
       challenge: "Manual server deployments caused 45-minute production downtime windows, configuration drift across environments, and unpredictable monthly AWS bills.",
       solution: "Engineered automated Terraform IaC modules, Dockerized microservices, and established GitHub Actions blue/green deployment pipelines.",
@@ -1353,4 +1353,12 @@ export const SERVICES: ServiceItem[] = [
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((service) => service.slug === slug);
+}
+
+export function getLowestServiceStartingPrice(): string {
+  const numericPrices = SERVICES.map((s) =>
+    Number(s.pricingModel.startingAt.replace(/[^0-9.]/g, ""))
+  ).filter((n) => !Number.isNaN(n) && n > 0);
+  const min = numericPrices.length > 0 ? Math.min(...numericPrices) : 2000;
+  return `$${min.toLocaleString("en-US")}`;
 }

@@ -123,7 +123,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
     impactMetrics: [
       { value: "40+", label: "Figma Component Tokens" },
       { value: "3x", label: "Faster UI Feature Releases" },
-      { value: "100%", label: "WCAG Contrast Compliance" }
+      { value: "WCAG AA", label: "Contrast Compliance Verified" }
     ],
     tags: ["Figma", "Design Systems", "UI/UX", "Tailwind CSS"],
     image: "/images/project_analytics_design.jpg",
