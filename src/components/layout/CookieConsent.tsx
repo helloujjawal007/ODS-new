@@ -19,10 +19,48 @@ export default function CookieConsent() {
     }
   }, []);
 
+  const pushConsentUpdate = (choice: "all" | "necessary" | "dismissed") => {
+    const w = window as unknown as {
+      dataLayer?: Record<string, unknown>[];
+      gtag?: (...args: unknown[]) => void;
+    };
+    w.dataLayer = w.dataLayer || [];
+
+    if (choice === "necessary") {
+      w.gtag?.("set", "ads_data_redaction", true);
+      w.gtag?.("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "granted",
+        personalization_storage: "denied",
+        security_storage: "granted"
+      });
+    } else {
+      w.gtag?.("set", "ads_data_redaction", false);
+      w.gtag?.("consent", "update", {
+        ad_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
+        analytics_storage: "granted",
+        functionality_storage: "granted",
+        personalization_storage: "granted",
+        security_storage: "granted"
+      });
+    }
+
+    w.dataLayer.push({
+      event: "cookie_consent_update",
+      consent_choice: choice
+    });
+  };
+
   const handleAcceptAll = () => {
     try {
       localStorage.setItem("cc_cookie_consent", "all");
     } catch {}
+    pushConsentUpdate("all");
     setIsVisible(false);
   };
 
@@ -30,6 +68,15 @@ export default function CookieConsent() {
     try {
       localStorage.setItem("cc_cookie_consent", "necessary");
     } catch {}
+    pushConsentUpdate("necessary");
+    setIsVisible(false);
+  };
+
+  const handleDismiss = () => {
+    try {
+      localStorage.setItem("cc_cookie_consent", "dismissed");
+    } catch {}
+    pushConsentUpdate("dismissed");
     setIsVisible(false);
   };
 
@@ -55,7 +102,7 @@ export default function CookieConsent() {
                 </span>
               </h4>
               <button
-                onClick={handleAcceptNecessary}
+                onClick={handleDismiss}
                 className="text-[#64748B] hover:text-[#0F172A] p-1 transition-colors"
                 aria-label="Dismiss cookie notice"
               >
@@ -63,7 +110,7 @@ export default function CookieConsent() {
               </button>
             </div>
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-              We use strictly necessary cookies to ensure security and optimal site speed. We do not sell your personal data. Read our{" "}
+              We use essential cookies for security and site speed, plus analytics to measure traffic and improve our services. We do not sell your personal data. Read our{" "}
               <Link href="/privacy/" className="text-[#2563EB] hover:underline font-medium">
                 Privacy Policy
               </Link>.

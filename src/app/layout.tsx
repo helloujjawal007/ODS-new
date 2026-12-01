@@ -125,6 +125,23 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             window.gtag = function gtag(){window.dataLayer.push(arguments);};
+            var savedConsent = null;
+            try {
+              savedConsent = window.localStorage.getItem('cc_cookie_consent');
+            } catch (e) {}
+            var isNecessaryOnly = savedConsent === 'necessary';
+            window.gtag('set', 'url_passthrough', true);
+            window.gtag('set', 'ads_data_redaction', isNecessaryOnly);
+            window.gtag('consent', 'default', {
+              ad_storage: isNecessaryOnly ? 'denied' : 'granted',
+              ad_user_data: isNecessaryOnly ? 'denied' : 'granted',
+              ad_personalization: isNecessaryOnly ? 'denied' : 'granted',
+              analytics_storage: isNecessaryOnly ? 'denied' : 'granted',
+              functionality_storage: 'granted',
+              personalization_storage: isNecessaryOnly ? 'denied' : 'granted',
+              security_storage: 'granted',
+              wait_for_update: 500
+            });
             window.gtag('js', new Date());
           `}
         </Script>
