@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { getPageSourceMetadata } from "@/lib/page-source";
 
@@ -35,7 +34,6 @@ export default function QuickConsultationForm({
   sectionId = "consultation-form",
   stickyLabel = "Get a free consultation"
 }: QuickConsultationFormProps) {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState(defaultService);
@@ -82,7 +80,16 @@ export default function QuickConsultationForm({
         return;
       }
 
-      router.push("/thank-you/");
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: "form_submission_success",
+        form_name: "quick_consultation",
+        service_selected: service
+      });
+      // Full document navigation ensures GTM Page View triggers fire on /thank-you/
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/thank-you/");
     } catch {
       setError("Network error while sending your request. Please try again.");
       setSubmitting(false);

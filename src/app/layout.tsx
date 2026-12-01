@@ -126,7 +126,6 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             window.gtag = function gtag(){window.dataLayer.push(arguments);};
             window.gtag('js', new Date());
-            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
           `}
         </Script>
         <Script

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
 import { getPageSourceMetadata } from "@/lib/page-source";
 import {
   Check,
@@ -92,13 +91,11 @@ const STEP_TITLES: Record<number, string> = {
 
 function InnerContactForm({
   title = "Project Inquiry & Technical Scoper",
-  subtitle = "Tell us what you are building. Select your target stack, architecture priorities, and timeline, and our senior engineers will reply within 24 hours."
+  subtitle = "Tell us what you are building. Select your target stack, architecture priorities, and timeline, and our senior engineers will reply within 1 business day."
 }: {
   title?: string;
   subtitle?: string;
 }) {
-  const router = useRouter();
-
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     // Step 1: Service
@@ -191,7 +188,16 @@ function InnerContactForm({
       }
 
       setIsSubmitted(true);
-      router.push("/thank-you/");
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: "form_submission_success",
+        form_name: "contact_scoper",
+        service_selected: formData.service
+      });
+      // Full document navigation ensures GTM Page View triggers fire on /thank-you/
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/thank-you/");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Unable to transmit brief. You can still email us directly.";
       setSubmitError(msg);
