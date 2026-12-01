@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { getServiceBySlug } from "./services-data";
-import { SALESFORCE_CLOUDS, SALESFORCE_FAQS, SALESFORCE_HERO_PILLARS } from "./salesforce-data";
+import { SALESFORCE_CLOUDS } from "./salesforce-data";
 import { CITIES, CITY_LIST, CityProfile, CitySlug } from "./cities";
+import {
+  CITY_SERVICE_OVERRIDES,
+  buildLocalizedCityServiceContent
+} from "./city-service-localization";
 import { LOCATIONS } from "./locations-data";
 import { SITE_CONFIG, buildMetadata } from "./seo-config";
 import { PORTFOLIO_PROJECTS } from "./portfolio-data";
@@ -198,12 +202,15 @@ export function buildCityServiceMetadata(
 ): Metadata {
   const city = CITIES[citySlug];
   const service = CITY_SERVICES[serviceSlug];
-  const title = `${service.seoShortTitle} in ${city.shortName}`;
+  const override = CITY_SERVICE_OVERRIDES[`${citySlug}::${serviceSlug}`];
+  const title = override?.metaTitle || `${service.seoShortTitle} in ${city.shortName}`;
 
-  const rawDescription = `${service.displayTitle} for ${city.name}, ${city.stateCode} teams. ${service.keywordModifierLabel}, ${city.overlapWindow.split("(")[0].trim()}, full source ownership.`;
+  const rawDescription =
+    override?.metaDescription ||
+    `${service.displayTitle} for ${city.name}, ${city.stateCode} teams. ${service.keywordModifierLabel}, ${city.overlapWindow.split("(")[0].trim()}, Day 1 repo access.`;
   const description =
-    rawDescription.length > 155
-      ? `${service.displayTitle} for ${city.name}, ${city.stateCode} companies. Direct senior engineers, daily US timezone overlap, and full code ownership.`
+    rawDescription.length > 158
+      ? `${service.displayTitle} for ${city.name}, ${city.stateCode} teams. Direct senior engineers, daily US timezone overlap, and Day 1 repo access.`
       : rawDescription;
 
   return buildMetadata({
@@ -214,7 +221,7 @@ export function buildCityServiceMetadata(
       url: service.heroImage,
       width: 1200,
       height: 675,
-      alt: `${service.displayTitle} for ${city.name}, ${city.stateCode}`
+      alt: `${override?.displayTitle || service.displayTitle} for ${city.name}, ${city.stateCode}`
     }
   });
 }
@@ -225,49 +232,36 @@ export function getResolvedCityServiceData(
   serviceSlug: CityServiceSlug
 ) {
   const city = CITIES[citySlug];
-  const config = CITY_SERVICES[serviceSlug];
+  const baseConfig = CITY_SERVICES[serviceSlug];
   const stateData = LOCATIONS.find((l) => l.slug === stateSlug);
 
-  if (!city || !config || city.stateSlug !== stateSlug || !stateData) {
+  if (!city || !baseConfig || city.stateSlug !== stateSlug || !stateData) {
     return null;
   }
 
-  const baseService = config.matchedServiceSlug
-    ? getServiceBySlug(config.matchedServiceSlug)
+  const baseService = baseConfig.matchedServiceSlug
+    ? getServiceBySlug(baseConfig.matchedServiceSlug)
     : undefined;
 
   const matchedCaseStudy =
-    PORTFOLIO_PROJECTS.find((p) => p.slug === config.matchedPortfolioSlug) ||
+    PORTFOLIO_PROJECTS.find((p) => p.slug === baseConfig.matchedPortfolioSlug) ||
     PORTFOLIO_PROJECTS[0];
 
   const publishedBlogs = getPublishedBlogPosts();
-  const matchedBlog =
-    publishedBlogs.find((b) => b.slug === config.matchedBlogSlug) || publishedBlogs[0];
+  const matchingCategoryBlogs = publishedBlogs.filter(
+    (b) => b.slug === baseConfig.matchedBlogSlug || b.pillar === baseConfig.matchedServiceSlug
+  );
+  const blogPool = matchingCategoryBlogs.length > 0 ? matchingCategoryBlogs : publishedBlogs;
+  const cityBlogIndex =
+    city.slug.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % blogPool.length;
+  const matchedBlog = blogPool[cityBlogIndex] || publishedBlogs[0];
 
-  const problemPoints = baseService
-    ? baseService.problemPoints
-    : [
-        {
-          title: "Unbulkified Apex & Governor Limit Crashes",
-          desc: "Triggers querying inside loops or recursive record flows fail during peak quote volume and ERP sync windows."
-        },
-        {
-          title: "Slow Legacy Visualforce & Page Layouts",
-          desc: "Outdated UI components slow down sales reps and account teams during live customer calls and CPQ approvals."
-        },
-        {
-          title: "Disconnected Web & ERP Data",
-          desc: "Manual spreadsheet transfers between Next.js portals, ERP billing systems, and Salesforce objects create reconciliation errors."
-        }
-      ];
-
-  const deliverables = baseService
-    ? baseService.deliverables
-    : SALESFORCE_HERO_PILLARS.map((p) => ({
-        title: p.title,
-        desc: p.desc,
-        iconName: "Code2"
-      }));
+  const localized = buildLocalizedCityServiceContent(city, baseConfig);
+  const config: CityServiceConfig = {
+    ...baseConfig,
+    seoShortTitle: localized.override?.seoShortTitle || baseConfig.seoShortTitle,
+    displayTitle: localized.override?.displayTitle || baseConfig.displayTitle
+  };
 
   const techStack = baseService
     ? baseService.techStack
@@ -279,47 +273,6 @@ export function getResolvedCityServiceData(
         }))
       );
 
-  const processSteps = baseService
-    ? baseService.process
-    : [
-        {
-          step: "01",
-          title: "Org & Dependency Audit",
-          desc: "Inspect active Apex triggers, Flows, SOQL queries, and external integration error logs."
-        },
-        {
-          step: "02",
-          title: "Solution Blueprint",
-          desc: "Document data model updates, security permissions, and governor-safe integration contracts."
-        },
-        {
-          step: "03",
-          title: "Sandbox Sprint Delivery",
-          desc: "Implement LWC, bulkified Apex, and record flows in isolated sandboxes with SFDX Git commits."
-        },
-        {
-          step: "04",
-          title: "Test Validation & Release",
-          desc: "Verify >= 85% automated Apex test coverage, UAT sign-off, and structured release deployment."
-        }
-      ];
-
-  const baseFaqs = baseService
-    ? baseService.faqs.slice(0, 3)
-    : SALESFORCE_FAQS.slice(0, 3);
-
-  const localizedFaqs = [
-    {
-      question: `How does your Kolkata studio collaborate on ${config.seoShortTitle} with teams in ${city.name}?`,
-      answer: `We schedule ${city.overlapWindow}. Engineers commit directly to your organization's Git repository, respond to Slack or Microsoft Teams messages in real time during your morning block, and walk through sprint demos every two weeks.`
-    },
-    {
-      question: `How do you collaborate with ${city.name} teams on ${city.stateCode} privacy and code ownership?`,
-      answer: `We work with your compliance team to implement requested technical controls (such as encryption, access controls, and consent hooks). You get direct repository access from Day 1 with full IP transfer upon final payment under a standard mutual NDA.`
-    },
-    ...baseFaqs
-  ];
-
   return {
     city,
     stateData,
@@ -327,11 +280,18 @@ export function getResolvedCityServiceData(
     baseService,
     matchedCaseStudy,
     matchedBlog,
-    problemPoints,
-    deliverables,
+    heroLead: localized.heroLead,
+    problemSectionTitle: localized.problemSectionTitle,
+    deliverablesIntro: localized.deliverablesIntro,
+    processIntro: localized.processIntro,
+    bottomCtaTitle: localized.bottomCtaTitle,
+    bottomCtaBody: localized.bottomCtaBody,
+    problemPoints: localized.problemPoints,
+    deliverables: localized.deliverables,
     techStack,
-    processSteps,
-    localizedFaqs
+    processSteps: localized.processSteps,
+    regionalDeepDive: localized.regionalDeepDive,
+    localizedFaqs: localized.localizedFaqs
   };
 }
 

@@ -753,6 +753,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           primaryCtaHref="/contact/"
         />
       </div>
+
+      {/* Sticky Mobile Quote Bar */}
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-30">
+        <Link
+          href="/contact/"
+          className="w-full py-3 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-lg flex items-center justify-center space-x-2 border border-[#1D4ED8]"
+        >
+          <span>Get a Fixed-Scope Quote</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
     </div>
   );
 }

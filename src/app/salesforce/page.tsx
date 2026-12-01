@@ -3,8 +3,9 @@ import SalesforcePage from "./SalesforcePage";
 import { buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Salesforce Consulting & Architecture",
-  description: "Certified Salesforce architects for Sales Cloud, Service Cloud, Apex, LWC, and MuleSoft integrations. Direct senior engineer delivery.",
+  title: "Salesforce Consulting & Fixed-Scope CRM",
+  description:
+    "Get a fixed-scope Salesforce proposal within 1 business day. Senior architects deliver custom LWC, Apex, and MuleSoft integrations on schedule.",
   path: "/salesforce/",
   image: "/images/service_salesforce_support.jpg"
 });

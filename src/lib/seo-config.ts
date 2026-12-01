@@ -45,6 +45,10 @@ export function getOrganizationJsonLd() {
     "logo": `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
     "description": SITE_CONFIG.description,
     "foundingDate": SITE_CONFIG.foundingDate,
+    "founder": {
+      "@type": "Person",
+      "name": "Vikash Kumar"
+    },
     "email": SITE_CONFIG.contact.email,
     "telephone": SITE_CONFIG.contact.phone,
     "areaServed": "Worldwide",

@@ -53,10 +53,17 @@ export default function CityServicePage({
     config,
     matchedCaseStudy,
     matchedBlog,
+    heroLead,
+    problemSectionTitle,
+    deliverablesIntro,
+    processIntro,
+    bottomCtaTitle,
+    bottomCtaBody,
     problemPoints,
     deliverables,
     techStack,
     processSteps,
+    regionalDeepDive,
     localizedFaqs
   } = data;
 
@@ -117,9 +124,7 @@ export default function CityServicePage({
               </h1>
 
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                {city.localSummary} Our senior engineers deliver{" "}
-                {config.keywordModifierLabel.toLowerCase()} with transparent
-                two-week sprints and full source code ownership.
+                {heroLead}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#334155]">
@@ -129,7 +134,7 @@ export default function CityServicePage({
                 </div>
                 <div className="flex items-center space-x-1.5 bg-[#F8FAFC] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                  <span>{SITE_METRICS.clientCodeOwnership} IP Ownership</span>
+                  <span>Day 1 Repo Access &amp; Full IP on Final Payment</span>
                 </div>
               </div>
 
@@ -240,7 +245,7 @@ export default function CityServicePage({
                 Common Bottlenecks Solved
               </div>
               <h2 className="text-2xl font-serif font-normal text-[#0F172A]">
-                Why {city.shortName} Teams Modernize Their Stack
+                {problemSectionTitle}
               </h2>
             </div>
 
@@ -262,6 +267,38 @@ export default function CityServicePage({
           </div>
         </section>
 
+        {/* Regional Architecture & Sector Deep-Dive */}
+        <section className="my-12 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
+          <div className="max-w-4xl space-y-3 mb-6">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
+              {regionalDeepDive.eyebrow}
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
+              {regionalDeepDive.heading}
+            </h2>
+            <div className="space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+              {regionalDeepDive.paragraphs.map((para, pIdx) => (
+                <p key={pIdx}>{para}</p>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#E2E8F0]">
+            {regionalDeepDive.bullets.map((bullet, bIdx) => (
+              <div
+                key={bIdx}
+                className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5"
+              >
+                <h3 className="font-serif text-sm font-semibold text-[#0F172A]">
+                  {bullet.title}
+                </h3>
+                <p className="text-xs text-[#475569] leading-relaxed">
+                  {bullet.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Deliverables & Tech Stack */}
         <section className="my-14 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[12px] p-6 sm:p-10">
           <div className="max-w-3xl mb-8">
@@ -272,9 +309,7 @@ export default function CityServicePage({
               What We Build for {city.name} Organizations
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
-              Every project targets {SITE_METRICS.targetLcp} Largest Contentful
-              Paint, {SITE_METRICS.testCoverageTarget} automated test coverage,
-              and clean handoffs into your own cloud infrastructure.
+              {deliverablesIntro}
             </p>
           </div>
 
@@ -323,8 +358,11 @@ export default function CityServicePage({
                 Delivery Process
               </div>
               <h2 className="text-2xl font-serif font-normal text-[#0F172A]">
-                How We Deliver in Two-Week Sprints
+                {city.shortName} Two-Week Sprint Cadence
               </h2>
+              <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                {processIntro}
+              </p>
             </div>
 
             <div className="space-y-3">
@@ -515,11 +553,10 @@ export default function CityServicePage({
               className="text-2xl sm:text-3xl font-serif font-normal text-white !text-white"
               style={{ color: "#FFFFFF" }}
             >
-              Start Your {city.shortName} {config.seoShortTitle} Project
+              {bottomCtaTitle}
             </h2>
             <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
-              Send your technical goals, timeline, and budget range. Our
-              Kolkata engineering leads review inquiries {SITE_METRICS.inquiryResponseTime.toLowerCase()} and share an architecture and milestone estimate.
+              {bottomCtaBody}
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-[#E2E8F0]">
               <span className="flex items-center space-x-1.5">
@@ -560,6 +597,17 @@ export default function CityServicePage({
             </div>
           </div>
         </section>
+      </div>
+
+      {/* Sticky Mobile Quote Bar */}
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-30">
+        <Link
+          href="/contact/"
+          className="w-full py-3 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-lg flex items-center justify-center space-x-2 border border-[#1D4ED8]"
+        >
+          <span>Get a Fixed-Scope Quote</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </div>
   );

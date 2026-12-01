@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const metaTitle = post.metaTitle || post.title;
+  const publishedIso = new Date(getPostPublishTimestamp(post)).toISOString();
 
   return buildMetadata({
     title: metaTitle,
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alt: post.title
     },
     type: "article",
-    publishedTime: new Date(getPostPublishTimestamp(post)).toISOString(),
+    publishedTime: publishedIso,
     authors: [post.author?.name || PRIMARY_BLOG_AUTHOR.name]
   });
 }
@@ -429,6 +430,50 @@ export default async function BlogPostPage({ params }: PageProps) {
               }
 
               const trimmed = entry.text;
+
+              if (trimmed.startsWith("|") && trimmed.includes("\n|")) {
+                const tableLines = trimmed
+                  .split("\n")
+                  .map((l) => l.trim())
+                  .filter((l) => l.startsWith("|"));
+                if (tableLines.length >= 2) {
+                  const parseCells = (row: string) =>
+                    row
+                      .replace(/^\|/, "")
+                      .replace(/\|$/, "")
+                      .split("|")
+                      .map((cell) => cell.trim());
+                  const headers = parseCells(tableLines[0]);
+                  const hasSeparator = /^[\s|:-]+$/.test(tableLines[1].replace(/\|/g, ""));
+                  const bodyRows = tableLines.slice(hasSeparator ? 2 : 1).map(parseCells);
+                  return (
+                    <div key={index} className="my-6 overflow-x-auto rounded-[8px] border border-[#E2E8F0] shadow-2xs">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                          <tr>
+                            {headers.map((h, hIdx) => (
+                              <th key={hIdx} className="px-4 py-3 font-semibold text-[#0F172A] whitespace-nowrap">
+                                {renderFormattedText(h)}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                          {bodyRows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-[#F8FAFC]/60">
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className="px-4 py-3 text-[#334155] align-top leading-relaxed">
+                                  {renderFormattedText(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+              }
 
               if (trimmed.startsWith("![")) {
                 const match = trimmed.match(/!\[([^\]]*)\]\(([^)"\s]+)(?:\s+"([^"]*)")?\)/);

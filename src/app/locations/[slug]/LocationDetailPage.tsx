@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LocationData, LOCATIONS } from "@/lib/locations-data";
+import { enrichLocationData } from "@/lib/state-localization";
 import { FACTS } from "@/lib/site-metrics";
 import { getCitiesByStateSlug } from "@/lib/cities";
 import { CITY_SERVICE_LIST } from "@/lib/city-services-data";
@@ -55,7 +56,8 @@ interface LocationDetailPageProps {
   location: LocationData;
 }
 
-export default function LocationDetailPage({ location }: LocationDetailPageProps) {
+export default function LocationDetailPage({ location: rawLocation }: LocationDetailPageProps) {
+  const location = enrichLocationData(rawLocation);
   const breadcrumbItems = [
     { label: "Locations", href: "/locations/" },
     { label: location.name }
@@ -80,7 +82,13 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
     locationFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))
   );
 
-  const otherLocations = LOCATIONS.filter((l) => l.slug !== location.slug);
+  const regionalPeers = LOCATIONS.filter(
+    (l) => l.slug !== location.slug && l.region === location.region
+  );
+  const otherLocations = (regionalPeers.length >= 6
+    ? regionalPeers
+    : LOCATIONS.filter((l) => l.slug !== location.slug)
+  ).slice(0, 6);
   const stateCityHubs = getCitiesByStateSlug(location.slug);
 
   return (
@@ -120,7 +128,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F8FAFC] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                <span>100% Client Code &amp; IP Ownership</span>
+                <span>Day 1 Repo &amp; IP Transfer on Final Payment</span>
               </div>
               <div className="flex items-center space-x-1.5 bg-[#F8FAFC] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                 <Users2 className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -171,7 +179,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Engineering Excellence Across {location.name}&apos;s Major Technology Corridors
             </h2>
             <div className="text-xs sm:text-sm text-[#475569] leading-relaxed space-y-3">
-              {location.executiveSummary.split("\\n\\n").map((para, idx) => (
+              {location.executiveSummary.split(/\n\n+/).map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
@@ -236,7 +244,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Enterprise System Blueprint Optimized for {location.name} Organizations
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Our engineering architecture eliminates single points of failure, decouples frontend presentation from core backends, and integrates modern event streaming for resilient multi-system enterprise scale.
+              For {location.name} teams across {location.majorCities.slice(0, 3).join(", ")}, we decouple frontend edge presentation from core services and wire event-driven pipelines supporting {location.economicFocus.toLowerCase()}.
             </p>
           </div>
 
@@ -345,7 +353,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Disciplines We Deliver to {location.name} Clients
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
-              Every deliverable is written in modern TypeScript, automated-tested toward our 90% coverage target, and committed directly into your repositories with full IP transfer upon final payment.
+              Built for {location.name}&apos;s {location.economicFocus.toLowerCase()} workflows in TypeScript, automated-tested toward our {FACTS.testCoverageTarget} target, and committed into {location.stateCode} client repositories from Day 1 with full IP transfer upon final payment.
             </p>
           </div>
 
@@ -471,7 +479,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
               Guaranteed {location.name} Timezone Collaboration &amp; Service Level Agreements
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Our Kolkata engineering studio maintains 4 to 5 hours of direct daily overlap with {location.timezone} business hours. You collaborate directly with senior engineers, review pull requests continuously in your private GitHub repositories, and participate in scheduled sprint reviews.
+              {location.name} product teams in {location.majorCities.slice(0, 2).join(" and ")} collaborate directly with Kolkata senior engineers via {location.timezoneOverlap}, reviewing pull requests and sprint builds every two weeks.
             </p>
           </div>
 
@@ -574,7 +582,7 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             </h2>
 
             <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-2xl">
-              Whether you are architecting a Next.js platform from scratch, modernizing a legacy Salesforce instance, or seeking direct engineering collaboration with daily {location.timezone} overlap, our senior solutions architects review every inquiry {FACTS.inquiryResponseTime.toLowerCase()} with transparent milestone scoping and fixed-cost delivery agreements.
+              Planning a custom Next.js portal, Salesforce CRM overhaul, or cloud migration in {location.majorCities.slice(0, 3).join(", ")}? Our engineers collaborate on {location.timezone} overlap and respond {FACTS.inquiryResponseTime.toLowerCase()} with transparent SOW milestones for {location.economicFocus.toLowerCase()}.
             </p>
 
             {/* CRO Trust Pillars */}
@@ -729,6 +737,17 @@ export default function LocationDetailPage({ location }: LocationDetailPageProps
             ))}
           </div>
         </section>
+      </div>
+
+      {/* Sticky Mobile Quote Bar */}
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-30">
+        <Link
+          href="/contact/"
+          className="w-full py-3 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-lg flex items-center justify-center space-x-2 border border-[#1D4ED8]"
+        >
+          <span>Get a Fixed-Scope Quote</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </div>
   );

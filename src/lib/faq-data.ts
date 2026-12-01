@@ -283,6 +283,41 @@ export const TERMS_FAQS: FaqEntry[] = [
 ];
 
 export function buildBlogFaqs(post: BlogPost): FaqEntry[] {
+  if (post.slug === "chrome-extension-manifest-v3-migration-guide") {
+    return [
+      {
+        question: "Why do Manifest V2 Chrome extensions fail or get disabled?",
+        answer:
+          "Google Chrome and Microsoft Edge have phased out Manifest V2 in favor of Manifest V3, blocking MV2 updates and progressively disabling legacy extensions that rely on persistent background pages or broad blocking webRequest scripts."
+      },
+      {
+        question: "How do ephemeral MV3 service workers keep state without timing out?",
+        answer:
+          "Because Chromium suspends idle MV3 service workers after roughly 30 seconds, state must move out of global memory into chrome.storage.local or chrome.storage.session, with periodic tasks scheduled through chrome.alarms."
+      },
+      {
+        question: "What replaces chrome.webRequest in Manifest V3?",
+        answer:
+          "Network header rewriting, redirects, and blocking move to declarativeNetRequest static and session JSON rulesets evaluated natively by the browser without waking a JavaScript thread on each request."
+      },
+      {
+        question: "Can a Chrome extension parse DOM or use eval() under Manifest V3?",
+        answer:
+          "Manifest V3 prohibits eval(), new Function(), and remotely hosted scripts. DOM-dependent operations must move into a content script or a dedicated chrome.offscreen document rather than the service worker."
+      },
+      {
+        question: "How do we avoid Chrome Web Store review rejections during MV3 migration?",
+        answer:
+          "Minimize permissions (preferring activeTab over <all_urls>), move URL patterns into host_permissions, attach a transparent privacy policy, and include clear reviewer testing instructions."
+      },
+      {
+        question: "Can Cloud Consultancy migrate our extension and maintain store compliance ongoing?",
+        answer:
+          "Yes. Our engineers migrate legacy MV2 extensions to strict Manifest V3 TypeScript architectures, manage Chrome Web Store and Edge Add-ons submissions, and offer ongoing maintenance retainers."
+      }
+    ];
+  }
+
   const firstHeading = post.toc?.[0]?.title || post.title;
   const secondHeading = post.toc?.[1]?.title || `${post.category} implementation details`;
   const authorName = post.author?.name || "Anjali Das";

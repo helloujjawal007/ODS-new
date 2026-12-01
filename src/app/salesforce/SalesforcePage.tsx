@@ -91,7 +91,7 @@ export default function SalesforcePage() {
     { value: "Direct", label: "Transparent Sprint Delivery" }
   ];
 
-  const faqSchema = getFaqJsonLd(SALESFORCE_FAQS);
+  const faqSchema = getFaqJsonLd(SALESFORCE_FAQS.slice(0, 5));
 
   return (
     <div className="py-6 sm:py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">

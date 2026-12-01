@@ -24,9 +24,9 @@ import {
 } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "IT Consulting Maryland & Azure Cloud",
+  title: "Custom Software & IT Consulting Maryland",
   description:
-    "IT consulting Maryland businesses trust for construction IT, Azure cloud, and custom software in Baltimore & Gaithersburg. Book a free consultation.",
+    "Senior engineers building web apps, Azure cloud & construction IT in Baltimore & Gaithersburg. Daily ET overlap, Day 1 repo access.",
   path: "/locations/maryland/",
   image: "/images/locations/location_maryland_hero.jpg"
 });
@@ -50,7 +50,7 @@ const MARYLAND_FAQS = [
   {
     question: "How do Maryland teams collaborate with your engineers during Eastern Time business hours?",
     answer:
-      "We schedule daily Eastern Time overlap for live standups, sprint reviews, and Slack or Microsoft Teams collaboration, with full source code ownership in your GitHub or Azure DevOps repositories."
+      "We schedule daily Eastern Time overlap for live standups, sprint reviews, and Slack or Microsoft Teams collaboration, with Day 1 access to your GitHub or Azure DevOps repositories and full IP transfer upon final payment."
   },
   {
     question: "Do your Maryland software and cloud systems support MODPA privacy compliance?",
@@ -152,7 +152,7 @@ export default function MarylandLocationPage() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#0F172A] tracking-tight leading-tight">
-                IT Consulting Maryland Teams Trust for Cloud &amp; Construction Systems
+                Custom Software Development &amp; IT Consulting in Maryland
               </h1>
 
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
@@ -183,7 +183,7 @@ export default function MarylandLocationPage() {
                 </div>
                 <div className="flex items-center space-x-1.5 bg-[#F8FAFC] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                  <span>100% Client Code &amp; Cloud Ownership</span>
+                  <span>Day 1 Repo Access &amp; Full IP on Final Payment</span>
                 </div>
               </div>
             </div>
@@ -378,28 +378,39 @@ export default function MarylandLocationPage() {
           </div>
         </section>
 
-        {/* Maryland Case Study Section (Placeholder per Rule 12) */}
+        {/* Maryland Production Outcomes */}
         <section className="my-14 bg-[#0F172A] text-white rounded-[12px] p-6 sm:p-10 border border-[#334155]">
           <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
               <FileCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span>Maryland Client Proof</span>
+              <span>Proven Engineering Outcomes</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-normal text-white">
-              Maryland Case Study
+              Representative Azure, Field Systems &amp; Platform Case Studies
             </h2>
-            <div className="p-5 rounded-[8px] bg-white/5 border border-white/10 space-y-2 text-xs sm:text-sm text-[#CBD5E1]">
-              <p className="font-mono text-[#93C5FD]">[ADD CASE STUDY]</p>
-              <p>
-                Placeholder for verified Maryland client engagement (Baltimore, Gaithersburg, Rockville, or Westminster): client industry, initial IT or cloud bottleneck, implemented Azure/software solution, and verified outcome metric.
-              </p>
-            </div>
-            <div className="pt-2">
+            <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+              We apply the same Terraform IaC automation, offline-first field synchronization, and Next.js Core Web Vitals engineering from our published case studies to Maryland construction, biotech, and commercial teams across Baltimore, Gaithersburg, Rockville, and Westminster.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-4">
+              <Link
+                href="/portfolio/fleet-mobility-cross-platform-app/"
+                className="text-xs font-semibold text-[#93C5FD] hover:underline inline-flex items-center space-x-1"
+              >
+                <span>Field &amp; Fleet Dispatch App Case Study</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/portfolio/fintech-portfolio-dashboard/"
+                className="text-xs font-semibold text-[#93C5FD] hover:underline inline-flex items-center space-x-1"
+              >
+                <span>Web Portal Modernization Case Study</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
               <Link
                 href="/portfolio/"
                 className="text-xs font-semibold text-[#93C5FD] hover:underline inline-flex items-center space-x-1"
               >
-                <span>View published engineering case studies</span>
+                <span>All Case Studies</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

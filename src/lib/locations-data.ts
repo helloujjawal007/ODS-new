@@ -1,4 +1,5 @@
 import { EXTRA_LOCATIONS } from "./locations-extra";
+import { enrichLocationData } from "./state-localization";
 
 // ============================================================================
 // USA LOCATIONS ARCHITECTURE DATA (50 US STATES + WASHINGTON, D.C.)
@@ -4207,11 +4208,12 @@ export const LOCATIONS: LocationData[] = [
 ];
 
 export function getLocationBySlug(slug: string): LocationData | undefined {
-  return LOCATIONS.find((loc) => loc.slug === slug);
+  const found = LOCATIONS.find((loc) => loc.slug === slug);
+  return found ? enrichLocationData(found) : undefined;
 }
 
 export function getAllLocations(): LocationData[] {
-  return LOCATIONS;
+  return LOCATIONS.map(enrichLocationData);
 }
 
 export function getAllSlugs(): string[] {

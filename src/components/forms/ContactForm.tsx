@@ -127,6 +127,18 @@ function InnerContactForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [hasTrackedStart, setHasTrackedStart] = useState(false);
+
+  const trackFormStart = () => {
+    if (hasTrackedStart) return;
+    setHasTrackedStart(true);
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      event: "form_start",
+      form_name: "contact_scoper"
+    });
+  };
 
   const toggleTechStack = (tech: string) => {
     if (formData.techStack.includes(tech)) {
@@ -190,6 +202,11 @@ function InnerContactForm({
       setIsSubmitted(true);
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: "form_submit",
+        form_name: "contact_scoper",
+        service_selected: formData.service
+      });
       w.dataLayer.push({
         event: "form_submission_success",
         form_name: "contact_scoper",
@@ -263,7 +280,7 @@ function InnerContactForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} onFocus={trackFormStart} onChange={trackFormStart}>
         {/* Step 1: Service Selection */}
         {step === 1 && (
           <div className="space-y-6">

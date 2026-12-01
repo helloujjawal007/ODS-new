@@ -41,6 +41,19 @@ export default function QuickConsultationForm({
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasTrackedStart, setHasTrackedStart] = useState(false);
+
+  const trackFormStart = () => {
+    if (hasTrackedStart) return;
+    setHasTrackedStart(true);
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      event: "form_start",
+      form_name: "quick_consultation",
+      service_selected: service
+    });
+  };
 
   const options = serviceOptions.includes(defaultService)
     ? serviceOptions
@@ -82,6 +95,11 @@ export default function QuickConsultationForm({
 
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: "form_submit",
+        form_name: "quick_consultation",
+        service_selected: service
+      });
       w.dataLayer.push({
         event: "form_submission_success",
         form_name: "quick_consultation",
@@ -127,7 +145,7 @@ export default function QuickConsultationForm({
             </ul>
           </div>
 
-          <form onSubmit={handleSubmit} className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[10px] p-6 space-y-4 shadow-xs">
+          <form onSubmit={handleSubmit} onFocus={trackFormStart} onChange={trackFormStart} className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[10px] p-6 space-y-4 shadow-xs">
             <input
               type="text"
               name="honeypot"
