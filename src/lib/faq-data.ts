@@ -283,6 +283,36 @@ export const TERMS_FAQS: FaqEntry[] = [
 ];
 
 export function buildBlogFaqs(post: BlogPost): FaqEntry[] {
+  if (post.slug === "salesforce-platform-events-change-data-capture-kafka") {
+    return [
+      {
+        question: "What are the Salesforce CDC limits?",
+        answer:
+          "Salesforce Change Data Capture enforces entity selection limits (typically up to 5 standard/custom objects without the CDC add-on) plus 24-hour event delivery entitlements (such as 25,000–50,000 delivered events by edition, scaling higher with the High-Volume add-on) and 72-hour event bus retention. Batching consumers and persisting Replay IDs prevents missed events or allocation exhaustion."
+      },
+      {
+        question: "Does the Salesforce platform support event-driven architecture with Kafka?",
+        answer:
+          "Yes. Salesforce supports event-driven architecture with Apache Kafka via the gRPC-based Pub/Sub API and Change Data Capture or Platform Events. A resilient Node.js or Java consumer subscribes to Salesforce channels, checkpoints Replay IDs in Redis/PostgreSQL, and partitions Kafka topics by RecordId."
+      },
+      {
+        question: "How long does Salesforce retain Change Data Capture and Platform Events?",
+        answer:
+          "Salesforce retains published Change Data Capture and High-Volume Platform Events on the event bus for up to 72 hours, allowing disconnected Kafka bridge workers to resume streaming from their last saved Replay ID."
+      },
+      {
+        question: "Should we choose Change Data Capture (CDC) or High-Volume Platform Events?",
+        answer:
+          "Use Change Data Capture when downstream databases or warehouses need automatic delta payloads for Salesforce sObject changes (Lead, Account, Opportunity), and use Platform Events for custom domain workflows or cross-system notifications without polluting database tables."
+      },
+      {
+        question: "How do you guarantee idempotent processing between Salesforce and Kafka?",
+        answer:
+          "Because pub/sub streaming provides at-least-once delivery, downstream consumers compute a deterministic idempotency key from RecordId, CommitTimestamp, and ChangeType before writing updates, routing malformed payloads to a Dead Letter Queue (DLQ)."
+      }
+    ];
+  }
+
   if (post.slug === "chrome-extension-manifest-v3-migration-guide") {
     return [
       {

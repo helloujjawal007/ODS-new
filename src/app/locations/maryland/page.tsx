@@ -24,9 +24,9 @@ import {
 } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Custom Software & IT Consulting Maryland",
+  title: "IT Consulting Maryland & Azure Cloud",
   description:
-    "Senior engineers building web apps, Azure cloud & construction IT in Baltimore & Gaithersburg. Daily ET overlap, Day 1 repo access.",
+    "IT consulting Maryland businesses trust for construction IT, Azure cloud, and custom software in Baltimore & Gaithersburg. Book a free consultation.",
   path: "/locations/maryland/",
   image: "/images/locations/location_maryland_hero.jpg"
 });
@@ -56,6 +56,21 @@ const MARYLAND_FAQS = [
     question: "Do your Maryland software and cloud systems support MODPA privacy compliance?",
     answer:
       "Yes. We build data minimization, role-based access controls, encryption at rest and in transit, and consent workflows aligned with the Maryland Online Data Privacy Act (MODPA) and HIPAA where required."
+  },
+  {
+    question: "What software and cloud stack do Maryland construction firms use to connect job sites?",
+    answer:
+      "We pair Microsoft Azure Virtual Desktop for remote estimating/CAD, Azure SQL + Power BI job-costing dashboards, and offline-capable Android/iOS inspection apps connected to your back-office ERP."
+  },
+  {
+    question: "Can you run both AWS and Microsoft Azure environments for Maryland companies?",
+    answer:
+      "Yes. Our cloud architects manage Azure App Service, AKS, and Microsoft 365 alongside AWS workloads using versioned Terraform modules and automated GitHub Actions or Azure DevOps pipelines."
+  },
+  {
+    question: "Do you handle UI/UX and e-commerce builds in Baltimore alongside IT consulting?",
+    answer:
+      "Yes. Our engineers deliver dedicated UX design in Baltimore and Shopify/BigCommerce storefronts alongside Azure infrastructure and custom web portals."
   }
 ];
 
@@ -152,7 +167,7 @@ export default function MarylandLocationPage() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#0F172A] tracking-tight leading-tight">
-                Custom Software Development &amp; IT Consulting in Maryland
+                IT Consulting Maryland Teams Trust for Cloud &amp; Construction Systems
               </h1>
 
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
@@ -329,6 +344,49 @@ export default function MarylandLocationPage() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
+          </div>
+        </section>
+
+        {/* Task 2 Additive H2: Software and Cloud for Construction Firms in Maryland */}
+        <section className="my-14 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
+              Construction Cloud &amp; Field Modernization
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
+              Software and Cloud for Construction Firms in Maryland
+            </h2>
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              General contractors, electrical/mechanical trades, and civil engineering teams across Maryland rely on multi-cloud Azure and AWS infrastructure that keeps job-site superintendents, estimators, and accounting synchronized without VPN bottlenecks.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 rounded-[8px] bg-white border border-[#E2E8F0] space-y-1.5">
+              <h3 className="text-sm font-semibold text-[#0F172A]">Azure Virtual Desktop &amp; M365 Hardening</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Conditional access policies, Intune device compliance, and GPU-backed cloud desktops for estimating, BIM, and takeoff suites.
+              </p>
+            </div>
+            <div className="p-4 rounded-[8px] bg-white border border-[#E2E8F0] space-y-1.5">
+              <h3 className="text-sm font-semibold text-[#0F172A]">Field-to-ERP Telemetry &amp; Dashboards</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Automated API connectors syncing daily field logs, subcontractor RFIs, and cost codes into Azure SQL, Power BI, and Next.js portals.
+              </p>
+            </div>
+            <div className="p-4 rounded-[8px] bg-white border border-[#E2E8F0] space-y-1.5">
+              <h3 className="text-sm font-semibold text-[#0F172A]">Baltimore &amp; Regional Digital Channels</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Explore our{" "}
+                <Link href="/locations/maryland/baltimore/ui-ux-design/" className="text-[#2563EB] hover:underline font-medium">
+                  UX design agency in Baltimore
+                </Link>
+                {" "}and{" "}
+                <Link href="/locations/maryland/baltimore/shopify-bigcommerce-development/" className="text-[#2563EB] hover:underline font-medium">
+                  Baltimore BigCommerce &amp; Shopify practice
+                </Link>
+                .
+              </p>
+            </div>
           </div>
         </section>
 

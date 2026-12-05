@@ -51,7 +51,9 @@ export default function QuickConsultationForm({
     w.dataLayer.push({
       event: "form_start",
       form_name: "quick_consultation",
-      service_selected: service
+      page_path: window.location.pathname,
+      city: sectionId,
+      service
     });
   };
 
@@ -61,6 +63,7 @@ export default function QuickConsultationForm({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (honeypot) return;
     setError(null);
 
     if (!name.trim() || !email.trim()) {
@@ -98,16 +101,22 @@ export default function QuickConsultationForm({
       w.dataLayer.push({
         event: "form_submit",
         form_name: "quick_consultation",
+        page_path: window.location.pathname,
+        city: sectionId,
+        service,
         service_selected: service
       });
       w.dataLayer.push({
         event: "form_submission_success",
         form_name: "quick_consultation",
+        page_path: window.location.pathname,
+        city: sectionId,
+        service,
         service_selected: service
       });
-      // Full document navigation ensures GTM Page View triggers fire on /thank-you/
+      // Full document navigation ensures GTM Page View triggers fire on /contact/thank-you/
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign("/thank-you/");
+      window.location.assign("/contact/thank-you/");
     } catch {
       setError("Network error while sending your request. Please try again.");
       setSubmitting(false);

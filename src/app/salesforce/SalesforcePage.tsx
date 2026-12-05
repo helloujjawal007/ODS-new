@@ -820,6 +820,24 @@ export default function SalesforcePage() {
                 <Link href="/locations/texas/austin/salesforce-consulting/" className="text-[#2563EB] hover:underline">
                   Austin Hub →
                 </Link>
+                <Link href="/locations/tennessee/nashville/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Nashville CRM →
+                </Link>
+                <Link href="/locations/illinois/chicago/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Chicago Consultants →
+                </Link>
+                <Link href="/locations/massachusetts/boston/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Boston Salesforce →
+                </Link>
+                <Link href="/locations/georgia/atlanta/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Atlanta CRM →
+                </Link>
+                <Link href="/locations/north-carolina/charlotte/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Charlotte Hub →
+                </Link>
+                <Link href="/locations/florida/miami/salesforce-consulting/" className="text-[#2563EB] hover:underline">
+                  Miami Salesforce →
+                </Link>
                 <Link href="/services/" className="text-[#2563EB] hover:underline">
                   All Services →
                 </Link>

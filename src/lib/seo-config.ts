@@ -71,6 +71,11 @@ export function getOrganizationJsonLd() {
       SITE_CONFIG.social.twitter,
       SITE_CONFIG.social.linkedin,
       SITE_CONFIG.social.github
+      // Add verified directory URLs once live:
+      // "[PLACEHOLDER: Clutch]",
+      // "[PLACEHOLDER: GoodFirms]",
+      // "[PLACEHOLDER: DesignRush]",
+      // "[PLACEHOLDER: Crunchbase]"
     ],
     "priceRange": "$$$$"
   };
@@ -167,29 +172,23 @@ export function getLocationJsonLd(loc: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": `Cloud Consultancy: ${loc.name}`,
+    "@type": "Service",
+    "@id": `${SITE_CONFIG.url}/locations/${loc.slug}/#service`,
+    "name": `Software Engineering & IT Consulting in ${loc.name}`,
+    "serviceType": "Software Engineering & Cloud Consulting",
     "url": `${SITE_CONFIG.url}/locations/${loc.slug}/`,
     "description": loc.metaDescription,
     "image": loc.images?.hero ? `${SITE_CONFIG.url}${loc.images.hero}` : `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
-    "telephone": SITE_CONFIG.contact.phone,
-    "email": SITE_CONFIG.contact.email,
-    "priceRange": "$$$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": SITE_CONFIG.contact.address,
-      "addressLocality": SITE_CONFIG.contact.city,
-      "addressRegion": SITE_CONFIG.contact.state,
-      "postalCode": SITE_CONFIG.contact.zip,
-      "addressCountry": SITE_CONFIG.contact.country
+    "provider": {
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.url}/#organization`,
+      "name": SITE_CONFIG.name,
+      "url": SITE_CONFIG.url
     },
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": loc.name,
       "sameAs": loc.wikiUrl
-    },
-    "parentOrganization": {
-      "@id": `${SITE_CONFIG.url}/#organization`
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -233,6 +232,11 @@ export function getHomeLocalBusinessJsonLd(
       SITE_CONFIG.social.twitter,
       SITE_CONFIG.social.linkedin,
       SITE_CONFIG.social.github
+      // Add verified directory URLs once live:
+      // "[PLACEHOLDER: Clutch]",
+      // "[PLACEHOLDER: GoodFirms]",
+      // "[PLACEHOLDER: DesignRush]",
+      // "[PLACEHOLDER: Crunchbase]"
     ],
     "parentOrganization": {
       "@id": `${SITE_CONFIG.url}/#organization`
@@ -433,6 +437,8 @@ export interface MetadataInput {
     height?: number;
     alt?: string;
   } | string;
+  noIndex?: boolean;
+  skipBrandSuffix?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -457,6 +463,8 @@ export function buildMetadata({
   description,
   path,
   image,
+  noIndex = false,
+  skipBrandSuffix = false,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -467,7 +475,11 @@ export function buildMetadata({
   const canonicalUrl = `${SITE_CONFIG.url}${normalizedPath}`;
 
   const cleanTitle = title.replace(/\s*\|\s*Cloud Consultancy.*$/i, "").trim();
-  const fullTitle = cleanTitle ? `${cleanTitle} | ${SITE_CONFIG.name}` : SITE_CONFIG.name;
+  const fullTitle = skipBrandSuffix
+    ? title.trim()
+    : cleanTitle
+    ? `${cleanTitle} | ${SITE_CONFIG.name}`
+    : SITE_CONFIG.name;
   const cleanDescription = normalizeMetaDescription(description);
 
   const defaultImageUrl = `${SITE_CONFIG.url}/images/hero_digital_tech.jpg`;
@@ -497,8 +509,16 @@ export function buildMetadata({
   }
 
   return {
-    title: cleanTitle,
+    title: skipBrandSuffix ? { absolute: fullTitle } : cleanTitle,
     description: cleanDescription,
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true
+          }
+        }
+      : {}),
     alternates: {
       canonical: normalizedPath
     },

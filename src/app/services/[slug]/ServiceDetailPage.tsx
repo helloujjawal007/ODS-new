@@ -742,6 +742,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <Link href="/process/" className="text-[#2563EB] hover:underline font-medium">
                 Sprint Process
               </Link>
+              {service.slug === "plugins-extensions-development" && (
+                <>
+                  <Link href="/blog/chrome-extension-manifest-v3-migration-guide/" className="text-[#2563EB] hover:underline font-semibold">
+                    Manifest V3 Migration Guide →
+                  </Link>
+                  <Link href="/locations/texas/austin/plugins-extensions-development/" className="text-[#2563EB] hover:underline font-medium">
+                    Austin Extensions
+                  </Link>
+                  <Link href="/locations/massachusetts/boston/plugins-extensions-development/" className="text-[#2563EB] hover:underline font-medium">
+                    Boston Extensions
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </section>

@@ -52,11 +52,26 @@ import {
   Briefcase
 } from "lucide-react";
 
-interface LocationDetailPageProps {
-  location: LocationData;
+export interface ExtraStateSection {
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  pillars: { title: string; detail: string }[];
 }
 
-export default function LocationDetailPage({ location: rawLocation }: LocationDetailPageProps) {
+interface LocationDetailPageProps {
+  location: LocationData;
+  extraSection?: ExtraStateSection;
+  extraFaqs?: { q: string; a: string }[];
+  extraLinks?: { label: string; sublabel?: string; href: string }[];
+}
+
+export default function LocationDetailPage({
+  location: rawLocation,
+  extraSection,
+  extraFaqs = [],
+  extraLinks = []
+}: LocationDetailPageProps) {
   const location = enrichLocationData(rawLocation);
   const breadcrumbItems = [
     { label: "Locations", href: "/locations/" },
@@ -74,7 +89,8 @@ export default function LocationDetailPage({ location: rawLocation }: LocationDe
     {
       q: `How quickly can Cloud Consultancy start an engineering sprint for ${location.name} teams?`,
       a: `Most ${location.name} engagements kick off within 1 to 2 weeks after an initial technical discovery call, with ${location.deliveryFramework.sprintCadence.toLowerCase()}`
-    }
+    },
+    ...extraFaqs
   ];
 
   const locationSchema = getLocationJsonLd(location);
@@ -535,6 +551,40 @@ export default function LocationDetailPage({ location: rawLocation }: LocationDe
           </div>
         </section>
 
+        {/* Additive Ranking-Query Section (when supplied) */}
+        {extraSection && (
+          <section className="my-14 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
+            <div className="max-w-4xl space-y-3 mb-6">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
+                {extraSection.eyebrow}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
+                {extraSection.heading}
+              </h2>
+              <div className="space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                {extraSection.paragraphs.map((para, pIdx) => (
+                  <p key={pIdx}>{para}</p>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#E2E8F0]">
+              {extraSection.pillars.map((pillar, bIdx) => (
+                <div
+                  key={bIdx}
+                  className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5"
+                >
+                  <h3 className="font-serif text-sm font-semibold text-[#0F172A]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* State FAQs */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="w-full mb-8">
@@ -698,6 +748,27 @@ export default function LocationDetailPage({ location: rawLocation }: LocationDe
                 </div>
               ))}
             </div>
+            {extraLinks.length > 0 && (
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {extraLinks.map((lnk) => (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    className="p-3.5 rounded-[8px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group"
+                  >
+                    <div>
+                      <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#2563EB]">
+                        {lnk.label}
+                      </div>
+                      {lnk.sublabel && (
+                        <div className="text-[11px] text-[#64748B]">{lnk.sublabel}</div>
+                      )}
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#64748B] group-hover:text-[#2563EB]" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </section>
         )}
 

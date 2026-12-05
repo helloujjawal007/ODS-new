@@ -8,6 +8,7 @@ const validStaticRoutes = new Set([
   "/privacy/",
   "/terms/",
   "/thank-you/",
+  "/contact/thank-you/",
   "/services/",
   "/salesforce/",
   "/locations/",

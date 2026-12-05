@@ -248,13 +248,20 @@ export function getResolvedCityServiceData(
     PORTFOLIO_PROJECTS[0];
 
   const publishedBlogs = getPublishedBlogPosts();
+  const pinnedSlugBlog = publishedBlogs.find((b) => b.slug === baseConfig.matchedBlogSlug);
   const matchingCategoryBlogs = publishedBlogs.filter(
     (b) => b.slug === baseConfig.matchedBlogSlug || b.pillar === baseConfig.matchedServiceSlug
   );
   const blogPool = matchingCategoryBlogs.length > 0 ? matchingCategoryBlogs : publishedBlogs;
   const cityBlogIndex =
     city.slug.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % blogPool.length;
-  const matchedBlog = blogPool[cityBlogIndex] || publishedBlogs[0];
+  // Pin the canonical ranking guide on Salesforce & Plugins city pages so bidirectional blog links stay intact
+  const matchedBlog =
+    (baseConfig.slug === "salesforce-consulting" ||
+      baseConfig.slug === "plugins-extensions-development") &&
+    pinnedSlugBlog
+      ? pinnedSlugBlog
+      : blogPool[cityBlogIndex] || publishedBlogs[0];
 
   const localized = buildLocalizedCityServiceContent(city, baseConfig);
   const config: CityServiceConfig = {
@@ -337,19 +344,9 @@ export function getCityServiceJsonLd(
     url: `${SITE_CONFIG.url}${canonicalPath}`,
     provider: {
       "@id": `${SITE_CONFIG.url}/#organization`,
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-      email: SITE_CONFIG.contact.email,
-      telephone: SITE_CONFIG.contact.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE_CONFIG.contact.address,
-        addressLocality: SITE_CONFIG.contact.city,
-        addressRegion: SITE_CONFIG.contact.state,
-        postalCode: SITE_CONFIG.contact.zip,
-        addressCountry: SITE_CONFIG.contact.country
-      }
+      url: SITE_CONFIG.url
     },
     areaServed: {
       "@type": "City",

@@ -46,9 +46,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const metaTitle = post.metaTitle || post.title;
   const publishedIso = new Date(getPostPublishTimestamp(post)).toISOString();
+  const modifiedIso = post.publishedModifiedIso || publishedIso;
 
   return buildMetadata({
     title: metaTitle,
+    skipBrandSuffix: metaTitle.length > 41,
     description: post.excerpt,
     path: `/blog/${post.slug}/`,
     image: {
@@ -59,6 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     type: "article",
     publishedTime: publishedIso,
+    modifiedTime: modifiedIso,
     authors: [post.author?.name || PRIMARY_BLOG_AUTHOR.name]
   });
 }
@@ -173,6 +176,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   ];
 
   const publishedIso = new Date(getPostPublishTimestamp(post)).toISOString();
+  const modifiedIso = post.publishedModifiedIso || publishedIso;
   const articleUrl = `${SITE_CONFIG.url}/blog/${post.slug}/`;
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -182,7 +186,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     "description": post.excerpt,
     "image": `${SITE_CONFIG.url}${post.coverImage}`,
     "datePublished": publishedIso,
-    "dateModified": publishedIso,
+    "dateModified": modifiedIso,
     "author": {
       "@type": "Person",
       "name": post.author?.name || PRIMARY_BLOG_AUTHOR.name,
@@ -267,6 +271,17 @@ export default async function BlogPostPage({ params }: PageProps) {
           <h1 id="article-h1" className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15] mb-4">
             {post.title}
           </h1>
+
+          {post.snippetDefinition && (
+            <div className="my-5 p-5 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] max-w-4xl">
+              <h2 className="font-serif text-lg font-medium text-[#0F172A] mb-1.5">
+                {post.snippetDefinition.question}
+              </h2>
+              <p className="text-sm text-[#1E3A8A] leading-relaxed">
+                {post.snippetDefinition.answer}
+              </p>
+            </div>
+          )}
 
           <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-6 max-w-4xl">
             {post.excerpt}
@@ -577,6 +592,37 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </p>
               );
             })}
+
+            {post.ctaBox && (
+              <div className="my-8 p-6 rounded-[10px] bg-[#F8FAFC] border border-[#CBD5E1] space-y-3 shadow-2xs">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
+                  Engineering Practice Support
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#0F172A]">
+                  {post.ctaBox.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {post.ctaBox.body}
+                </p>
+                <div className="pt-1 flex flex-wrap gap-3">
+                  <Link
+                    href={post.ctaBox.primaryHref}
+                    className="px-4 py-2.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center space-x-1.5"
+                  >
+                    <span>{post.ctaBox.primaryLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  {post.ctaBox.secondaryHref && post.ctaBox.secondaryLabel && (
+                    <Link
+                      href={post.ctaBox.secondaryHref}
+                      className="px-4 py-2.5 rounded-[6px] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#0F172A] text-xs font-semibold"
+                    >
+                      {post.ctaBox.secondaryLabel}
+                    </Link>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Primary External Citations */}
             <AuthorityReferences

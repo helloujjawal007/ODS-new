@@ -11,5 +11,21 @@ export function generateMetadata() {
 export default function Page() {
   const location = getLocationBySlug(SLUG);
   if (!location) notFound();
-  return <LocationDetailPage location={location} />;
+  return (
+    <LocationDetailPage
+      location={location}
+      extraLinks={[
+        {
+          label: "New Jersey Enterprise Cloud & Life Sciences Tech",
+          sublabel: "Princeton biopharma & Hudson corridor custom engineering",
+          href: "/locations/new-jersey/"
+        },
+        {
+          label: "Baltimore Product UI/UX & Accessibility Systems",
+          sublabel: "Adjacent Mid-Atlantic Figma & React engineering partner",
+          href: "/locations/maryland/baltimore/ui-ux-design/"
+        }
+      ]}
+    />
+  );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useSyncExternalStore } from "react";
+import { useState, useMemo, useSyncExternalStore, useEffect } from "react";
 import { getPageSourceMetadata } from "@/lib/page-source";
 import {
   Check,
@@ -129,6 +129,33 @@ function InnerContactForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [hasTrackedStart, setHasTrackedStart] = useState(false);
 
+  useEffect(() => {
+    let rafId: number | undefined;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const svcParam = (params.get("service") || "").trim().toLowerCase();
+      if (!svcParam) return;
+      const match = SERVICE_OPTIONS.find(
+        (opt) =>
+          opt.id.toLowerCase() === svcParam ||
+          opt.name.toLowerCase().includes(svcParam) ||
+          svcParam.includes(opt.id.toLowerCase())
+      );
+      if (match) {
+        rafId = window.requestAnimationFrame(() => {
+          setFormData((prev) =>
+            prev.service === match.name ? prev : { ...prev, service: match.name }
+          );
+        });
+      }
+    } catch {
+      // Ignore query parsing issues
+    }
+    return () => {
+      if (rafId !== undefined) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const trackFormStart = () => {
     if (hasTrackedStart) return;
     setHasTrackedStart(true);
@@ -136,7 +163,10 @@ function InnerContactForm({
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push({
       event: "form_start",
-      form_name: "contact_scoper"
+      form_name: "contact_scoper",
+      page_path: window.location.pathname,
+      city: "",
+      service: formData.service
     });
   };
 
@@ -205,16 +235,22 @@ function InnerContactForm({
       w.dataLayer.push({
         event: "form_submit",
         form_name: "contact_scoper",
+        page_path: window.location.pathname,
+        city: "",
+        service: formData.service,
         service_selected: formData.service
       });
       w.dataLayer.push({
         event: "form_submission_success",
         form_name: "contact_scoper",
+        page_path: window.location.pathname,
+        city: "",
+        service: formData.service,
         service_selected: formData.service
       });
-      // Full document navigation ensures GTM Page View triggers fire on /thank-you/
+      // Full document navigation ensures GTM Page View triggers fire on /contact/thank-you/
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign("/thank-you/");
+      window.location.assign("/contact/thank-you/");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Unable to transmit brief. You can still email us directly.";
       setSubmitError(msg);

@@ -18,6 +18,10 @@ function formatStateMetaTitle(name: string): string {
 }
 
 export function enrichLocationData(loc: LocationData): LocationData {
+  // Task 2: Protect Nebraska's existing title, H1, and copy verbatim
+  if (loc.slug === "nebraska") {
+    return loc;
+  }
   const seed = hashState(loc.slug);
   const topCities = loc.majorCities.slice(0, 3).join(", ");
   const cityPair = loc.majorCities.slice(0, 2).join(" & ");

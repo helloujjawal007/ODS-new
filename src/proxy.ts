@@ -57,24 +57,20 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // 4. CONTACT QUERY PURGE:
-  // If /contact or /contact/ is visited with any query parameters, permanently 301 redirect to clean /contact/
-  if (pathname === "/contact" || pathname === "/contact/") {
-    if (search || pathname === "/contact") {
-      const url = new URL("/contact/", request.url);
-      url.search = "";
-      return NextResponse.redirect(url, 301);
-    }
+  // 4. CONTACT URL NORMALIZATION (preserve ?service= prefill; canonical tag strips query params to /contact/):
+  if (pathname === "/contact") {
+    const url = new URL("/contact/", request.url);
+    url.search = search;
+    return NextResponse.redirect(url, 301);
   }
 
   // 5. LEGACY QUERY PARAMETER & SITELINKS SEARCHACTION PURGE (PRIORITY BEFORE TRAILING SLASH):
-  // If /blog or any page is accessed with legacy search_term_string, q= queries, service= or tier= params,
-  // strip the parameters and permanently 301 redirect directly to the clean canonical trailing-slash URL.
+  // Preserve /contact/?service=... for form prefill while canonicalizing via HTML canonical tag.
   if (
     search &&
     (search.includes("search_term_string") ||
       search.includes("%7Bsearch_term_string%7D") ||
-      search.includes("service=") ||
+      (search.includes("service=") && !pathname.startsWith("/contact")) ||
       search.includes("tier=") ||
       (pathname.startsWith("/blog") && search.includes("q=")))
   ) {

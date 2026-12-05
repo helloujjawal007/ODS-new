@@ -3,8 +3,26 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+function extractRouteContext(pathname: string) {
+  const parts = pathname.split("/").filter(Boolean);
+  let city = "";
+  let service = "";
+  if (parts[0] === "locations" && parts.length >= 4) {
+    city = parts[2];
+    service = parts[3];
+  } else if (parts[0] === "services" && parts.length >= 2) {
+    service = parts[1];
+  } else if (parts[0] === "salesforce") {
+    service = "salesforce-consulting";
+  }
+  return { page_path: pathname, city, service };
+}
+
 function pushToDataLayer(payload: Record<string, unknown>) {
-  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  const w = window as unknown as {
+    dataLayer?: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
+  };
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push(payload);
 }
@@ -15,6 +33,7 @@ export default function ConversionTracker() {
 
   useEffect(() => {
     scrollTrackedRef.current = null;
+    const ctx = extractRouteContext(pathname);
 
     const handleScroll = () => {
       if (scrollTrackedRef.current === pathname) return;
@@ -26,7 +45,7 @@ export default function ConversionTracker() {
         scrollTrackedRef.current = pathname;
         pushToDataLayer({
           event: "scroll_75",
-          page_path: pathname
+          ...ctx
         });
       }
     };
@@ -40,6 +59,7 @@ export default function ConversionTracker() {
         href.startsWith("/contact") ||
         href.includes("#consultation") ||
         href.includes("#maryland-consultation") ||
+        href.includes("#quote-form") ||
         href.startsWith("mailto:") ||
         href.startsWith("tel:");
       if (!isConversionLink) return;
@@ -48,7 +68,7 @@ export default function ConversionTracker() {
         event: "cta_click",
         cta_href: href,
         cta_text: (anchor.textContent || "").trim().slice(0, 80),
-        page_path: pathname
+        ...ctx
       });
     };
 

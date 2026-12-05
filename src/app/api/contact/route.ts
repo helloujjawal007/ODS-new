@@ -187,7 +187,7 @@ export async function POST(request: Request) {
     }
 
     if (!contentType.includes("application/json")) {
-      return NextResponse.redirect(new URL("/thank-you/", request.url), 303);
+      return NextResponse.redirect(new URL("/contact/thank-you/", request.url), 303);
     }
 
     return NextResponse.json({
