@@ -35,7 +35,7 @@ export default function BlogHomePage() {
     description: "Technical architecture field guides covering Next.js, React 19, Edge Workers, PostgreSQL, Salesforce CRM, Mobile Engineering, and Security.",
     path: "/blog/",
     collectionType: "Blog",
-    items: publishedPosts.slice(0, 20).map((post) => ({
+    items: publishedPosts.slice(0, 10).map((post) => ({
       name: post.title,
       url: `/blog/${post.slug}/`,
       description: post.excerpt,
@@ -132,10 +132,11 @@ export default function BlogHomePage() {
                   <Image
                     src="/images/hero_digital_tech.webp"
                     alt="Cloud Consultancy software engineering notes and tech insights"
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 500px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                   <div className="absolute top-2.5 left-2.5 bg-[#0F172A]/80 backdrop-blur-xs px-2 py-0.5 rounded-[3px] text-[10px] font-mono text-white tracking-wide border border-white/20">
                     Tech Insights Lab

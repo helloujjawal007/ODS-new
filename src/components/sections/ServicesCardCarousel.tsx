@@ -159,9 +159,10 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                       <Image
                         src={s.heroImage}
                         alt={`${s.title} engineering capability`}
-                        fill
+                        width={740}
+                        height={463}
                         sizes="(max-width: 768px) 310px, 370px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
 
                       <div className="absolute top-2.5 right-2.5 z-10 bg-[#0F172A]/85 backdrop-blur-xs text-white px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium">

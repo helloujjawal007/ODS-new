@@ -71,9 +71,10 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
               <Image
                 src={project.image}
                 alt={`${project.client}: ${project.title}`}
-                fill
+                width={760}
+                height={475}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                 {project.industry}

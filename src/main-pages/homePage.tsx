@@ -95,39 +95,17 @@ export default function HomePage() {
             </span>
           </div>
 
-          {/* Marquee with Left & Right Gradient Fade Masks */}
-          <div className="relative flex overflow-x-hidden">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#F8FAFC] to-transparent z-10" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#F8FAFC] to-transparent z-10" />
-
-            {/* Primary Track */}
-            <div className="animate-marquee flex items-center space-x-4 shrink-0 py-0.5">
-              {techStack.map((tech, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-[6px] bg-white border border-[#E2E8F0] text-xs shrink-0 shadow-2xs"
-                >
-                  <span className="font-semibold text-[#0F172A]">{tech.name}</span>
-                  <span className="text-[#64748B] font-mono text-[11px]">/ {tech.desc}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Accessible Duplicate Track */}
-            <div
-              aria-hidden="true"
-              className="animate-marquee flex items-center space-x-4 shrink-0 py-0.5"
-            >
-              {techStack.map((tech, idx) => (
-                <div
-                  key={`dup-${idx}`}
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-[6px] bg-white border border-[#E2E8F0] text-xs shrink-0 shadow-2xs"
-                >
-                  <span className="font-semibold text-[#0F172A]">{tech.name}</span>
-                  <span className="text-[#64748B] font-mono text-[11px]">/ {tech.desc}</span>
-                </div>
-              ))}
-            </div>
+          {/* Tech Stack Strip */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+            {techStack.map((tech, idx) => (
+              <div
+                key={idx}
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-[6px] bg-white border border-[#E2E8F0] text-xs shrink-0 shadow-2xs"
+              >
+                <span className="font-semibold text-[#0F172A]">{tech.name}</span>
+                <span className="text-[#64748B] font-mono text-[11px]">/ {tech.desc}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -184,9 +162,10 @@ export default function HomePage() {
                   <Image
                     src={item.image}
                     alt={`${item.client}: ${item.title}`}
-                    fill
+                    width={720}
+                    height={450}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                     {item.industry}
@@ -263,9 +242,10 @@ export default function HomePage() {
                     <Image
                       src={post.coverImage}
                       alt={post.title}
-                      fill
+                      width={760}
+                      height={475}
                       sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-semibold text-[#0F172A] shadow-2xs">
                       {post.category}

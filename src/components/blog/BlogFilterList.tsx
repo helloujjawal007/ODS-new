@@ -26,6 +26,7 @@ interface BlogFilterListProps {
 export default function BlogFilterList({ posts }: BlogFilterListProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [visibleGridCount, setVisibleGridCount] = useState(9);
 
   const categories = [
     "All",
@@ -59,9 +60,11 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
 
   const isDefaultView = selectedCategory === "All" && !searchTerm;
   const featuredPost = sortedPosts[0];
-  const gridPosts = isDefaultView
+  const allGridPosts = isDefaultView
     ? filteredPosts.filter((p) => p.slug !== featuredPost?.slug)
     : filteredPosts;
+  const visibleGridPosts = isDefaultView ? allGridPosts.slice(0, visibleGridCount) : allGridPosts;
+  const archivedPosts = isDefaultView ? allGridPosts.slice(visibleGridCount) : [];
 
   return (
     <div className="font-sans">
@@ -114,9 +117,10 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
               <Image
                 src={featuredPost.coverImage}
                 alt={featuredPost.title}
-                fill
+                width={800}
+                height={500}
                 sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
@@ -155,8 +159,8 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
       )}
 
       {/* Articles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {gridPosts.map((post) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        {visibleGridPosts.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}/`}
@@ -166,9 +170,10 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
               <Image
                 src={post.coverImage}
                 alt={post.title}
-                fill
+                width={760}
+                height={475}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                 {post.category}
@@ -204,6 +209,46 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
           </Link>
         ))}
       </div>
+
+      {/* Lightweight Crawlable Archive Links & Expand Button */}
+      {archivedPosts.length > 0 && (
+        <section className="mb-16 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-[#E2E8F0]">
+            <div>
+              <h2 className="font-serif text-xl font-medium text-[#0F172A]">
+                Earlier Engineering Field Notes ({archivedPosts.length})
+              </h2>
+              <p className="text-xs text-[#64748B] mt-0.5">
+                Browse additional architecture guides or expand cards with cover previews.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setVisibleGridCount((c) => c + 12)}
+              className="px-4 py-2 rounded-[6px] bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors shrink-0"
+            >
+              Show More Cards (+{Math.min(12, archivedPosts.length)})
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {archivedPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}/`}
+                className="group p-3.5 rounded-[8px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors flex flex-col justify-between gap-2"
+              >
+                <span className="text-xs sm:text-sm font-medium text-[#0F172A] group-hover:text-[#2563EB] line-clamp-2 leading-snug">
+                  {post.title}
+                </span>
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+                  <span>{post.category}</span>
+                  <span>{post.publishedAt}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

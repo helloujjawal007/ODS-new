@@ -134,10 +134,11 @@ export default function ServicesHubPage() {
                   <Image
                     src="/images/cloud_workspace_hero.webp"
                     alt="Cloud Consultancy software engineering workstation and cloud architecture setup"
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="p-3 flex items-center justify-between text-xs text-[#64748B]">
@@ -219,9 +220,10 @@ export default function ServicesHubPage() {
                 <Image
                   src={service.heroImage}
                   alt={`${service.title} service preview`}
-                  fill
+                  width={760}
+                  height={428}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                   {service.category}

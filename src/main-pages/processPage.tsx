@@ -211,10 +211,11 @@ export default function ProcessPage() {
                   <Image
                     src="/images/cloud_team_office.webp"
                     alt="Cloud Consultancy agile software engineering sprint and delivery review"
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="p-3 flex items-center justify-between text-xs text-[#64748B]">

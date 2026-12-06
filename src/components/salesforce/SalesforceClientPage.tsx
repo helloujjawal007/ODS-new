@@ -177,10 +177,11 @@ export default function SalesforcePage() {
                   <Image
                     src="/images/service_salesforce_support.webp"
                     alt="Salesforce Consulting, Lightning Web Components and multi-cloud architecture dashboard"
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="p-3 flex items-center justify-between text-xs text-[#64748B]">
@@ -689,9 +690,10 @@ export default function SalesforcePage() {
               <Image
                 src="/images/project_salesforce_quoting.webp"
                 alt="Salesforce LWC &amp; MuleSoft Enterprise Case Study"
-                fill
+                width={800}
+                height={500}
                 sizes="(max-width: 1024px) 100vw, 500px"
-                className="object-cover"
+                className="w-full h-full object-cover"
               />
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                 Enterprise CRM Case Study

@@ -118,10 +118,11 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           <Image
             src={project.image}
             alt={project.title}
-            fill
+            width={1200}
+            height={514}
             priority
             sizes="(max-width: 1024px) 100vw, 1100px"
-            className="object-cover"
+            className="w-full h-full object-cover"
           />
         </div>
 
@@ -321,9 +322,10 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                       <Image
                         src={rPost.coverImage}
                         alt={rPost.title}
-                        fill
+                        width={640}
+                        height={400}
                         sizes="(max-width: 768px) 100vw, 500px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-semibold text-[#0F172A] shadow-2xs">
                         {rPost.category}

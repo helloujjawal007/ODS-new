@@ -207,10 +207,11 @@ export default function HeroBanner() {
                   <Image
                     src={current.image}
                     alt={current.imageAlt}
-                    fill
+                    width={800}
+                    height={600}
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </div>

@@ -1,3 +1,3 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 
 export { default, metadata } from "@/main-pages/homePage";

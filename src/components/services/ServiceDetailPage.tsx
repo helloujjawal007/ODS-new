@@ -195,10 +195,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <Image
                     src={service.heroImage}
                     alt={service.title}
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="p-3 flex items-center justify-between text-xs text-[#64748B]">
@@ -560,9 +561,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <Image
                   src={matchedProject.image}
                   alt={`${matchedProject.client}: ${matchedProject.title}`}
-                  fill
+                  width={800}
+                  height={500}
                   sizes="(max-width: 1024px) 100vw, 450px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2.5 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-medium text-[#0F172A] shadow-2xs">
                   {matchedProject.industry}
@@ -657,9 +659,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       <Image
                         src={post.coverImage}
                         alt={post.title}
-                        fill
+                        width={760}
+                        height={475}
                         sizes="(max-width: 768px) 100vw, 550px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-semibold text-[#0F172A] shadow-2xs">
                         {post.category}

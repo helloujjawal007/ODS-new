@@ -200,10 +200,11 @@ export default function AboutPage() {
                   <Image
                     src="/images/about_team_studio.webp"
                     alt="Cloud Consultancy engineering studio team collaborating"
-                    fill
+                    width={800}
+                    height={500}
                     priority
                     sizes="(max-width: 1024px) 100vw, 500px"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                   <div className="absolute top-2.5 left-2.5 bg-[#0F172A]/80 backdrop-blur-xs px-2 py-0.5 rounded-[3px] text-[10px] font-mono text-white tracking-wide border border-white/20">
                     Studio Engineering Lab
@@ -314,9 +315,10 @@ export default function AboutPage() {
                 <Image
                   src="/images/team_architect_vikash.webp"
                   alt="Vikash Kumar - Founder and Principal Architect"
-                  fill
+                  width={192}
+                  height={192}
                   sizes="96px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div>
@@ -350,9 +352,10 @@ export default function AboutPage() {
                 <Image
                   src="/images/team_architect_priya.webp"
                   alt="Priya Sharma - Lead Cloud Architect"
-                  fill
+                  width={192}
+                  height={192}
                   sizes="96px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div>

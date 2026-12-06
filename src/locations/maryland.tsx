@@ -209,10 +209,11 @@ export default function MarylandLocationPage() {
                 <Image
                   src="/images/locations/location_maryland_hero.webp"
                   alt="IT consulting Maryland team infrastructure and engineering operations"
-                  fill
+                  width={800}
+                  height={500}
                   priority
                   sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
@@ -274,9 +275,10 @@ export default function MarylandLocationPage() {
                 <Image
                   src="/images/locations/location_maryland_architecture.webp"
                   alt="Azure cloud architecture and IT support for construction contractors in Maryland"
-                  fill
+                  width={800}
+                  height={500}
                   sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <h3 className="text-base font-serif font-medium text-[#0F172A]">

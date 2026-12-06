@@ -208,6 +208,16 @@ export function getLocationJsonLd(loc: {
 export function getHomeLocalBusinessJsonLd(
   locations: { name: string; slug: string; wikiUrl: string }[]
 ) {
+  const coreSlugs = new Set([
+    "california",
+    "new-york",
+    "texas",
+    "washington",
+    "illinois",
+    "massachusetts",
+    "florida",
+    "georgia"
+  ]);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -246,12 +256,14 @@ export function getHomeLocalBusinessJsonLd(
         "@type": "Country",
         "name": "United States"
       },
-      ...locations.map((loc) => ({
-        "@type": "AdministrativeArea",
-        "name": loc.name,
-        "url": `${SITE_CONFIG.url}/locations/${loc.slug}/`,
-        "sameAs": loc.wikiUrl
-      }))
+      ...locations
+        .filter((loc) => coreSlugs.has(loc.slug))
+        .map((loc) => ({
+          "@type": "AdministrativeArea",
+          "name": loc.name,
+          "url": `${SITE_CONFIG.url}/locations/${loc.slug}/`,
+          "sameAs": loc.wikiUrl
+        }))
     ]
   };
 }

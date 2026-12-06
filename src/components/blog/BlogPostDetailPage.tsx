@@ -27,8 +27,7 @@ import { getExternalLinksForBlog } from "@/lib/external-links";
 import { buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
-  params?: Promise<{ slug: string }>;
-  slug?: string;
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -37,8 +36,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params, slug: directSlug }: PageProps = {}): Promise<Metadata> {
-  const slug = directSlug ?? (params ? (await params).slug : "");
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
   const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
@@ -163,8 +162,8 @@ function renderFormattedText(text: string): React.ReactNode {
   });
 }
 
-export default async function BlogPostPage({ params, slug: directSlug }: PageProps) {
-  const slug = directSlug ?? (params ? (await params).slug : "");
+export default async function BlogPostPage({ params }: PageProps) {
+  const { slug } = await params;
   const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
@@ -313,10 +312,11 @@ export default async function BlogPostPage({ params, slug: directSlug }: PagePro
           <Image
             src={post.coverImage}
             alt={post.title}
-            fill
+            width={1200}
+            height={514}
             priority
             sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover"
+            className="w-full h-full object-cover"
           />
         </div>
 
@@ -532,9 +532,10 @@ export default async function BlogPostPage({ params, slug: directSlug }: PagePro
                         <Image
                           src={src.trim()}
                           alt={alt || post.title}
-                          fill
+                          width={960}
+                          height={600}
                           sizes="(max-width: 1024px) 100vw, 920px"
-                          className="object-cover"
+                          className="w-full h-full object-cover"
                         />
                       </div>
                       {caption && (
@@ -792,9 +793,10 @@ export default async function BlogPostPage({ params, slug: directSlug }: PagePro
                       <Image
                         src={rPost.coverImage}
                         alt={rPost.title}
-                        fill
+                        width={640}
+                        height={400}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs border border-[#E2E8F0] px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase font-semibold text-[#0F172A] shadow-2xs">
                         {rPost.category}

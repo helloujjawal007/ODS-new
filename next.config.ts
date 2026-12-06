@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   devIndicators: false,
+  images: {
+    formats: ["image/webp"],
+    deviceSizes: [640, 828, 1080, 1200],
+    imageSizes: [64, 128, 256, 384]
+  },
   experimental: {
     agentUpgrade: "security",
   },
