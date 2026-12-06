@@ -106,6 +106,8 @@ Because cloud commerce platforms ship pricing tier and API quota changes frequen
 
 When evaluating Liquid vs. custom React rendering across either ecosystem, inspect our detailed speed and cost analysis in the [Shopify Headless vs. Liquid OS 2.0 Architecture Guide](/blog/shopify-headless-vs-liquid-os-2-architecture-guide/).
 
+![B2B Wholesale Price Lists & ERP Inventory Webhook Sync](/images/blog_inline_b2b_catalog_sync.jpg "Mapping B2B customer-specific price lists, ERP inventory webhooks, and bulk SKU catalog synchronization.")
+
 ## 3. ERP Integration, API Rate Limits & Checkout Logic
 
 For wholesale distributors—such as regional supply houses supported by our [Phoenix Shopify & BigCommerce engineers](/locations/arizona/phoenix/shopify-bigcommerce-development/) and manufacturers partnered with our [Baltimore BigCommerce & Shopify team](/locations/maryland/baltimore/shopify-bigcommerce-development/)—frontend page speed delivers zero business value if NetSuite, SAP, or Dynamics GP stock levels lag behind warehouse reality.
@@ -143,6 +145,8 @@ Replatforming an established B2B portal off Magento, WooCommerce, or custom lega
 2. **Customer Re-Onboarding & Lockouts:** Because hashed passwords rarely migrate between SaaS backends, coordinate staged account-activation invites, SSO links, and customer-support phone scripts before DNS flip so commercial buyers aren't locked out Monday morning.
 3. **Historical Order & RMA Continuity:** Long-term B2B buyers routinely reorder off 18-month-old order logs. Migrate normalized summary order histories or attach a read-only archive endpoint so buying managers retain visibility cleanly.
 4. **Shipping, Freight & Tax Parity:** Test real LTL freight triggers, hazardous-material flags, and state tax-exemption lookups end-to-end inside Staging against real ERP test accounts prior to launch.
+
+![Shopify Plus Checkout Extensibility vs BigCommerce B2B APIs](/images/blog_inline_checkout_extensibility_architecture.jpg "Comparing Shopify Plus checkout extensibility and API rate limits against BigCommerce B2B company account APIs.")
 
 ## 6. What We See in Practice: B2B Storefront Builds
 
@@ -279,6 +283,8 @@ Four widespread "GEO" myths actually hurt long-term visibility:
 - **Fabricating consensus percentages:** Making up benchmark statistics purely to hook answer summaries destroys buyer trust and violates Spam Policies.
 - **Relying on client-rendered JS accordions for core answers:** Ensure primary tables, comparisons, and answers live directly inside server-rendered HTML on initial response.
 
+![Answer-First H2/H3 Content Hierarchy & Scannable Comparison Matrices](/images/blog_inline_seo_ranking_review.jpg "Structuring answer-first service hubs with crisp H2/H3 intent blocks and scannable decision tables.")
+
 ## 3. The Answer-First Page Structure Blueprint
 
 When refactoring core commercial service hubs and technical documentation—like our [Technical SEO Practice](/services/seo/), our [Chicago technical SEO hub](/locations/illinois/chicago/seo-technical-seo/), and our [Phoenix technical SEO consulting page](/locations/arizona/phoenix/seo-technical-seo/)—we apply a transparent, human-first five-layer structure:
@@ -313,6 +319,8 @@ Apply these verification standards before shipping new technical guides or refre
 - [ ] Are dense tradeoffs structured as semantic \`<table>\` matrices or actionable checklists?
 - [ ] Are all primary copy sections, comparisons, and FAQs delivered inside server-rendered HTML without JS-only lazy locking?
 - [ ] Have redundant thin sub-pages targeting minor phrasing variants been consolidated cleanly into strong canonical guides?
+
+![Canonical Content Cluster & Zero-Cannibalization Architecture](/images/blog_inline_canonical_routing_graph.jpg "Keeping canonical topic clusters clean without splitting overlapping buyer questions across thin sub-pages.")
 
 ## 6. What We See in Practice: Refactoring City & Service Hubs
 
@@ -489,6 +497,8 @@ Across US regional markets—from fintech dashboards served by our [Atlanta UI/U
 
 [[MID_CTA]]
 
+![Web Application Navigation & Empty/Error State UX Review](/images/service_ui_ux.jpg "Auditing navigation hierarchy, table filter ergonomics, and empty/error states across production SaaS dashboards.")
+
 ## 3. Prioritizing Fixes by Conversion & Accessibility Impact
 
 Never dump 25 unordered audit screenshots directly onto your sprint board. Rank findings cleanly into three release waves so engineers ship measurable wins immediately:
@@ -502,6 +512,8 @@ Never dump 25 unordered audit screenshots directly onto your sprint board. Rank 
 The critical failure point in traditional UX audits is handoff disconnect: agencies hand over annotated screenshots while frontend engineers lack exact interactive state rules or ARIA specifications. Fix accessibility and keyboard mechanics straight at component-primitive level—following exact React focus management and Tailwind ring conventions outlined in our engineering guide on [WCAG 2.2 AA keyboard accessibility in React and Tailwind](/blog/wcag-2-2-aa-keyboard-accessibility-react-tailwind/).
 
 Every audit item should link straight to a reproducible Storybook state or pull-request acceptance check (\`Tab order verified\`, \`Focus restored on Esc\`, \`Contrast >= 4.5:1\`), eliminating visual QA ping-pong during sprint review.
+
+![SaaS Analytics Design System & WCAG 2.2 Contrast Token Inspection](/images/project_analytics_design.jpg "Reviewing form validation clarity, responsive breakpoint density, and WCAG 2.2 AA contrast tokens.")
 
 ## 5. What We See in Practice: High-Leverage Audit Wins
 
@@ -634,6 +646,8 @@ An honest studio should tell you clearly when **not** to engage a multi-discipli
 
 Save studio budgets for complex multi-role workflows, accessibility remediation, or design systems that engineers actually build from.
 
+![Tokenized Figma Variables Mapped to React & Tailwind Components](/images/project_analytics_design.jpg "Mapping Figma Variables and interactive component state inventories directly to frontend React tokens.")
+
 ## 3. Five Real Scope Drivers Behind Product UX Pricing
 
 Before comparing vendor proposals side by side, map every line item against the five technical variables that actually expand or compress hours:
@@ -660,6 +674,8 @@ Structure commercial contracts to match project clarity:
 - **Monthly Retainer Capacity:** Ideal after initial system launch when mature SaaS teams release continuous bi-weekly features, run CRO experiments, and audit new modules incrementally alongside frontend engineers.
 
 Never sign open-ended multi-month "discovery retainers" with zero concrete wireframe, prototype, or component-count deliverables locked per milestone.
+
+![Remote Engineering Studio Design-to-Code Collaboration](/images/about_team_studio.jpg "Cross-functional UI/UX designers and senior React engineers collaborating on fixed-scope product milestones.")
 
 ## 6. What We See in Practice: Fixed-Scope Design Systems
 

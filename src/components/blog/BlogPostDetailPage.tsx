@@ -27,7 +27,8 @@ import { getExternalLinksForBlog } from "@/lib/external-links";
 import { buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
-  params: Promise<{ slug: string }>;
+  params?: Promise<{ slug: string }>;
+  slug?: string;
 }
 
 export async function generateStaticParams() {
@@ -36,8 +37,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, slug: directSlug }: PageProps = {}): Promise<Metadata> {
+  const slug = directSlug ?? (params ? (await params).slug : "");
   const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
@@ -162,8 +163,8 @@ function renderFormattedText(text: string): React.ReactNode {
   });
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
-  const { slug } = await params;
+export default async function BlogPostPage({ params, slug: directSlug }: PageProps) {
+  const slug = directSlug ?? (params ? (await params).slug : "");
   const post = getPublishedBlogPostBySlug(slug);
 
   if (!post) {
