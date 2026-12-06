@@ -214,7 +214,7 @@ export function getHomeLocalBusinessJsonLd(
     "@id": `${SITE_CONFIG.url}/#localbusiness`,
     "name": SITE_CONFIG.name,
     "url": SITE_CONFIG.url,
-    "image": `${SITE_CONFIG.url}/images/og_preview_banner.jpg`,
+    "image": `${SITE_CONFIG.url}/images/og_preview_banner.webp`,
     "logo": `${SITE_CONFIG.url}/brand/cloud-consultancy-icon.png`,
     "description": SITE_CONFIG.description,
     "telephone": SITE_CONFIG.contact.phone,
@@ -482,7 +482,7 @@ export function buildMetadata({
     : SITE_CONFIG.name;
   const cleanDescription = normalizeMetaDescription(description);
 
-  const defaultImageUrl = `${SITE_CONFIG.url}/images/hero_digital_tech.jpg`;
+  const defaultImageUrl = `${SITE_CONFIG.url}/images/hero_digital_tech.webp`;
 
   let ogImage: { url: string; width: number; height: number; alt: string };
   if (!image) {

@@ -58,7 +58,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Fast Next.js and React architectures engineered for optimal Core Web Vitals, sub-second latency, and higher conversion rates.",
     metaTitle: "Custom Website Development Services",
     metaDescription: "Partner with premier Next.js & full-stack web development experts. We engineer responsive, SEO-optimized, accessible digital platforms that drive revenue.",
-    heroImage: "/images/service_web_dev.jpg",
+    heroImage: "/images/service_web_dev.webp",
     themeColor: "cyan",
     accentHex: "#06b6d4",
     metrics: [
@@ -203,7 +203,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Data-driven SEO strategies that capture high-intent search queries, improve SERP rankings, and compound qualified organic pipeline.",
     metaTitle: "Enterprise Technical SEO Services",
     metaDescription: "Improve Google search rankings with our technical SEO audits, topic cluster architecture, programmatic SEO, and authoritative link acquisition.",
-    heroImage: "/images/service_seo.jpg",
+    heroImage: "/images/service_seo.webp",
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
@@ -352,7 +352,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "High-performance native Android applications built with Kotlin and Jetpack Compose, delivering fluid 120Hz UI and Google Play excellence.",
     metaTitle: "Native Android App Development",
     metaDescription: "Build top-rated native Android apps. We design and engineer secure, offline-first, Material You Android experiences optimized for every screen size.",
-    heroImage: "/images/service_android_app.jpg",
+    heroImage: "/images/service_android_app.webp",
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
@@ -496,7 +496,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Clean, responsive, and secure iOS applications built with Swift and SwiftUI following Apple Human Interface Guidelines.",
     metaTitle: "Custom iOS App Development",
     metaDescription: "Create award-winning iOS and iPadOS applications. We engineer elegant Swift and SwiftUI mobile experiences tailored for the Apple ecosystem.",
-    heroImage: "/images/service_ios_app.jpg",
+    heroImage: "/images/service_ios_app.webp",
     themeColor: "purple",
     accentHex: "#8b5cf6",
     metrics: [
@@ -640,7 +640,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Single codebase, dual native performance. Ship simultaneously to iOS and Android at 40% reduced cost and 2x faster go-to-market speed.",
     metaTitle: "Cross-Platform Mobile Apps",
     metaDescription: "Accelerate your launch with Flutter and React Native cross-platform apps. Single codebase, native 60+ FPS performance on iOS and Android.",
-    heroImage: "/images/service_cross_platform.jpg",
+    heroImage: "/images/service_cross_platform.webp",
     themeColor: "cyan",
     accentHex: "#06b6d4",
     metrics: [
@@ -784,7 +784,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "High-conversion, accessible digital interfaces and scalable Figma design systems crafted with measurable usability standards.",
     metaTitle: "UI/UX Design & Design Systems",
     metaDescription: "Elevate your digital product with human-centered UI/UX design. Interactive prototypes, design tokens, and user research that drives retention.",
-    heroImage: "/images/service_ui_ux.jpg",
+    heroImage: "/images/service_ui_ux.webp",
     themeColor: "amber",
     accentHex: "#f59e0b",
     metrics: [
@@ -926,7 +926,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Custom Shopify Plus OS 2.0 and BigCommerce headless storefronts engineered for sub-second page loads, instant checkout, and maximized cart conversion.",
     metaTitle: "Shopify Plus & Store Development",
     metaDescription: "Scale your online brand with custom Shopify Plus and BigCommerce storefronts. Sub-second mobile speeds, bespoke cart drawers, and custom app integrations.",
-    heroImage: "/images/service_shopify_bigcommerce.jpg",
+    heroImage: "/images/service_shopify_bigcommerce.webp",
     themeColor: "emerald",
     accentHex: "#10b981",
     metrics: [
@@ -1069,7 +1069,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Custom Chrome & Edge extensions (Manifest V3), Shopify custom apps, and resilient serverless microservices tailored for your business workflow.",
     metaTitle: "Browser Extensions & Custom Plugins",
     metaDescription: "Engineer custom Chrome/Edge browser extensions, Shopify private apps, and webhook microservices. Manifest V3 compliant, fast, and secure.",
-    heroImage: "/images/service_plugins_extensions.jpg",
+    heroImage: "/images/service_plugins_extensions.webp",
     themeColor: "purple",
     accentHex: "#8b5cf6",
     metrics: [
@@ -1212,7 +1212,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "AWS, Azure, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, CI/CD pipeline automation, and multi-region edge deployments.",
     metaTitle: "Cloud Architecture & DevOps Services",
     metaDescription: "AWS, Azure, GCP, and Cloudflare cloud infrastructure design, Docker container orchestration, and CI/CD pipelines engineered by senior cloud architects.",
-    heroImage: "/images/cloud_workspace_hero.jpg",
+    heroImage: "/images/cloud_workspace_hero.webp",
     themeColor: "blue",
     accentHex: "#2563eb",
     metrics: [

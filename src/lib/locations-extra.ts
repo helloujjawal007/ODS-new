@@ -79,9 +79,9 @@ function buildLocation(input: CompactLocationInput): LocationData {
     timezoneOverlap: input.timezoneOverlap,
     wikiUrl: input.wikiUrl,
     images: {
-      hero: "/images/hero_web_engineering.jpg",
-      architecture: "/images/blog_cloud_infrastructure.jpg",
-      delivery: "/images/hero_agile_partnership.jpg"
+      hero: "/images/hero_web_engineering.webp",
+      architecture: "/images/blog_cloud_infrastructure.webp",
+      delivery: "/images/hero_agile_partnership.webp"
     },
     executiveSummary: `${input.summaryIntro}\n\nCloud Consultancy collaborates directly with ${input.name} founders and technical leaders. Operating from our Kolkata engineering studio, we provide ${input.timezoneOverlap}. We commit directly to your GitHub or GitLab repositories, participate in live standups, and ship production milestones in transparent two-week sprints.`,
     statuteName: input.statuteName,

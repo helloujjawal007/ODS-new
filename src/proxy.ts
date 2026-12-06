@@ -57,14 +57,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // 4. CONTACT URL NORMALIZATION (preserve ?service= prefill; canonical tag strips query params to /contact/):
-  if (pathname === "/contact") {
-    const url = new URL("/contact/", request.url);
-    url.search = search;
-    return NextResponse.redirect(url, 301);
-  }
-
-  // 5. LEGACY QUERY PARAMETER & SITELINKS SEARCHACTION PURGE (PRIORITY BEFORE TRAILING SLASH):
+  // 4. LEGACY QUERY PARAMETER & SITELINKS SEARCHACTION PURGE (PRIORITY BEFORE TRAILING SLASH):
   // Preserve /contact/?service=... for form prefill while canonicalizing via HTML canonical tag.
   if (
     search &&
@@ -80,7 +73,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // 6. CANONICAL TRAILING-SLASH NORMALIZATION (DIRECT 1-HOP):
+  // 5. CANONICAL TRAILING-SLASH NORMALIZATION (DIRECT 1-HOP):
   // For all page routes lacking trailing slash (e.g. /blog, /services, /portfolio, /about, /locations, /process, /salesforce),
   // permanently 301 redirect directly to ${pathname}/ while skipping file extensions and .well-known.
   if (

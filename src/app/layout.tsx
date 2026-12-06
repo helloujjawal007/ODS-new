@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: "/images/og_preview_banner.jpg",
+        url: "/images/og_preview_banner.webp",
         width: 1200,
         height: 630,
         alt: `${SITE_CONFIG.name}: Cloud Architecture, Web & App Engineering`
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cloud Consultancy | Cloud Architecture, Web & App Engineering",
     description: SITE_CONFIG.description,
-    images: ["/images/og_preview_banner.jpg"],
+    images: ["/images/og_preview_banner.webp"],
     creator: "@cloudconsultin"
   },
   icons: {

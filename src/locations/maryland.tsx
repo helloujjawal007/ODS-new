@@ -29,7 +29,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "IT consulting Maryland businesses trust for construction IT, Azure cloud, and custom software in Baltimore & Gaithersburg. Book a free consultation.",
   path: "/locations/maryland/",
-  image: "/images/locations/location_maryland_hero.jpg"
+  image: "/images/locations/location_maryland_hero.webp"
 });
 
 const MARYLAND_FAQS = [
@@ -125,7 +125,7 @@ export default function MarylandLocationPage() {
     "url": `${SITE_CONFIG.url}/locations/maryland/`,
     "description":
       "IT consulting Maryland businesses trust for construction IT support, Azure cloud services, and custom software development across Baltimore, Gaithersburg, Rockville, and Westminster.",
-    "image": `${SITE_CONFIG.url}/images/locations/location_maryland_hero.jpg`,
+    "image": `${SITE_CONFIG.url}/images/locations/location_maryland_hero.webp`,
     "telephone": SITE_CONFIG.contact.phone,
     "email": SITE_CONFIG.contact.email,
     "priceRange": "$$$$",
@@ -207,7 +207,7 @@ export default function MarylandLocationPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/10] rounded-[12px] overflow-hidden border border-[#E2E8F0] shadow-sm bg-[#F1F5F9]">
                 <Image
-                  src="/images/locations/location_maryland_hero.jpg"
+                  src="/images/locations/location_maryland_hero.webp"
                   alt="IT consulting Maryland team infrastructure and engineering operations"
                   fill
                   priority
@@ -272,7 +272,7 @@ export default function MarylandLocationPage() {
             <div className="lg:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[12px] p-6 space-y-4">
               <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden border border-[#E2E8F0]">
                 <Image
-                  src="/images/locations/location_maryland_architecture.jpg"
+                  src="/images/locations/location_maryland_architecture.webp"
                   alt="Azure cloud architecture and IT support for construction contractors in Maryland"
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"

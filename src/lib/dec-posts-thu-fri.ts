@@ -24,7 +24,7 @@ export const DEC_POSTS_THU_FRI: BlogPost[] = [
     lastUpdatedLabel: "December 10, 2026",
     readingTime: "10 min read",
     featured: true,
-    coverImage: "/images/blog_shopify_headless_vs_liquid.jpg",
+    coverImage: "/images/blog_shopify_headless_vs_liquid.webp",
     pillar: "shopify-bigcommerce-development",
     schemaType: "BlogPosting",
     aboutThing: "Shopify Plus B2B vs BigCommerce B2B E-Commerce Architecture",
@@ -106,7 +106,7 @@ Because cloud commerce platforms ship pricing tier and API quota changes frequen
 
 When evaluating Liquid vs. custom React rendering across either ecosystem, inspect our detailed speed and cost analysis in the [Shopify Headless vs. Liquid OS 2.0 Architecture Guide](/blog/shopify-headless-vs-liquid-os-2-architecture-guide/).
 
-![B2B Wholesale Price Lists & ERP Inventory Webhook Sync](/images/blog_inline_b2b_catalog_sync.jpg "Mapping B2B customer-specific price lists, ERP inventory webhooks, and bulk SKU catalog synchronization.")
+![B2B Wholesale Price Lists & ERP Inventory Webhook Sync](/images/blog_inline_b2b_catalog_sync.webp "Mapping B2B customer-specific price lists, ERP inventory webhooks, and bulk SKU catalog synchronization.")
 
 ## 3. ERP Integration, API Rate Limits & Checkout Logic
 
@@ -146,7 +146,7 @@ Replatforming an established B2B portal off Magento, WooCommerce, or custom lega
 3. **Historical Order & RMA Continuity:** Long-term B2B buyers routinely reorder off 18-month-old order logs. Migrate normalized summary order histories or attach a read-only archive endpoint so buying managers retain visibility cleanly.
 4. **Shipping, Freight & Tax Parity:** Test real LTL freight triggers, hazardous-material flags, and state tax-exemption lookups end-to-end inside Staging against real ERP test accounts prior to launch.
 
-![Shopify Plus Checkout Extensibility vs BigCommerce B2B APIs](/images/blog_inline_checkout_extensibility_architecture.jpg "Comparing Shopify Plus checkout extensibility and API rate limits against BigCommerce B2B company account APIs.")
+![Shopify Plus Checkout Extensibility vs BigCommerce B2B APIs](/images/blog_inline_checkout_extensibility_architecture.webp "Comparing Shopify Plus checkout extensibility and API rate limits against BigCommerce B2B company account APIs.")
 
 ## 6. What We See in Practice: B2B Storefront Builds
 
@@ -200,7 +200,7 @@ Planning a B2B Shopify Plus or BigCommerce build or platform migration? Reach ou
     lastUpdatedLabel: "December 10, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_seo_crawl_budget.jpg",
+    coverImage: "/images/blog_seo_crawl_budget.webp",
     pillar: "seo",
     schemaType: "BlogPosting",
     aboutThing: "Information Architecture for Complex Conversational Search Queries",
@@ -283,7 +283,7 @@ Four widespread "GEO" myths actually hurt long-term visibility:
 - **Fabricating consensus percentages:** Making up benchmark statistics purely to hook answer summaries destroys buyer trust and violates Spam Policies.
 - **Relying on client-rendered JS accordions for core answers:** Ensure primary tables, comparisons, and answers live directly inside server-rendered HTML on initial response.
 
-![Answer-First H2/H3 Content Hierarchy & Scannable Comparison Matrices](/images/blog_inline_seo_ranking_review.jpg "Structuring answer-first service hubs with crisp H2/H3 intent blocks and scannable decision tables.")
+![Answer-First H2/H3 Content Hierarchy & Scannable Comparison Matrices](/images/blog_inline_seo_ranking_review.webp "Structuring answer-first service hubs with crisp H2/H3 intent blocks and scannable decision tables.")
 
 ## 3. The Answer-First Page Structure Blueprint
 
@@ -320,7 +320,7 @@ Apply these verification standards before shipping new technical guides or refre
 - [ ] Are all primary copy sections, comparisons, and FAQs delivered inside server-rendered HTML without JS-only lazy locking?
 - [ ] Have redundant thin sub-pages targeting minor phrasing variants been consolidated cleanly into strong canonical guides?
 
-![Canonical Content Cluster & Zero-Cannibalization Architecture](/images/blog_inline_canonical_routing_graph.jpg "Keeping canonical topic clusters clean without splitting overlapping buyer questions across thin sub-pages.")
+![Canonical Content Cluster & Zero-Cannibalization Architecture](/images/blog_inline_canonical_routing_graph.webp "Keeping canonical topic clusters clean without splitting overlapping buyer questions across thin sub-pages.")
 
 ## 6. What We See in Practice: Refactoring City & Service Hubs
 
@@ -391,7 +391,7 @@ Want senior frontend and SEO architects to refactor your key commercial pages or
     lastUpdatedLabel: "December 11, 2026",
     readingTime: "11 min read",
     featured: true,
-    coverImage: "/images/blog_nov27_wcag_keyboard_a11y.jpg",
+    coverImage: "/images/blog_nov27_wcag_keyboard_a11y.webp",
     pillar: "ui-ux-design",
     schemaType: "BlogPosting",
     aboutThing: "SaaS and Web Application UX Audit Methodology and Accessibility Checklist",
@@ -497,7 +497,7 @@ Across US regional markets—from fintech dashboards served by our [Atlanta UI/U
 
 [[MID_CTA]]
 
-![Web Application Navigation & Empty/Error State UX Review](/images/service_ui_ux.jpg "Auditing navigation hierarchy, table filter ergonomics, and empty/error states across production SaaS dashboards.")
+![Web Application Navigation & Empty/Error State UX Review](/images/service_ui_ux.webp "Auditing navigation hierarchy, table filter ergonomics, and empty/error states across production SaaS dashboards.")
 
 ## 3. Prioritizing Fixes by Conversion & Accessibility Impact
 
@@ -513,7 +513,7 @@ The critical failure point in traditional UX audits is handoff disconnect: agenc
 
 Every audit item should link straight to a reproducible Storybook state or pull-request acceptance check (\`Tab order verified\`, \`Focus restored on Esc\`, \`Contrast >= 4.5:1\`), eliminating visual QA ping-pong during sprint review.
 
-![SaaS Analytics Design System & WCAG 2.2 Contrast Token Inspection](/images/project_analytics_design.jpg "Reviewing form validation clarity, responsive breakpoint density, and WCAG 2.2 AA contrast tokens.")
+![SaaS Analytics Design System & WCAG 2.2 Contrast Token Inspection](/images/project_analytics_design.webp "Reviewing form validation clarity, responsive breakpoint density, and WCAG 2.2 AA contrast tokens.")
 
 ## 5. What We See in Practice: High-Leverage Audit Wins
 
@@ -564,7 +564,7 @@ Ready for our product designers and React engineers to run these 25 checks again
     lastUpdatedLabel: "December 11, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_nov23_zod_openapi_contracts.jpg",
+    coverImage: "/images/blog_nov23_zod_openapi_contracts.webp",
     pillar: "ui-ux-design",
     schemaType: "BlogPosting",
     aboutThing: "UI/UX Design Pricing Models and Vendor Selection in the US Market",
@@ -646,7 +646,7 @@ An honest studio should tell you clearly when **not** to engage a multi-discipli
 
 Save studio budgets for complex multi-role workflows, accessibility remediation, or design systems that engineers actually build from.
 
-![Tokenized Figma Variables Mapped to React & Tailwind Components](/images/project_analytics_design.jpg "Mapping Figma Variables and interactive component state inventories directly to frontend React tokens.")
+![Tokenized Figma Variables Mapped to React & Tailwind Components](/images/project_analytics_design.webp "Mapping Figma Variables and interactive component state inventories directly to frontend React tokens.")
 
 ## 3. Five Real Scope Drivers Behind Product UX Pricing
 
@@ -675,7 +675,7 @@ Structure commercial contracts to match project clarity:
 
 Never sign open-ended multi-month "discovery retainers" with zero concrete wireframe, prototype, or component-count deliverables locked per milestone.
 
-![Remote Engineering Studio Design-to-Code Collaboration](/images/about_team_studio.jpg "Cross-functional UI/UX designers and senior React engineers collaborating on fixed-scope product milestones.")
+![Remote Engineering Studio Design-to-Code Collaboration](/images/about_team_studio.webp "Cross-functional UI/UX designers and senior React engineers collaborating on fixed-scope product milestones.")
 
 ## 6. What We See in Practice: Fixed-Scope Design Systems
 

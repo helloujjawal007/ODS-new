@@ -25,7 +25,7 @@ export const DEC_POSTS_SAT_SUN: BlogPost[] = [
     lastUpdatedLabel: "December 12, 2026",
     readingTime: "11 min read",
     featured: true,
-    coverImage: "/images/blog_nextjs_wordpress.jpg",
+    coverImage: "/images/blog_nextjs_wordpress.webp",
     pillar: "seo",
     schemaType: "TechArticle",
     aboutThing: "Next.js 16 App Router Technical SEO, Canonicals, and Sitemaps",
@@ -146,7 +146,7 @@ export function buildCanonicalMetadata(
 
 This follows [Google's duplicate-URL consolidation guidelines](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls): whether a user arrives via \`/contact/?service=salesforce\` or \`/contact/?utm_source=linkedin\`, Googlebot observes one invariant canonical pointing strictly to \`https://cloudconsultancy.in/contact/\` while client-side \`useEffect\` reads \`window.location.search\` cleanly to pre-select Salesforce in the scoper. Teams running regional SEO engineering centers—including our [Chicago technical SEO hub](/locations/illinois/chicago/seo-technical-seo/)—rely on this exact centralized helper across hundreds of pages.
 
-![Next.js 16 Single-Hop Redirect & Canonical URL Routing Graph](/images/blog_inline_canonical_routing_graph.jpg "Inspecting single-hop 301 redirect chains, trailingSlash normalization, and parameter canonical stripping.")
+![Next.js 16 Single-Hop Redirect & Canonical URL Routing Graph](/images/blog_inline_canonical_routing_graph.webp "Inspecting single-hop 301 redirect chains, trailingSlash normalization, and parameter canonical stripping.")
 
 ## 3. Next.js 16 proxy.ts Redirect Rules Without Loops
 
@@ -212,7 +212,7 @@ Run this repeatable pre-deploy checklist across staging before submitting sitema
 | **Sitemap Integrity** | Zero \`301\`, \`404\`, \`noindex\`, or future scheduled slugs present in \`sitemap.xml\` | Crawl errors and "Submitted URL marked 'noindex'" GSC alerts |
 | **SSR Content Parity** | \`H1\`, tables, answers, and JSON-LD appear directly inside raw curl HTML | Empty initial DOM forcing delayed JS rendering queue |
 
-![Next.js SSR Payload Inspection & Core Web Vitals Benchmarks](/images/blog_inline_nextjs_benchmarks.jpg "Validating SSR initial HTML delivery, next/image sizes attributes, and Core Web Vitals telemetry in Next.js 16.")
+![Next.js SSR Payload Inspection & Core Web Vitals Benchmarks](/images/blog_inline_nextjs_benchmarks.webp "Validating SSR initial HTML delivery, next/image sizes attributes, and Core Web Vitals telemetry in Next.js 16.")
 
 ## 6. What We See in Practice: Production App Router Audits
 
@@ -281,7 +281,7 @@ Want senior Next.js 16 engineers to audit and repair your routing, canonicals, s
     lastUpdatedLabel: "December 12, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_security_headers_csp.jpg",
+    coverImage: "/images/blog_security_headers_csp.webp",
     pillar: "seo",
     schemaType: "BlogPosting",
     aboutThing: "Google Search Essentials Spam Policies and Generative AI Search Integrity",
@@ -359,7 +359,7 @@ Rather than repeating third-party rumors, ground editorial and technical workflo
 - **Site Reputation Abuse & Expired Domain Abuse:** Hosting third-party promotional content exploiting an established host domain's reputation, or acquiring expired domains to drop unrelated commercial pages onto old backlink profiles.
 - **Hidden Text, Cloaking & Misleading Functionality:** Showing crawlers distinct text/markup invisible to human visitors (\`font-size: 0\`, off-screen CSS, hidden spans) or altering page responses selectively for search user agents.
 
-![Structured Data Parity & Citation Hygiene Audit](/images/blog_inline_seo_schema_rich_snippets.jpg "Auditing JSON-LD structured data parity, citation hygiene, and Search Essentials compliance across editorial hubs.")
+![Structured Data Parity & Citation Hygiene Audit](/images/blog_inline_seo_schema_rich_snippets.webp "Auditing JSON-LD structured data parity, citation hygiene, and Search Essentials compliance across editorial hubs.")
 
 ## 3. Why Fake Citations, Invented Stats & Purchased Lists Backfire
 
@@ -393,7 +393,7 @@ Audit every scheduled blog post, comparison article, and location template again
 - [ ] Keep JSON-LD structured data (\`BlogPosting\`, \`TechArticle\`, \`FAQPage\`, \`BreadcrumbList\`) synchronized identically with visible HTML content.
 - [ ] Apply \`rel="sponsored"\` or \`rel="nofollow"\` strictly on any commercial sponsorship or affiliate link anywhere on your domain.
 
-![Editorial Compliance, Index Bloat Pruning & Outbound Link Audit](/images/blog_inline_security_team_audit.jpg "Reviewing outbound sponsor attributes, index bloat pruning queues, and multi-city page uniqueness.")
+![Editorial Compliance, Index Bloat Pruning & Outbound Link Audit](/images/blog_inline_security_team_audit.webp "Reviewing outbound sponsor attributes, index bloat pruning queues, and multi-city page uniqueness.")
 
 ## 6. What We See in Practice: Cleaning Up Legacy Content Risk
 
@@ -465,7 +465,7 @@ Want a candid Search Essentials compliance and technical SEO audit across your p
     lastUpdatedLabel: "December 13, 2026",
     readingTime: "10 min read",
     featured: true,
-    coverImage: "/images/blog_cloud_infrastructure.jpg",
+    coverImage: "/images/blog_cloud_infrastructure.webp",
     pillar: "website-development",
     schemaType: "BlogPosting",
     aboutThing: "Build vs Buy Custom Software vs Off-the-Shelf SaaS Framework",
@@ -545,7 +545,7 @@ Score your upcoming initiative honestly from **1 to 5** across each criterion (\
 
 Compare these trade-offs explicitly against CMS decisions inside standard web builds before locking long-term vendor agreements.
 
-![Custom Next.js Customer Portal vs Per-Seat SaaS Escalation](/images/hero_web_engineering.jpg "Comparing custom Next.js customer portal milestones against escalating multi-seat off-the-shelf SaaS renewals.")
+![Custom Next.js Customer Portal vs Per-Seat SaaS Escalation](/images/hero_web_engineering.webp "Comparing custom Next.js customer portal milestones against escalating multi-seat off-the-shelf SaaS renewals.")
 
 ## 3. How to Interpret Your Organization's Total Score
 
@@ -570,7 +570,7 @@ When buying multi-tenant SaaS, your vendor takes primary operational responsibil
 
 Whenever you build custom web software, require your engineering partner to implement explicit defenses before launch: strict server-side authorization checks on every API route/Server Action, parameterized queries or typed ORMs preventing SQL injection, Content Security Policy headers, automated dependency scanning inside CI, and encrypted offsite database backups.
 
-![Hybrid Architecture Combining Proven Core SaaS with Custom Portals](/images/cloud_team_office.jpg "Senior remote software architects integrating SaaS ERP cores with custom sub-second customer workflows.")
+![Hybrid Architecture Combining Proven Core SaaS with Custom Portals](/images/cloud_team_office.webp "Senior remote software architects integrating SaaS ERP cores with custom sub-second customer workflows.")
 
 ## 6. What We See in Practice: The Hybrid Architecture Winner
 
@@ -646,7 +646,7 @@ Evaluating a build-vs-buy decision right now? Reach out via our [Contact Page](/
     lastUpdatedLabel: "December 13, 2026",
     readingTime: "11 min read",
     featured: false,
-    coverImage: "/images/blog_nov28_terraform_aws_ecs.jpg",
+    coverImage: "/images/blog_nov28_terraform_aws_ecs.webp",
     pillar: "cloud-devops",
     schemaType: "TechArticle",
     aboutThing: "Amazon EKS vs Google GKE Managed Kubernetes Architecture",
@@ -731,7 +731,7 @@ Compare both platforms strictly across operational overhead, VPC networking, aut
 | **Primary Billing Multipliers** | Hourly cluster fee \`[VERIFY]\`, EC2/Spot nodes, NAT Gateway egress, Cross-AZ pod traffic | Tiered control-plane fee \`[VERIFY]\`, Autopilot per-vCPU/RAM or GCE nodes, Cloud NAT | Cross-AZ microservice chatter and idle non-prod clusters drive hidden waste |
 | **Cloud Service Gravity** | Tight adjacency to RDS, S3, SQS, DynamoDB & AWS startup credits | Tight adjacency to Cloud SQL, Pub/Sub, BigQuery & Vertex AI | Keep cluster compute in the exact same cloud and region as your core database |
 
-![Amazon EKS VPC CNI & Karpenter vs Google GKE Dataplane V2 Architecture](/images/blog_cloud_infrastructure.jpg "Comparing AWS EKS VPC CNI subnet allocation and Karpenter autoscaling against Google GKE Dataplane V2 and Autopilot.")
+![Amazon EKS VPC CNI & Karpenter vs Google GKE Dataplane V2 Architecture](/images/blog_cloud_infrastructure.webp "Comparing AWS EKS VPC CNI subnet allocation and Karpenter autoscaling against Google GKE Dataplane V2 and Autopilot.")
 
 ## 3. Networking, Node Scaling & Upgrade Realities
 
@@ -781,7 +781,7 @@ Apply this pragmatic architectural filter when scoping your next platform milest
 - **Pick Google GKE (Autopilot or Standard) when:** Your data stack sits next to BigQuery, Cloud SQL, or Pub/Sub on Google Cloud, your lean DevOps team values minimal control-plane glue and smooth Release Channels, or you want GKE Autopilot managing node bin-packing securely per Pod without maintaining node-group AMIs.
 - **Pick Neither (Choose AWS ECS Fargate or Cloud Run) when:** You operate fewer than ~8–10 core services, have zero custom Kubernetes operators or GPU sidecar scheduling needs, and want engineers shipping customer value instead of managing ingress controllers and Kubernetes minor upgrades every quarter.
 
-![Modular Terraform State Management & FinOps Cluster Guardrails](/images/blog_inline_ppr_edge_hydration.jpg "Modular Terraform state management and automated staging auto-teardown guardrails for startup Kubernetes clusters.")
+![Modular Terraform State Management & FinOps Cluster Guardrails](/images/blog_inline_ppr_edge_hydration.webp "Modular Terraform state management and automated staging auto-teardown guardrails for startup Kubernetes clusters.")
 
 ## 6. What We See in Practice: Avoiding Early Kubernetes Bloat
 

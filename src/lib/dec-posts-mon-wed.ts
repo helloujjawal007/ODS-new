@@ -24,7 +24,7 @@ export const DEC_POSTS_MON_WED: BlogPost[] = [
     lastUpdatedLabel: "December 7, 2026",
     readingTime: "10 min read",
     featured: true,
-    coverImage: "/images/blog_core_web_vitals.jpg",
+    coverImage: "/images/blog_core_web_vitals.webp",
     pillar: "seo",
     schemaType: "BlogPosting",
     aboutThing: "Google Search December 2026 Core Update Preparation Checklist",
@@ -116,7 +116,7 @@ Pull four structured exports into versioned cloud storage or BigQuery today:
 
 Pairs naturally with validating HTTP headers and server response discipline—for example, removing leaky framework headers or blocking scripts cleanly, as walked through in our engineering note on [hardening Content Security Policy and HTTP headers](/blog/hardening-content-security-policy-removing-x-powered-by/).
 
-![Search Console Baseline & Core Update Diagnostics](/images/blog_inline_seo_ranking_review.jpg "Technical SEO engineer reviewing Search Console USA query trends and click-through baselines before core update rollout.")
+![Search Console Baseline & Core Update Diagnostics](/images/blog_inline_seo_ranking_review.webp "Technical SEO engineer reviewing Search Console USA query trends and click-through baselines before core update rollout.")
 
 ## 3. Pre-Rollout Engineering & SEO Checklist
 
@@ -157,7 +157,7 @@ Once the Search Status Dashboard flips from preannouncement to active rollout, e
 
 If genuine errors are discovered mid-rollout (broken 404 pages, leaked staging URLs, misconfigured canonicals, or invalid schema markup), fix those factual defects immediately—and log the exact timestamp in your engineering changelog.
 
-![Canonical Routing & Server-Rendered Indexability Audit](/images/blog_inline_seo_crawl_budget.jpg "Engineering audit workflow comparing canonical routing health and server-rendered indexability signals.")
+![Canonical Routing & Server-Rendered Indexability Audit](/images/blog_inline_seo_crawl_budget.webp "Engineering audit workflow comparing canonical routing health and server-rendered indexability signals.")
 
 ## 6. What We See in Practice: Our Baseline Method
 
@@ -213,7 +213,7 @@ Need senior Next.js and technical SEO engineers to run a pre-rollout crawl audit
     lastUpdatedLabel: "December 7, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_technical_seo.jpg",
+    coverImage: "/images/blog_technical_seo.webp",
     pillar: "seo",
     schemaType: "BlogPosting",
     aboutThing: "Google Search Console Generative AI Performance Reporting",
@@ -305,7 +305,7 @@ Foundational counting definitions from the [Search Console Performance Report do
 
 When auditing commercial pipeline impact across core offerings like our [Technical SEO Services](/services/seo/) or regional hubs such as our [Chicago technical SEO practice](/locations/illinois/chicago/seo-technical-seo/), avoid comparing raw AI CTR against historical single-keyword branded CTR—judge conversion efficiency per landing page session instead.
 
-![Structured Data Parity & Generative Search Grounding Telemetry](/images/blog_inline_seo_schema_rich_snippets.jpg "Search telemetry review connecting clean structured data markup, visible summaries, and landing-page click quality.")
+![Structured Data Parity & Generative Search Grounding Telemetry](/images/blog_inline_seo_schema_rich_snippets.webp "Search telemetry review connecting clean structured data markup, visible summaries, and landing-page click quality.")
 
 ## 3. How Grounding & Query Fan-Out Shape Your Metrics
 
@@ -335,7 +335,7 @@ Technical directors frequently ask whether blocking AI crawlers or toggling Sear
 
 If your objective is sustainable commercial visibility rather than defensive blocking, inspect our [SaaS Technical SEO Architecture Case Study](/portfolio/saas-technical-seo-architecture/), where tightening SSR rendering, clean JSON-LD schemas, and focused buyer hubs produced **+160% organic search impressions** with strong click quality.
 
-![Search Console Impressions, Canonicals & Click Conversion Audit](/images/blog_seo_crawl_budget.jpg "Comparing Search Console impressions, indexed canonical URLs, and conversion paths across SaaS landing pages.")
+![Search Console Impressions, Canonicals & Click Conversion Audit](/images/blog_seo_crawl_budget.webp "Comparing Search Console impressions, indexed canonical URLs, and conversion paths across SaaS landing pages.")
 
 ## 6. What We See in Practice: Auditing AI Visibility
 
@@ -402,7 +402,7 @@ Need senior technical SEO engineers to audit Search Console indexing, snippet co
     lastUpdatedLabel: "December 8, 2026",
     readingTime: "10 min read",
     featured: true,
-    coverImage: "/images/blog_salesforce_governor_management.jpg",
+    coverImage: "/images/blog_salesforce_governor_management.webp",
     pillar: "salesforce",
     schemaType: "BlogPosting",
     aboutThing: "Salesforce CRM Implementation Cost Drivers and Budgeting",
@@ -482,7 +482,7 @@ Across US growth startups, healthcare groups, and B2B industrial operators worki
 4. **Custom Apex & Lightning Web Components (LWC):** Out-of-the-box Lightning record pages suffice until reps need sub-second multi-line CPQ quoting tables, bulk discount matrices, or complex parent-child validation workflows. Bulkified Apex triggers and custom LWC interfaces also carry mandatory Apex unit-test coverage thresholds before Salesforce permits production deployment.
 5. **Admin Governance, Runbooks & Post-Launch Defect Coverage:** Even spotless metadata breaks down if internal RevOps admins receive zero runbooks or sales reps never learn the new lead-conversion path. Clear video walkthroughs and a defined post-launch defect warranty protect adoption.
 
-![Salesforce Architecture & Fixed-Scope Discovery Session](/images/blog_inline_salesforce_war_room.jpg "Salesforce architects scoping Sales Cloud milestones, sandbox boundaries, and custom LWC deliverables upfront.")
+![Salesforce Architecture & Fixed-Scope Discovery Session](/images/blog_inline_salesforce_war_room.webp "Salesforce architects scoping Sales Cloud milestones, sandbox boundaries, and custom LWC deliverables upfront.")
 
 ## 3. Fixed-Scope Complexity Tiers & Scoping Matrix
 
@@ -513,7 +513,7 @@ Traditional US Salesforce consultancies fold domestic metro office overhead, exe
 
 Cloud Consultancy operates remotely from Kolkata, India on daily US-timezone overlap across Eastern, Central, Mountain, and Pacific mornings. You meet directly with the senior Apex, Flow, and LWC engineers writing code inside your organization's Git repository—eliminating junior subcontracting, hourly padding, and vendor lock-in while maintaining **100% code and IP ownership**.
 
-![Salesforce Composite API & Asynchronous ERP Queue Pipeline](/images/blog_inline_salesforce_mulesoft_sync.jpg "Evaluating synchronous API quotas against decoupled queue-based ERP and webhook integrations.")
+![Salesforce Composite API & Asynchronous ERP Queue Pipeline](/images/blog_inline_salesforce_mulesoft_sync.webp "Evaluating synchronous API quotas against decoupled queue-based ERP and webhook integrations.")
 
 ## 6. What We See in Practice: How We Scope Salesforce Builds
 
@@ -588,7 +588,7 @@ Ready for an itemized fixed-scope Salesforce proposal? Submit your org details o
     lastUpdatedLabel: "December 8, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_crm_sync.jpg",
+    coverImage: "/images/blog_crm_sync.webp",
     pillar: "salesforce",
     schemaType: "BlogPosting",
     aboutThing: "Post-Launch Salesforce 30-Day Setup and Governance Checklist",
@@ -671,7 +671,7 @@ During Days 1 through 5 post-cutover, lock down silent lead drops, accidental Se
 
 If public marketing forms send burst traffic into Salesforce, confirm your web bridge buffers submissions through an asynchronous queue rather than firing brittle synchronous REST triggers—detailed step by step in our [Salesforce CRM integration best practices guide](/blog/salesforce-crm-integration-best-practices/).
 
-![First-30-Days Lead Routing & Deduplication Verification](/images/blog_inline_crm_lead_scoring_logic.jpg "Reviewing first-30-day Salesforce Lead assignment rules, duplicate matching thresholds, and validation hygiene.")
+![First-30-Days Lead Routing & Deduplication Verification](/images/blog_inline_crm_lead_scoring_logic.webp "Reviewing first-30-day Salesforce Lead assignment rules, duplicate matching thresholds, and validation hygiene.")
 
 ## 3. Week 2: Duplicate Rules, Flow Exception Triage & Attribution
 
@@ -710,7 +710,7 @@ By Day 30, executives expect accurate revenue visibility while RevOps locks sust
 | **Week 3** | Integration Engineer | DLQ retries & CDC Replay ID checkpoints verified end-to-end |
 | **Week 4** | Sales VP & RevOps | Finance revenue parity confirmed; sandbox Git promotion workflow live |
 
-![Apex Trigger Debug Logs & Governor Limit Monitoring](/images/blog_inline_salesforce_governor_limits.jpg "Monitoring production Apex debug logs, Flow fault paths, and integration queue health during Week 1–4 stabilization.")
+![Apex Trigger Debug Logs & Governor Limit Monitoring](/images/blog_inline_salesforce_governor_limits.webp "Monitoring production Apex debug logs, Flow fault paths, and integration queue health during Week 1–4 stabilization.")
 
 ## 6. What We See in Practice: Week-by-Week Onboarding
 
@@ -780,7 +780,7 @@ Launching soon or stabilizing an active Salesforce org? Request a fixed-scope po
     lastUpdatedLabel: "December 9, 2026",
     readingTime: "9 min read",
     featured: true,
-    coverImage: "/images/blog_flutter_react_native.jpg",
+    coverImage: "/images/blog_flutter_react_native.webp",
     pillar: "android-app-development",
     schemaType: "BlogPosting",
     aboutThing: "Native Android Kotlin vs Flutter Business Architecture Comparison",
@@ -866,7 +866,7 @@ Rather than quoting invented synthetic frame benchmarks, evaluate both platforms
 
 Explore both capabilities across our [Android App Development Practice](/services/android-app-development/) and [Cross-Platform App Development Practice](/services/cross-platform-app-development/).
 
-![Native Kotlin Jetpack Compose vs Flutter Platform Channels](/images/blog_inline_mobile_native_bridges.jpg "Comparing native Kotlin Jetpack Compose runtime boundaries with Flutter platform channel bridges.")
+![Native Kotlin Jetpack Compose vs Flutter Platform Channels](/images/blog_inline_mobile_native_bridges.webp "Comparing native Kotlin Jetpack Compose runtime boundaries with Flutter platform channel bridges.")
 
 ## 3. When Native Android (Kotlin + Compose) Is the Right Call
 
@@ -896,7 +896,7 @@ Think 18 months past Day 1 launch before signing off on stack selection:
 - **Platform Channel Reality:** Even in Flutter apps, critical background permissions, Firebase messaging tokens, and deep-link Universal/App Links still touch native \`MainActivity.kt\` and \`AppDelegate.swift\`. Partnering with engineers fluent in **both** Dart and native Kotlin avoids getting stuck when third-party wrappers stall.
 - **Monorepo Code Sharing Alternative:** Organizations already maintaining deep Kotlin backend services or Android-heavy device fleets occasionally evaluate Kotlin Multiplatform (KMP) solely for shared networking/business models paired with native Jetpack Compose and SwiftUI screens when UI fidelity matters most.
 
-![Multi-OEM Physical Android Device QA & Offline Sync Testing](/images/blog_inline_mobile_device_testing.jpg "Running physical multi-OEM Android device QA for camera workflows, background services, and offline sync.")
+![Multi-OEM Physical Android Device QA & Offline Sync Testing](/images/blog_inline_mobile_device_testing.webp "Running physical multi-OEM Android device QA for camera workflows, background services, and offline sync.")
 
 ## 6. What We See in Practice: Production Patterns
 
@@ -967,7 +967,7 @@ Still weighing native Kotlin against Flutter for your 2026 release? Submit your 
     lastUpdatedLabel: "December 9, 2026",
     readingTime: "9 min read",
     featured: false,
-    coverImage: "/images/blog_dec03_android_baseline_profiles.jpg",
+    coverImage: "/images/blog_dec03_android_baseline_profiles.webp",
     pillar: "android-app-development",
     schemaType: "BlogPosting",
     aboutThing: "Android Mobile Application Cost Structure and Engineering Drivers",
@@ -1048,7 +1048,7 @@ Every hour inside an accurate fixed-scope Kotlin proposal ties cleanly to core t
 5. **Security, Play Integrity & Data Privacy:** Encrypting tokens inside Android Keystore/EncryptedSharedPreferences, verifying device integrity via Play Integrity API, certificate pinning, and HIPAA/CCPA data isolation.
 6. **Multi-Device QA Matrix & CI Release Automation:** Profiling startup Baseline Profiles, preventing ANRs across low-RAM carrier devices and Samsung tablets, and wiring Fastlane CI pipelines. Look at how [Android Jetpack Compose Baseline Profiles](/blog/android-jetpack-compose-baseline-profiles-startup/) cut cold-start stutter proactively.
 
-![Android Engineering Scoping Across Compose, Hilt & Room SQLite](/images/service_android_app.jpg "Fixed-scope Android delivery scoping across Compose UI modules, Hilt layers, and Room SQLite offline storage.")
+![Android Engineering Scoping Across Compose, Hilt & Room SQLite](/images/service_android_app.webp "Fixed-scope Android delivery scoping across Compose UI modules, Hilt layers, and Room SQLite offline storage.")
 
 ## 3. Scope Tiers & Budget Ranges (With Real Case Timeline Context)
 
@@ -1074,7 +1074,7 @@ Domestic US mobile shops routinely bundle metro office leases, multiple account 
 
 Working directly with our remote studio in Kolkata, India gives US product teams **daily morning/afternoon timezone overlap** with the senior Kotlin and Jetpack Compose architects writing code in your Git repository, fixing real ANR traces, and committing milestone deliverables—with transparent fixed-scope pricing and **100% code and signing-key ownership**.
 
-![Android Physical Hardware Profiling & Startup Telemetry](/images/blog_inline_mobile_device_testing.jpg "Verifying Android app startup latency and hardware compatibility on physical warehouse and handset devices.")
+![Android Physical Hardware Profiling & Startup Telemetry](/images/blog_inline_mobile_device_testing.webp "Verifying Android app startup latency and hardware compatibility on physical warehouse and handset devices.")
 
 ## 6. What We See in Practice: Controlling Scope Without Shortcuts
 

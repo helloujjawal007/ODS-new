@@ -92,9 +92,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (morning PST standups, sprint reviews and live Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/California",
     images: {
-      hero: "/images/locations/location_california_hero.jpg",
-      architecture: "/images/locations/location_california_architecture.jpg",
-      delivery: "/images/locations/location_california_delivery.jpg"
+      hero: "/images/locations/location_california_hero.webp",
+      architecture: "/images/locations/location_california_architecture.webp",
+      delivery: "/images/locations/location_california_delivery.webp"
     },
     executiveSummary: "California companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with California founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (morning PST standups, sprint reviews and live Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "California Consumer Privacy Act (CCPA) & CPRA",
@@ -220,9 +220,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/New_York_(state)",
     images: {
-      hero: "/images/locations/location_new-york_hero.jpg",
-      architecture: "/images/locations/location_new-york_architecture.jpg",
-      delivery: "/images/locations/location_new-york_delivery.jpg"
+      hero: "/images/locations/location_new-york_hero.webp",
+      architecture: "/images/locations/location_new-york_architecture.webp",
+      delivery: "/images/locations/location_new-york_delivery.webp"
     },
     executiveSummary: "New York companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with New York founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "NY SHIELD Act & NY DFS 23 NYCRR 500",
@@ -350,9 +350,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups, sprint reviews, and live collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Texas",
     images: {
-      hero: "/images/locations/location_texas_hero.jpg",
-      architecture: "/images/locations/location_texas_architecture.jpg",
-      delivery: "/images/locations/location_texas_delivery.jpg"
+      hero: "/images/locations/location_texas_hero.webp",
+      architecture: "/images/locations/location_texas_architecture.webp",
+      delivery: "/images/locations/location_texas_delivery.webp"
     },
     executiveSummary: "Texas companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Texas founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups, sprint reviews, and live collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Texas Data Privacy and Security Act (TDPSA)",
@@ -480,9 +480,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Florida",
     images: {
-      hero: "/images/locations/location_florida_hero.jpg",
-      architecture: "/images/locations/location_florida_architecture.jpg",
-      delivery: "/images/locations/location_florida_delivery.jpg"
+      hero: "/images/locations/location_florida_hero.webp",
+      architecture: "/images/locations/location_florida_architecture.webp",
+      delivery: "/images/locations/location_florida_delivery.webp"
     },
     executiveSummary: "Florida companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Florida founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Florida Digital Bill of Rights (FDBR)",
@@ -610,9 +610,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Washington_(state)",
     images: {
-      hero: "/images/locations/location_washington_hero.jpg",
-      architecture: "/images/locations/location_washington_architecture.jpg",
-      delivery: "/images/locations/location_washington_delivery.jpg"
+      hero: "/images/locations/location_washington_hero.webp",
+      architecture: "/images/locations/location_washington_architecture.webp",
+      delivery: "/images/locations/location_washington_delivery.webp"
     },
     executiveSummary: "Washington companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Washington founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Washington My Health My Data Act (MHMDA)",
@@ -739,9 +739,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Massachusetts",
     images: {
-      hero: "/images/locations/location_massachusetts_hero.jpg",
-      architecture: "/images/locations/location_massachusetts_architecture.jpg",
-      delivery: "/images/locations/location_massachusetts_delivery.jpg"
+      hero: "/images/locations/location_massachusetts_hero.webp",
+      architecture: "/images/locations/location_massachusetts_architecture.webp",
+      delivery: "/images/locations/location_massachusetts_delivery.webp"
     },
     executiveSummary: "Massachusetts companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Massachusetts founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Mass Data Protection Law 201 CMR 17.00 & HIPAA",
@@ -869,9 +869,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Illinois",
     images: {
-      hero: "/images/locations/location_illinois_hero.jpg",
-      architecture: "/images/locations/location_illinois_architecture.jpg",
-      delivery: "/images/locations/location_illinois_delivery.jpg"
+      hero: "/images/locations/location_illinois_hero.webp",
+      architecture: "/images/locations/location_illinois_architecture.webp",
+      delivery: "/images/locations/location_illinois_delivery.webp"
     },
     executiveSummary: "Illinois companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Illinois founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Illinois Biometric Information Privacy Act (BIPA)",
@@ -998,9 +998,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (covering both West Coast and Central US business hours)",
     wikiUrl: "https://en.wikipedia.org/wiki/Colorado",
     images: {
-      hero: "/images/locations/location_colorado_hero.jpg",
-      architecture: "/images/locations/location_colorado_architecture.jpg",
-      delivery: "/images/locations/location_colorado_delivery.jpg"
+      hero: "/images/locations/location_colorado_hero.webp",
+      architecture: "/images/locations/location_colorado_architecture.webp",
+      delivery: "/images/locations/location_colorado_delivery.webp"
     },
     executiveSummary: "Colorado companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Colorado founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (covering both West Coast and Central US business hours). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Colorado Privacy Act (CPA)",
@@ -1128,9 +1128,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Georgia_(U.S._state)",
     images: {
-      hero: "/images/locations/location_georgia_hero.jpg",
-      architecture: "/images/locations/location_georgia_architecture.jpg",
-      delivery: "/images/locations/location_georgia_delivery.jpg"
+      hero: "/images/locations/location_georgia_hero.webp",
+      architecture: "/images/locations/location_georgia_architecture.webp",
+      delivery: "/images/locations/location_georgia_delivery.webp"
     },
     executiveSummary: "Georgia companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Georgia founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Georgia Personal Identity Protection Act (GPIPA) & GLBA",
@@ -1258,9 +1258,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/North_Carolina",
     images: {
-      hero: "/images/locations/location_north-carolina_hero.jpg",
-      architecture: "/images/locations/location_north-carolina_architecture.jpg",
-      delivery: "/images/locations/location_north-carolina_delivery.jpg"
+      hero: "/images/locations/location_north-carolina_hero.webp",
+      architecture: "/images/locations/location_north-carolina_architecture.webp",
+      delivery: "/images/locations/location_north-carolina_delivery.webp"
     },
     executiveSummary: "North Carolina companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with North Carolina founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "North Carolina Identity Theft Protection Act & GLBA",
@@ -1387,9 +1387,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Virginia",
     images: {
-      hero: "/images/locations/location_virginia_hero.jpg",
-      architecture: "/images/locations/location_virginia_architecture.jpg",
-      delivery: "/images/locations/location_virginia_delivery.jpg"
+      hero: "/images/locations/location_virginia_hero.webp",
+      architecture: "/images/locations/location_virginia_architecture.webp",
+      delivery: "/images/locations/location_virginia_delivery.webp"
     },
     executiveSummary: "Virginia companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Virginia founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Virginia Consumer Data Protection Act (VCDPA) & FedRAMP",
@@ -1516,9 +1516,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Pennsylvania",
     images: {
-      hero: "/images/locations/location_pennsylvania_hero.jpg",
-      architecture: "/images/locations/location_pennsylvania_architecture.jpg",
-      delivery: "/images/locations/location_pennsylvania_delivery.jpg"
+      hero: "/images/locations/location_pennsylvania_hero.webp",
+      architecture: "/images/locations/location_pennsylvania_architecture.webp",
+      delivery: "/images/locations/location_pennsylvania_delivery.webp"
     },
     executiveSummary: "Pennsylvania companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Pennsylvania founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Pennsylvania Breach of Personal Information Notification Act",
@@ -1644,9 +1644,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Ohio",
     images: {
-      hero: "/images/locations/location_ohio_hero.jpg",
-      architecture: "/images/locations/location_ohio_architecture.jpg",
-      delivery: "/images/locations/location_ohio_delivery.jpg"
+      hero: "/images/locations/location_ohio_hero.webp",
+      architecture: "/images/locations/location_ohio_architecture.webp",
+      delivery: "/images/locations/location_ohio_delivery.webp"
     },
     executiveSummary: "Ohio companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Ohio founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Ohio Data Protection Act (SB 220)",
@@ -1773,9 +1773,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Michigan",
     images: {
-      hero: "/images/locations/location_michigan_hero.jpg",
-      architecture: "/images/locations/location_michigan_architecture.jpg",
-      delivery: "/images/locations/location_michigan_delivery.jpg"
+      hero: "/images/locations/location_michigan_hero.webp",
+      architecture: "/images/locations/location_michigan_architecture.webp",
+      delivery: "/images/locations/location_michigan_delivery.webp"
     },
     executiveSummary: "Michigan companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Michigan founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Michigan Identity Theft Protection Act",
@@ -1901,9 +1901,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/New_Jersey",
     images: {
-      hero: "/images/locations/location_new-jersey_hero.jpg",
-      architecture: "/images/locations/location_new-jersey_architecture.jpg",
-      delivery: "/images/locations/location_new-jersey_delivery.jpg"
+      hero: "/images/locations/location_new-jersey_hero.webp",
+      architecture: "/images/locations/location_new-jersey_architecture.webp",
+      delivery: "/images/locations/location_new-jersey_delivery.webp"
     },
     executiveSummary: "New Jersey companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with New Jersey founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "New Jersey Privacy Act (NJ S332)",
@@ -2030,9 +2030,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (covering Mountain and West Coast business hours)",
     wikiUrl: "https://en.wikipedia.org/wiki/Arizona",
     images: {
-      hero: "/images/locations/location_arizona_hero.jpg",
-      architecture: "/images/locations/location_arizona_architecture.jpg",
-      delivery: "/images/locations/location_arizona_delivery.jpg"
+      hero: "/images/locations/location_arizona_hero.webp",
+      architecture: "/images/locations/location_arizona_architecture.webp",
+      delivery: "/images/locations/location_arizona_delivery.webp"
     },
     executiveSummary: "Arizona companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Arizona founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (covering Mountain and West Coast business hours). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Arizona Electronic Record and Signature Act & Breach Law",
@@ -2158,9 +2158,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Minnesota",
     images: {
-      hero: "/images/locations/location_minnesota_hero.jpg",
-      architecture: "/images/locations/location_minnesota_architecture.jpg",
-      delivery: "/images/locations/location_minnesota_delivery.jpg"
+      hero: "/images/locations/location_minnesota_hero.webp",
+      architecture: "/images/locations/location_minnesota_architecture.webp",
+      delivery: "/images/locations/location_minnesota_delivery.webp"
     },
     executiveSummary: "Minnesota companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Minnesota founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Minnesota Consumer Data Privacy Act (MCDPA)",
@@ -2288,9 +2288,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Tennessee",
     images: {
-      hero: "/images/locations/location_tennessee_hero.jpg",
-      architecture: "/images/locations/location_tennessee_architecture.jpg",
-      delivery: "/images/locations/location_tennessee_delivery.jpg"
+      hero: "/images/locations/location_tennessee_hero.webp",
+      architecture: "/images/locations/location_tennessee_architecture.webp",
+      delivery: "/images/locations/location_tennessee_delivery.webp"
     },
     executiveSummary: "Tennessee companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Tennessee founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Tennessee Information Protection Act (TIPA)",
@@ -2417,9 +2417,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Maryland",
     images: {
-      hero: "/images/locations/location_maryland_hero.jpg",
-      architecture: "/images/locations/location_maryland_architecture.jpg",
-      delivery: "/images/locations/location_maryland_delivery.jpg"
+      hero: "/images/locations/location_maryland_hero.webp",
+      architecture: "/images/locations/location_maryland_architecture.webp",
+      delivery: "/images/locations/location_maryland_delivery.webp"
     },
     executiveSummary: "Maryland companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Maryland founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Maryland Online Data Privacy Act (MODPA) & HIPAA",
@@ -2547,9 +2547,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Mountain Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Utah",
     images: {
-      hero: "/images/locations/location_utah_hero.jpg",
-      architecture: "/images/locations/location_utah_architecture.jpg",
-      delivery: "/images/locations/location_utah_delivery.jpg"
+      hero: "/images/locations/location_utah_hero.webp",
+      architecture: "/images/locations/location_utah_architecture.webp",
+      delivery: "/images/locations/location_utah_delivery.webp"
     },
     executiveSummary: "Utah companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Utah founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Mountain Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Utah Consumer Privacy Act (UCPA)",
@@ -2676,9 +2676,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and live Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Oregon",
     images: {
-      hero: "/images/locations/location_oregon_hero.jpg",
-      architecture: "/images/locations/location_oregon_architecture.jpg",
-      delivery: "/images/locations/location_oregon_delivery.jpg"
+      hero: "/images/locations/location_oregon_hero.webp",
+      architecture: "/images/locations/location_oregon_architecture.webp",
+      delivery: "/images/locations/location_oregon_delivery.webp"
     },
     executiveSummary: "Oregon companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Oregon founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and live Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Oregon Consumer Privacy Act (OCPA)",
@@ -2805,9 +2805,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Missouri",
     images: {
-      hero: "/images/locations/location_missouri_hero.jpg",
-      architecture: "/images/locations/location_missouri_architecture.jpg",
-      delivery: "/images/locations/location_missouri_delivery.jpg"
+      hero: "/images/locations/location_missouri_hero.webp",
+      architecture: "/images/locations/location_missouri_architecture.webp",
+      delivery: "/images/locations/location_missouri_delivery.webp"
     },
     executiveSummary: "Missouri companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Missouri founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Missouri Computer Tampering & Breach Notification Law",
@@ -2934,9 +2934,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Indiana",
     images: {
-      hero: "/images/locations/location_indiana_hero.jpg",
-      architecture: "/images/locations/location_indiana_architecture.jpg",
-      delivery: "/images/locations/location_indiana_delivery.jpg"
+      hero: "/images/locations/location_indiana_hero.webp",
+      architecture: "/images/locations/location_indiana_architecture.webp",
+      delivery: "/images/locations/location_indiana_delivery.webp"
     },
     executiveSummary: "Indiana companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Indiana founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Indiana Consumer Data Protection Act (ICDPA)",
@@ -3063,9 +3063,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Wisconsin",
     images: {
-      hero: "/images/locations/location_wisconsin_hero.jpg",
-      architecture: "/images/locations/location_wisconsin_architecture.jpg",
-      delivery: "/images/locations/location_wisconsin_delivery.jpg"
+      hero: "/images/locations/location_wisconsin_hero.webp",
+      architecture: "/images/locations/location_wisconsin_architecture.webp",
+      delivery: "/images/locations/location_wisconsin_delivery.webp"
     },
     executiveSummary: "Wisconsin companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Wisconsin founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Wisconsin Personal Information Protection Act",
@@ -3192,9 +3192,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and live Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Nevada",
     images: {
-      hero: "/images/locations/location_nevada_hero.jpg",
-      architecture: "/images/locations/location_nevada_architecture.jpg",
-      delivery: "/images/locations/location_nevada_delivery.jpg"
+      hero: "/images/locations/location_nevada_hero.webp",
+      architecture: "/images/locations/location_nevada_architecture.webp",
+      delivery: "/images/locations/location_nevada_delivery.webp"
     },
     executiveSummary: "Nevada companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Nevada founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Pacific Time morning standups, sprint reviews, and live Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Nevada Privacy Law (SB 220) & Nevada Gaming Standards",
@@ -3321,9 +3321,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Connecticut",
     images: {
-      hero: "/images/locations/location_connecticut_hero.jpg",
-      architecture: "/images/locations/location_connecticut_architecture.jpg",
-      delivery: "/images/locations/location_connecticut_delivery.jpg"
+      hero: "/images/locations/location_connecticut_hero.webp",
+      architecture: "/images/locations/location_connecticut_architecture.webp",
+      delivery: "/images/locations/location_connecticut_delivery.webp"
     },
     executiveSummary: "Connecticut companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Connecticut founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Connecticut Data Privacy Act (CTDPA)",
@@ -3451,9 +3451,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/South_Carolina",
     images: {
-      hero: "/images/locations/location_south-carolina_hero.jpg",
-      architecture: "/images/locations/location_south-carolina_architecture.jpg",
-      delivery: "/images/locations/location_south-carolina_delivery.jpg"
+      hero: "/images/locations/location_south-carolina_hero.webp",
+      architecture: "/images/locations/location_south-carolina_architecture.webp",
+      delivery: "/images/locations/location_south-carolina_delivery.webp"
     },
     executiveSummary: "South Carolina companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with South Carolina founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "South Carolina Financial Identity Fraud & Protection Act",
@@ -3579,9 +3579,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Alabama",
     images: {
-      hero: "/images/locations/location_alabama_hero.jpg",
-      architecture: "/images/locations/location_alabama_architecture.jpg",
-      delivery: "/images/locations/location_alabama_delivery.jpg"
+      hero: "/images/locations/location_alabama_hero.webp",
+      architecture: "/images/locations/location_alabama_architecture.webp",
+      delivery: "/images/locations/location_alabama_delivery.webp"
     },
     executiveSummary: "Alabama companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Alabama founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Alabama Data Breach Notification Act",
@@ -3708,9 +3708,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Kentucky",
     images: {
-      hero: "/images/locations/location_kentucky_hero.jpg",
-      architecture: "/images/locations/location_kentucky_architecture.jpg",
-      delivery: "/images/locations/location_kentucky_delivery.jpg"
+      hero: "/images/locations/location_kentucky_hero.webp",
+      architecture: "/images/locations/location_kentucky_architecture.webp",
+      delivery: "/images/locations/location_kentucky_delivery.webp"
     },
     executiveSummary: "Kentucky companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Kentucky founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Kentucky Consumer Data Protection Act (KCDPA)",
@@ -3836,9 +3836,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration)",
     wikiUrl: "https://en.wikipedia.org/wiki/Iowa",
     images: {
-      hero: "/images/locations/location_iowa_hero.jpg",
-      architecture: "/images/locations/location_iowa_architecture.jpg",
-      delivery: "/images/locations/location_iowa_delivery.jpg"
+      hero: "/images/locations/location_iowa_hero.webp",
+      architecture: "/images/locations/location_iowa_architecture.webp",
+      delivery: "/images/locations/location_iowa_delivery.webp"
     },
     executiveSummary: "Iowa companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Iowa founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Central Time morning standups and live Slack collaboration). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Iowa Consumer Data Protection Act (ICDPA)",
@@ -3965,9 +3965,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/Delaware",
     images: {
-      hero: "/images/locations/location_delaware_hero.jpg",
-      architecture: "/images/locations/location_delaware_architecture.jpg",
-      delivery: "/images/locations/location_delaware_delivery.jpg"
+      hero: "/images/locations/location_delaware_hero.webp",
+      architecture: "/images/locations/location_delaware_architecture.webp",
+      delivery: "/images/locations/location_delaware_delivery.webp"
     },
     executiveSummary: "Delaware companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with Delaware founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "Delaware Personal Data Privacy Act (DPDPA)",
@@ -4092,9 +4092,9 @@ export const LOCATIONS: LocationData[] = [
     timezoneOverlap: "4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack)",
     wikiUrl: "https://en.wikipedia.org/wiki/New_Hampshire",
     images: {
-      hero: "/images/locations/location_new-hampshire_hero.jpg",
-      architecture: "/images/locations/location_new-hampshire_architecture.jpg",
-      delivery: "/images/locations/location_new-hampshire_delivery.jpg"
+      hero: "/images/locations/location_new-hampshire_hero.webp",
+      architecture: "/images/locations/location_new-hampshire_architecture.webp",
+      delivery: "/images/locations/location_new-hampshire_delivery.webp"
     },
     executiveSummary: "New Hampshire companies operate in competitive markets where clean architecture and rapid product iteration determine business trajectory. From early-stage teams launching new SaaS products to established organizations modernizing legacy CRM workflows, engineering teams need partners who write clean code and communicate transparently.\n\nCloud Consultancy collaborates directly with New Hampshire founders and technical directors. Operating from our Kolkata engineering studio, we provide 4 to 5 hours daily direct overlap (Eastern Time business hours with morning standups and Slack). We commit directly to your GitHub or GitLab repositories, participate in daily standups, and structure our work around two-week milestone-driven sprints.",
     statuteName: "New Hampshire Privacy Act (NHPA)",

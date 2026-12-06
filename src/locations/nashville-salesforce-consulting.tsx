@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "CRM & Enterprise Engineering",
   serviceName: "Salesforce Consulting & CRM Implementation",
   h1: "Salesforce Consultant in Nashville, TN",
-  heroImage: "/images/service_salesforce_support.jpg",
+  heroImage: "/images/service_salesforce_support.webp",
   heroImageAlt: "Salesforce CRM architecture and LWC consulting for Nashville businesses",
   directAnswerParagraphs: [
     "We deliver custom Salesforce CRM consulting, bulkified Apex development, Lightning Web Components (LWC), and Change Data Capture integrations for Nashville and Middle Tennessee organizations. Whether you need a new Salesforce implementation or want to fix Apex CPU timeouts in an active org, you work directly with senior CRM architects.",

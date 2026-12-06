@@ -31,7 +31,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "99.9%", label: "Production Uptime" }
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS"],
-    image: "/images/project_wealth_dashboard.jpg",
+    image: "/images/project_wealth_dashboard.webp",
     featured: true
   },
   {
@@ -50,7 +50,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "< 0.05", label: "Cumulative Layout Shift (CLS)" }
     ],
     tags: ["Technical SEO", "Topic Clusters", "JSON-LD Schema", "Next.js"],
-    image: "/images/project_saas_seo.jpg",
+    image: "/images/project_saas_seo.webp",
     featured: true
   },
   {
@@ -69,7 +69,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "4.8★", label: "Average App Store Rating" }
     ],
     tags: ["Swift 6", "SwiftUI", "HealthKit", "WebRTC"],
-    image: "/images/project_telehealth_ios.jpg",
+    image: "/images/project_telehealth_ios.webp",
     featured: true
   },
   {
@@ -88,7 +88,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "60 FPS", label: "Smooth Map Navigation" }
     ],
     tags: ["Flutter", "Dart", "Bluetooth BLE", "Mapbox"],
-    image: "/images/project_mobility_fleet.jpg",
+    image: "/images/project_mobility_fleet.webp",
     featured: false
   },
   {
@@ -107,7 +107,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "< 2s", label: "Average Quoting Time" }
     ],
     tags: ["Salesforce LWC", "Apex Async", "Salesforce Flow", "REST APIs"],
-    image: "/images/project_salesforce_quoting.jpg",
+    image: "/images/project_salesforce_quoting.webp",
     featured: true
   },
   {
@@ -126,7 +126,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "WCAG AA", label: "Contrast Compliance Verified" }
     ],
     tags: ["Figma", "Design Systems", "UI/UX", "Tailwind CSS"],
-    image: "/images/project_analytics_design.jpg",
+    image: "/images/project_analytics_design.webp",
     featured: false
   },
   {
@@ -145,7 +145,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
       { value: "Real-Time", label: "Inventory Synchronization" }
     ],
     tags: ["Shopify Plus", "Liquid OS 2.0", "Klaviyo", "Next.js"],
-    image: "/images/project_apparel_store.jpg",
+    image: "/images/project_apparel_store.webp",
     featured: true
   }
 ];

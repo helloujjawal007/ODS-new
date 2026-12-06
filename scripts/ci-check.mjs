@@ -135,9 +135,9 @@ if ((!seoConfig.includes("canonical: normalizedPath") && !seoConfig.includes("ca
 }
 
 // Verify ServicesHubPage derives count from SERVICES.length
-const servicesHub = fs.readFileSync("src/app/services/ServicesHubPage.tsx", "utf8");
+const servicesHub = fs.readFileSync("src/main-pages/servicesPage.tsx", "utf8");
 if (!servicesHub.includes("String(SERVICES.length)")) {
-  failures.push("[FACTS] ServicesHubPage must derive discipline count from SERVICES.length");
+  failures.push("[FACTS] Services hub page must derive discipline count from SERVICES.length");
 }
 
 // Verify Footer "Site Maintenance & SLAs" does not point to /services/seo/

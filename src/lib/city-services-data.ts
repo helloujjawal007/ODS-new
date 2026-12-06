@@ -49,7 +49,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "website-development",
     matchedPortfolioSlug: "fintech-portfolio-dashboard",
     matchedBlogSlug: "nextjs-16-partial-prerendering-performance-benchmark",
-    heroImage: "/images/service_web_dev.jpg",
+    heroImage: "/images/service_web_dev.webp",
     categoryLabel: "Web Engineering"
   },
   "shopify-bigcommerce-development": {
@@ -62,7 +62,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "shopify-bigcommerce-development",
     matchedPortfolioSlug: "specialty-apparel-shopify-store",
     matchedBlogSlug: "shopify-headless-vs-liquid-os-2-architecture-guide",
-    heroImage: "/images/service_shopify_bigcommerce.jpg",
+    heroImage: "/images/service_shopify_bigcommerce.webp",
     categoryLabel: "E-Commerce"
   },
   "salesforce-consulting": {
@@ -74,7 +74,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     parentServiceLabel: "Salesforce CRM Practice",
     matchedPortfolioSlug: "b2b-salesforce-quoting-automation",
     matchedBlogSlug: "salesforce-platform-events-change-data-capture-kafka",
-    heroImage: "/images/service_salesforce_support.jpg",
+    heroImage: "/images/service_salesforce_support.webp",
     categoryLabel: "CRM & Enterprise"
   },
   "ios-app-development": {
@@ -87,7 +87,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "ios-app-development",
     matchedPortfolioSlug: "telehealth-ios-consultation-app",
     matchedBlogSlug: "flutter-vs-react-native-enterprise-comparison",
-    heroImage: "/images/service_ios_app.jpg",
+    heroImage: "/images/service_ios_app.webp",
     categoryLabel: "Mobile Engineering"
   },
   "android-app-development": {
@@ -100,7 +100,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "android-app-development",
     matchedPortfolioSlug: "fleet-mobility-cross-platform-app",
     matchedBlogSlug: "flutter-vs-react-native-enterprise-comparison",
-    heroImage: "/images/service_android_app.jpg",
+    heroImage: "/images/service_android_app.webp",
     categoryLabel: "Mobile Engineering"
   },
   "cross-platform-app-development": {
@@ -113,7 +113,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "cross-platform-app-development",
     matchedPortfolioSlug: "fleet-mobility-cross-platform-app",
     matchedBlogSlug: "flutter-vs-react-native-enterprise-comparison",
-    heroImage: "/images/service_cross_platform.jpg",
+    heroImage: "/images/service_cross_platform.webp",
     categoryLabel: "Mobile Engineering"
   },
   "ui-ux-design": {
@@ -126,7 +126,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "ui-ux-design",
     matchedPortfolioSlug: "modular-analytics-design-system",
     matchedBlogSlug: "nextjs-vs-wordpress-2026-business-guide",
-    heroImage: "/images/service_ui_ux.jpg",
+    heroImage: "/images/service_ui_ux.webp",
     categoryLabel: "Product Design"
   },
   "plugins-extensions-development": {
@@ -139,7 +139,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "plugins-extensions-development",
     matchedPortfolioSlug: "fintech-portfolio-dashboard",
     matchedBlogSlug: "chrome-extension-manifest-v3-migration-guide",
-    heroImage: "/images/service_plugins_extensions.jpg",
+    heroImage: "/images/service_plugins_extensions.webp",
     categoryLabel: "Platform Extensions"
   },
   "seo-technical-seo": {
@@ -152,7 +152,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "seo",
     matchedPortfolioSlug: "saas-technical-seo-architecture",
     matchedBlogSlug: "technical-seo-checklist-for-high-growth-startups",
-    heroImage: "/images/service_seo.jpg",
+    heroImage: "/images/service_seo.webp",
     categoryLabel: "Organic Growth"
   },
   "devops-consulting": {
@@ -165,7 +165,7 @@ export const CITY_SERVICES: Record<CityServiceSlug, CityServiceConfig> = {
     matchedServiceSlug: "cloud-devops",
     matchedPortfolioSlug: "saas-technical-seo-architecture",
     matchedBlogSlug: "hardening-content-security-policy-removing-x-powered-by",
-    heroImage: "/images/cloud_workspace_hero.jpg",
+    heroImage: "/images/cloud_workspace_hero.webp",
     categoryLabel: "Cloud Infrastructure"
   }
 };

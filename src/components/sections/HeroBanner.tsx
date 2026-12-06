@@ -24,7 +24,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     statement: "Full-Stack Development That Scales",
     description:
       "We architect and engineer high-performance web platforms and cloud-native applications built to scale with traffic. Pay only for what your project requires with Day 1 repository access and full IP transfer upon final payment.",
-    image: "/images/hero_web_engineering.jpg",
+    image: "/images/hero_web_engineering.webp",
     imageAlt: "Cloud Consultancy senior software engineers reviewing web architecture",
     captionTitle: "Cloud architecture & web platforms",
     captionSubtitle: "Next.js 16, React 19, TypeScript & Node.js",
@@ -36,7 +36,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     statement: "Salesforce Engineering That Works",
     description:
       "Custom Salesforce implementations, CRM architecture, reliable third-party API integrations, and workflow automation. Designed to streamline your sales operations with no vendor lock-in and transparent milestone delivery.",
-    image: "/images/hero_crm_salesforce.jpg",
+    image: "/images/hero_crm_salesforce.webp",
     imageAlt: "Cloud Consultancy Salesforce CRM integration and automation dashboard",
     captionTitle: "Salesforce CRM engineering & integration",
     captionSubtitle: "Apex, Lightning Web Components & Data Cloud",
@@ -48,7 +48,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     statement: "Custom Software and CRM for Both",
     description:
       "Flexible technical partnership for venture-backed startups and established enterprises alike. Hire senior engineers across hourly, contract, or dedicated monthly retainers tailored to your exact roadmap.",
-    image: "/images/hero_agile_partnership.jpg",
+    image: "/images/hero_agile_partnership.webp",
     imageAlt: "Cloud Consultancy engineering team collaborating with startup founders",
     captionTitle: "Agile engineering for scale-ups & enterprise",
     captionSubtitle: "Hourly, Sprints & Dedicated Engineering Squads",

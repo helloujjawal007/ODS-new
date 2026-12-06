@@ -30,7 +30,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Mobile Engineering & Kotlin Systems",
   serviceName: "Android App Development",
   h1: "Android App Development in Los Angeles, CA",
-  heroImage: "/images/service_android_app.jpg",
+  heroImage: "/images/service_android_app.webp",
   heroImageAlt:
     "Native Kotlin and Jetpack Compose Android engineering for Los Angeles companies",
   directAnswerParagraphs: [

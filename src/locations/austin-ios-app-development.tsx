@@ -29,7 +29,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Apple Platforms & Swift Engineering",
   serviceName: "iOS App Development",
   h1: "iOS App Development in Austin, TX",
-  heroImage: "/images/service_ios_app.jpg",
+  heroImage: "/images/service_ios_app.webp",
   heroImageAlt:
     "Native Swift 6 and SwiftUI iOS engineering for Austin startups and enterprises",
   directAnswerParagraphs: [

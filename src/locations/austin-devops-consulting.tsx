@@ -30,7 +30,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Cloud Infrastructure, Kubernetes & SRE",
   serviceName: "DevOps & Kubernetes Consulting",
   h1: "DevOps & Kubernetes Consulting in Austin, TX",
-  heroImage: "/images/cloud_workspace_hero.jpg",
+  heroImage: "/images/cloud_workspace_hero.webp",
   heroImageAlt:
     "Kubernetes cluster architecture, Terraform, and CI/CD pipelines for Austin SaaS teams",
   directAnswerParagraphs: [

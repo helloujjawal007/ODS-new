@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Product Design & UX Architecture",
   serviceName: "UX Design Agency & Product Systems",
   h1: "UX Design Agency in Baltimore, MD",
-  heroImage: "/images/service_ui_ux.jpg",
+  heroImage: "/images/service_ui_ux.webp",
   heroImageAlt: "Product UX design and WCAG accessibility architecture for Baltimore teams",
   directAnswerParagraphs: [
     "We operate as a remote UX design agency serving Baltimore, Maryland organizations across BioHealth clinics, Harbor East cybersecurity platforms, Port of Baltimore logistics portals, and commercial construction software. Our product designers deliver research-backed user workflows, clickable Figma prototypes, and WCAG 2.2 AA tokenized design systems engineered specifically for clean React, Next.js, and mobile implementation.",

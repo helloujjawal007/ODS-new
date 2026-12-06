@@ -41,7 +41,7 @@ export const RAW_SCHEDULED_BLOG_POSTS: RawScheduledPost[] = [
     publishedAt: "November 20, 2026",
     publishedAtIso: "2026-11-20T00:00:00+05:30",
     featured: true,
-    coverImage: "/images/blog_nov20_react_server_actions.jpg",
+    coverImage: "/images/blog_nov20_react_server_actions.webp",
     pillar: "website-development",
     authorName: "Priya Sharma",
     toc: [
@@ -108,7 +108,7 @@ Ready to modernize complex interactive dashboards? Reach our engineering team vi
     publishedAt: "November 21, 2026",
     publishedAtIso: "2026-11-21T00:00:00+05:30",
     featured: true,
-    coverImage: "/images/blog_nov21_edge_routing_workers.jpg",
+    coverImage: "/images/blog_nov21_edge_routing_workers.webp",
     pillar: "cloud-devops",
     authorName: "Vikash Kumar",
     toc: [
@@ -160,7 +160,7 @@ When your multi-region stack needs predictable TTFB worldwide, [connect with our
     publishedAt: "November 22, 2026",
     publishedAtIso: "2026-11-22T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov22_schema_expand_contract.jpg",
+    coverImage: "/images/blog_nov22_schema_expand_contract.webp",
     pillar: "cloud-devops",
     authorName: "Priya Sharma",
     toc: [
@@ -210,7 +210,7 @@ Always set a strict \`lock_timeout\` in migration runners as recommended in [Pos
     publishedAt: "November 23, 2026",
     publishedAtIso: "2026-11-23T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov23_zod_openapi_contracts.jpg",
+    coverImage: "/images/blog_nov23_zod_openapi_contracts.webp",
     pillar: "website-development",
     authorName: "Priya Sharma",
     toc: [
@@ -264,7 +264,7 @@ Every pull request that modifies shared schemas runs an automated spec diff agai
     publishedAt: "November 24, 2026",
     publishedAtIso: "2026-11-24T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov24_redis_token_bucket.jpg",
+    coverImage: "/images/blog_nov24_redis_token_bucket.webp",
     pillar: "cloud-devops",
     authorName: "Vikash Kumar",
     toc: [
@@ -327,7 +327,7 @@ Need hardened API gateway protection before scaling enterprise partners? Review 
     publishedAt: "November 25, 2026",
     publishedAtIso: "2026-11-25T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov25_passkeys_webauthn_fido2.jpg",
+    coverImage: "/images/blog_nov25_passkeys_webauthn_fido2.webp",
     pillar: "website-development",
     authorName: "Anjali Das",
     toc: [
@@ -373,7 +373,7 @@ Follow [NIST SP 800-63B Digital Identity Guidelines](https://pages.nist.gov/800-
     publishedAt: "November 26, 2026",
     publishedAtIso: "2026-11-26T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov26_opentelemetry_tracing.jpg",
+    coverImage: "/images/blog_nov26_opentelemetry_tracing.webp",
     pillar: "cloud-devops",
     authorName: "Vikash Kumar",
     toc: [
@@ -419,7 +419,7 @@ Capturing 100% of health checks creates prohibitive storage bills. Apply probabi
     publishedAt: "November 27, 2026",
     publishedAtIso: "2026-11-27T00:00:00+05:30",
     featured: true,
-    coverImage: "/images/blog_nov27_wcag_keyboard_a11y.jpg",
+    coverImage: "/images/blog_nov27_wcag_keyboard_a11y.webp",
     pillar: "ui-ux-design",
     authorName: "Anjali Das",
     toc: [
@@ -468,7 +468,7 @@ Reference [W3C WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/
     publishedAt: "November 28, 2026",
     publishedAtIso: "2026-11-28T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov28_terraform_aws_ecs.jpg",
+    coverImage: "/images/blog_nov28_terraform_aws_ecs.webp",
     pillar: "cloud-devops",
     authorName: "Vikash Kumar",
     toc: [
@@ -517,7 +517,7 @@ When a misconfigured environment variable or failing container health probe brea
     publishedAt: "November 29, 2026",
     publishedAtIso: "2026-11-29T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov29_offline_mobile_sync.jpg",
+    coverImage: "/images/blog_nov29_offline_mobile_sync.webp",
     pillar: "cross-platform-app-development",
     authorName: "Rahul Sengupta",
     toc: [
@@ -570,7 +570,7 @@ Refer to the [SQLite Write-Ahead Logging Spec](https://sqlite.org/wal.html) and 
     publishedAt: "November 30, 2026",
     publishedAtIso: "2026-11-30T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_nov30_jsonld_entity_graph.jpg",
+    coverImage: "/images/blog_nov30_jsonld_entity_graph.webp",
     pillar: "seo",
     authorName: "Anjali Das",
     toc: [
@@ -627,7 +627,7 @@ Follow [Google Search Central Structured Data Policies](https://developers.googl
     publishedAt: "December 1, 2026",
     publishedAtIso: "2026-12-01T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_dec01_swift_actors_concurrency.jpg",
+    coverImage: "/images/blog_dec01_swift_actors_concurrency.webp",
     pillar: "ios-app-development",
     authorName: "Rahul Sengupta",
     toc: [
@@ -679,7 +679,7 @@ Verify memory ceilings under [Apple Swift Concurrency Documentation](https://dev
     publishedAt: "December 2, 2026",
     publishedAtIso: "2026-12-02T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_dec02_shopify_rust_wasm.jpg",
+    coverImage: "/images/blog_dec02_shopify_rust_wasm.webp",
     pillar: "shopify-bigcommerce-development",
     authorName: "Anjali Das",
     toc: [
@@ -730,7 +730,7 @@ Follow [Shopify Functions Architecture Requirements](https://shopify.dev/docs/ap
     publishedAt: "December 3, 2026",
     publishedAtIso: "2026-12-03T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_dec03_android_baseline_profiles.jpg",
+    coverImage: "/images/blog_dec03_android_baseline_profiles.webp",
     pillar: "android-app-development",
     authorName: "Rahul Sengupta",
     toc: [
@@ -782,7 +782,7 @@ Marking \`includeInStartupProfile = true\` prioritizes critical launch classes i
     publishedAt: "December 4, 2026",
     publishedAtIso: "2026-12-04T00:00:00+05:30",
     featured: false,
-    coverImage: "/images/blog_dec04_salesforce_bulk_api2.jpg",
+    coverImage: "/images/blog_dec04_salesforce_bulk_api2.webp",
     pillar: "salesforce",
     authorName: "Vikash Kumar",
     toc: [
@@ -831,7 +831,7 @@ Once the job enters \`JobComplete\` status per the [Salesforce Bulk API 2.0 Deve
     publishedAt: "December 5, 2026",
     publishedAtIso: "2026-12-05T00:00:00+05:30",
     featured: true,
-    coverImage: "/images/blog_dec05_pgvector_hybrid_rag.jpg",
+    coverImage: "/images/blog_dec05_pgvector_hybrid_rag.webp",
     pillar: "website-development",
     authorName: "Priya Sharma",
     toc: [

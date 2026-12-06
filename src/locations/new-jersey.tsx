@@ -27,7 +27,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Statewide Custom Software & Cloud Engineering",
   serviceName: "Custom Software Development & Cloud Architecture",
   h1: "Custom Software Development in New Jersey",
-  heroImage: "/images/locations/location_new-jersey_hero.jpg",
+  heroImage: "/images/locations/location_new-jersey_hero.webp",
   heroImageAlt:
     "Custom software engineering and cloud platforms for New Jersey enterprises",
   directAnswerParagraphs: [

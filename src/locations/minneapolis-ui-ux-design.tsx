@@ -29,7 +29,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Product Design & UX Systems",
   serviceName: "User Interface Design Consultancy",
   h1: "User Interface Design Consultancy in Minneapolis, MN",
-  heroImage: "/images/service_ui_ux.jpg",
+  heroImage: "/images/service_ui_ux.webp",
   heroImageAlt: "User interface design consultancy and Figma tokens for Minneapolis teams",
   directAnswerParagraphs: [
     "We operate as a remote user interface design consultancy for Minneapolis, St. Paul, and Twin Cities Medical Alley MedTech firms, multi-brand retailers, and enterprise SaaS engineering teams. Our product designers and UI engineers deliver accessible Figma variable systems, high-clarity clinical and analytics interfaces, and interactive prototypes structured cleanly for React, Tailwind CSS, Flutter, and Shopify builds.",

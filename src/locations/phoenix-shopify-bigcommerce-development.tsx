@@ -29,7 +29,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "E-Commerce & Storefront Engineering",
   serviceName: "Shopify Plus & BigCommerce Development",
   h1: "Shopify Development Company in Phoenix, AZ",
-  heroImage: "/images/service_shopify_bigcommerce.jpg",
+  heroImage: "/images/service_shopify_bigcommerce.webp",
   heroImageAlt:
     "Shopify Plus and BigCommerce storefront engineering for Phoenix e-commerce brands",
   directAnswerParagraphs: [

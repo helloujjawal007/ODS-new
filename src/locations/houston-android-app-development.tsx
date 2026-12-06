@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Mobile Engineering",
   serviceName: "Android App Development (Kotlin)",
   h1: "Android App Development in Houston, TX",
-  heroImage: "/images/service_android_app.jpg",
+  heroImage: "/images/service_android_app.webp",
   heroImageAlt: "Native Kotlin Android app development for Houston enterprises",
   directAnswerParagraphs: [
     "We engineer native Kotlin and Jetpack Compose Android applications for Houston energy operators, healthcare groups, and Gulf Coast logistics fleets. From ruggedized field tablets running offline SQLite synchronization to consumer Android apps, our senior mobile team builds hardware-reliable software without battery drain or UI stutter.",

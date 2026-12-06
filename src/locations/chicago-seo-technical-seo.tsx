@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Organic Growth & Search Engineering",
   serviceName: "Technical SEO Services & Audits",
   h1: "Technical SEO Services in Chicago, IL",
-  heroImage: "/images/service_seo.jpg",
+  heroImage: "/images/service_seo.webp",
   heroImageAlt: "Technical SEO audits and Core Web Vitals engineering for Chicago websites",
   directAnswerParagraphs: [
     "We provide code-level technical SEO audits, crawl budget remediation, programmatic JSON-LD schema, and Core Web Vitals engineering for Chicago B2B, manufacturing, and SaaS teams. Instead of handing you generic PDF spreadsheets, our senior engineers fix routing, rendering, and speed directly inside your Next.js, Shopify, or web repositories.",

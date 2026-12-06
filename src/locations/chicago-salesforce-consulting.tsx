@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "CRM & Enterprise Engineering",
   serviceName: "Salesforce Setup, Integration & Consulting",
   h1: "Salesforce Consultants in Chicago, IL",
-  heroImage: "/images/service_salesforce_support.jpg",
+  heroImage: "/images/service_salesforce_support.webp",
   heroImageAlt: "Chicago Salesforce consultants configuring LWC and CRM lead pipelines",
   directAnswerParagraphs: [
     "We provide senior Salesforce consulting, greenfield CRM setup, automated lead-generation routing, bulkified Apex engineering, and Lightning Web Components (LWC) for Chicago enterprises and growth-stage B2B companies across the Loop, Fulton Market, and Oak Brook corridors. Our engineers eliminate CPQ quoting bottlenecks, resolve recursive trigger loops, and sync web marketing leads cleanly without governor limit crashes.",

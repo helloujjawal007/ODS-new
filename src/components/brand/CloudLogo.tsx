@@ -14,7 +14,7 @@ export default function CloudLogo({
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`}>
       <Image
-        src="/brand/cloud-consultancy-icon.png"
+        src="/brand/cloud-consultancy-icon.webp"
         alt="Cloud Consultancy Logo"
         width={Math.round(size * 1.5)}
         height={size}

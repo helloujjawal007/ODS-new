@@ -28,7 +28,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   serviceCategoryLabel: "Product Design & Frontend Systems",
   serviceName: "UI/UX Design Services & Design Systems",
   h1: "Atlanta UI/UX Design Services & Product Design Systems",
-  heroImage: "/images/service_ui_ux.jpg",
+  heroImage: "/images/service_ui_ux.webp",
   heroImageAlt: "Figma design systems and product UI/UX engineering for Atlanta SaaS",
   directAnswerParagraphs: [
     "We provide Atlanta UI/UX design services built specifically for engineering handoff—combining UX information architecture audits, interactive Figma prototypes, and tokenized Figma-to-React/Tailwind design systems for Transaction Alley FinTechs, Tech Square SaaS teams, and Southeast freight networks. Our product designers and frontend architects eliminate trial-signup drop-offs, form abandonment, and UI inconsistency across web and mobile apps.",
