@@ -22,6 +22,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import PublishedRelatedPosts from "@/components/blog/PublishedRelatedPosts";
 import { getExternalLinksForService } from "@/lib/external-links";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/seo-config";
 import {
@@ -862,6 +863,19 @@ export default function SalesforcePage() {
         </section>
 
         {/* Official Salesforce Documentation References */}
+        <PublishedRelatedPosts
+          items={[
+            {
+              slug: "salesforce-implementation-cost-2026",
+              anchor: "Salesforce Implementation Cost Ranges by Company Size (2026)"
+            },
+            {
+              slug: "salesforce-setup-checklist-first-30-days",
+              anchor: "First 30 Days Salesforce Go-Live Setup Checklist"
+            }
+          ]}
+        />
+
         <AuthorityReferences
           compact
           title="Official Salesforce & Integration Documentation"

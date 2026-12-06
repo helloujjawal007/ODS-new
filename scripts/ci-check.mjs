@@ -61,20 +61,47 @@ for (const file of srcFiles) {
   }
 }
 
-// Check route consistency: Services, States, Cities
+// Check route consistency: Services, Portfolio, Blogs, States, Cities
 const servicesContent = fs.readFileSync("src/lib/services-data.ts", "utf8");
 const serviceSlugs = [...servicesContent.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 for (const slug of serviceSlugs) {
-  const p = path.join("src/app/services", slug, "page.tsx");
-  if (!fs.existsSync(p)) failures.push(`[MISSING ROUTE] ${p}`);
+  const p = path.join("src/services", `${slug}.tsx`);
+  if (!fs.existsSync(p)) failures.push(`[MISSING SERVICE FILE] ${p}`);
+}
+if (!fs.existsSync("src/app/services/[slug]/page.tsx")) {
+  failures.push("[MISSING ROUTE] src/app/services/[slug]/page.tsx");
+}
+
+const portfolioContent = fs.readFileSync("src/lib/portfolio-data.ts", "utf8");
+const portfolioSlugs = [...portfolioContent.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+for (const slug of portfolioSlugs) {
+  const p = path.join("src/portfolio", `${slug}.tsx`);
+  if (!fs.existsSync(p)) failures.push(`[MISSING PORTFOLIO FILE] ${p}`);
+}
+if (!fs.existsSync("src/app/portfolio/[slug]/page.tsx")) {
+  failures.push("[MISSING ROUTE] src/app/portfolio/[slug]/page.tsx");
+}
+
+const blogContent = fs.readFileSync("src/lib/blog-data.ts", "utf8");
+const schedBlogContent = fs.readFileSync("src/lib/scheduled-blog-posts.ts", "utf8");
+const blogSlugs = [
+  ...new Set(
+    [...(blogContent + "\n" + schedBlogContent).matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1])
+  )
+];
+for (const slug of blogSlugs) {
+  const p = path.join("src/blog", `${slug}.tsx`);
+  if (!fs.existsSync(p)) failures.push(`[MISSING BLOG FILE] ${p}`);
+}
+if (!fs.existsSync("src/app/blog/[slug]/page.tsx")) {
+  failures.push("[MISSING ROUTE] src/app/blog/[slug]/page.tsx");
 }
 
 const locData = fs.readFileSync("src/lib/locations-data.ts", "utf8");
 const locExtra = fs.readFileSync("src/lib/locations-extra.ts", "utf8");
 const stateSlugs = [...new Set([...(locData + "\n" + locExtra).matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
-for (const slug of stateSlugs) {
-  const p = path.join("src/app/locations", slug, "page.tsx");
-  if (!fs.existsSync(p)) failures.push(`[MISSING ROUTE] ${p}`);
+if (!fs.existsSync("src/app/locations/[slug]/page.tsx")) {
+  failures.push("[MISSING ROUTE] src/app/locations/[slug]/page.tsx");
 }
 
 const citiesContent = fs.readFileSync("src/lib/cities.ts", "utf8");
@@ -94,11 +121,11 @@ const cityServiceSlugs = [
   "seo-technical-seo",
   "devops-consulting"
 ];
-for (const { city, state } of cityEntries) {
-  for (const svc of cityServiceSlugs) {
-    const p = path.join("src/app/locations", state, city, svc, "page.tsx");
-    if (!fs.existsSync(p)) failures.push(`[MISSING ROUTE] ${p}`);
-  }
+if (!fs.existsSync("src/app/locations/[slug]/[city]/[service]/page.tsx")) {
+  failures.push("[MISSING ROUTE] src/app/locations/[slug]/[city]/[service]/page.tsx");
+}
+if (!fs.existsSync("src/locations/index.ts")) {
+  failures.push("[MISSING REGISTRY] src/locations/index.ts");
 }
 
 // Verify seo-config buildMetadata sets canonical + og:url
@@ -126,7 +153,7 @@ if (!contactForm.includes("Cloud Architecture & DevOps") || !contactForm.include
 }
 
 // Verify BlogPostDetailPage uses tokenizeContentBlocks and every blog post has balanced code fences & no leaked ## inside prose lines
-const blogDetail = fs.readFileSync("src/app/blog/[slug]/BlogPostDetailPage.tsx", "utf8");
+const blogDetail = fs.readFileSync("src/components/blog/BlogPostDetailPage.tsx", "utf8");
 if (!blogDetail.includes("tokenizeContentBlocks") || blogDetail.includes("AUTHOR_BIOS")) {
   failures.push("[BLOG] BlogPostDetailPage must use tokenizeContentBlocks and unified author records");
 }

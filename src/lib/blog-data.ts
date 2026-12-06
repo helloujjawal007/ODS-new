@@ -1,4 +1,5 @@
 import { AUTHOR_DIRECTORY, RAW_SCHEDULED_BLOG_POSTS } from "./scheduled-blog-posts";
+import { DECEMBER_2026_BLOG_POSTS } from "./december-sprint-posts";
 
 export interface BlogInlineImage {
   src: string;
@@ -6,12 +7,31 @@ export interface BlogInlineImage {
   caption: string;
 }
 
+export interface BlogExternalSource {
+  name: string;
+  url: string;
+  httpStatus?: number;
+  verify?: boolean;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
   metaTitle?: string;
   excerpt: string;
-  category: "Web Development" | "Technical SEO" | "Mobile Engineering" | "Enterprise CRM" | "Performance" | "E-Commerce" | "Plugins & Extensions" | "Security";
+  primaryQuery?: string;
+  secondaryQueries?: string[];
+  category:
+    | "Web Development"
+    | "Technical SEO"
+    | "Mobile Engineering"
+    | "Enterprise CRM"
+    | "Performance"
+    | "E-Commerce"
+    | "Plugins & Extensions"
+    | "Security"
+    | "Cloud & DevOps"
+    | "UI/UX Design";
   author: {
     name: string;
     role: string;
@@ -21,13 +41,26 @@ export interface BlogPost {
   publishedAt: string;
   publishedAtIso?: string;
   publishedModifiedIso?: string;
+  lastUpdatedLabel?: string;
   readingTime: string;
   featured: boolean;
   coverImage: string;
   inlineImages?: BlogInlineImage[];
   pillar: string;
   toc: { id: string; title: string }[];
+  directAnswer?: string;
   snippetDefinition?: { question: string; answer: string };
+  relatedSlugs?: string[];
+  externalSources?: BlogExternalSource[];
+  faq?: { question: string; answer: string }[];
+  schemaType?: "BlogPosting" | "TechArticle";
+  aboutThing?: string;
+  midCta?: {
+    title: string;
+    body: string;
+    serviceParam: string;
+    label?: string;
+  };
   ctaBox?: {
     title: string;
     body: string;
@@ -690,19 +723,26 @@ export const PRIMARY_BLOG_AUTHOR = {
 
 const SCHEDULED_BLOG_POSTS: BlogPost[] = RAW_SCHEDULED_BLOG_POSTS.map((raw) => {
   const { authorName, ...rest } = raw;
-  void authorName;
+  const authorProfile = AUTHOR_DIRECTORY[authorName] || PRIMARY_BLOG_AUTHOR;
   return {
     ...rest,
-    author: PRIMARY_BLOG_AUTHOR,
+    author: authorProfile,
     readingTime: calculateReadingTime(rest.content)
   };
 });
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...DECEMBER_2026_BLOG_POSTS.map((post) => ({
+    ...post,
+    readingTime: calculateReadingTime(post.content)
+  })),
   ...SCHEDULED_BLOG_POSTS,
   ...LEGACY_BLOG_POSTS.map((post) => ({
     ...post,
-    author: PRIMARY_BLOG_AUTHOR,
+    author:
+      post.pillar === "salesforce" || post.category === "Enterprise CRM"
+        ? AUTHOR_DIRECTORY["Vikash Kumar"]
+        : PRIMARY_BLOG_AUTHOR,
     readingTime: calculateReadingTime(post.content)
   }))
 ].sort((a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a));
@@ -741,8 +781,19 @@ export function getRelatedPosts(
   limit = 3,
   referenceNow: Date = new Date()
 ): BlogPost[] {
-  const candidates = getPublishedBlogPosts(referenceNow)
-    .filter((p) => p.slug !== currentPost.slug)
+  const published = getPublishedBlogPosts(referenceNow).filter(
+    (p) => p.slug !== currentPost.slug
+  );
+
+  if (currentPost.relatedSlugs && currentPost.relatedSlugs.length > 0) {
+    const publishedMap = new Map(published.map((p) => [p.slug, p]));
+    return currentPost.relatedSlugs
+      .map((slug) => publishedMap.get(slug))
+      .filter((p): p is BlogPost => Boolean(p))
+      .slice(0, limit);
+  }
+
+  const candidates = published
     .map((candidate) => {
       let score = 0;
       if (candidate.category === currentPost.category) score += 10;

@@ -16,6 +16,9 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import InlineLeadForm from "@/components/forms/InlineLeadForm";
+import PublishedRelatedPosts, {
+  type RelatedReadingItem
+} from "@/components/blog/PublishedRelatedPosts";
 import { getExternalLinksForService } from "@/lib/external-links";
 import {
   getBreadcrumbJsonLd,
@@ -68,6 +71,7 @@ export interface DedicatedPracticeData {
   };
   inboundContextLinksHeading: string;
   relatedLinks: { label: string; sublabel: string; href: string }[];
+  relatedReading?: RelatedReadingItem[];
   defaultFormProjectType: string;
 }
 
@@ -435,6 +439,10 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
             ))}
           </div>
         </section>
+
+        {data.relatedReading && data.relatedReading.length > 0 && (
+          <PublishedRelatedPosts items={data.relatedReading} />
+        )}
 
         {/* Related Regional & Service Links */}
         <section className="my-12 border-t border-[#E2E8F0] pt-10">

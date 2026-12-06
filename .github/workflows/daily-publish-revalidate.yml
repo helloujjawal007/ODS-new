@@ -1,0 +1,22 @@
+name: Daily Scheduled Blog Publish & Revalidation
+
+on:
+  schedule:
+    # 09:05 ET (14:05 UTC) and 13:05 ET (18:05 UTC) daily during standard time
+    - cron: "5 14 * * *"
+    - cron: "5 18 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-revalidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Next.js On-Demand Revalidation
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          if [ -n "$REVALIDATE_SECRET" ]; then
+            curl -fsS -X POST "https://cloudconsultancy.in/api/revalidate?secret=${REVALIDATE_SECRET}"
+          else
+            echo "Set REVALIDATE_SECRET repository secret (or rely on vercel.json cron / deploy hook) to trigger remote revalidation."
+          fi

@@ -36,7 +36,9 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
     "Plugins & Extensions",
     "Technical SEO",
     "Mobile Engineering",
-    "Enterprise CRM"
+    "Enterprise CRM",
+    "Cloud & DevOps",
+    "UI/UX Design"
   ];
 
   // Strictly enforce descending order by publication date

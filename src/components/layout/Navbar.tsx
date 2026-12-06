@@ -308,31 +308,31 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Desktop Full-Width Mega Menu: Services */}
+      {/* Desktop Compact Mega Menu: Services */}
       {activeMega === "services" && (
         <div
           id="mega-menu-services"
-          className="hidden lg:block absolute top-full left-0 right-0 bg-white border-b border-[#E2E8F0] shadow-xl z-40"
+          className="hidden lg:block absolute top-full left-1/2 -translate-x-1/2 w-[min(92vw,920px)] bg-white border border-t-0 border-[#E2E8F0] rounded-b-[10px] shadow-xl z-40"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-12 gap-6">
+          <div className="px-5 py-3.5">
+            <div className="grid grid-cols-12 gap-4">
               {/* Left: Core Services Grid */}
-              <div className="col-span-7 border-r border-[#E2E8F0] pr-6">
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E2E8F0]">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#64748B] font-semibold">
-                    Services &amp; Engineering Practices
+              <div className="col-span-7 border-r border-[#E2E8F0] pr-4">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E2E8F0]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] font-semibold">
+                    Services &amp; Engineering
                   </span>
                   <Link
                     href="/services/"
                     onClick={closeAllMenus}
-                    className="text-xs text-[#2563EB] hover:underline flex items-center font-semibold"
+                    className="text-[11px] text-[#2563EB] hover:underline flex items-center font-semibold"
                   >
                     <span>View all services</span>
                     <ArrowRight className="w-3 h-3 ml-1" />
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1">
                   {servicesMenu.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -340,16 +340,16 @@ export default function Navbar() {
                         key={item.href}
                         href={item.href}
                         onClick={closeAllMenus}
-                        className="flex items-start space-x-3 p-2.5 rounded-[6px] hover:bg-[#F8FAFC] border border-transparent hover:border-[#E2E8F0] transition-colors group"
+                        className="flex items-center space-x-2.5 px-2 py-1.5 rounded-[5px] hover:bg-[#F8FAFC] border border-transparent hover:border-[#E2E8F0] transition-colors group"
                       >
-                        <div className="p-1.5 rounded-[6px] bg-[#EFF6FF] text-[#2563EB] mt-0.5 border border-[#BFDBFE]/60 shrink-0">
-                          <Icon className="w-4 h-4" />
+                        <div className="p-1 rounded-[5px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]/60 shrink-0">
+                          <Icon className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                          <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
                             {item.title}
                           </div>
-                          <div className="text-[11px] text-[#64748B] line-clamp-1 mt-0.5">
+                          <div className="text-[10px] text-[#64748B] truncate leading-tight">
                             {item.desc}
                           </div>
                         </div>
@@ -360,14 +360,14 @@ export default function Navbar() {
               </div>
 
               {/* Right: Service + Location City Quick Selector */}
-              <div className="col-span-5 flex flex-col justify-between bg-[#F8FAFC] rounded-[8px] border border-[#E2E8F0] p-4">
+              <div className="col-span-5 flex flex-col justify-between bg-[#F8FAFC] rounded-[8px] border border-[#E2E8F0] p-3">
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold flex items-center space-x-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
-                      <span>Service + Location Pages</span>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold flex items-center space-x-1">
+                      <MapPin className="w-3 h-3 text-[#2563EB]" />
+                      <span>City Quick Links</span>
                     </span>
-                    <span className="text-[11px] font-mono text-[#64748B]">
+                    <span className="text-[10px] font-mono text-[#64748B]">
                       {activeCity.shortName}, {activeCity.stateCode}
                     </span>
                   </div>
@@ -376,16 +376,16 @@ export default function Navbar() {
                   <div
                     role="group"
                     aria-label="Select US city for local service links"
-                    className="flex flex-wrap gap-1 mb-3 pb-3 border-b border-[#E2E8F0]"
+                    className="flex flex-wrap gap-1 mb-2 pb-2 border-b border-[#E2E8F0]"
                   >
-                    {CITY_NAV_ITEMS.slice(0, 8).map((city) => (
+                    {CITY_NAV_ITEMS.slice(0, 6).map((city) => (
                       <button
                         key={city.slug}
                         type="button"
                         aria-pressed={activeCity.slug === city.slug}
                         onMouseEnter={() => setSelectedCitySlug(city.slug)}
                         onClick={() => setSelectedCitySlug(city.slug)}
-                        className={`px-2 py-1 rounded-[4px] text-[11px] font-medium transition-colors cursor-pointer ${activeCity.slug === city.slug
+                        className={`px-2 py-0.5 rounded-[4px] text-[10px] font-medium transition-colors cursor-pointer ${activeCity.slug === city.slug
                           ? "bg-[#0F172A] text-white"
                           : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#2563EB]"
                           }`}
@@ -396,26 +396,26 @@ export default function Navbar() {
                   </div>
 
                   {/* All 10 Services for Selected City */}
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-2 gap-1">
                     {CITY_SERVICE_NAV_ITEMS.map((svc) => (
                       <Link
                         key={svc.slug}
                         href={`/locations/${activeCity.stateSlug}/${activeCity.slug}/${svc.slug}/`}
                         onClick={closeAllMenus}
-                        className="px-2.5 py-1.5 rounded-[5px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-[11px] font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between"
+                        className="px-2 py-1 rounded-[4px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-[11px] font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between"
                       >
                         <span className="truncate">{svc.label}</span>
-                        <ArrowRight className="w-3 h-3 shrink-0 ml-1" />
+                        <ArrowRight className="w-2.5 h-2.5 shrink-0 ml-1" />
                       </Link>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
+                <div className="mt-2 pt-2 border-t border-[#E2E8F0] flex items-center justify-between">
                   <Link
                     href={`/locations/${activeCity.stateSlug}/`}
                     onClick={closeAllMenus}
-                    className="text-xs font-medium text-[#334155] hover:text-[#2563EB]"
+                    className="text-[11px] font-medium text-[#334155] hover:text-[#2563EB]"
                   >
                     {activeCity.stateCode} State Hub &rarr;
                   </Link>
@@ -426,23 +426,23 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Desktop Full-Width Mega Menu: Locations & City-Service Hubs */}
+      {/* Desktop Compact Mega Menu: Locations & City-Service Hubs */}
       {activeMega === "locations" && (
         <div
           id="mega-menu-locations"
-          className="hidden lg:block absolute top-full left-0 right-0 bg-white border-b border-[#E2E8F0] shadow-xl z-40"
+          className="hidden lg:block absolute top-full left-1/2 -translate-x-1/2 w-[min(92vw,960px)] bg-white border border-t-0 border-[#E2E8F0] rounded-b-[10px] shadow-xl z-40"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-12 gap-6">
-              {/* Left: All 32 US State Location Pages */}
-              <div className="col-span-6 border-r border-[#E2E8F0] pr-6">
-                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E2E8F0]">
+          <div className="px-5 py-3.5">
+            <div className="grid grid-cols-12 gap-4">
+              {/* Left: US State Location Pages */}
+              <div className="col-span-5 border-r border-[#E2E8F0] pr-4">
+                <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#E2E8F0]">
                   <Link
                     href="/locations/"
                     onClick={closeAllMenus}
-                    className="text-xs text-[#2563EB] hover:underline flex items-center font-semibold"
+                    className="text-[11px] text-[#2563EB] hover:underline flex items-center font-semibold"
                   >
-                    <span>Locations</span>
+                    <span>All US Locations</span>
                     <ArrowRight className="w-3 h-3 ml-1" />
                   </Link>
                 </div>
@@ -451,7 +451,7 @@ export default function Navbar() {
                 <div
                   role="group"
                   aria-label="Filter state locations by US region"
-                  className="flex flex-wrap gap-1.5 mb-3"
+                  className="flex flex-wrap gap-1 mb-2"
                 >
                   {REGIONS.map((region) => (
                     <button
@@ -459,7 +459,7 @@ export default function Navbar() {
                       type="button"
                       aria-pressed={selectedRegion === region}
                       onClick={() => setSelectedRegion(region)}
-                      className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors cursor-pointer ${selectedRegion === region
+                      className={`px-2 py-0.5 rounded-[4px] text-[10px] font-medium transition-colors cursor-pointer ${selectedRegion === region
                         ? "bg-[#0F172A] text-white"
                         : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"
                         }`}
@@ -470,13 +470,13 @@ export default function Navbar() {
                 </div>
 
                 {/* State Links Grid */}
-                <div className="grid grid-cols-3 gap-1.5 max-h-[396px] overflow-y-auto pr-1">
+                <div className="grid grid-cols-2 gap-1 max-h-[210px] overflow-y-auto pr-1">
                   {filteredStates.map((state) => (
                     <Link
                       key={state.slug}
                       href={`/locations/${state.slug}/`}
                       onClick={closeAllMenus}
-                      className="px-2.5 py-1.5 rounded-[5px] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-xs text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between group"
+                      className="px-2 py-1 rounded-[4px] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-[11px] text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between group"
                     >
                       <span className="truncate font-medium">{state.name}</span>
                       <span className="text-[10px] font-mono text-[#64748B] group-hover:text-[#2563EB] ml-1 shrink-0">
@@ -488,27 +488,27 @@ export default function Navbar() {
               </div>
 
               {/* Right: Major Cities x 10 Services Explorer */}
-              <div className="col-span-6">
-                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E2E8F0]">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold">
+              <div className="col-span-7">
+                <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#E2E8F0]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] font-semibold">
                     City + Service Hubs
                   </span>
                   <Link
                     href="/locations/"
                     onClick={closeAllMenus}
-                    className="text-xs text-[#2563EB] hover:underline flex items-center font-semibold"
+                    className="text-[11px] text-[#2563EB] hover:underline flex items-center font-semibold"
                   >
                     <span>Browse all hubs</span>
                     <ArrowRight className="w-3 h-3 ml-1" />
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-12 gap-4 items-stretch">
+                <div className="grid grid-cols-12 gap-3 items-stretch">
                   {/* City Selector List */}
                   <div
                     role="group"
                     aria-label="Select US city"
-                    className="col-span-5 grid grid-cols-1 gap-1 max-h-[432px] overflow-y-auto pr-1"
+                    className="col-span-5 grid grid-cols-1 gap-1 max-h-[245px] overflow-y-auto pr-1"
                   >
                     {CITY_NAV_ITEMS.map((city) => {
                       const selected = activeCity.slug === city.slug;
@@ -519,7 +519,7 @@ export default function Navbar() {
                           aria-pressed={selected}
                           onMouseEnter={() => setSelectedCitySlug(city.slug)}
                           onClick={() => setSelectedCitySlug(city.slug)}
-                          className={`px-2.5 py-1.5 rounded-[5px] text-left text-xs transition-colors flex items-center justify-between cursor-pointer ${selected
+                          className={`px-2 py-1 rounded-[4px] text-left text-[11px] transition-colors flex items-center justify-between cursor-pointer ${selected
                             ? "bg-[#0F172A] text-white font-semibold"
                             : "bg-[#F8FAFC] text-[#334155] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                             }`}
@@ -537,38 +537,31 @@ export default function Navbar() {
                   </div>
 
                   {/* 10 Service Links for Selected City */}
-                  <div className="col-span-7 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-3.5 flex flex-col justify-between">
+                  <div className="col-span-7 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-2.5 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-[#E2E8F0]">
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F172A]">
-                            Services in {activeCity.name}
-                          </div>
-                          <div className="text-[11px] text-[#64748B]">
-                            Select a discipline page
-                          </div>
+                      <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-[#E2E8F0]">
+                        <div className="text-[11px] font-semibold text-[#0F172A] truncate">
+                          Services in {activeCity.name}
                         </div>
                         <Link
                           href={`/locations/${activeCity.stateSlug}/`}
                           onClick={closeAllMenus}
-                          className="text-[11px] font-mono font-semibold text-[#2563EB] hover:underline shrink-0"
+                          className="text-[10px] font-mono font-semibold text-[#2563EB] hover:underline shrink-0 ml-2"
                         >
                           {activeCity.stateCode} Hub &rarr;
                         </Link>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-1.5">
+                      <div className="grid grid-cols-2 gap-1">
                         {CITY_SERVICE_NAV_ITEMS.map((svc) => (
                           <Link
                             key={svc.slug}
                             href={`/locations/${activeCity.stateSlug}/${activeCity.slug}/${svc.slug}/`}
                             onClick={closeAllMenus}
-                            className="px-2.5 py-1.5 rounded-[5px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between group"
+                            className="px-2 py-1 rounded-[4px] bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-[11px] font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors flex items-center justify-between group"
                           >
-                            <span className="truncate">
-                              {svc.label} in {activeCity.shortName}
-                            </span>
-                            <ArrowRight className="w-3 h-3 text-[#94A3B8] group-hover:text-[#2563EB] shrink-0 ml-2" />
+                            <span className="truncate">{svc.label}</span>
+                            <ArrowRight className="w-2.5 h-2.5 text-[#94A3B8] group-hover:text-[#2563EB] shrink-0 ml-1" />
                           </Link>
                         ))}
                       </div>

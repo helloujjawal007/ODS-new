@@ -1,5 +1,8 @@
-import BlogPostPage, { generateMetadata, generateStaticParams } from "./BlogPostDetailPage";
+export const revalidate = 1800;
+export const dynamicParams = true;
 
-export const dynamic = "force-dynamic";
-export { generateMetadata, generateStaticParams };
-export default BlogPostPage;
+export {
+  default,
+  generateMetadata,
+  generateStaticParams
+} from "@/components/blog/BlogPostDetailPage";

@@ -18,6 +18,9 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import ExternalLink from "@/components/seo/ExternalLink";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
+import PublishedRelatedPosts, {
+  type RelatedReadingItem
+} from "@/components/blog/PublishedRelatedPosts";
 import { getExternalLinksForService } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/seo-config";
 import { SITE_METRICS } from "@/lib/site-metrics";
@@ -44,6 +47,7 @@ interface CityServicePageProps {
   extraSection?: ExtraCitySection;
   extraFaqs?: { question: string; answer: string }[];
   extraLinks?: { label: string; sublabel?: string; href: string }[];
+  extraRelatedReading?: RelatedReadingItem[];
 }
 
 export default function CityServicePage({
@@ -52,7 +56,8 @@ export default function CityServicePage({
   serviceSlug,
   extraSection,
   extraFaqs = [],
-  extraLinks = []
+  extraLinks = [],
+  extraRelatedReading = []
 }: CityServicePageProps) {
   const data = getResolvedCityServiceData(stateSlug, citySlug, serviceSlug);
 
@@ -621,6 +626,10 @@ export default function CityServicePage({
         </section>
 
         {/* Bottom CTA Section */}
+        {extraRelatedReading.length > 0 && (
+          <PublishedRelatedPosts items={extraRelatedReading} />
+        )}
+
         <section className="my-14 bg-[#0F172A] rounded-[16px] p-8 sm:p-12 text-white border border-[#334155]">
           <div className="max-w-3xl space-y-4">
             <h2

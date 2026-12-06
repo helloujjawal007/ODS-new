@@ -37,7 +37,7 @@ export function getOrganizationJsonLd() {
   const orgId = `${SITE_CONFIG.url}/#organization`;
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": orgId,
     "name": SITE_CONFIG.name,
     "legalName": SITE_CONFIG.legalName,

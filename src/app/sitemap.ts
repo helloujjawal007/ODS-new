@@ -70,7 +70,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog routes (excludes future scheduled drafts automatically until publish timestamp arrives)
   const blogRoutes = getPublishedBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}/`,
-    lastModified: new Date(getPostPublishTimestamp(post)).toISOString() || currentDate,
+    lastModified:
+      post.publishedModifiedIso ||
+      new Date(getPostPublishTimestamp(post)).toISOString() ||
+      currentDate,
     changeFrequency: "monthly" as const,
     priority: 0.7
   }));
