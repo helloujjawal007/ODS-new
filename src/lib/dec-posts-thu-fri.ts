@@ -3,7 +3,7 @@ import { AUTHOR_DIRECTORY } from "./scheduled-blog-posts";
 
 export const DEC_POSTS_THU_FRI: BlogPost[] = [
   // =========================================================================
-  // #7 Thu Dec 10, 2026 09:00 ET
+  // #7 Wed Dec 9, 2026 09:00 ET
   // =========================================================================
   {
     slug: "shopify-vs-bigcommerce-b2b-ecommerce",
@@ -18,10 +18,10 @@ export const DEC_POSTS_THU_FRI: BlogPost[] = [
     ],
     category: "E-Commerce",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 10, 2026",
-    publishedAtIso: "2026-12-10T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-10T09:00:00-05:00",
-    lastUpdatedLabel: "December 10, 2026",
+    publishedAt: "December 9, 2026",
+    publishedAtIso: "2026-12-09T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-09T09:00:00-05:00",
+    lastUpdatedLabel: "December 9, 2026",
     readingTime: "10 min read",
     featured: true,
     coverImage: "/images/blog_shopify_headless_vs_liquid.webp",
@@ -179,7 +179,7 @@ Planning a B2B Shopify Plus or BigCommerce build or platform migration? Reach ou
   },
 
   // =========================================================================
-  // #8 Thu Dec 10, 2026 13:00 ET
+  // #8 Wed Dec 9, 2026 13:00 ET
   // =========================================================================
   {
     slug: "structure-pages-for-long-conversational-searches",
@@ -194,10 +194,10 @@ Planning a B2B Shopify Plus or BigCommerce build or platform migration? Reach ou
     ],
     category: "Technical SEO",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 10, 2026",
-    publishedAtIso: "2026-12-10T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-10T13:00:00-05:00",
-    lastUpdatedLabel: "December 10, 2026",
+    publishedAt: "December 9, 2026",
+    publishedAtIso: "2026-12-09T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-09T13:00:00-05:00",
+    lastUpdatedLabel: "December 9, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_seo_crawl_budget.webp",
@@ -370,7 +370,7 @@ Want senior frontend and SEO architects to refactor your key commercial pages or
   },
 
   // =========================================================================
-  // #9 Fri Dec 11, 2026 09:00 ET
+  // #9 Thu Dec 10, 2026 09:00 ET
   // =========================================================================
   {
     slug: "ux-audit-checklist-web-apps",
@@ -385,10 +385,10 @@ Want senior frontend and SEO architects to refactor your key commercial pages or
     ],
     category: "UI/UX Design",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 11, 2026",
-    publishedAtIso: "2026-12-11T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-11T09:00:00-05:00",
-    lastUpdatedLabel: "December 11, 2026",
+    publishedAt: "December 10, 2026",
+    publishedAtIso: "2026-12-10T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-10T09:00:00-05:00",
+    lastUpdatedLabel: "December 10, 2026",
     readingTime: "11 min read",
     featured: true,
     coverImage: "/images/blog_nov27_wcag_keyboard_a11y.webp",
@@ -543,7 +543,7 @@ Ready for our product designers and React engineers to run these 25 checks again
   },
 
   // =========================================================================
-  // #10 Fri Dec 11, 2026 13:00 ET
+  // #10 Thu Dec 10, 2026 13:00 ET
   // =========================================================================
   {
     slug: "ui-ux-design-cost-us-agency-vs-freelancer-vs-studio",
@@ -558,10 +558,10 @@ Ready for our product designers and React engineers to run these 25 checks again
     ],
     category: "UI/UX Design",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 11, 2026",
-    publishedAtIso: "2026-12-11T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-11T13:00:00-05:00",
-    lastUpdatedLabel: "December 11, 2026",
+    publishedAt: "December 10, 2026",
+    publishedAtIso: "2026-12-10T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-10T13:00:00-05:00",
+    lastUpdatedLabel: "December 10, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_nov23_zod_openapi_contracts.webp",

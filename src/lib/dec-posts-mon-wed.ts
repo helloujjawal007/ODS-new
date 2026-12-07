@@ -3,7 +3,7 @@ import { AUTHOR_DIRECTORY } from "./scheduled-blog-posts";
 
 export const DEC_POSTS_MON_WED: BlogPost[] = [
   // =========================================================================
-  // #1 Mon Dec 7, 2026 09:00 ET
+  // #1 Sun Dec 6, 2026 09:00 ET
   // =========================================================================
   {
     slug: "google-december-2026-core-update-checklist-engineering-teams",
@@ -18,10 +18,10 @@ export const DEC_POSTS_MON_WED: BlogPost[] = [
     ],
     category: "Technical SEO",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 7, 2026",
-    publishedAtIso: "2026-12-07T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-07T09:00:00-05:00",
-    lastUpdatedLabel: "December 7, 2026",
+    publishedAt: "December 6, 2026",
+    publishedAtIso: "2026-12-06T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-06T09:00:00-05:00",
+    lastUpdatedLabel: "December 6, 2026",
     readingTime: "10 min read",
     featured: true,
     coverImage: "/images/blog_core_web_vitals.webp",
@@ -192,7 +192,7 @@ Need senior Next.js and technical SEO engineers to run a pre-rollout crawl audit
   },
 
   // =========================================================================
-  // #2 Mon Dec 7, 2026 13:00 ET
+  // #2 Sun Dec 6, 2026 13:00 ET
   // =========================================================================
   {
     slug: "search-console-ai-performance-report-guide",
@@ -207,10 +207,10 @@ Need senior Next.js and technical SEO engineers to run a pre-rollout crawl audit
     ],
     category: "Technical SEO",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 7, 2026",
-    publishedAtIso: "2026-12-07T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-07T13:00:00-05:00",
-    lastUpdatedLabel: "December 7, 2026",
+    publishedAt: "December 6, 2026",
+    publishedAtIso: "2026-12-06T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-06T13:00:00-05:00",
+    lastUpdatedLabel: "December 6, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_technical_seo.webp",
@@ -381,7 +381,7 @@ Need senior technical SEO engineers to audit Search Console indexing, snippet co
   },
 
   // =========================================================================
-  // #3 Tue Dec 8, 2026 09:00 ET
+  // #3 Mon Dec 7, 2026 09:00 ET
   // =========================================================================
   {
     slug: "salesforce-implementation-cost-2026",
@@ -396,10 +396,10 @@ Need senior technical SEO engineers to audit Search Console indexing, snippet co
     ],
     category: "Enterprise CRM",
     author: AUTHOR_DIRECTORY["Vikash Kumar"],
-    publishedAt: "December 8, 2026",
-    publishedAtIso: "2026-12-08T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-08T09:00:00-05:00",
-    lastUpdatedLabel: "December 8, 2026",
+    publishedAt: "December 7, 2026",
+    publishedAtIso: "2026-12-07T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-07T09:00:00-05:00",
+    lastUpdatedLabel: "December 7, 2026",
     readingTime: "10 min read",
     featured: true,
     coverImage: "/images/blog_salesforce_governor_management.webp",
@@ -567,7 +567,7 @@ Ready for an itemized fixed-scope Salesforce proposal? Submit your org details o
   },
 
   // =========================================================================
-  // #4 Tue Dec 8, 2026 13:00 ET
+  // #4 Mon Dec 7, 2026 13:00 ET
   // =========================================================================
   {
     slug: "salesforce-setup-checklist-first-30-days",
@@ -582,10 +582,10 @@ Ready for an itemized fixed-scope Salesforce proposal? Submit your org details o
     ],
     category: "Enterprise CRM",
     author: AUTHOR_DIRECTORY["Vikash Kumar"],
-    publishedAt: "December 8, 2026",
-    publishedAtIso: "2026-12-08T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-08T13:00:00-05:00",
-    lastUpdatedLabel: "December 8, 2026",
+    publishedAt: "December 7, 2026",
+    publishedAtIso: "2026-12-07T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-07T13:00:00-05:00",
+    lastUpdatedLabel: "December 7, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_crm_sync.webp",
@@ -759,7 +759,7 @@ Launching soon or stabilizing an active Salesforce org? Request a fixed-scope po
   },
 
   // =========================================================================
-  // #5 Wed Dec 9, 2026 09:00 ET
+  // #5 Tue Dec 8, 2026 09:00 ET
   // =========================================================================
   {
     slug: "kotlin-vs-flutter-us-business-app",
@@ -774,10 +774,10 @@ Launching soon or stabilizing an active Salesforce org? Request a fixed-scope po
     ],
     category: "Mobile Engineering",
     author: AUTHOR_DIRECTORY["Rahul Sengupta"],
-    publishedAt: "December 9, 2026",
-    publishedAtIso: "2026-12-09T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-09T09:00:00-05:00",
-    lastUpdatedLabel: "December 9, 2026",
+    publishedAt: "December 8, 2026",
+    publishedAtIso: "2026-12-08T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-08T09:00:00-05:00",
+    lastUpdatedLabel: "December 8, 2026",
     readingTime: "9 min read",
     featured: true,
     coverImage: "/images/blog_flutter_react_native.webp",
@@ -946,7 +946,7 @@ Still weighing native Kotlin against Flutter for your 2026 release? Submit your 
   },
 
   // =========================================================================
-  // #6 Wed Dec 9, 2026 13:00 ET
+  // #6 Tue Dec 8, 2026 13:00 ET
   // =========================================================================
   {
     slug: "android-app-development-cost-2026",
@@ -961,10 +961,10 @@ Still weighing native Kotlin against Flutter for your 2026 release? Submit your 
     ],
     category: "Mobile Engineering",
     author: AUTHOR_DIRECTORY["Rahul Sengupta"],
-    publishedAt: "December 9, 2026",
-    publishedAtIso: "2026-12-09T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-09T13:00:00-05:00",
-    lastUpdatedLabel: "December 9, 2026",
+    publishedAt: "December 8, 2026",
+    publishedAtIso: "2026-12-08T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-08T13:00:00-05:00",
+    lastUpdatedLabel: "December 8, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_dec03_android_baseline_profiles.webp",

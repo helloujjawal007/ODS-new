@@ -3,7 +3,7 @@ import { AUTHOR_DIRECTORY } from "./scheduled-blog-posts";
 
 export const DEC_POSTS_SAT_SUN: BlogPost[] = [
   // =========================================================================
-  // #11 Sat Dec 12, 2026 09:00 ET (TechArticle)
+  // #11 Fri Dec 11, 2026 09:00 ET (TechArticle)
   // =========================================================================
   {
     slug: "nextjs-16-technical-seo-audit-checklist",
@@ -19,10 +19,10 @@ export const DEC_POSTS_SAT_SUN: BlogPost[] = [
     ],
     category: "Technical SEO",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 12, 2026",
-    publishedAtIso: "2026-12-12T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-12T09:00:00-05:00",
-    lastUpdatedLabel: "December 12, 2026",
+    publishedAt: "December 11, 2026",
+    publishedAtIso: "2026-12-11T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-11T09:00:00-05:00",
+    lastUpdatedLabel: "December 11, 2026",
     readingTime: "11 min read",
     featured: true,
     coverImage: "/images/blog_nextjs_wordpress.webp",
@@ -260,7 +260,7 @@ Want senior Next.js 16 engineers to audit and repair your routing, canonicals, s
   },
 
   // =========================================================================
-  // #12 Sat Dec 12, 2026 13:00 ET
+  // #12 Fri Dec 11, 2026 13:00 ET
   // =========================================================================
   {
     slug: "ai-overviews-ai-mode-spam-policy-manipulation",
@@ -275,10 +275,10 @@ Want senior Next.js 16 engineers to audit and repair your routing, canonicals, s
     ],
     category: "Technical SEO",
     author: AUTHOR_DIRECTORY["Anjali Das"],
-    publishedAt: "December 12, 2026",
-    publishedAtIso: "2026-12-12T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-12T13:00:00-05:00",
-    lastUpdatedLabel: "December 12, 2026",
+    publishedAt: "December 11, 2026",
+    publishedAtIso: "2026-12-11T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-11T13:00:00-05:00",
+    lastUpdatedLabel: "December 11, 2026",
     readingTime: "9 min read",
     featured: false,
     coverImage: "/images/blog_security_headers_csp.webp",
@@ -444,7 +444,7 @@ Want a candid Search Essentials compliance and technical SEO audit across your p
   },
 
   // =========================================================================
-  // #13 Sun Dec 13, 2026 09:00 ET
+  // #13 Sat Dec 12, 2026 09:00 ET
   // =========================================================================
   {
     slug: "custom-software-vs-off-the-shelf-saas",
@@ -459,10 +459,10 @@ Want a candid Search Essentials compliance and technical SEO audit across your p
     ],
     category: "Web Development",
     author: AUTHOR_DIRECTORY["Priya Sharma"],
-    publishedAt: "December 13, 2026",
-    publishedAtIso: "2026-12-13T09:00:00-05:00",
-    publishedModifiedIso: "2026-12-13T09:00:00-05:00",
-    lastUpdatedLabel: "December 13, 2026",
+    publishedAt: "December 12, 2026",
+    publishedAtIso: "2026-12-12T09:00:00-05:00",
+    publishedModifiedIso: "2026-12-12T09:00:00-05:00",
+    lastUpdatedLabel: "December 12, 2026",
     readingTime: "10 min read",
     featured: true,
     coverImage: "/images/blog_cloud_infrastructure.webp",
@@ -625,7 +625,7 @@ Evaluating a build-vs-buy decision right now? Reach out via our [Contact Page](/
   },
 
   // =========================================================================
-  // #14 Sun Dec 13, 2026 13:00 ET (TechArticle)
+  // #14 Sat Dec 12, 2026 13:00 ET (TechArticle)
   // =========================================================================
   {
     slug: "eks-vs-gke-managed-kubernetes-startups",
@@ -640,10 +640,10 @@ Evaluating a build-vs-buy decision right now? Reach out via our [Contact Page](/
     ],
     category: "Cloud & DevOps",
     author: AUTHOR_DIRECTORY["Priya Sharma"],
-    publishedAt: "December 13, 2026",
-    publishedAtIso: "2026-12-13T13:00:00-05:00",
-    publishedModifiedIso: "2026-12-13T13:00:00-05:00",
-    lastUpdatedLabel: "December 13, 2026",
+    publishedAt: "December 12, 2026",
+    publishedAtIso: "2026-12-12T13:00:00-05:00",
+    publishedModifiedIso: "2026-12-12T13:00:00-05:00",
+    lastUpdatedLabel: "December 12, 2026",
     readingTime: "11 min read",
     featured: false,
     coverImage: "/images/blog_nov28_terraform_aws_ecs.webp",
