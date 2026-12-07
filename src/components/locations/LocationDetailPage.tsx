@@ -124,7 +124,7 @@ export default function LocationDetailPage({
 
         {/* Hero */}
         <section className="my-8 lg:my-12 border-b border-[#E2E8F0] pb-12">
-          <div className="max-w-4xl space-y-4">
+          <div className="w-full space-y-4">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-mono font-medium">
               <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>
@@ -192,7 +192,7 @@ export default function LocationDetailPage({
 
         {/* Architecture Analysis & Metros */}
         <section className="my-14 space-y-8">
-          <div className="max-w-4xl space-y-3">
+          <div className="w-full space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
               Regional Ecosystem Analysis
             </div>
@@ -256,7 +256,7 @@ export default function LocationDetailPage({
 
         {/* Architecture Blueprint */}
         <section className="my-16 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-          <div className="max-w-4xl space-y-3 mb-8">
+          <div className="w-full space-y-3 mb-8">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#2563EB]">
               <Server className="w-3.5 h-3.5" />
               <span>Decoupled Cloud Topology</span>
@@ -324,7 +324,7 @@ export default function LocationDetailPage({
         {/* Regulatory Compliance */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-            <div className="max-w-3xl space-y-3 mb-6">
+            <div className="w-full space-y-3 mb-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-mono text-[#1D4ED8]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Security &amp; Compliance Collaboration</span>
@@ -366,7 +366,7 @@ export default function LocationDetailPage({
 
         {/* Technical Disciplines */}
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Core Technical Capabilities
             </div>
@@ -434,7 +434,7 @@ export default function LocationDetailPage({
 
         {/* Case Study Highlight */}
         <section className="my-16 bg-[#0F172A] text-white rounded-[12px] p-6 sm:p-10 shadow-md">
-          <div className="max-w-3xl space-y-3 mb-6">
+          <div className="w-full space-y-3 mb-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#1E293B] border border-[#334155] text-xs font-mono text-[#60A5FA]">
               <Briefcase className="w-3.5 h-3.5" />
               <span>Proven Production Impact</span>
@@ -491,7 +491,7 @@ export default function LocationDetailPage({
 
         {/* Timezone & Sprint Framework */}
         <section className="my-16 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-          <div className="max-w-4xl space-y-3 mb-8">
+          <div className="w-full space-y-3 mb-8">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#10B981]">
               <Activity className="w-3.5 h-3.5" />
               <span>Agile Sprint Delivery Telemetry</span>
@@ -559,7 +559,7 @@ export default function LocationDetailPage({
         {/* Additive Ranking-Query Section (when supplied) */}
         {extraSection && (
           <section className="my-14 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-            <div className="max-w-4xl space-y-3 mb-6">
+            <div className="w-full space-y-3 mb-6">
               <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
                 {extraSection.eyebrow}
               </div>
@@ -623,7 +623,7 @@ export default function LocationDetailPage({
 
         {/* Contact CTA */}
         <section className="my-16 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[16px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden border border-[#334155]">
-          <div className="max-w-4xl space-y-6 relative z-10">
+          <div className="w-full space-y-6 relative z-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
               <Flame className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>{location.name} Direct Engineering Engagement</span>
@@ -636,7 +636,7 @@ export default function LocationDetailPage({
               Ready to Modernize Your {location.name} Software Infrastructure?
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-2xl">
+            <p className="w-full text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
               Planning a custom Next.js portal, Salesforce CRM overhaul, or cloud migration in {location.majorCities.slice(0, 3).join(", ")}? Our engineers collaborate on {location.timezone} overlap and respond {FACTS.inquiryResponseTime.toLowerCase()} with transparent SOW milestones for {location.economicFocus.toLowerCase()}.
             </p>
 
@@ -715,7 +715,7 @@ export default function LocationDetailPage({
         {/* City-Specific Engineering Directories */}
         {stateCityHubs.length > 0 && (
           <section className="my-16 border-t border-[#E2E8F0] pt-12">
-            <div className="max-w-3xl mb-6">
+            <div className="w-full mb-6">
               <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
                 City Practice Directories
               </div>

@@ -76,14 +76,14 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
+          <div className="flex-1 min-w-0 w-full">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
               Capabilities &amp; Disciplines
             </span>
             <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
               Services &amp; Technical Solutions
             </h2>
-            <p className="text-[#475569] text-sm mt-2 max-w-xl leading-relaxed">
+            <p className="w-full text-[#475569] text-sm mt-2 leading-relaxed">
               Every project is architected and shipped by senior software engineers. Fixed scopes, measurable milestones, and transparent proposals.
             </p>
           </div>

@@ -1,33 +1,10 @@
 import type { BlogPost } from "./blog-data";
+import { AUTHOR_DIRECTORY } from "./authors-data";
+
+export { AUTHOR_DIRECTORY };
 
 export type RawScheduledPost = Omit<BlogPost, "readingTime" | "author"> & {
-  authorName: "Vikash Kumar" | "Priya Sharma" | "Rahul Sengupta" | "Anjali Das";
-};
-
-export const AUTHOR_DIRECTORY: Record<
-  RawScheduledPost["authorName"],
-  { name: string; role: string; bio: string }
-> = {
-  "Vikash Kumar": {
-    name: "Vikash Kumar",
-    role: "Founder & Principal Architect",
-    bio: "Vikash Kumar is the Founder & Principal Architect at Cloud Consultancy, leading system design across Next.js platforms, Salesforce CRM integrations, and resilient cloud infrastructure."
-  },
-  "Priya Sharma": {
-    name: "Priya Sharma",
-    role: "Principal Full-Stack & Cloud Architect",
-    bio: "Priya Sharma architects high-throughput web applications, edge compute pipelines, and distributed backend systems at Cloud Consultancy."
-  },
-  "Rahul Sengupta": {
-    name: "Rahul Sengupta",
-    role: "Senior Mobile & Systems Engineer",
-    bio: "Rahul Sengupta leads mobile architecture and local-first storage engineering across iOS, Android, Flutter, and React Native systems."
-  },
-  "Anjali Das": {
-    name: "Anjali Das",
-    role: "Senior Technical & Systems Architect",
-    bio: "Anjali Das is a Senior Technical & Systems Architect at Cloud Consultancy focusing on full-stack web & mobile architecture, technical SEO engineering, WCAG accessibility, and web security hardening."
-  }
+  authorName: "Vikash Kumar" | "Priya Sharma" | "Rahul Sengupta" | "Anjali Das" | "Janki";
 };
 
 export const RAW_SCHEDULED_BLOG_POSTS: RawScheduledPost[] = [

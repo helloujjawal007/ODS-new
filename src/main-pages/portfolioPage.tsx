@@ -69,7 +69,7 @@ export default function PortfolioPage() {
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 Representative client applications, custom Shopify stores, and high-concurrency systems engineered by our team. Real production telemetry, speed benchmarks, and verified outcomes.
               </p>
 

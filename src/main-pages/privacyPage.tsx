@@ -32,7 +32,7 @@ export default function PrivacyPage() {
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-privacy" data={breadcrumbSchema} />
       <JsonLd id="schema-webpage-privacy" data={pageSchema} />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Header */}

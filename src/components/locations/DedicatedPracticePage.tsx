@@ -205,7 +205,7 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
 
         {/* Industries We Serve */}
         <section className="my-12">
-          <div className="max-w-3xl mb-6">
+          <div className="w-full mb-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Local Sector Requirements
             </div>
@@ -239,7 +239,7 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
 
         {/* Timezone Overlap Table */}
         <section className="my-12 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-8 shadow-2xs">
-          <div className="max-w-3xl mb-5">
+          <div className="w-full mb-5">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Remote Delivery Schedule · Kolkata, India ↔ {data.areaName}
             </div>
@@ -277,7 +277,7 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
 
         {/* Deep-Dive Architecture Section */}
         <section className="my-12 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10">
-          <div className="max-w-4xl space-y-4 mb-8">
+          <div className="w-full space-y-4 mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
               {data.architectureSection.eyebrow}
             </div>
@@ -470,7 +470,7 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
 
         {/* Bottom CTA */}
         <section className="my-12 bg-[#0F172A] rounded-[16px] p-8 sm:p-12 text-white border border-[#334155]">
-          <div className="max-w-3xl space-y-4">
+          <div className="w-full space-y-4">
             <h2
               className="text-2xl sm:text-3xl font-serif font-normal text-white !text-white"
               style={{ color: "#FFFFFF" }}

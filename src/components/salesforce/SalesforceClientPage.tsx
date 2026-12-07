@@ -121,7 +121,7 @@ export default function SalesforcePage() {
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 Certified technical architects delivering custom Lightning Web Components (LWC), bulkified Apex trigger frameworks, high-speed Flow automation, and enterprise MuleSoft ERP integrations.
               </p>
 
@@ -224,7 +224,7 @@ export default function SalesforcePage() {
 
         {/* Multi-Cloud Solutions */}
         <section id="clouds" className="my-20 scroll-mt-24">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
               Multi-Cloud Architecture
             </span>
@@ -331,7 +331,7 @@ export default function SalesforcePage() {
 
         {/* Apex, Flows, & LWC */}
         <section className="my-20">
-          <div className="max-w-3xl mb-12">
+          <div className="w-full mb-12">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
               Platform Engineering
             </span>
@@ -394,7 +394,7 @@ export default function SalesforcePage() {
 
         {/* Integrations */}
         <section className="my-20 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-          <div className="max-w-3xl mb-10">
+          <div className="w-full mb-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-mono font-medium text-[#0F172A] mb-3">
               <Network className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>MuleSoft &amp; Enterprise Integration Mesh</span>
@@ -520,7 +520,7 @@ export default function SalesforcePage() {
 
         {/* Engagement Models */}
         <section className="my-20">
-          <div className="max-w-3xl mb-12">
+          <div className="w-full mb-12">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
               Transparent Investment
             </span>
@@ -659,7 +659,7 @@ export default function SalesforcePage() {
               <h2 className="text-2xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
                 Salesforce Case Studies &amp; Engineering Field Guides
               </h2>
-              <p className="text-[#475569] text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
+              <p className="w-full text-[#475569] text-xs sm:text-sm mt-2 leading-relaxed">
                 Explore real client architectures, governor-safe code patterns, and deep-dive technical benchmarks authored by certified Salesforce architects.
               </p>
             </div>

@@ -16,6 +16,7 @@ import {
 } from "@/lib/blog-data";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
+import { toAuthorSlug } from "@/lib/authors-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogPostJsonLd from "@/components/seo/BlogPostJsonLd";
@@ -222,6 +223,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const authorName = post.author?.name || PRIMARY_BLOG_AUTHOR.name;
   const authorRole = post.author?.role || PRIMARY_BLOG_AUTHOR.role;
   const authorBio = post.author?.bio || PRIMARY_BLOG_AUTHOR.bio;
+  const authorSlug = toAuthorSlug(authorName);
   const authorInitials = authorName
     .split(" ")
     .map((part) => part[0])
@@ -261,7 +263,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </h1>
 
           {post.directAnswer && (
-            <div className="my-5 p-5 rounded-[8px] bg-[#F8FAFC] border-l-4 border-[#2563EB] border border-[#E2E8F0] max-w-4xl">
+            <div className="my-5 p-5 rounded-[8px] bg-[#F8FAFC] border-l-4 border-[#2563EB] border border-[#E2E8F0] w-full">
               <p className="text-sm sm:text-base text-[#0F172A] leading-relaxed font-normal">
                 {renderFormattedText(post.directAnswer)}
               </p>
@@ -269,7 +271,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           )}
 
           {post.snippetDefinition && (
-            <div className="my-5 p-5 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] max-w-4xl">
+            <div className="my-5 p-5 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] w-full">
               <h2 className="font-serif text-lg font-medium text-[#0F172A] mb-1.5">
                 {post.snippetDefinition.question}
               </h2>
@@ -279,7 +281,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           )}
 
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-6 max-w-4xl">
+          <p className="w-full text-base sm:text-lg text-[#475569] leading-relaxed mb-6">
             {post.excerpt}
           </p>
 
@@ -290,7 +292,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {authorInitials}
               </div>
               <div>
-                <span className="font-semibold text-[#0F172A]">By {authorName}</span>
+                <Link
+                  href={`/authors/${authorSlug}/`}
+                  className="font-semibold text-[#0F172A] hover:text-[#2563EB] hover:underline transition-colors"
+                >
+                  By {authorName}
+                </Link>
                 <span className="text-[#64748B] text-[11px] ml-1.5 hidden sm:inline">· {authorRole}</span>
               </div>
               <span className="text-[#94A3B8]">·</span>
@@ -737,7 +744,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h4 className="font-semibold text-sm text-[#0F172A]">Written by {authorName}</h4>
+              <h4 className="font-semibold text-sm text-[#0F172A]">
+                <Link href={`/authors/${authorSlug}/`} className="hover:text-[#2563EB] hover:underline">
+                  Written by {authorName}
+                </Link>
+              </h4>
               <span className="text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded-[4px] border border-[#BFDBFE]">
                 {authorRole}
               </span>
@@ -748,10 +759,17 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
               {authorBio}
             </p>
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap items-center gap-4">
+              <Link
+                href={`/authors/${authorSlug}/`}
+                className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center space-x-1"
+              >
+                <span>View all articles by {authorName}</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
               <Link
                 href="/about/"
-                className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center space-x-1"
+                className="text-xs font-medium text-[#475569] hover:text-[#2563EB] hover:underline inline-flex items-center space-x-1"
               >
                 <span>Meet our engineering team on About Us</span>
                 <ArrowRight className="w-3 h-3" />

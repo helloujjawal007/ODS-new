@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function ContactThankYouPage() {
   return (
     <div className="py-10 bg-white text-[#0F172A] font-sans">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
             { label: "Contact", href: "/contact/" },
@@ -42,11 +42,11 @@ export default function ContactThankYouPage() {
             Thank You — Your Scope Is With Our Senior Architects
           </h1>
 
-          <p className="text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed">
+          <p className="w-full text-sm sm:text-base text-[#475569] leading-relaxed">
             We&apos;ll reply within 1 business day with initial architecture notes, timeline estimates, and suggested next steps.
           </p>
 
-          <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] max-w-xl mx-auto space-y-2 text-xs text-[#475569]">
+          <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] w-full space-y-2 text-xs text-[#475569]">
             <div className="flex items-center justify-center space-x-1.5 font-semibold text-[#0F172A]">
               <Calendar className="w-4 h-4 text-[#2563EB]" />
               <span>Optional Direct Architecture Slot</span>

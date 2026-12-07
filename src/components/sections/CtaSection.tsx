@@ -18,80 +18,78 @@ export default function CtaSection({
   badgeText = "Direct Engineering Engagement"
 }: CtaSectionProps) {
   return (
-    <section className="py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[16px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden border border-[#334155]">
-          <div className="max-w-4xl space-y-6 relative z-10">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
-              <Flame className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span>{badgeText}</span>
-            </div>
+    <section className="py-12 w-full">
+      <div className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[16px] p-8 sm:p-14 text-white shadow-xl relative overflow-hidden border border-[#334155]">
+        <div className="w-full space-y-6 relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
+            <Flame className="w-3.5 h-3.5 text-[#60A5FA]" />
+            <span>{badgeText}</span>
+          </div>
 
-            <h2
-              className="text-2xl sm:text-4xl font-serif font-normal tracking-tight text-white !text-white leading-snug"
-              style={{ color: "#FFFFFF" }}
+          <h2
+            className="w-full text-2xl sm:text-4xl font-serif font-normal tracking-tight text-white !text-white leading-snug"
+            style={{ color: "#FFFFFF" }}
+          >
+            {title}
+          </h2>
+
+          <p className="w-full text-xs sm:text-sm text-[#CBD5E1] leading-relaxed font-sans">
+            {description}
+          </p>
+
+          {/* Trust Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs text-[#E2E8F0] font-sans">
+            <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
+              <Check className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+              <div>
+                <strong className="block text-white font-medium">{FACTS.replySlaBadge}</strong>
+                <span className="text-[11px] text-[#94A3B8]">Direct senior architect review</span>
+              </div>
+            </div>
+            <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
+              <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+              <div>
+                <strong className="block text-white font-medium">Strict Mutual NDA</strong>
+                <span className="text-[11px] text-[#94A3B8]">100% IP confidentiality</span>
+              </div>
+            </div>
+            <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
+              <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+              <div>
+                <strong className="block text-white font-medium">Full Code Ownership</strong>
+                <span className="text-[11px] text-[#94A3B8]">No vendor lock-in</span>
+              </div>
+            </div>
+            <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
+              <Clock className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+              <div>
+                <strong className="block text-white font-medium">Fixed Sprint Billing</strong>
+                <span className="text-[11px] text-[#94A3B8]">Predictable milestones</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 flex flex-wrap items-center gap-4">
+            <Link
+              href={primaryCtaHref}
+              className="px-8 py-3.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center space-x-2 transition-all shadow-md group"
             >
-              {title}
-            </h2>
-
-            <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-2xl font-sans">
-              {description}
-            </p>
-
-            {/* Trust Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs text-[#E2E8F0] font-sans">
-              <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
-                <Check className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-medium">{FACTS.replySlaBadge}</strong>
-                  <span className="text-[11px] text-[#94A3B8]">Direct senior architect review</span>
-                </div>
-              </div>
-              <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
-                <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-medium">Strict Mutual NDA</strong>
-                  <span className="text-[11px] text-[#94A3B8]">100% IP confidentiality</span>
-                </div>
-              </div>
-              <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-medium">Full Code Ownership</strong>
-                  <span className="text-[11px] text-[#94A3B8]">No vendor lock-in</span>
-                </div>
-              </div>
-              <div className="p-3 rounded-[8px] bg-white/5 border border-white/10 flex items-start space-x-2">
-                <Clock className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-medium">Fixed Sprint Billing</strong>
-                  <span className="text-[11px] text-[#94A3B8]">Predictable milestones</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href={primaryCtaHref}
-                className="px-8 py-3.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center space-x-2 transition-all shadow-md group"
-              >
-                <span>{primaryCtaText}</span>
-                <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/services/"
-                className="px-6 py-3.5 rounded-[6px] bg-[#334155] hover:bg-[#475569] text-white text-xs font-semibold transition-colors flex items-center space-x-2"
-              >
-                <span>Explore All Engineering Practices</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1" />
-              </Link>
-              <Link
-                href="/process/"
-                className="px-5 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center space-x-1.5"
-              >
-                <span>Sprint Process</span>
-              </Link>
-            </div>
+              <span>{primaryCtaText}</span>
+              <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/services/"
+              className="px-6 py-3.5 rounded-[6px] bg-[#334155] hover:bg-[#475569] text-white text-xs font-semibold transition-colors flex items-center space-x-2"
+            >
+              <span>Explore All Engineering Practices</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </Link>
+            <Link
+              href="/process/"
+              className="px-5 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center space-x-1.5"
+            >
+              <span>Sprint Process</span>
+            </Link>
           </div>
         </div>
       </div>

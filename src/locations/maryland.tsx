@@ -293,7 +293,7 @@ export default function MarylandLocationPage() {
 
         {/* Azure Cloud Services & Core Capabilities */}
         <section className="my-14 py-10 border-y border-[#E2E8F0]">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Cloud &amp; Software Engineering
             </span>
@@ -352,7 +352,7 @@ export default function MarylandLocationPage() {
 
         {/* Task 2 Additive H2: Software and Cloud for Construction Firms in Maryland */}
         <section className="my-14 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 space-y-6">
-          <div className="max-w-3xl space-y-2">
+          <div className="w-full space-y-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
               Construction Cloud &amp; Field Modernization
             </span>
@@ -441,7 +441,7 @@ export default function MarylandLocationPage() {
 
         {/* Maryland Production Outcomes */}
         <section className="my-14 bg-[#0F172A] text-white rounded-[12px] p-6 sm:p-10 border border-[#334155]">
-          <div className="max-w-4xl space-y-4">
+          <div className="w-full space-y-4">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#3B82F6] text-xs font-mono text-[#93C5FD]">
               <FileCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>Proven Engineering Outcomes</span>

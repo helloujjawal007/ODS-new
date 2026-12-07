@@ -84,7 +84,7 @@ export default function ThankYouPage() {
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Hero Confirmation Banner */}
-        <section className="my-10 lg:my-14 text-center max-w-3xl mx-auto">
+        <section className="w-full my-10 lg:my-14 text-center">
           {/* SLA Status Pill */}
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] mb-6 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
@@ -102,7 +102,7 @@ export default function ThankYouPage() {
             Thank you, we will get back to you {FACTS.inquiryResponseTime.toLowerCase()}.
           </h1>
 
-          <p className="text-[#475569] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl mx-auto">
+          <p className="w-full text-[#475569] text-base sm:text-lg mt-4 leading-relaxed">
             Your project brief has been securely delivered to our senior engineering team. A lead software architect is reviewing your technical scope, architecture requirements, and timeline to formulate a detailed milestone proposal.
           </p>
 
@@ -143,7 +143,7 @@ export default function ThankYouPage() {
 
         {/* 3 Steps: What Happens Next */}
         <section className="my-14 border-t border-[#E2E8F0] pt-14">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="w-full text-center mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Next Milestones
             </span>

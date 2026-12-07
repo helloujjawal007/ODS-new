@@ -139,7 +139,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 {service.title}
               </h1>
 
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 {service.tagline}
               </p>
 
@@ -220,7 +220,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 2. BATTLE-TESTED PRODUCTION CASE & RETROSPECTIVE (Show, Don't Tell - Real Client Relief) */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <div className="flex items-center space-x-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-wider text-[#059669] font-semibold block">
@@ -310,7 +310,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 3. CONTINUOUS MAINTENANCE, MONITORING & SLAs */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Ongoing Reliability
             </span>
@@ -407,7 +407,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 4. COMMON CHALLENGES */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Common Challenges
             </span>
@@ -434,7 +434,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 5. DELIVERABLES */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Deliverables
             </span>
@@ -463,7 +463,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 6. TECH STACK */}
         <section className="my-16 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-6 sm:p-10 shadow-xs">
-          <div className="max-w-2xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Stack & Frameworks
             </span>
@@ -494,7 +494,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {/* 7. PROCESS ROADMAP */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Methodology
             </span>

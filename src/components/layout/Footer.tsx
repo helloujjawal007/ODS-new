@@ -80,7 +80,7 @@ export default function Footer() {
               <p className="text-2xl sm:text-3xl font-serif font-normal text-white tracking-tight">
                 Occasional notes on web performance and SEO.
               </p>
-              <p className="text-[#94A3B8] text-sm mt-1 max-w-xl">
+              <p className="w-full text-[#94A3B8] text-sm mt-1">
                 Practical breakdowns of Next.js architecture, Core Web Vitals optimization, and real-world Shopify development.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function Footer() {
                 Cloud Consultancy
               </span>
             </Link>
-            <p className="text-[#94A3B8] text-xs max-w-sm leading-relaxed mb-4">
+            <p className="w-full text-[#94A3B8] text-xs leading-relaxed mb-4">
               We engineer scalable cloud platforms, full-stack web applications, and Salesforce CRM integrations for growing businesses and global enterprises.
             </p>
 

@@ -133,7 +133,7 @@ export default function HeroBanner() {
                 isFading ? "opacity-0 -translate-y-1" : "opacity-100 translate-y-0"
               }`}
             >
-              <p className="text-base sm:text-lg text-[#475569] max-w-xl font-normal leading-relaxed">
+              <p className="w-full text-base sm:text-lg text-[#475569] font-normal leading-relaxed">
                 {current.description}
               </p>
             </div>

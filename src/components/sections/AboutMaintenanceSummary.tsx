@@ -87,7 +87,7 @@ export default function AboutMaintenanceSummary() {
     <section className="py-20 border-b border-[#E2E8F0] bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <div className="w-full mb-12">
           <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
             Who We Are & How We Support You
           </span>

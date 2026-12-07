@@ -274,7 +274,7 @@ function InnerContactForm({
         <h3 className="text-xl font-serif font-normal text-[#14532D]">
           Project Brief Received Successfully
         </h3>
-        <p className="text-[#166534] text-xs sm:text-sm mt-3 max-w-lg mx-auto leading-relaxed">
+        <p className="w-full text-[#166534] text-xs sm:text-sm mt-3 leading-relaxed">
           Our senior engineering team will review your tech stack and architecture requirements. We will get back to you within 24 hours with a technical breakdown and next steps.
         </p>
       </div>

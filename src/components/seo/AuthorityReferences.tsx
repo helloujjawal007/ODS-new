@@ -35,7 +35,7 @@ export default function AuthorityReferences({
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-[#475569] mt-1 max-w-2xl leading-relaxed">
+            <p className="w-full text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
               {subtitle}
             </p>
           )}

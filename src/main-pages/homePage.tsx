@@ -82,7 +82,8 @@ export default function HomePage() {
 
       {/* 2. CORE TECHNOLOGIES & PLATFORMS (Framed 90% Width Container with Compact Spacing) */}
       <section className="py-2">
-        <div className="w-[90%] max-w-7xl mx-auto rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-3.5 px-4 shadow-2xs overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-3.5 px-4 shadow-2xs overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5 px-1">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
@@ -107,6 +108,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          </div>
         </div>
       </section>
 
@@ -130,15 +132,15 @@ export default function HomePage() {
       {/* 5. SELECTED RECENT WORK (Honest case studies with real outcomes) */}
       <section className="py-20 border-b border-[#E2E8F0] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
                 Selected Work
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
                 Recent Projects and Case Studies
               </h2>
-              <p className="text-[#475569] text-sm mt-2 max-w-xl">
+              <p className="w-full text-[#475569] text-sm mt-2">
                 Representative client applications, custom stores, and engineering engagements shipped by our team.
               </p>
             </div>
@@ -209,15 +211,15 @@ export default function HomePage() {
       {/* 6. LATEST ARCHITECTURE FIELD NOTES (Direct Internal Linking to Blog Posts) */}
       <section className="py-20 border-b border-[#E2E8F0] bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
                 Engineering Notes
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#0F172A] tracking-tight">
                 Architectural Insights &amp; Performance Field Notes
               </h2>
-              <p className="text-[#475569] text-sm mt-2 max-w-xl">
+              <p className="w-full text-[#475569] text-sm mt-2">
                 Real-world postmortems, Next.js 16 benchmarks, Shopify headless architectures, and enterprise Salesforce integration guides.
               </p>
             </div>
@@ -289,14 +291,14 @@ export default function HomePage() {
       <section className="py-16 border-b border-[#E2E8F0] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
+            <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
                 US Delivery Corridors &amp; Practices
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A] tracking-tight">
                 Regional Engineering Hubs &amp; Specialized Directories
               </h2>
-              <p className="text-[#475569] text-sm mt-2 max-w-2xl">
+              <p className="w-full text-[#475569] text-sm mt-2">
                 Explore dedicated engineering capabilities tailored to major US tech metros alongside our core delivery workflow and Salesforce architecture hub.
               </p>
             </div>
@@ -385,12 +387,14 @@ export default function HomePage() {
       </div>
 
       {/* 9. CLOSING CTA BANNER */}
-      <CtaSection
-        title="Have a project in mind? Send us the details and we’ll reply within a day."
-        description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."
-        primaryCtaText="Tell us about your project"
-        primaryCtaHref="/contact/"
-      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <CtaSection
+          title="Have a project in mind? Send us the details and we’ll reply within a day."
+          description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."
+          primaryCtaText="Tell us about your project"
+          primaryCtaHref="/contact/"
+        />
+      </div>
     </div>
   );
 }

@@ -1,16 +1,9 @@
 import JsonLd from "@/components/seo/JsonLd";
 import type { BlogPost } from "@/lib/blog-data";
 import { getPostPublishTimestamp, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
+import { toAuthorSlug } from "@/lib/authors-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
 import type { FaqEntry } from "@/components/seo/FaqSection";
-
-function toAuthorSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 function countWords(text: string): number {
   return text
@@ -30,7 +23,8 @@ export function buildBlogGraph(post: BlogPost, faqs: FaqEntry[] = []) {
   const authorName = post.author?.name || PRIMARY_BLOG_AUTHOR.name;
   const authorRole = post.author?.role || PRIMARY_BLOG_AUTHOR.role;
   const authorSlug = toAuthorSlug(authorName);
-  const personId = `${baseUrl}/about/#${authorSlug}`;
+  const authorUrl = `${baseUrl}/authors/${authorSlug}/`;
+  const personId = `${authorUrl}#person`;
 
   const datePublished =
     post.publishedAtIso || new Date(getPostPublishTimestamp(post)).toISOString();
@@ -61,7 +55,7 @@ export function buildBlogGraph(post: BlogPost, faqs: FaqEntry[] = []) {
       "@id": personId,
       name: authorName,
       jobTitle: authorRole,
-      url: `${baseUrl}/about/`,
+      url: authorUrl,
       worksFor: { "@id": orgId },
       sameAs: ["[PLACEHOLDER: author's LinkedIn]"]
     },

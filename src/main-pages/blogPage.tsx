@@ -66,7 +66,7 @@ export default function BlogHomePage() {
                 Cloud Architecture & Web Performance Engineering Notes
               </h1>
 
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 Practical breakdowns of modern Next.js 16 App Router architectures, Core Web Vitals performance benchmarks, headless e-commerce engineering, and enterprise Salesforce CRM integrations.
               </p>
 
@@ -179,6 +179,9 @@ export default function BlogHomePage() {
             </Link>
             <Link href="/locations/" className="text-[#2563EB] hover:underline">
               US Locations →
+            </Link>
+            <Link href="/authors/" className="text-[#2563EB] hover:underline">
+              Authors →
             </Link>
           </div>
         </div>

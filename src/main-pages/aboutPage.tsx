@@ -122,7 +122,7 @@ export default function AboutPage() {
                 Boutique Software Engineering & Cloud Consulting Firm
               </h1>
 
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 Founded by senior software engineers, <strong>Cloud Consultancy</strong> connects growing companies and enterprises directly with hands-on technical architects. Direct collaboration with experienced engineers, transparent sprint milestones, Day 1 repository access, and full intellectual property transfer upon final payment.
               </p>
 
@@ -223,7 +223,7 @@ export default function AboutPage() {
 
         {/* Core Principles */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-2xl mb-10">
+          <div className="w-full mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               How We Work
             </span>
@@ -253,7 +253,7 @@ export default function AboutPage() {
 
         {/* Team Disciplines */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-2xl mb-10">
+          <div className="w-full mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Engineering Disciplines
             </span>
@@ -297,7 +297,7 @@ export default function AboutPage() {
 
         {/* Engineering Leadership & Partners */}
         <section className="my-16 border-b border-[#E2E8F0] pb-16">
-          <div className="max-w-2xl mb-10">
+          <div className="w-full mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Engineering Leadership
             </span>
@@ -448,7 +448,7 @@ export default function AboutPage() {
 
         {/* Milestones */}
         <section className="my-16">
-          <div className="max-w-2xl mb-10">
+          <div className="w-full mb-10">
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
               Timeline
             </span>

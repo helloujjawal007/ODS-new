@@ -93,7 +93,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Hero Header */}
-        <div className="my-10 max-w-4xl">
+        <div className="my-10 w-full">
           <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-mono text-[#64748B]">
             <span className="px-2.5 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-medium">
               {project.category}

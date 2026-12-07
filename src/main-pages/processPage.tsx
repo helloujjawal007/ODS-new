@@ -155,7 +155,7 @@ export default function ProcessPage() {
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 A transparent, milestone-driven development lifecycle from technical scoping and Figma component systems to sprint engineering, Core Web Vitals optimization, and 30-day post-launch warranty.
               </p>
 

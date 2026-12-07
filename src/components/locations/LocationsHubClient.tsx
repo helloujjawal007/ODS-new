@@ -71,7 +71,7 @@ export default function LocationsHubPage() {
 
         {/* HERO SECTION */}
         <section className="my-10 lg:my-14 border-b border-[#E2E8F0] pb-12">
-          <div className="max-w-3xl space-y-4">
+          <div className="w-full space-y-4">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
@@ -108,7 +108,7 @@ export default function LocationsHubPage() {
         <div className="mb-8 space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
+            <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
               <input
                 type="text"
@@ -305,7 +305,7 @@ export default function LocationsHubPage() {
 
         {/* BOTTOM VALUE BANNER */}
         <section className="my-16 bg-[#0F172A] rounded-[12px] p-8 sm:p-12 text-white relative overflow-hidden">
-          <div className="max-w-3xl space-y-4 relative z-10">
+          <div className="w-full space-y-4 relative z-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#1E293B] border border-[#334155] text-xs font-mono text-[#60A5FA]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Nationwide Remote Engineering Architecture</span>

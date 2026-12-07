@@ -115,7 +115,7 @@ export default function AuditToolModal() {
 
   return (
     <div className="bg-white border border-[#E2E8F0] rounded-[12px] p-6 sm:p-10 shadow-sm font-sans">
-      <div className="max-w-2xl mx-auto text-center mb-8">
+      <div className="w-full text-center mb-8">
         <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
           Real-Time Diagnostic
         </span>
@@ -180,7 +180,7 @@ export default function AuditToolModal() {
       </div>
 
       {result && (
-        <div className="border border-[#E2E8F0] bg-white rounded-[8px] p-6 max-w-2xl mx-auto shadow-sm">
+        <div className="border border-[#E2E8F0] bg-white rounded-[8px] p-6 w-full shadow-sm">
           <div className="flex flex-col sm:flex-row items-center justify-between pb-4 border-b border-[#E2E8F0] gap-4">
             <div className="text-center sm:text-left">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#64748B]">

@@ -4,6 +4,7 @@ import { getPublishedBlogPosts, getPostPublishTimestamp } from "@/lib/blog-data"
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { LOCATIONS } from "@/lib/locations-data";
 import { getAllCityServicePairs } from "@/lib/city-services-data";
+import { AUTHOR_PROFILES } from "@/lib/authors-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/portfolio/",
     "/process/",
     "/blog/",
+    "/authors/",
     "/about/",
     "/contact/",
     "/privacy/",
@@ -78,12 +80,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7
   }));
 
+  // Author profile routes
+  const authorRoutes = AUTHOR_PROFILES.map((author) => ({
+    url: `${baseUrl}/authors/${author.slug}/`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: 0.7
+  }));
+
   return [
     ...staticRoutes,
     ...serviceRoutes,
     ...portfolioRoutes,
     ...locationRoutes,
     ...cityServiceRoutes,
+    ...authorRoutes,
     ...blogRoutes
   ];
 }

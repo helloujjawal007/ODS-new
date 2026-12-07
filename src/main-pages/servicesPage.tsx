@@ -78,7 +78,7 @@ export default function ServicesHubPage() {
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}
-              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="w-full text-[#475569] text-base sm:text-lg leading-relaxed">
                 Scalable Next.js web applications, custom Shopify stores, native mobile apps, and technical SEO architecture engineered by senior developers with transparent milestone pricing.
               </p>
 
@@ -270,7 +270,7 @@ export default function ServicesHubPage() {
         {/* Continuous Website & App Maintenance Banner */}
         <div id="maintenance" className="scroll-mt-24 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] p-6 sm:p-8 mb-16 shadow-2xs">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
+            <div className="space-y-2 flex-1 min-w-0 w-full">
               <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[11px] font-mono font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
                 <span>Ongoing Maintenance &amp; SLA Support</span>

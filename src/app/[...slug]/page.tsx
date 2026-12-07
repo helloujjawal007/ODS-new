@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import AboutPage, { metadata as aboutMetadata } from "@/main-pages/aboutPage";
+import AuthorsPage, { metadata as authorsMetadata } from "@/main-pages/authorsPage";
 import ContactPage, { metadata as contactMetadata } from "@/main-pages/contactPage";
 import ContactThankYouPage, {
   metadata as contactThankYouMetadata
@@ -22,6 +23,7 @@ interface RouteEntry {
 
 const MAIN_ROUTES: Record<string, RouteEntry> = {
   "about": { Component: AboutPage, metadata: aboutMetadata },
+  "authors": { Component: AuthorsPage, metadata: authorsMetadata },
   "contact": { Component: ContactPage, metadata: contactMetadata },
   "contact/thank-you": { Component: ContactThankYouPage, metadata: contactThankYouMetadata },
   "locations": { Component: LocationsPage, metadata: locationsMetadata },

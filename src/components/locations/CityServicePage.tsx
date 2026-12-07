@@ -288,7 +288,7 @@ export default function CityServicePage({
 
         {/* Regional Architecture & Sector Deep-Dive */}
         <section className="my-12 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-          <div className="max-w-4xl space-y-3 mb-6">
+          <div className="w-full space-y-3 mb-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
               {regionalDeepDive.eyebrow}
             </div>
@@ -320,7 +320,7 @@ export default function CityServicePage({
 
         {/* Deliverables & Tech Stack */}
         <section className="my-14 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[12px] p-6 sm:p-10">
-          <div className="max-w-3xl mb-8">
+          <div className="w-full mb-8">
             <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1">
               Engineering Deliverables
             </div>
@@ -465,7 +465,7 @@ export default function CityServicePage({
         {/* Additive Ranking-Query Section (when supplied) */}
         {extraSection && (
           <section className="my-12 bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-10 shadow-2xs">
-            <div className="max-w-4xl space-y-3 mb-6">
+            <div className="w-full space-y-3 mb-6">
               <div className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
                 {extraSection.eyebrow}
               </div>
@@ -631,7 +631,7 @@ export default function CityServicePage({
         )}
 
         <section className="my-14 bg-[#0F172A] rounded-[16px] p-8 sm:p-12 text-white border border-[#334155]">
-          <div className="max-w-3xl space-y-4">
+          <div className="w-full space-y-4">
             <h2
               className="text-2xl sm:text-3xl font-serif font-normal text-white !text-white"
               style={{ color: "#FFFFFF" }}

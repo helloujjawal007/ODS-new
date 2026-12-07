@@ -50,7 +50,7 @@ export default function ContactPage() {
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Header */}
-        <div className="max-w-4xl my-10">
+        <div className="w-full my-10">
           <div className="flex items-center space-x-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
@@ -62,7 +62,7 @@ export default function ContactPage() {
             Discuss Your Tech Stack With Senior Software Engineers
           </h1>
 
-          <p className="text-[#475569] text-base sm:text-lg mt-3 leading-relaxed max-w-2xl">
+          <p className="w-full text-[#475569] text-base sm:text-lg mt-3 leading-relaxed">
             Share your architecture requirements, preferred tech stack, and timeline below or message us directly via WhatsApp or email. A senior engineer on our team reviews every inquiry {FACTS.inquiryResponseTime.toLowerCase()}.
           </p>
 
@@ -231,7 +231,7 @@ export default function ContactPage() {
             <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#0F172A]">
               How We Scope, Price & Deliver Projects
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl leading-relaxed">
+            <p className="w-full text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
               We operate exclusively on transparent, milestone-driven pricing frameworks. Below are our standard engagement tiers, payment milestones, and client protections.
             </p>
           </div>

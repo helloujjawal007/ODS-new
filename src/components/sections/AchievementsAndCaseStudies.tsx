@@ -72,8 +72,8 @@ export default function AchievementsAndCaseStudies({
   return (
     <section data-context={pageContext} className="my-16 pt-12 border-t border-[#E2E8F0]">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
-        <div className="max-w-2xl">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex-1 min-w-0 w-full">
           <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
             {badge}
           </span>
