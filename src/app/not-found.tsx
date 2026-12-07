@@ -4,7 +4,7 @@ import { ArrowRight, Home, Compass, Layers, FileQuestion } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-16 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="w-full text-center bg-white border border-[#E2E8F0] rounded-[8px] p-8 sm:p-12 shadow-sm">
         <div className="w-12 h-12 rounded-[6px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center mx-auto mb-4 border border-[#BFDBFE]">
           <FileQuestion className="w-6 h-6" />

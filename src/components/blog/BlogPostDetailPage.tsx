@@ -240,7 +240,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <BlogPostJsonLd post={post} faqs={visibleFaqs} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Article Header */}

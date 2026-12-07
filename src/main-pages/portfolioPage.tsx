@@ -48,7 +48,7 @@ export default function PortfolioPage() {
       <JsonLd id="schema-breadcrumb-portfolio" data={breadcrumbSchema} />
       <JsonLd id="schema-portfolio-collection" data={portfolioListSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Hero */}

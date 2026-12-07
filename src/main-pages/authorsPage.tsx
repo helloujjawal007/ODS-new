@@ -49,7 +49,7 @@ export default function AuthorsDirectoryPage() {
       <JsonLd id="schema-breadcrumb-authors" data={breadcrumbSchema} />
       <JsonLd id="schema-collection-authors" data={authorsGraphSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Blog", href: "/blog/" }, { label: "Authors" }]} />
 
         <section className="my-10 border-b border-[#E2E8F0] pb-12">

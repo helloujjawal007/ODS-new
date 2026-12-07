@@ -131,7 +131,7 @@ export default function DedicatedPracticePage({ data }: { data: DedicatedPractic
       <JsonLd id={`schema-service-${data.slug}`} data={serviceJsonLd} />
       <JsonLd id={`schema-faq-${data.slug}`} data={faqSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Hero & Direct Answer (First 150 Words) */}

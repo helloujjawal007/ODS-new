@@ -48,7 +48,7 @@ export default function BlogHomePage() {
       <JsonLd id="schema-breadcrumb-blog" data={breadcrumbSchema} />
       <JsonLd id="schema-blog-collection" data={blogCollectionSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* 1. HERO SECTION (Screenshot Blueprint Standard) */}

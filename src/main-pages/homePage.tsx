@@ -82,7 +82,7 @@ export default function HomePage() {
 
       {/* 2. CORE TECHNOLOGIES & PLATFORMS (Framed 90% Width Container with Compact Spacing) */}
       <section className="py-2">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-3.5 px-4 shadow-2xs overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5 px-1">
             <div className="flex items-center space-x-2">
@@ -131,7 +131,7 @@ export default function HomePage() {
 
       {/* 5. SELECTED RECENT WORK (Honest case studies with real outcomes) */}
       <section className="py-20 border-b border-[#E2E8F0] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -210,7 +210,7 @@ export default function HomePage() {
 
       {/* 6. LATEST ARCHITECTURE FIELD NOTES (Direct Internal Linking to Blog Posts) */}
       <section className="py-20 border-b border-[#E2E8F0] bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -289,7 +289,7 @@ export default function HomePage() {
 
       {/* 7. REGIONAL DELIVERY CORRIDORS & SPECIALIZED HUBS (Internal Links) */}
       <section className="py-16 border-b border-[#E2E8F0] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex-1 min-w-0 w-full">
               <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-2">
@@ -378,7 +378,7 @@ export default function HomePage() {
       />
 
       {/* 8. FREQUENTLY ASKED QUESTIONS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <FaqSection
           schemaId="schema-faq-home"
           faqs={HOME_FAQS}
@@ -387,7 +387,7 @@ export default function HomePage() {
       </div>
 
       {/* 9. CLOSING CTA BANNER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <CtaSection
           title="Have a project in mind? Send us the details and we’ll reply within a day."
           description="We engineer scalable cloud architecture, custom web platforms, and Salesforce CRM systems for growing companies and global enterprises."

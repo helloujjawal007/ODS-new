@@ -193,7 +193,7 @@ export default function Navbar() {
         : "bg-white/90 backdrop-blur-sm py-4 border-b border-[#E2E8F0]/60"
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" onClick={closeAllMenus} className="flex items-center space-x-3 group">

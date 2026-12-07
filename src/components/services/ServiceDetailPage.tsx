@@ -121,7 +121,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <JsonLd id={`schema-breadcrumb-${service.slug}`} data={breadcrumbJsonLd} />
       <JsonLd id={`schema-faq-${service.slug}`} data={faqJsonLd} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* 1. HERO SECTION */}

@@ -69,7 +69,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0F172A] text-[#F8FAFC] pt-16 pb-12 border-t border-[#1E293B]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Newsletter & Inquiries Section */}
         <div className="border-b border-[#1E293B] pb-12 mb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

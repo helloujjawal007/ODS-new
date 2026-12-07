@@ -66,7 +66,7 @@ export default function LocationsHubPage() {
       <JsonLd id="schema-breadcrumb-locations" data={breadcrumbSchema} />
       <JsonLd id="schema-locations-collection" data={locationsListSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* HERO SECTION */}

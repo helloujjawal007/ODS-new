@@ -25,7 +25,7 @@ export default function AuthorityReferences({
           : "py-14 border-t border-[#E2E8F0] bg-[#F8FAFC]"
       }
     >
-      <div className={compact ? "" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
+      <div className={compact ? "" : "w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"}>
         <div className="mb-6">
           <div className="inline-flex items-center space-x-1.5 text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-1.5">
             <BookOpen className="w-3.5 h-3.5" />

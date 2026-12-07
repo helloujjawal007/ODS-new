@@ -155,7 +155,7 @@ export default function MarylandLocationPage() {
       <JsonLd id="schema-service-maryland" data={marylandServiceSchema} />
       <JsonLd id="schema-faq-maryland" data={faqSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Hero Section */}

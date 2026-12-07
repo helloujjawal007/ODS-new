@@ -104,7 +104,7 @@ export default function AboutPage() {
       <JsonLd id="schema-aboutpage" data={aboutPageSchema} />
       <JsonLd id="schema-leadership-about" data={leadershipSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* 1. HERO SECTION (Screenshot Blueprint Standard) */}

@@ -80,7 +80,7 @@ export default function ThankYouPage() {
       <JsonLd id="schema-webpage-thank-you" data={thankYouPageSchema} />
       <JsonLd id="schema-faq-thank-you" data={faqSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Hero Confirmation Banner */}

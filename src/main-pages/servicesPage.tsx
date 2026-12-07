@@ -57,7 +57,7 @@ export default function ServicesHubPage() {
       <JsonLd id="schema-breadcrumb-services" data={breadcrumbSchema} />
       <JsonLd id="schema-services-collection" data={servicesListSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* Hero */}

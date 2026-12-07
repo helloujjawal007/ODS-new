@@ -100,7 +100,7 @@ export default function SalesforcePage() {
       <JsonLd id="schema-service-salesforce" data={salesforceServiceSchema} />
       <JsonLd id="schema-faq-salesforce" data={faqSchema} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />
 
         {/* Hero */}
