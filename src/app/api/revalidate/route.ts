@@ -21,11 +21,8 @@ export async function GET(req: NextRequest) {
   const pathsToRevalidate = [
     "/blog/",
     "/authors/",
-    "/authors/anjali-das/",
+    "/authors/anjali/",
     "/authors/janki/",
-    "/authors/vikash-kumar/",
-    "/authors/priya-sharma/",
-    "/authors/rahul-sengupta/",
     "/sitemap.xml",
     "/feed.xml",
     "/salesforce/",

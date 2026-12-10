@@ -1,5 +1,6 @@
 import type { FaqEntry } from "@/components/seo/FaqSection";
 import type { BlogPost } from "@/lib/blog-data";
+import { AUTHOR_DIRECTORY } from "@/lib/authors-data";
 import type { CaseStudy } from "@/lib/portfolio-data";
 
 export const HOME_FAQS: FaqEntry[] = [
@@ -350,7 +351,7 @@ export function buildBlogFaqs(post: BlogPost): FaqEntry[] {
 
   const firstHeading = post.toc?.[0]?.title || post.title;
   const secondHeading = post.toc?.[1]?.title || `${post.category} implementation details`;
-  const authorName = post.author?.name || "Anjali Das";
+  const authorName = post.author?.name || AUTHOR_DIRECTORY.Anjali.name;
 
   return [
     {

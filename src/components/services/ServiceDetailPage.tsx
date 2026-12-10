@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/lib/services-data";
 import { FACTS } from "@/lib/site-metrics";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -671,7 +671,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
                     <div className="p-5">
                       <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                        <span className="text-[#0F172A] font-medium">By {post.author?.name || "Anjali Das"}</span>
+                        <span className="text-[#0F172A] font-medium">By {post.author?.name || PRIMARY_BLOG_AUTHOR.name}</span>
                         <span>·</span>
                         <span>{post.readingTime}</span>
                       </div>

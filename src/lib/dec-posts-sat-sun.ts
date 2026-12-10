@@ -18,7 +18,7 @@ export const DEC_POSTS_SAT_SUN: BlogPost[] = [
       "next.js sitemap"
     ],
     category: "Technical SEO",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 11, 2026",
     publishedAtIso: "2026-12-11T09:00:00-05:00",
     publishedModifiedIso: "2026-12-11T09:00:00-05:00",
@@ -274,7 +274,7 @@ Want senior Next.js 16 engineers to audit and repair your routing, canonicals, s
       "fake citations spam"
     ],
     category: "Technical SEO",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 11, 2026",
     publishedAtIso: "2026-12-11T13:00:00-05:00",
     publishedModifiedIso: "2026-12-11T13:00:00-05:00",

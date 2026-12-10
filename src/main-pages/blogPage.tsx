@@ -7,7 +7,7 @@ import {
   BookOpen, 
   Terminal
 } from "lucide-react";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";
@@ -194,7 +194,7 @@ export default function BlogHomePage() {
               title: p.title,
               excerpt: p.excerpt,
               category: p.category,
-              author: { name: p.author?.name || "Anjali Das" },
+              author: { name: p.author?.name || PRIMARY_BLOG_AUTHOR.name },
               publishedAt: p.publishedAt,
               publishedAtIso: p.publishedAtIso,
               readingTime: p.readingTime,

@@ -361,7 +361,7 @@ export function getAboutLeadershipJsonLd() {
       description: "Specializes in Swift/SwiftUI, Kotlin Jetpack Compose, Flutter cross-platform architecture, and browser extensions."
     },
     {
-      name: "Anjali Das",
+      name: "Anjali",
       jobTitle: "Senior Technical Architect & SEO Systems Engineer",
       description: "Focuses on technical SEO graph architecture, Shopify OS 2.0 storefronts, accessibility, and web security hardening."
     }

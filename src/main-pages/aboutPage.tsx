@@ -416,13 +416,13 @@ export default function AboutPage() {
 
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-xs flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
               <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden border-2 border-[#BFDBFE] bg-[#EFF6FF] shadow-xs flex items-center justify-center text-xl font-bold font-mono text-[#2563EB]">
-                AD
+                AN
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block">
                   Senior Technical Architect &amp; SEO Systems Engineer
                 </span>
-                <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Anjali Das</h3>
+                <h3 className="font-serif text-lg font-medium text-[#0F172A] mt-0.5">Anjali</h3>
                 <p className="text-xs text-[#475569] mt-2 leading-relaxed">
                   Web systems architect focusing on technical SEO graph architecture, Shopify OS 2.0 liquid themes, and OWASP security hardening.
                 </p>

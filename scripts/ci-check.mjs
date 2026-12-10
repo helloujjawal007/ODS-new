@@ -28,7 +28,8 @@ const BANNED_PATTERNS = [
   "\"0 Error\"",
   "\"DevOps Lead\"",
   "|| \"Anjali\"",
-  "\"/*?*\""
+  "\"/*?*\"",
+  "Anjali Das"
 ];
 
 function walkFiles(dir, exts = [".ts", ".tsx"]) {
@@ -168,6 +169,30 @@ for (const blogFile of ["src/lib/blog-data.ts", "src/lib/scheduled-blog-posts.ts
 // Verify buildMetadata does not truncate descriptions with ellipsis
 if (seoConfig.includes("slice(0, 151)")) {
   failures.push("[SEO] buildMetadata must not truncate descriptions mid-word with ellipsis");
+}
+
+// Verify all blog authors and /authors/ profiles are strictly "Anjali" or "Janki"
+const allowedBlogAuthors = new Set(["Anjali", "Janki"]);
+const authorsDataRaw = fs.readFileSync("src/lib/authors-data.ts", "utf8");
+for (const match of authorsDataRaw.matchAll(/name:\s*"([^"]+)"/g)) {
+  if (!allowedBlogAuthors.has(match[1])) {
+    failures.push(`[AUTHORS] Unauthorized author profile "${match[1]}" in src/lib/authors-data.ts`);
+  }
+}
+for (const file of [
+  "src/lib/blog-data.ts",
+  "src/lib/scheduled-blog-posts.ts",
+  "src/lib/dec-posts-mon-wed.ts",
+  "src/lib/dec-posts-thu-fri.ts",
+  "src/lib/dec-posts-sat-sun.ts"
+]) {
+  const raw = fs.readFileSync(file, "utf8");
+  for (const match of raw.matchAll(/authorName:\s*"([^"]+)"|AUTHOR_DIRECTORY\["([^"]+)"\]|"author":\s*\{\s*"name":\s*"([^"]+)"/g)) {
+    const author = match[1] || match[2] || match[3];
+    if (!allowedBlogAuthors.has(author)) {
+      failures.push(`[AUTHORS] Unauthorized blog author "${author}" in ${file}`);
+    }
+  }
 }
 
 console.log("=== CI GUARDRAILS CHECK ===");

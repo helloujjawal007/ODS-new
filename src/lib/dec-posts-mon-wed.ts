@@ -17,7 +17,7 @@ export const DEC_POSTS_MON_WED: BlogPost[] = [
       "core update preparation"
     ],
     category: "Technical SEO",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 6, 2026",
     publishedAtIso: "2026-12-06T09:00:00-05:00",
     publishedModifiedIso: "2026-12-06T09:00:00-05:00",
@@ -206,7 +206,7 @@ Need senior Next.js and technical SEO engineers to run a pre-rollout crawl audit
       "search console generative ai clicks ctr"
     ],
     category: "Technical SEO",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 6, 2026",
     publishedAtIso: "2026-12-06T13:00:00-05:00",
     publishedModifiedIso: "2026-12-06T13:00:00-05:00",

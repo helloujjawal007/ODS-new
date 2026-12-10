@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Globe2, MapPin } from "lucide-react";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import { LOCATIONS } from "@/lib/locations-data";
 import { CITY_LIST } from "@/lib/cities";
 import HeroBanner from "@/components/sections/HeroBanner";
@@ -256,7 +256,7 @@ export default function HomePage() {
 
                   <div className="p-5">
                     <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                      <span className="text-[#0F172A] font-medium">By {post.author?.name || "Anjali Das"}</span>
+                      <span className="text-[#0F172A] font-medium">By {post.author?.name || PRIMARY_BLOG_AUTHOR.name}</span>
                       <span>·</span>
                       <span className="flex items-center">
                         <Clock className="w-3 h-3 mr-1 text-[#64748B]" />

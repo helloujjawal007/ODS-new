@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, Clock } from "lucide-react";
 import { getPostPublishTimestamp } from "@/lib/blog-data";
+import { AUTHOR_DIRECTORY } from "@/lib/authors-data";
 
 export interface BlogPostSummary {
   slug: string;
@@ -129,7 +130,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
                 <div className="flex items-center space-x-2 text-xs text-[#64748B] font-mono mb-2">
                   <span className="text-[#2563EB] font-semibold">{featuredPost.category}</span>
                   <span>·</span>
-                  <span className="text-[#0F172A] font-semibold">By {featuredPost.author?.name || "Anjali Das"}</span>
+                  <span className="text-[#0F172A] font-semibold">By {featuredPost.author?.name || AUTHOR_DIRECTORY.Anjali.name}</span>
                   <span>·</span>
                   <span className="flex items-center">
                     <Clock className="w-3 h-3 mr-1" />
@@ -183,7 +184,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                  <span className="text-[#0F172A] font-medium">By {post.author?.name || "Anjali Das"}</span>
+                  <span className="text-[#0F172A] font-medium">By {post.author?.name || AUTHOR_DIRECTORY.Anjali.name}</span>
                   <span>·</span>
                   <span>{post.publishedAt}</span>
                   <span>·</span>

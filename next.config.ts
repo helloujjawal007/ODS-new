@@ -132,6 +132,46 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
       ]),
+      {
+        source: "/authors/anjali-das",
+        destination: "/authors/anjali/",
+        permanent: true,
+      },
+      {
+        source: "/authors/anjali-das/",
+        destination: "/authors/anjali/",
+        permanent: true,
+      },
+      {
+        source: "/authors/vikash-kumar",
+        destination: "/authors/",
+        permanent: true,
+      },
+      {
+        source: "/authors/vikash-kumar/",
+        destination: "/authors/",
+        permanent: true,
+      },
+      {
+        source: "/authors/priya-sharma",
+        destination: "/authors/",
+        permanent: true,
+      },
+      {
+        source: "/authors/priya-sharma/",
+        destination: "/authors/",
+        permanent: true,
+      },
+      {
+        source: "/authors/rahul-sengupta",
+        destination: "/authors/",
+        permanent: true,
+      },
+      {
+        source: "/authors/rahul-sengupta/",
+        destination: "/authors/",
+        permanent: true,
+      },
     ];
   },
 };

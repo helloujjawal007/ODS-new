@@ -4,7 +4,7 @@ import { AUTHOR_DIRECTORY } from "./authors-data";
 export { AUTHOR_DIRECTORY };
 
 export type RawScheduledPost = Omit<BlogPost, "readingTime" | "author"> & {
-  authorName: "Vikash Kumar" | "Priya Sharma" | "Rahul Sengupta" | "Anjali Das" | "Janki";
+  authorName: "Anjali" | "Janki";
 };
 
 export const RAW_SCHEDULED_BLOG_POSTS: RawScheduledPost[] = [
@@ -20,7 +20,7 @@ export const RAW_SCHEDULED_BLOG_POSTS: RawScheduledPost[] = [
     featured: true,
     coverImage: "/images/blog_nov20_react_server_actions.webp",
     pillar: "website-development",
-    authorName: "Priya Sharma",
+    authorName: "Anjali",
     toc: [
       { id: "mutation-lifecycle", title: "Server Action Mutation Lifecycle" },
       { id: "optimistic-rollback", title: "Deterministic Optimistic Updates & Rollback" },
@@ -87,7 +87,7 @@ Ready to modernize complex interactive dashboards? Reach our engineering team vi
     featured: true,
     coverImage: "/images/blog_nov21_edge_routing_workers.webp",
     pillar: "cloud-devops",
-    authorName: "Vikash Kumar",
+    authorName: "Janki",
     toc: [
       { id: "edge-token-verification", title: "Sub-Millisecond WebCrypto Session Checks" },
       { id: "regional-canary-splits", title: "Deterministic Canary Routing & Failover" },
@@ -139,7 +139,7 @@ When your multi-region stack needs predictable TTFB worldwide, [connect with our
     featured: false,
     coverImage: "/images/blog_nov22_schema_expand_contract.webp",
     pillar: "cloud-devops",
-    authorName: "Priya Sharma",
+    authorName: "Anjali",
     toc: [
       { id: "lock-queue-cascade", title: "Why ACCESS EXCLUSIVE Locks stall Production" },
       { id: "expand-backfill-switch", title: "Four-Stage Expand, Dual-Write, Backfill & Contract" },
@@ -189,7 +189,7 @@ Always set a strict \`lock_timeout\` in migration runners as recommended in [Pos
     featured: false,
     coverImage: "/images/blog_nov23_zod_openapi_contracts.webp",
     pillar: "website-development",
-    authorName: "Priya Sharma",
+    authorName: "Anjali",
     toc: [
       { id: "trust-boundary-trap", title: "Where TypeScript Interfaces Fail at Runtime" },
       { id: "single-schema-registry", title: "Generating OpenAPI 3.1 from Zod Registries" },
@@ -243,7 +243,7 @@ Every pull request that modifies shared schemas runs an automated spec diff agai
     featured: false,
     coverImage: "/images/blog_nov24_redis_token_bucket.webp",
     pillar: "cloud-devops",
-    authorName: "Vikash Kumar",
+    authorName: "Janki",
     toc: [
       { id: "fixed-window-burst-flaw", title: "Fixed-Window Boundary Spikes Explained" },
       { id: "atomic-lua-token-bucket", title: "Atomic Redis Lua Token Bucket Implementation" },
@@ -306,7 +306,7 @@ Need hardened API gateway protection before scaling enterprise partners? Review 
     featured: false,
     coverImage: "/images/blog_nov25_passkeys_webauthn_fido2.webp",
     pillar: "website-development",
-    authorName: "Anjali Das",
+    authorName: "Anjali",
     toc: [
       { id: "phishing-resistance", title: "Origin-Bound Cryptography vs. SMS Phishing" },
       { id: "registration-assertion-flow", title: "Challenge Lifecycles & Counter Checks" },
@@ -352,7 +352,7 @@ Follow [NIST SP 800-63B Digital Identity Guidelines](https://pages.nist.gov/800-
     featured: false,
     coverImage: "/images/blog_nov26_opentelemetry_tracing.webp",
     pillar: "cloud-devops",
-    authorName: "Vikash Kumar",
+    authorName: "Janki",
     toc: [
       { id: "logs-vs-span-context", title: "Moving Beyond Isolated JSON Logs" },
       { id: "w3c-traceparent-propagation", title: "Propagating Context Across Queue Workers" },
@@ -398,7 +398,7 @@ Capturing 100% of health checks creates prohibitive storage bills. Apply probabi
     featured: true,
     coverImage: "/images/blog_nov27_wcag_keyboard_a11y.webp",
     pillar: "ui-ux-design",
-    authorName: "Anjali Das",
+    authorName: "Anjali",
     toc: [
       { id: "wcag-2-2-new-criteria", title: "What WCAG 2.2 AA Changes for Engineering" },
       { id: "focus-restoration-roving-tabindex", title: "Focus Restoration & Composite Widgets" },
@@ -447,7 +447,7 @@ Reference [W3C WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/
     featured: false,
     coverImage: "/images/blog_nov28_terraform_aws_ecs.webp",
     pillar: "cloud-devops",
-    authorName: "Vikash Kumar",
+    authorName: "Janki",
     toc: [
       { id: "state-isolation-oidc", title: "Environment State Isolation & Short-Lived OIDC" },
       { id: "ecs-fargate-module-boundaries", title: "ECS Fargate & Least-Privilege IAM Modules" },
@@ -496,7 +496,7 @@ When a misconfigured environment variable or failing container health probe brea
     featured: false,
     coverImage: "/images/blog_nov29_offline_mobile_sync.webp",
     pillar: "cross-platform-app-development",
-    authorName: "Rahul Sengupta",
+    authorName: "Janki",
     toc: [
       { id: "outbox-mutation-queue", title: "Local SQLite Storage & Outbox Queueing" },
       { id: "deterministic-merge-rules", title: "Conflict Resolution Without Blind Last-Write-Wins" },
@@ -549,7 +549,7 @@ Refer to the [SQLite Write-Ahead Logging Spec](https://sqlite.org/wal.html) and 
     featured: false,
     coverImage: "/images/blog_nov30_jsonld_entity_graph.webp",
     pillar: "seo",
-    authorName: "Anjali Das",
+    authorName: "Anjali",
     toc: [
       { id: "fragmented-blocks-problem", title: "The Pitfall of Disconnected Schema Snippets" },
       { id: "uri-id-node-linking", title: "Canonical @id Anchoring Across Routes" },
@@ -606,7 +606,7 @@ Follow [Google Search Central Structured Data Policies](https://developers.googl
     featured: false,
     coverImage: "/images/blog_dec01_swift_actors_concurrency.webp",
     pillar: "ios-app-development",
-    authorName: "Rahul Sengupta",
+    authorName: "Janki",
     toc: [
       { id: "mainactor-isolation-rules", title: "Strict MainActor Boundaries in SwiftUI" },
       { id: "coalesced-actor-refresh", title: "Single-Flight Token Coalescing with Actors" },
@@ -658,7 +658,7 @@ Verify memory ceilings under [Apple Swift Concurrency Documentation](https://dev
     featured: false,
     coverImage: "/images/blog_dec02_shopify_rust_wasm.webp",
     pillar: "shopify-bigcommerce-development",
-    authorName: "Anjali Das",
+    authorName: "Anjali",
     toc: [
       { id: "scripts-to-wasm-functions", title: "Replacing Legacy Scripts with Sandboxed Wasm" },
       { id: "graphql-input-scoping", title: "Bounding Input Queries & Instruction Limits" },
@@ -709,7 +709,7 @@ Follow [Shopify Functions Architecture Requirements](https://shopify.dev/docs/ap
     featured: false,
     coverImage: "/images/blog_dec03_android_baseline_profiles.webp",
     pillar: "android-app-development",
-    authorName: "Rahul Sengupta",
+    authorName: "Janki",
     toc: [
       { id: "compose-jit-cold-start", title: "Why Compose Cold Starts Lag on First Install" },
       { id: "macrobenchmark-generation", title: "Automating Baseline Profile Generation in CI" },
@@ -761,7 +761,7 @@ Marking \`includeInStartupProfile = true\` prioritizes critical launch classes i
     featured: false,
     coverImage: "/images/blog_dec04_salesforce_bulk_api2.webp",
     pillar: "salesforce",
-    authorName: "Vikash Kumar",
+    authorName: "Janki",
     toc: [
       { id: "rest-vs-bulk2-architecture", title: "When REST Batches Fail Large Nightly Syncs" },
       { id: "external-id-idempotent-csv", title: "RFC-4180 CSV Streaming & External ID Keys" },
@@ -810,7 +810,7 @@ Once the job enters \`JobComplete\` status per the [Salesforce Bulk API 2.0 Deve
     featured: true,
     coverImage: "/images/blog_dec05_pgvector_hybrid_rag.webp",
     pillar: "website-development",
-    authorName: "Priya Sharma",
+    authorName: "Anjali",
     toc: [
       { id: "pure-vector-blindspot", title: "Where Dense Embeddings Miss Exact Codes" },
       { id: "rrf-fusion-cte-sql", title: "Reciprocal Rank Fusion in Single-Pass SQL" },

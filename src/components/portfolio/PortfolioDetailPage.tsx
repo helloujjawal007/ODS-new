@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/seo/FaqSection";
@@ -334,7 +334,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
                     <div className="p-5">
                       <div className="flex items-center space-x-2 text-[11px] font-mono text-[#64748B] mb-2">
-                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || "Anjali Das"}</span>
+                        <span className="text-[#0F172A] font-medium">By {rPost.author?.name || PRIMARY_BLOG_AUTHOR.name}</span>
                         <span>·</span>
                         <span className="flex items-center">
                           <Clock className="w-3 h-3 mr-1 text-[#64748B]" />

@@ -17,7 +17,7 @@ export const DEC_POSTS_THU_FRI: BlogPost[] = [
       "shopify plus b2b vs bigcommerce b2b"
     ],
     category: "E-Commerce",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 9, 2026",
     publishedAtIso: "2026-12-09T09:00:00-05:00",
     publishedModifiedIso: "2026-12-09T09:00:00-05:00",
@@ -193,7 +193,7 @@ Planning a B2B Shopify Plus or BigCommerce build or platform migration? Reach ou
       "conversational search seo"
     ],
     category: "Technical SEO",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 9, 2026",
     publishedAtIso: "2026-12-09T13:00:00-05:00",
     publishedModifiedIso: "2026-12-09T13:00:00-05:00",
@@ -384,7 +384,7 @@ Want senior frontend and SEO architects to refactor your key commercial pages or
       "ux audit for saas"
     ],
     category: "UI/UX Design",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 10, 2026",
     publishedAtIso: "2026-12-10T09:00:00-05:00",
     publishedModifiedIso: "2026-12-10T09:00:00-05:00",
@@ -557,7 +557,7 @@ Ready for our product designers and React engineers to run these 25 checks again
       "how much does ux design cost"
     ],
     category: "UI/UX Design",
-    author: AUTHOR_DIRECTORY["Anjali Das"],
+    author: AUTHOR_DIRECTORY["Anjali"],
     publishedAt: "December 10, 2026",
     publishedAtIso: "2026-12-10T13:00:00-05:00",
     publishedModifiedIso: "2026-12-10T13:00:00-05:00",
