@@ -46,40 +46,10 @@ const portfolioSlugs = [
   "specialty-apparel-shopify-store"
 ];
 
-const blogSlugs = [
-  "salesforce-platform-events-change-data-capture-kafka",
-  "shopify-headless-vs-liquid-os-2-architecture-guide",
-  "hardening-content-security-policy-removing-x-powered-by",
-  "resolving-308-redirect-loops-canonical-desync-nextjs",
-  "crlf-header-injection-double-submit-race-conditions",
-  "salesforce-api-governor-limits-component-drift-case-study",
-  "nextjs-16-hydration-mismatch-turbopack-eval-postmortem",
-  "nextjs-16-partial-prerendering-performance-benchmark",
-  "automating-inbound-lead-qualification-webhooks-crm",
-  "bigcommerce-multi-storefront-b2b-dtc-architecture",
-  "chrome-extension-manifest-v3-migration-guide",
-  "shopify-theme-app-extensions-performance-guide",
-  "nextjs-vs-wordpress-2026-business-guide",
-  "technical-seo-checklist-for-high-growth-startups",
-  "flutter-vs-react-native-enterprise-comparison",
-  "salesforce-crm-integration-best-practices",
-  "react-19-server-actions-optimistic-ui-patterns",
-  "cloudflare-workers-edge-routing-signed-sessions",
-  "online-database-schema-migrations-expand-contract",
-  "end-to-end-type-safety-zod-openapi-typescript",
-  "distributed-rate-limiting-redis-token-bucket-algorithm",
-  "passkeys-webauthn-fido2-enterprise-authentication",
-  "opentelemetry-distributed-tracing-span-waterfalls",
-  "wcag-2-2-aa-keyboard-accessibility-react-tailwind",
-  "terraform-modular-aws-ecs-infrastructure-ci-cd",
-  "offline-first-mobile-sync-crdts-sqlite-wal",
-  "structured-data-json-ld-knowledge-graph-seo",
-  "ios-swiftui-concurrency-actors-memory-profiling",
-  "shopify-functions-rust-wasm-checkout-extensions",
-  "android-jetpack-compose-baseline-profiles-startup",
-  "salesforce-bulk-api-2-high-volume-data-cloud",
-  "rag-hybrid-vector-search-postgresql-pgvector-production"
-];
+const blogSlugs = fs
+  .readdirSync(path.join(process.cwd(), "src/blog"))
+  .filter((file) => file.endsWith(".tsx"))
+  .map((file) => file.replace(/\.tsx$/, ""));
 
 const locationSlugs = [
   "arizona",
