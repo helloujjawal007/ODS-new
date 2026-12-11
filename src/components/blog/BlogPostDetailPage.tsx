@@ -739,9 +739,22 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Author Bio Box - E-E-A-T Excellence */}
         <div className="w-full my-12 p-5 sm:p-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
-            {authorInitials}
-          </div>
+          {post.author?.avatar ? (
+            <div className="w-12 h-12 rounded-full overflow-hidden border border-[#BFDBFE] bg-white shrink-0 shadow-sm">
+              <Image
+                src={post.author.avatar}
+                alt={`${authorName} - ${authorRole}`}
+                width={96}
+                height={96}
+                sizes="48px"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ) : (
+            <div className="w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+              {authorInitials}
+            </div>
+          )}
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h4 className="font-semibold text-sm text-[#0F172A]">
@@ -751,9 +764,6 @@ export default async function BlogPostPage({ params }: PageProps) {
               </h4>
               <span className="text-[10px] font-mono bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded-[4px] border border-[#BFDBFE]">
                 {authorRole}
-              </span>
-              <span className="text-[10px] font-mono text-[#64748B]">
-                [PLACEHOLDER: confirm author]
               </span>
             </div>
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">

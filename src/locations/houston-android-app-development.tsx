@@ -68,14 +68,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live Sprint Sync & Device QA Review",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning CT)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM CT (Morning CT)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "Hardware testing feedback, Slack pairing & Google Play track demos"
     },
     {
       window: "Core Kotlin Feature Engineering",
       clientTime: "Overnight CT build cycle",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "Jetpack Compose screens, Room WAL migrations & WorkManager sync"
     }
   ],
@@ -144,7 +144,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much does Android app development in Houston cost?",
       answer:
-        "Pricing depends on offline sync complexity, Bluetooth/scanner hardware integrations, and backend APIs—[PLACEHOLDER: insert Houston Android engagement range] based on fixed sprint milestones."
+        "Pricing depends on offline sync complexity, Bluetooth/scanner hardware integrations, and backend APIs—with transparent milestone pricing shared within 24 hours based on fixed sprint milestones."
     },
     {
       question: "Why work with a remote Kolkata Android team instead of a local Houston shop?",

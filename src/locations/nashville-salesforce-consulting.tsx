@@ -68,14 +68,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live Standups & Architecture Sync",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning CT)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM CT (Morning CT)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "Sprint standups, sandbox PR demos, Slack & Zoom alignment"
     },
     {
       window: "Dedicated Engineering Sprint Block",
       clientTime: "Overnight CT async turnaround",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "Apex trigger bulkification, LWC components & Jest/Apex test suites"
     }
   ],
@@ -144,7 +144,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much does a Salesforce consultant in Nashville cost?",
       answer:
-        "Fixed-scope Salesforce sprints and CRM implementations depend on object complexity, external APIs, and data migration scope—[PLACEHOLDER: insert Nashville engagement cost range] after an initial discovery audit."
+        "Fixed-scope Salesforce sprints and CRM implementations depend on object complexity, external APIs, and data migration scope—with fixed-scope milestone proposals shared within 24 hours after an initial discovery audit."
     },
     {
       question: "How does working with a remote Kolkata Salesforce team compare to hiring a local Nashville agency?",

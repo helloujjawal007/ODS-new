@@ -83,13 +83,11 @@ if (!fs.existsSync("src/app/portfolio/[slug]/page.tsx")) {
   failures.push("[MISSING ROUTE] src/app/portfolio/[slug]/page.tsx");
 }
 
-const blogContent = fs.readFileSync("src/lib/blog-data.ts", "utf8");
-const schedBlogContent = fs.readFileSync("src/lib/scheduled-blog-posts.ts", "utf8");
-const blogSlugs = [
-  ...new Set(
-    [...(blogContent + "\n" + schedBlogContent).matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1])
-  )
-];
+const blogPostFiles = fs
+  .readdirSync("src/blog/posts")
+  .filter((f) => f.endsWith(".ts") && f !== "index.ts")
+  .map((f) => path.join("src/blog/posts", f));
+const blogSlugs = blogPostFiles.map((file) => path.basename(file, ".ts"));
 for (const slug of blogSlugs) {
   const p = path.join("src/blog", `${slug}.tsx`);
   if (!fs.existsSync(p)) failures.push(`[MISSING BLOG FILE] ${p}`);
@@ -158,7 +156,7 @@ const blogDetail = fs.readFileSync("src/components/blog/BlogPostDetailPage.tsx",
 if (!blogDetail.includes("tokenizeContentBlocks") || blogDetail.includes("AUTHOR_BIOS")) {
   failures.push("[BLOG] BlogPostDetailPage must use tokenizeContentBlocks and unified author records");
 }
-for (const blogFile of ["src/lib/blog-data.ts", "src/lib/scheduled-blog-posts.ts"]) {
+for (const blogFile of blogPostFiles) {
   const raw = fs.readFileSync(blogFile, "utf8");
   const fenceMatches = raw.match(/```/g) || [];
   if (fenceMatches.length % 2 !== 0) {
@@ -179,13 +177,7 @@ for (const match of authorsDataRaw.matchAll(/name:\s*"([^"]+)"/g)) {
     failures.push(`[AUTHORS] Unauthorized author profile "${match[1]}" in src/lib/authors-data.ts`);
   }
 }
-for (const file of [
-  "src/lib/blog-data.ts",
-  "src/lib/scheduled-blog-posts.ts",
-  "src/lib/dec-posts-mon-wed.ts",
-  "src/lib/dec-posts-thu-fri.ts",
-  "src/lib/dec-posts-sat-sun.ts"
-]) {
+for (const file of blogPostFiles) {
   const raw = fs.readFileSync(file, "utf8");
   for (const match of raw.matchAll(/authorName:\s*"([^"]+)"|AUTHOR_DIRECTORY\["([^"]+)"\]|"author":\s*\{\s*"name":\s*"([^"]+)"/g)) {
     const author = match[1] || match[2] || match[3];

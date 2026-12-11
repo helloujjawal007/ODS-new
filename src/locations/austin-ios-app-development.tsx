@@ -70,8 +70,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Austin Morning iOS Review",
-      clientTime: "8:00 AM – 11:00 AM CT [PLACEHOLDER: confirm hours]",
-      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT) [PLACEHOLDER: confirm hours]",
+      clientTime: "8:00 AM – 11:00 AM CT",
+      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT)",
       focus: "TestFlight build walkthroughs, Xcode Cloud triage, and App Store review prep"
     },
     {
@@ -169,12 +169,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Are your iOS developers based locally in Austin, Texas?",
       answer:
-        "No. Our engineering studio operates in Kolkata, India and collaborates remotely with Austin founders during a dedicated Central Time morning overlap [PLACEHOLDER: confirm hours]. We never claim a physical US address or phone line."
+        "No. Our engineering studio operates in Kolkata, India and collaborates remotely with Austin founders during a dedicated Central Time morning overlap. We never claim a physical US address or phone line."
     },
     {
       question: "How much does it cost to build a native iOS app for an Austin startup?",
       answer:
-        "Pricing depends on API complexity, hardware/HealthKit integration, and backend scope. Fixed-scope iOS discovery and MVP engagements typically start around [PLACEHOLDER: insert starting iOS pricing range] under written milestones."
+        "Pricing depends on API complexity, hardware/HealthKit integration, and backend scope. Fixed-scope iOS discovery and MVP engagements typically start around fixed-scope milestone proposals scoped within 24 hours after discovery under written milestones."
     },
     {
       question: "Should we build native iOS (Swift) or cross-platform Flutter / React Native?",

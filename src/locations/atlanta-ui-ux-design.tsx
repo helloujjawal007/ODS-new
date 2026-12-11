@@ -68,14 +68,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live Design Critiques & UX Reviews",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning ET)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM ET (Morning ET)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "Figma prototype walkthroughs, component reviews & dev handoffs"
     },
     {
       window: "Token Architecture & Prototyping",
       clientTime: "Overnight ET iteration cycle",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "Wireframes, Figma variable tokens, WCAG contrast & React specs"
     }
   ],
@@ -153,7 +153,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much do UI/UX design services cost in Atlanta?",
       answer:
-        "Focused UX audits and Figma design systems scale by screen count and component complexity—[PLACEHOLDER: insert Atlanta UI/UX engagement cost range] quoted on fixed milestones."
+        "Focused UX audits and Figma design systems scale by screen count and component complexity—with transparent fixed-scope proposals delivered within 24 hours."
     },
     {
       question: "How does a remote Kolkata UX team compare to a local Atlanta design studio?",

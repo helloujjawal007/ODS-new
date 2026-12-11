@@ -31,7 +31,8 @@ export const AUTHOR_PROFILES: AuthorProfile[] = [
       "E-Commerce Architecture (Shopify & BigCommerce)",
       "UI/UX Systems & WCAG 2.2 Accessibility",
       "Security Headers & Core Web Vitals"
-    ]
+    ],
+    avatar: "/images/team_architect_anjali.webp"
   },
   {
     slug: "janki",
@@ -46,23 +47,26 @@ export const AUTHOR_PROFILES: AuthorProfile[] = [
       "Native Android (Kotlin) & Cross-Platform Mobile",
       "Custom Software & SaaS Architecture",
       "Cloud Infrastructure (EKS, GKE & Terraform)"
-    ]
+    ],
+    avatar: "/images/team_architect_janki.webp"
   }
 ];
 
 export const AUTHOR_DIRECTORY: Record<
   "Anjali" | "Janki",
-  { name: string; role: string; bio: string }
+  { name: string; role: string; bio: string; avatar?: string }
 > = {
   "Anjali": {
     name: AUTHOR_PROFILES[0].name,
     role: AUTHOR_PROFILES[0].role,
-    bio: AUTHOR_PROFILES[0].bio
+    bio: AUTHOR_PROFILES[0].bio,
+    avatar: AUTHOR_PROFILES[0].avatar
   },
   "Janki": {
     name: AUTHOR_PROFILES[1].name,
     role: AUTHOR_PROFILES[1].role,
-    bio: AUTHOR_PROFILES[1].bio
+    bio: AUTHOR_PROFILES[1].bio,
+    avatar: AUTHOR_PROFILES[1].avatar
   }
 };
 

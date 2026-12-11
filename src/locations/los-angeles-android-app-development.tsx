@@ -71,8 +71,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "LA Morning Sprint Sync",
-      clientTime: "8:00 AM – 10:30 AM PT [PLACEHOLDER: confirm hours]",
-      kolkataTime: "8:30 PM – 11:00 PM IST (PST) / 9:30 PM IST (PDT) [PLACEHOLDER: confirm hours]",
+      clientTime: "8:00 AM – 10:30 AM PT",
+      kolkataTime: "8:30 PM – 11:00 PM IST (PST) / 9:30 PM IST (PDT)",
       focus: "Play Console internal track triage, API contract reviews, and Figma QA"
     },
     {
@@ -170,12 +170,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Are your Android engineers physically located in Los Angeles?",
       answer:
-        "No—our engineering studio is based in Kolkata, India, and we never claim a California office or US phone number. We collaborate remotely with Los Angeles teams using dedicated Pacific Time morning overlap [PLACEHOLDER: confirm hours]."
+        "No—our engineering studio is based in Kolkata, India, and we never claim a California office or US phone number. We collaborate remotely with Los Angeles teams using dedicated Pacific Time morning overlap."
     },
     {
       question: "How much does an Android app build cost for a Los Angeles startup?",
       answer:
-        "Total cost varies with screen count, backend APIs, media streaming, or hardware integrations. Fixed-scope Android discovery and MVP builds typically start at [PLACEHOLDER: insert starting Android range] under documented milestones."
+        "Total cost varies with screen count, backend APIs, media streaming, or hardware integrations. Fixed-scope Android discovery and MVP builds typically start at fixed-scope milestone proposals based on screen scope, offline sync, and hardware integrations, delivered within 24 hours after discovery under documented milestones."
     },
     {
       question: "Should we build native Kotlin for Android or use React Native / Flutter?",

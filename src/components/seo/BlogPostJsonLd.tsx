@@ -56,8 +56,7 @@ export function buildBlogGraph(post: BlogPost, faqs: FaqEntry[] = []) {
       name: authorName,
       jobTitle: authorRole,
       url: authorUrl,
-      worksFor: { "@id": orgId },
-      sameAs: ["[PLACEHOLDER: author's LinkedIn]"]
+      worksFor: { "@id": orgId }
     },
     {
       "@type": post.schemaType || "BlogPosting",

@@ -125,7 +125,7 @@ export default function AuthorsDirectoryPage() {
                         </Link>
                       </h2>
                       <span className="text-[11px] font-mono text-[#64748B] block mt-0.5">
-                        {author.location} · [PLACEHOLDER: confirm bio &amp; headshot]
+                        {author.location}
                       </span>
                     </div>
                   </div>

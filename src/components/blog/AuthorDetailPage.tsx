@@ -74,8 +74,7 @@ export default async function AuthorDetailPage({ params }: AuthorPageProps) {
       jobTitle: author.role,
       description: author.bio,
       url: `${SITE_CONFIG.url}/authors/${author.slug}/`,
-      worksFor: { "@id": `${SITE_CONFIG.url}/#organization` },
-      sameAs: ["[PLACEHOLDER: author's LinkedIn]"]
+      worksFor: { "@id": `${SITE_CONFIG.url}/#organization` }
     }
   };
 
@@ -121,9 +120,6 @@ export default async function AuthorDetailPage({ params }: AuthorPageProps) {
                 <span className="inline-flex items-center space-x-1 text-[11px] font-mono text-[#64748B]">
                   <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>{author.location}</span>
-                </span>
-                <span className="text-[11px] font-mono text-[#64748B]">
-                  [PLACEHOLDER: confirm bio &amp; LinkedIn]
                 </span>
               </div>
 

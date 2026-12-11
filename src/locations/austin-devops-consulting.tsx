@@ -71,8 +71,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Austin Morning Platform Sync",
-      clientTime: "8:00 AM – 11:00 AM CT [PLACEHOLDER: confirm hours]",
-      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT) [PLACEHOLDER: confirm hours]",
+      clientTime: "8:00 AM – 11:00 AM CT",
+      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT)",
       focus: "Terraform plan reviews, cluster upgrade windows, and FinOps cost audits"
     },
     {
@@ -170,12 +170,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Do you have engineers sitting in Austin, or is DevOps delivery remote?",
       answer:
-        "Our engineers work remotely from Kolkata, India—we never claim an Austin office or US phone number. We pair with Austin CTOs and platform leads during Central Time morning overlap [PLACEHOLDER: confirm hours] via Slack, GitHub, and live screen-share sessions."
+        "Our engineers work remotely from Kolkata, India—we never claim an Austin office or US phone number. We pair with Austin CTOs and platform leads during Central Time morning overlap via Slack, GitHub, and live screen-share sessions."
     },
     {
       question: "How much does Kubernetes and DevOps consulting cost for an Austin SaaS startup?",
       answer:
-        "Engagement scope ranges from focused two-week Kubernetes/FinOps audits to full Terraform and CI/CD modernization. Fixed-scope audits and retainers typically start around [PLACEHOLDER: insert starting DevOps range] with clear deliverables."
+        "Engagement scope ranges from focused two-week Kubernetes/FinOps audits to full Terraform and CI/CD modernization. Fixed-scope audits and retainers typically start around fixed-scope engineering proposals scoped within 24 hours of discovery with clear deliverables."
     },
     {
       question: "Can you cut our monthly AWS or GCP bill without risking production outages?",

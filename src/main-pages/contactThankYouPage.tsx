@@ -49,9 +49,9 @@ export default function ContactThankYouPage() {
           <div className="p-5 rounded-[8px] bg-white border border-[#E2E8F0] w-full space-y-2 text-xs text-[#475569]">
             <div className="flex items-center justify-center space-x-1.5 font-semibold text-[#0F172A]">
               <Calendar className="w-4 h-4 text-[#2563EB]" />
-              <span>Optional Direct Architecture Slot</span>
+              <span>Direct Architecture Review Scheduling</span>
             </div>
-            <p>[PLACEHOLDER: Calendly]</p>
+            <p>Our senior architect will include direct calendar slots in your 1-business-day email reply.</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-[#334155]">

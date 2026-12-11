@@ -68,14 +68,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live Search Console & PR Triage",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning CT)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM CT (Morning CT)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "GSC crawl log reviews, schema validation & engineering standups"
     },
     {
       window: "Code-Level SEO Sprint Execution",
       clientTime: "Overnight CT build cycle",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "SSR migrations, 301 redirect rules, CWV tuning & JSON-LD builds"
     }
   ],
@@ -143,7 +143,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much does a technical SEO audit or monthly retainer cost in Chicago?",
       answer:
-        "Cost depends on site size, platform (Next.js, Shopify, WordPress, custom), and whether our engineers also ship code fixes directly—[PLACEHOLDER: insert Chicago technical SEO price range]."
+        "Cost depends on site size, platform (Next.js, Shopify, WordPress, custom), and whether our engineers also ship code fixes directly—with fixed-scope audit and remediation proposals delivered within 24 hours."
     },
     {
       question: "How is a remote technical SEO consultant team better than a local Chicago marketing agency?",

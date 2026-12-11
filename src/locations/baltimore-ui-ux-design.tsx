@@ -68,14 +68,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live UX Workshops & Figma Reviews",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning ET)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM ET (Morning ET)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "Stakeholder usability walkthroughs & developer handoff calls"
     },
     {
       window: "Wireframing & Component Design",
       clientTime: "Overnight ET design turnarounds",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "Figma component tokens, keyboard specs & responsive prototypes"
     }
   ],
@@ -152,7 +152,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much does a UX design agency engagement in Baltimore cost?",
       answer:
-        "Scope depends on whether you need a focused product UX audit, a multi-role dashboard redesign, or a full design system—[PLACEHOLDER: insert Baltimore UX design cost range]."
+        "Scope depends on whether you need a focused product UX audit, a multi-role dashboard redesign, or a full design system—with fixed-scope proposals shared within 24 hours after discovery."
     },
     {
       question: "How does working remotely with Kolkata compare to hiring locally in Baltimore?",

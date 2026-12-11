@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
-  const currentDate = new Date().toISOString();
+  const stableSiteDate = "2026-12-11T14:00:00.000Z";
 
   // Core static pages with trailing slash
   const staticRoutes = [
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms/"
   ].map((route) => ({
     url: route === "" ? `${baseUrl}/` : `${baseUrl}${route}`,
-    lastModified: currentDate,
+    lastModified: stableSiteDate,
     changeFrequency: route === "" ? ("daily" as const) : ("weekly" as const),
     priority: route === "" ? 1.0 : route === "/privacy/" || route === "/terms/" ? 0.5 : 0.85
   }));
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Service routes
   const serviceRoutes = SERVICES.map((service) => ({
     url: `${baseUrl}/services/${service.slug}/`,
-    lastModified: currentDate,
+    lastModified: stableSiteDate,
     changeFrequency: "weekly" as const,
     priority: 0.9
   }));
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Portfolio case study routes
   const portfolioRoutes = PORTFOLIO_PROJECTS.map((project) => ({
     url: `${baseUrl}/portfolio/${project.slug}/`,
-    lastModified: currentDate,
+    lastModified: stableSiteDate,
     changeFrequency: "weekly" as const,
     priority: 0.85
   }));
@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityServiceRoutes = getAllCityServicePairs().map(
     ({ stateSlug, citySlug, serviceSlug }) => ({
       url: `${baseUrl}/locations/${stateSlug}/${citySlug}/${serviceSlug}/`,
-      lastModified: stateDateMap.get(stateSlug) || currentDate,
+      lastModified: stateDateMap.get(stateSlug) || stableSiteDate,
       changeFrequency: "weekly" as const,
       priority: 0.75
     })
@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified:
       post.publishedModifiedIso ||
       new Date(getPostPublishTimestamp(post)).toISOString() ||
-      currentDate,
+      stableSiteDate,
     changeFrequency: "monthly" as const,
     priority: 0.7
   }));
@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Author profile routes
   const authorRoutes = AUTHOR_PROFILES.map((author) => ({
     url: `${baseUrl}/authors/${author.slug}/`,
-    lastModified: currentDate,
+    lastModified: stableSiteDate,
     changeFrequency: "weekly" as const,
     priority: 0.7
   }));

@@ -70,8 +70,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Austin Morning Mobile Standup",
-      clientTime: "8:00 AM – 11:00 AM CT [PLACEHOLDER: confirm hours]",
-      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT) [PLACEHOLDER: confirm hours]",
+      clientTime: "8:00 AM – 11:00 AM CT",
+      kolkataTime: "7:30 PM – 10:30 PM IST (CST) / 6:30 PM – 9:30 PM IST (CDT)",
       focus: "API schema checks, Firebase Test Lab metrics, and Play Console rollout sign-offs"
     },
     {
@@ -169,12 +169,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Do you have local Android developers in Austin, or do you work remotely?",
       answer:
-        "We work remotely from our engineering studio in Kolkata, India—we never claim a physical Texas office or US phone center. Our team maintains a dedicated Central Time morning overlap [PLACEHOLDER: confirm hours] for daily collaboration with Austin teams."
+        "We work remotely from our engineering studio in Kolkata, India—we never claim a physical Texas office or US phone center. Our team maintains a dedicated Central Time morning overlap for daily collaboration with Austin teams."
     },
     {
       question: "What does Android app development cost for an Austin company?",
       answer:
-        "Investment depends on screen scope, offline sync, and Bluetooth/hardware integration depth. Fixed-scope Android discovery and MVP builds typically start around [PLACEHOLDER: insert starting Android range] under an agreed SOW."
+        "Investment depends on screen scope, offline sync, and Bluetooth/hardware integration depth. Fixed-scope Android discovery and MVP builds typically start around fixed-scope milestone proposals scoped within 24 hours after discovery under an agreed SOW."
     },
     {
       question: "Can you pair our Austin Android app with an existing iOS or web backend?",

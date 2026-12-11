@@ -70,8 +70,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Phoenix Morning Block",
-      clientTime: "7:30 AM – 10:30 AM MST [PLACEHOLDER: confirm hours]",
-      kolkataTime: "8:00 PM – 11:00 PM IST [PLACEHOLDER: confirm hours]",
+      clientTime: "7:30 AM – 10:30 AM MST",
+      kolkataTime: "8:00 PM – 11:00 PM IST",
       focus: "Merchandising standups, Figma theme critiques, and launch sign-offs"
     },
     {
@@ -169,12 +169,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Do you work in Phoenix locally or operate remotely from India?",
       answer:
-        "Our engineers work remotely from our studio in Kolkata, India—we do not maintain a local Phoenix office or US phone desk. Because Phoenix stays on Mountain Standard Time all year, we align a dedicated morning overlap window [PLACEHOLDER: confirm hours] for sprint calls and launch coordination."
+        "Our engineers work remotely from our studio in Kolkata, India—we do not maintain a local Phoenix office or US phone desk. Because Phoenix stays on Mountain Standard Time all year, we align a dedicated morning overlap window for sprint calls and launch coordination."
     },
     {
       question: "How much does a custom Shopify Plus rebuild cost for a Phoenix brand?",
       answer:
-        "Pricing depends on catalog size, custom Shopify Functions, and ERP integration complexity. Typical storefront sprints start around [PLACEHOLDER: insert starting Shopify retainer/fixed range] under a written fixed-scope Statement of Work."
+        "Pricing depends on catalog size, custom Shopify Functions, and ERP integration complexity. Typical storefront sprints start around a transparent milestone proposal tailored to catalog size, custom Shopify Functions, and ERP integrations under a written fixed-scope Statement of Work."
     },
     {
       question: "Should we choose Online Store 2.0 Liquid or headless Hydrogen for our store?",

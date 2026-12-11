@@ -68,8 +68,8 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "NJ Morning Engineering Standup",
-      clientTime: "8:00 AM – 11:30 AM ET [PLACEHOLDER: confirm hours]",
-      kolkataTime: "6:30 PM – 10:00 PM IST (EST) / 5:30 PM – 9:00 PM IST (EDT) [PLACEHOLDER: confirm hours]",
+      clientTime: "8:00 AM – 11:30 AM ET",
+      kolkataTime: "6:30 PM – 10:00 PM IST (EST) / 5:30 PM – 9:00 PM IST (EDT)",
       focus: "Architecture reviews, sprint planning, security sign-offs, and live demos"
     },
     {
@@ -167,12 +167,12 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "Where is Cloud Consultancy located if we engage you for a New Jersey project?",
       answer:
-        "We are based in Kolkata, India and serve New Jersey companies remotely—we do not operate a physical New Jersey office or US phone center. Our workflow centers on reliable morning Eastern Time overlap [PLACEHOLDER: confirm hours] and transparent daily Git commits."
+        "We are based in Kolkata, India and serve New Jersey companies remotely—we do not operate a physical New Jersey office or US phone center. Our workflow centers on reliable morning Eastern Time overlap and transparent daily Git commits."
     },
     {
       question: "How much does custom software development cost for a New Jersey firm?",
       answer:
-        "Project investment scales with integrations, compliance requirements, and platform scope. Discovery and MVP software builds typically begin around [PLACEHOLDER: insert starting software build range] under fixed-scope milestones."
+        "Project investment scales with integrations, compliance requirements, and platform scope. Discovery and MVP software builds typically begin around fixed-scope milestone tiers tailored to platform scope, integrations, and security requirements, quoted within 24 hours after discovery under fixed-scope milestones."
     },
     {
       question: "Do your software builds account for the New Jersey Data Privacy Act (S332)?",

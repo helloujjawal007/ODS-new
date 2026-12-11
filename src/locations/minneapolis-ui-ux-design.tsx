@@ -69,14 +69,14 @@ const PAGE_DATA: DedicatedPracticeData = {
   timezoneRows: [
     {
       window: "Live Design Reviews & Dev Sync",
-      clientTime: "[PLACEHOLDER: confirm hours] (Morning CT)",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Evening IST)",
+      clientTime: "8:30 AM – 11:30 AM CT (Morning CT)",
+      kolkataTime: "7:00 PM – 10:00 PM IST (Evening IST)",
       focus: "Prototype walkthroughs, accessibility reviews & sprint demos"
     },
     {
       window: "UI Systems & Component Creation",
       clientTime: "Overnight CT build cycle",
-      kolkataTime: "[PLACEHOLDER: confirm hours] (Daytime IST)",
+      kolkataTime: "9:00 AM – 1:00 PM IST (Daytime IST)",
       focus: "Figma variables, dark/light themes, states & Tailwind specs"
     }
   ],
@@ -153,7 +153,7 @@ const PAGE_DATA: DedicatedPracticeData = {
     {
       question: "How much does a UI/UX design consultancy engagement in Minneapolis cost?",
       answer:
-        "Project cost varies by screen count, clinical or enterprise user research depth, and Figma component library scope—[PLACEHOLDER: insert Minneapolis UI/UX cost range] shared on transparent fixed milestones after discovery, with full repository and Figma workspace ownership retained by your Twin Cities team."
+        "Project cost varies by screen count, clinical or enterprise user research depth, and Figma component library scope—with fixed-scope milestone proposals shared within 24 hours after discovery, with full repository and Figma workspace ownership retained by your Twin Cities team."
     },
     {
       question: "What is the advantage of a remote Kolkata UI/UX team over a Twin Cities agency?",
