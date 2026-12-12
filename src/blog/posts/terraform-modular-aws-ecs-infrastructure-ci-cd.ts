@@ -9,6 +9,8 @@ const post: BlogPost = {
   "category": "Performance",
   "publishedAt": "November 28, 2026",
   "publishedAtIso": "2026-11-28T00:00:00+05:30",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "featured": false,
   "coverImage": "/images/blog_nov28_terraform_aws_ecs.webp",
   "pillar": "cloud-devops",

@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "How to architect resilient bi-directional sync pipelines between your customer-facing web apps and Salesforce without hitting API rate caps or dropping leads.",
   "category": "Enterprise CRM",
   "publishedAt": "September 22, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "2 min read",
   "featured": false,
   "coverImage": "/images/blog_salesforce_lwc.webp",

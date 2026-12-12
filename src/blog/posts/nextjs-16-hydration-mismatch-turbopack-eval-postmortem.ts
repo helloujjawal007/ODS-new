@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "How our team diagnosed React 19 hydration mismatches in Turbopack SSR, resolved template eval bugs, and isolated client boundaries.",
   "category": "Web Development",
   "publishedAt": "October 22, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "2 min read",
   "featured": false,
   "coverImage": "/images/blog_nextjs_hydration_debugging.webp",

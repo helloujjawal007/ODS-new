@@ -11,7 +11,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPortfolioFaqs } from "@/lib/faq-data";
-import { getBreadcrumbJsonLd, getCaseStudyJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getCaseStudyJsonLd, getCaseStudyProductJsonLd, buildMetadata } from "@/lib/seo-config";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -63,6 +63,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     { name: project.client, url: `/portfolio/${project.slug}/` }
   ]);
   const caseStudySchema = getCaseStudyJsonLd(project);
+  const productSchema = getCaseStudyProductJsonLd(project);
   const siblingCaseStudies = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   const isSalesforce = project.slug === "b2b-salesforce-quoting-automation";
@@ -88,6 +89,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id={`schema-breadcrumb-${project.slug}`} data={breadcrumbSchema} />
       <JsonLd id={`schema-casestudy-${project.slug}`} data={caseStudySchema} />
+      <JsonLd id={`schema-product-${project.slug}`} data={productSchema} />
 
       <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />

@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Compare Headless Hydrogen/Next.js storefronts against Shopify OS 2.0 Liquid across hydration budgets, checkout apps, and 3-year TCO.",
   "category": "E-Commerce",
   "publishedAt": "November 18, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "4 min read",
   "featured": false,
   "coverImage": "/images/blog_shopify_headless_vs_liquid.webp",

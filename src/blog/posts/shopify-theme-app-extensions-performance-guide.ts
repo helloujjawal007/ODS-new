@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Build modular Shopify Theme App Extensions and Web Components that add merchant features without hurting Core Web Vitals.",
   "category": "E-Commerce",
   "publishedAt": "October 10, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "3 min read",
   "featured": false,
   "coverImage": "/images/blog_shopify_headless.webp",

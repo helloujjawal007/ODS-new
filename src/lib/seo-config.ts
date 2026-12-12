@@ -420,6 +420,40 @@ export function getCaseStudyJsonLd(project: {
   };
 }
 
+export function getCaseStudyProductJsonLd(project: {
+  id?: string;
+  slug: string;
+  title: string;
+  client: string;
+  industry: string;
+  category?: string;
+  summary: string;
+  image: string;
+}) {
+  const projectUrl = `${SITE_CONFIG.url}/portfolio/${project.slug}/`;
+  const imageUrl = project.image.startsWith("http")
+    ? project.image
+    : `${SITE_CONFIG.url}${project.image}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${projectUrl}#product`,
+    "url": projectUrl,
+    "name": project.title,
+    "description": project.summary,
+    "image": imageUrl,
+    ...(project.id ? { sku: project.id } : {}),
+    ...(project.category ? { category: project.category } : {}),
+    "brand": {
+      "@type": "Brand",
+      "name": SITE_CONFIG.name
+    },
+    "manufacturer": {
+      "@id": `${SITE_CONFIG.url}/#organization`
+    }
+  };
+}
+
 export function getProcessHowToJsonLd(
   steps: { number: string; title: string; desc: string }[]
 ) {

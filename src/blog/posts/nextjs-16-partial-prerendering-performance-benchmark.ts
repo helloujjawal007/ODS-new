@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Benchmarks on how Next.js 16 Partial Prerendering combines static edge delivery with dynamic streaming for sub-40ms TTFB and clean INP.",
   "category": "Web Development",
   "publishedAt": "October 12, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "3 min read",
   "featured": false,
   "coverImage": "/images/blog_cloud_infrastructure.webp",

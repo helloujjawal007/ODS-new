@@ -14,7 +14,7 @@ const post: BlogPost = {
   "category": "Web Development",
   "publishedAt": "December 12, 2026",
   "publishedAtIso": "2026-12-12T09:00:00-05:00",
-  "publishedModifiedIso": "2026-12-12T09:00:00-05:00",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
   "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "8 min read",
   "featured": true,

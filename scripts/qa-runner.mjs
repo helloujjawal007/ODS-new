@@ -512,7 +512,7 @@ async function runQA() {
     { path: "/services/website-development/", expectedTypes: ["BreadcrumbList", "Service", "FAQPage"] },
     { path: "/salesforce/", expectedTypes: ["BreadcrumbList", "Service", "FAQPage"] },
     { path: "/portfolio/", expectedTypes: ["BreadcrumbList", "CollectionPage", "ItemList", "FAQPage"] },
-    { path: "/portfolio/fintech-portfolio-dashboard/", expectedTypes: ["BreadcrumbList", "CreativeWork", "FAQPage"] },
+    { path: "/portfolio/fintech-portfolio-dashboard/", expectedTypes: ["BreadcrumbList", "CreativeWork", "Product", "FAQPage"] },
     { path: "/process/", expectedTypes: ["BreadcrumbList", "WebPage", "HowTo", "FAQPage"] },
     { path: "/blog/", expectedTypes: ["BreadcrumbList", "Blog", "ItemList", "FAQPage"] },
     { path: "/blog/react-19-server-actions-optimistic-ui-patterns/", expectedTypes: ["BreadcrumbList", "BlogPosting", "FAQPage"] },

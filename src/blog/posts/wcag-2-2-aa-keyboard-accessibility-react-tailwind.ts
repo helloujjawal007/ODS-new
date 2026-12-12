@@ -9,6 +9,8 @@ const post: BlogPost = {
   "category": "Web Development",
   "publishedAt": "November 27, 2026",
   "publishedAtIso": "2026-11-27T00:00:00+05:30",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "featured": true,
   "coverImage": "/images/blog_nov27_wcag_keyboard_a11y.webp",
   "pillar": "ui-ux-design",

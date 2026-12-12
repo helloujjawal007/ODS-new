@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Should your enterprise build with Flutter or React Native? We compare native compile speeds, ecosystem maturity, developer hiring availability, and long-term TCO.",
   "category": "Mobile Engineering",
   "publishedAt": "September 29, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "2 min read",
   "featured": false,
   "coverImage": "/images/blog_flutter_react_native.webp",

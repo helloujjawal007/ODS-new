@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Production web security guide: removing framework headers, configuring Content-Security-Policy with React hydration, and testing in CI.",
   "category": "Security",
   "publishedAt": "October 26, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "3 min read",
   "featured": false,
   "coverImage": "/images/blog_security_headers_csp.webp",

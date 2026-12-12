@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Architect loss-free inbound lead webhook queues using Next.js edge handlers, Redis retry buffers, and HMAC signature validation.",
   "category": "Enterprise CRM",
   "publishedAt": "October 12, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "3 min read",
   "featured": false,
   "coverImage": "/images/blog_crm_sync.webp",

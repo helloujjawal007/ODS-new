@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "A deep dive into structuring multi-region catalogs, localized checkout routing, and headless Next.js channels under a single BigCommerce control panel.",
   "category": "E-Commerce",
   "publishedAt": "October 11, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "2 min read",
   "featured": false,
   "coverImage": "/images/blog_core_web_vitals.webp",

@@ -8,6 +8,8 @@ const post: BlogPost = {
   "excerpt": "Why high-growth brands are migrating from monolithic WordPress themes to headless Next.js App Router architectures to slash bounce rates and supercharge organic SEO.",
   "category": "Web Development",
   "publishedAt": "October 8, 2026",
+  "publishedModifiedIso": "2026-12-12T23:50:00+05:30",
+  "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "3 min read",
   "featured": false,
   "coverImage": "/images/blog_nextjs_wordpress.webp",
