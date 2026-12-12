@@ -103,16 +103,24 @@ export default function HeroBanner() {
 
   return (
     <section
-      className="pt-12 pb-20 border-b border-[#E2E8F0] bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(37,99,235,0.08),transparent)]"
+      className="relative overflow-hidden pt-12 pb-20 border-b border-[#E2E8F0] bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(37,99,235,0.08),transparent)]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_40%,transparent_100%)]"
+      />
+      <div className="relative z-10 w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Hero Column */}
           <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1 rounded-full bg-white/90 border border-[#CBD5E1] text-[11px] font-mono text-[#334155] shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+              <span>Direct Senior Engineering · US-Timezone Overlap</span>
+            </div>
             {/* Dynamic Animated Heading */}
             <div
               className={`transition-all duration-300 ease-out transform min-h-[145px] sm:min-h-[120px] lg:min-h-[140px] flex flex-col justify-center ${
@@ -142,15 +150,15 @@ export default function HeroBanner() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <Link
                 href="/contact/"
-                className="px-6 py-3.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm inline-flex items-center justify-center space-x-2 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                className="group px-6 py-3.5 rounded-[8px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm inline-flex items-center justify-center space-x-2 transition-all shadow-md shadow-[#2563EB]/20 hover:shadow-lg hover:shadow-[#2563EB]/25 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Tell Us About Your Project</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <Link
                 href="/portfolio/"
-                className="px-6 py-3.5 rounded-[6px] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-medium text-sm border border-[#CBD5E1] hover:border-[#94A3B8] inline-flex items-center justify-center transition-all"
+                className="px-6 py-3.5 rounded-[8px] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-medium text-sm border border-[#CBD5E1] hover:border-[#94A3B8] shadow-2xs inline-flex items-center justify-center transition-all hover:-translate-y-0.5 active:translate-y-0"
               >
                 View Selected Work
               </Link>
@@ -196,9 +204,13 @@ export default function HeroBanner() {
           </div>
 
           {/* Right Hero Image (Synchronized with active slide) */}
-          <div className="lg:col-span-5">
-            <div className="bg-white p-2.5 rounded-[8px] border border-[#E2E8F0] shadow-sm">
-              <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#F1F5F9]">
+          <div className="lg:col-span-5 relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-[18px] bg-gradient-to-tr from-[#2563EB]/10 via-[#38BDF8]/5 to-transparent blur-xl"
+            />
+            <div className="relative bg-white p-2.5 rounded-[12px] border border-[#CBD5E1]/90 shadow-lg shadow-slate-900/[0.06] ring-1 ring-slate-900/[0.03]">
+              <div className="relative aspect-[4/3] rounded-[8px] overflow-hidden bg-[#F1F5F9]">
                 <div
                   className={`relative w-full h-full transition-opacity duration-300 ease-out ${
                     isFading ? "opacity-0" : "opacity-100"

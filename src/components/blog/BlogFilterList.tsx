@@ -70,7 +70,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
   return (
     <div className="font-sans">
       {/* Search & Category Filter Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 my-8 bg-white border border-[#E2E8F0] rounded-[8px] p-3.5 shadow-sm">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 my-8 bg-[#F8FAFC]/70 border border-[#E2E8F0] rounded-[10px] p-3.5 shadow-2xs">
         {/* Categories */}
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto" role="group" aria-label="Filter blog posts by category">
           {categories.map((cat) => (
@@ -79,10 +79,10 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
               type="button"
               aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#2563EB] text-white shadow-sm"
-                  : "bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#94A3B8]"
+                  ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-xs"
+                  : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#2563EB]/50 hover:bg-[#F8FAFC]"
               }`}
             >
               {cat}
@@ -112,7 +112,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
         <div className="my-10">
           <Link
             href={`/blog/${featuredPost.slug}/`}
-            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+            className="group card-elevated bg-white border border-[#E2E8F0] rounded-[12px] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#2563EB] cursor-pointer"
           >
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] bg-[#F1F5F9] overflow-hidden">
               <Image
@@ -165,7 +165,7 @@ export default function BlogFilterList({ posts }: BlogFilterListProps) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}/`}
-            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+            className="group card-elevated bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] cursor-pointer"
           >
             <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
               <Image

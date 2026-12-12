@@ -11,6 +11,7 @@ import HeroBanner from "@/components/sections/HeroBanner";
 import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
 import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
 import CtaSection from "@/components/sections/CtaSection";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
@@ -81,17 +82,18 @@ export default function HomePage() {
       <HeroBanner />
 
       {/* 2. CORE TECHNOLOGIES & PLATFORMS (Framed 90% Width Container with Compact Spacing) */}
-      <section className="py-2">
+      {/* 2. CORE TECHNOLOGIES & PLATFORMS */}
+      <section className="py-4">
         <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-3.5 px-4 shadow-2xs overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5 px-1">
+          <div className="w-full rounded-[10px] border border-[#CBD5E1]/80 bg-gradient-to-r from-[#F8FAFC] via-white to-[#F8FAFC] py-4 px-5 shadow-xs overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3 px-0.5">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
               <p className="text-[11px] uppercase tracking-wider font-mono text-[#0F172A] font-semibold">
-                Core Technologies & Platforms
+                Core Technologies &amp; Platforms
               </p>
             </div>
-            <span className="text-[10px] font-mono text-[#64748B] hidden sm:inline-block">
+            <span className="text-[11px] font-mono text-[#64748B] hidden sm:inline-block">
               Modern Full-Stack · Cloud Architecture · Salesforce CRM
             </span>
           </div>
@@ -101,8 +103,9 @@ export default function HomePage() {
             {techStack.map((tech, idx) => (
               <div
                 key={idx}
-                className="flex items-center space-x-2 px-3 py-1.5 rounded-[6px] bg-white border border-[#E2E8F0] text-xs shrink-0 shadow-2xs"
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-[7px] bg-white border border-[#E2E8F0] hover:border-[#93C5FD] hover:shadow-xs hover:-translate-y-0.5 transition-all text-xs shrink-0 shadow-2xs"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]/70 shrink-0" />
                 <span className="font-semibold text-[#0F172A]">{tech.name}</span>
                 <span className="text-[#64748B] font-mono text-[11px]">/ {tech.desc}</span>
               </div>
@@ -153,12 +156,13 @@ export default function HomePage() {
             </Link>
           </div>
 
+          <ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PORTFOLIO_PROJECTS.slice(0, 3).map((item) => (
               <Link
                 key={item.id}
                 href={`/portfolio/${item.slug}/`}
-                className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+                className="group card-elevated bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] cursor-pointer"
               >
                 <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
                   <Image
@@ -205,6 +209,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -232,12 +237,13 @@ export default function HomePage() {
             </Link>
           </div>
 
+          <ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {latestPosts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}/`}
-                className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#2563EB] hover:shadow-md transition-all"
+                className="group card-elevated bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#2563EB]"
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
@@ -284,6 +290,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          </ScrollReveal>
         </div>
       </section>
 

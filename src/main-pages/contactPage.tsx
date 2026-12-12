@@ -3,7 +3,7 @@ import Link from "next/link";
 import { 
   Mail, 
   Phone, 
-  MapPin, 
+  Globe2, 
   MessageSquare, 
   Clock, 
   ShieldCheck,
@@ -134,19 +134,17 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Office Coordinates */}
+            {/* Global Delivery Coverage */}
             <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 shadow-sm">
               <div className="flex items-center space-x-2 text-xs font-mono uppercase text-[#64748B] mb-2">
-                <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>Office Location</span>
+                <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                <span>Global Delivery</span>
               </div>
               <h4 className="font-serif text-base font-medium text-[#0F172A] mb-1">
-                Registered Engineering Studio
+                We Serve Clients Worldwide
               </h4>
               <p className="text-xs text-[#475569] leading-relaxed">
-                {SITE_CONFIG.contact.address} <br />
-                {SITE_CONFIG.contact.city}, West Bengal {SITE_CONFIG.contact.zip}, India <br />
-                <span className="text-[#0F172A] font-medium">Working with clients across US, UK, and worldwide.</span>
+                Remote-first software engineering and cloud architecture collaborating seamlessly across US, UK, Europe, and APAC timezones—with daily live overlap and direct senior engineer access.
               </p>
             </div>
 

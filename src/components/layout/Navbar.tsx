@@ -269,9 +269,9 @@ export default function Navbar() {
                   href={link.href}
                   onMouseEnter={() => setActiveMega(null)}
                   onClick={closeAllMenus}
-                  className={`px-3 py-2 rounded-[6px] transition-colors ${isActive
-                    ? "text-[#2563EB] font-semibold"
-                    : "text-[#0F172A] hover:text-[#2563EB]"
+                  className={`px-3 py-2 rounded-[6px] transition-all ${isActive
+                    ? "text-[#2563EB] font-semibold bg-[#EFF6FF]/60"
+                    : "text-[#0F172A] hover:text-[#2563EB] hover:bg-[#F8FAFC]"
                     }`}
                 >
                   {link.label}
@@ -285,10 +285,10 @@ export default function Navbar() {
             <Link
               href="/contact/"
               onClick={closeAllMenus}
-              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-4 py-2.5 rounded-[6px] transition-all inline-flex items-center space-x-1.5 shadow-sm hover:shadow-md"
+              className="group bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-4 py-2.5 rounded-[8px] transition-all inline-flex items-center space-x-1.5 shadow-sm shadow-[#2563EB]/20 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Tell us about your project</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
 

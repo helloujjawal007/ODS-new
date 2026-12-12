@@ -149,7 +149,7 @@ export default function TermsPage() {
             </p>
             <div className="text-xs text-[#0F172A] font-mono">
               Email: {SITE_CONFIG.contact.email} <br />
-              Location: {SITE_CONFIG.contact.address}, {SITE_CONFIG.contact.city}, India
+              Coverage: Serving clients worldwide
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link

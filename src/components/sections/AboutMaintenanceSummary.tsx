@@ -107,11 +107,11 @@ export default function AboutMaintenanceSummary() {
               <Link
                 key={idx}
                 href={pillar.linkHref}
-                className="bg-white border border-[#E2E8F0] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
+                className="card-elevated bg-white border border-[#E2E8F0] rounded-[10px] p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-[#2563EB] group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-[4px] font-medium">
@@ -148,7 +148,7 @@ export default function AboutMaintenanceSummary() {
         </div>
 
         {/* Dedicated Maintenance Banner Card */}
-        <div className="bg-white border border-[#CBD5E1] rounded-[8px] p-6 sm:p-8 shadow-xs mb-10 overflow-hidden relative">
+        <div className="bg-white border border-[#CBD5E1] rounded-[12px] p-6 sm:p-8 shadow-sm mb-10 overflow-hidden relative">
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#EFF6FF] to-transparent rounded-bl-full pointer-events-none -mr-16 -mt-16" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -185,7 +185,7 @@ export default function AboutMaintenanceSummary() {
               {maintenanceFeatures.map((item, fIdx) => (
                 <div
                   key={fIdx}
-                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3.5"
+                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-4 hover:bg-white hover:border-[#93C5FD] hover:shadow-xs transition-all"
                 >
                   <div className="flex items-center space-x-2 text-xs font-semibold text-[#0F172A] mb-1">
                     <Activity className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -205,12 +205,12 @@ export default function AboutMaintenanceSummary() {
           {telemetryStats.map((stat, idx) => (
             <div
               key={idx}
-              className="bg-white border border-[#E2E8F0] rounded-[6px] p-4 text-center shadow-2xs"
+              className="bg-white border border-[#E2E8F0] rounded-[10px] p-5 text-center shadow-xs hover:border-[#BFDBFE] hover:shadow-sm transition-all"
             >
-              <div className="text-2xl sm:text-3xl font-mono font-bold text-[#0F172A]">
+              <div className="text-2xl sm:text-3xl font-mono font-bold text-[#0F172A] tracking-tight">
                 {stat.value}
               </div>
-              <div className="text-xs text-[#64748B] font-mono mt-1">
+              <div className="text-xs text-[#64748B] font-mono mt-1.5">
                 {stat.label}
               </div>
             </div>

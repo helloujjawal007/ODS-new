@@ -126,10 +126,10 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-all ${
+              className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#2563EB] text-white shadow-xs"
-                  : "bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#94A3B8]"
+                  ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-xs"
+                  : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#2563EB]/50 hover:bg-[#F8FAFC]"
               }`}
             >
               {cat}
@@ -140,8 +140,12 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
         {/* Horizontal Scrollable Carousel */}
         <div className="relative">
           <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute right-0 top-0 bottom-4 w-12 bg-gradient-to-l from-white/90 to-transparent z-10"
+          />
+          <div
             ref={scrollContainerRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 px-1 -mx-4 sm:mx-0 px-4 sm:px-0"
+            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 -mx-4 sm:mx-0 px-4 sm:px-0"
             style={{ scrollbarWidth: "thin" }}
           >
             {filteredServices.map((s) => {
@@ -151,7 +155,7 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                   key={s.slug}
                   href={`/services/${s.slug}/`}
                   aria-label={`Explore ${s.title} architecture & scope`}
-                  className="service-carousel-card w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all group cursor-pointer"
+                  className="service-carousel-card card-elevated w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] cursor-pointer group"
                 >
                   {/* Visual Top Preview */}
                   <div>
@@ -169,7 +173,7 @@ export default function ServicesCardCarousel({ services }: ServicesCardCarouselP
                         {s.category}
                       </div>
 
-                      <div className="absolute bottom-3 right-3 p-2 rounded-[6px] bg-white/95 backdrop-blur-xs border border-[#E2E8F0] text-[#2563EB] shadow-xs">
+                      <div className="absolute bottom-3 right-3 p-2 rounded-[8px] bg-white/95 backdrop-blur-xs border border-[#E2E8F0] text-[#2563EB] shadow-xs group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors">
                         <Icon className="w-4 h-4" />
                       </div>
                     </div>

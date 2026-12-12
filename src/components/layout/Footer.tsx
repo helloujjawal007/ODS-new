@@ -6,7 +6,7 @@ import {
   ArrowRight, 
   Mail, 
   Phone, 
-  MapPin, 
+  Globe2, 
   Check, 
   Send,
   Loader2,
@@ -164,7 +164,7 @@ export default function Footer() {
                 href={SITE_CONFIG.social.github}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
+                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] hover:-translate-y-0.5 transition-all"
                 aria-label="GitHub profile"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -176,7 +176,7 @@ export default function Footer() {
                 href={SITE_CONFIG.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
+                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] hover:-translate-y-0.5 transition-all"
                 aria-label="LinkedIn company page"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -188,7 +188,7 @@ export default function Footer() {
                 href={SITE_CONFIG.social.twitter}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] transition-colors"
+                className="w-8 h-8 rounded-[6px] bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#2563EB] hover:-translate-y-0.5 transition-all"
                 aria-label="X (Twitter) profile"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -285,9 +285,9 @@ export default function Footer() {
             </p>
             <div className="space-y-2.5 text-[#94A3B8]">
               <div className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                <Globe2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
                 <span>
-                  {SITE_CONFIG.contact.address}, {SITE_CONFIG.contact.city}, West Bengal {SITE_CONFIG.contact.zip}, India
+                  Serving clients worldwide (US, UK, Europe &amp; APAC)
                 </span>
               </div>
               <div className="flex items-center space-x-2">

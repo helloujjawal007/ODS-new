@@ -48,10 +48,10 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
             type="button"
             aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-[6px] text-xs font-medium transition-all ${
+            className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
               selectedCategory === cat
-                ? "bg-[#2563EB] text-white shadow-sm"
-                : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#94A3B8]"
+                ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-xs"
+                : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#2563EB]/50 hover:bg-[#F8FAFC]"
             }`}
           >
             {cat}
@@ -65,7 +65,7 @@ export default function PortfolioFilterList({ projects }: PortfolioFilterListPro
           <Link
             key={project.id}
             href={`/portfolio/${project.slug}/`}
-            className="group bg-white border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] hover:shadow-md transition-all cursor-pointer"
+            className="group card-elevated bg-white border border-[#E2E8F0] rounded-[10px] overflow-hidden flex flex-col justify-between shadow-sm hover:border-[#2563EB] cursor-pointer"
           >
             <div className="relative aspect-[16/10] bg-[#F1F5F9] overflow-hidden">
               <Image
