@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getPublishedBlogPosts, getPostPublishTimestamp } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
+import { getPostPublishTimestamp } from "@/lib/blog-data";
 import { SITE_CONFIG } from "@/lib/seo-config";
 
 export const dynamic = "force-dynamic";

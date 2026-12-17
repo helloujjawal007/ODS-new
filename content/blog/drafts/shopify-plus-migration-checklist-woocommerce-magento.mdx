@@ -1,0 +1,144 @@
+---
+id: "post-05"
+title: "Shopify Plus Migration Checklist: WooCommerce & Magento"
+slug: "shopify-plus-migration-checklist-woocommerce-magento"
+description: "Follow a technical Shopify Plus migration checklist for WooCommerce and Magento stores to preserve SEO equity, 301 redirects, and checkout conversion."
+primaryQuery: "shopify migration checklist"
+secondaryQueries:
+  - "woocommerce to shopify migration"
+  - "magento to shopify"
+author: "Anjali Das [PLACEHOLDER: confirm]"
+status: "draft"
+publishDate: null
+dateModified: null
+category: "E-Commerce"
+pillar: "shopify-bigcommerce-development"
+ogImage: "/images/blog_dec09_shopify_bc_cc.webp"
+schemaType: "BlogPosting"
+directAnswer: "A successful Shopify Plus migration from WooCommerce or Magento requires freezing URL structure decisions early, mapping every legacy product, category, and blog URL via single-hop 301 redirects, migrating clean customer and order histories, verifying structured data and canonicals on staging, and monitoring Search Console crawl errors immediately after DNS cutover."
+relatedSlugs:
+  - "shopify-headless-vs-liquid-os-2-architecture-guide"
+  - "shopify-functions-rust-wasm-checkout-extensions"
+  - "shopify-theme-app-extensions-performance-guide"
+reverseLinks:
+  - "/services/shopify-bigcommerce-development/"
+  - "/locations/arizona/phoenix/shopify-bigcommerce-development/"
+  - "/locations/pennsylvania/pittsburgh/shopify-bigcommerce-development/"
+  - "/locations/north-carolina/raleigh/shopify-bigcommerce-development/"
+externalSources:
+  - name: "Shopify Developer Documentation"
+    url: "https://shopify.dev/docs"
+    verifiedAt: "2026-12-13T00:05:00+05:30"
+  - name: "Google Search Site Move with URL Changes"
+    url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+    verifiedAt: "2026-12-13T00:05:00+05:30"
+faq:
+  - q: "Will migrating from WooCommerce or Magento to Shopify Plus hurt our SEO rankings?"
+    a: "Temporary ranking fluctuations can happen during any URL structure change, but permanent traffic loss is almost always caused by missing 301 redirects, dropped metadata, or blocked staging assets. Following a verified 1-to-1 redirect map and Google's site-move checklist protects organic equity."
+  - q: "How does Shopify's URL structure differ from WooCommerce and Magento?"
+    a: "Shopify uses opinionated path prefixes such as /products/, /collections/, /pages/, and /blogs/. Because legacy WooCommerce or Magento stores often use custom category slugs or .html suffixes, you must build an exact 301 redirect matrix before launch."
+  - q: "Should we choose Shopify OS 2.0 Liquid or headless Hydrogen during migration?"
+    a: "For most brands migrating off WooCommerce or Magento, Shopify OS 2.0 Liquid delivers faster time-to-value, lower total cost of ownership, and native compatibility with Checkout Extensibility and Theme App Extensions. Reserve headless builds for strict multi-brand or custom frontend requirements."
+  - q: "When should we test 301 redirects before DNS cutover?"
+    a: "Import and test your complete redirect CSV on your Shopify staging store before launch day, then run an automated HTTP status script against the top organic and backlinked URLs immediately after DNS cutover to confirm single-hop 301s to 200 OK."
+---
+
+Every **shopify migration checklist** succeeds or fails on two things: data integrity and organic search preservation. Brands leaving WooCommerce or Magento for Shopify Plus rarely struggle with adding products to a cart—they struggle when hundreds of high-converting category pages, `.html` product URLs, and backlinked blog posts suddenly return `404` after DNS cutover.
+
+Following [Google's site move with URL changes documentation](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) alongside [Shopify Developer Documentation](https://shopify.dev/docs) lets your engineering team treat the migration as a deterministic release rather than a traffic gamble.
+
+## Pre-Migration Architecture: Liquid OS 2.0 vs. Headless
+
+Before exporting a single SKU, lock your storefront architecture. Many teams migrating off Magento over-complicate their new stack by jumping straight to headless without checking the operational cost. Review our [Shopify Headless vs. Liquid OS 2.0 TCO benchmark](/blog/shopify-headless-vs-liquid-os-2-architecture-guide/) to confirm whether native OS 2.0 Liquid plus [Rust Wasm Shopify Functions](/blog/shopify-functions-rust-wasm-checkout-extensions/) covers your checkout and discounting rules cleanly.
+
+## Phase-by-Phase Shopify Plus Migration Checklist
+
+Use this checklist to sequence engineering, SEO, and QA tasks across your migration:
+
+| Phase | Core Engineering & SEO Tasks | Owner |
+| --- | --- | --- |
+| 1. Discovery & Crawl Baseline | Export all indexed URLs from Search Console, GA4 top landing pages, backlinks, and XML sitemaps | Technical SEO + Dev |
+| 2. Data & Catalog Modeling | Map WooCommerce/Magento attributes, variants, metafields, and B2B price lists into Shopify | Solutions Architect |
+| 3. 301 Redirect Matrix | Build 1-to-1 CSV mapping every legacy URL (`/product-category/`, `.html`, pagination) to `/collections/` or `/products/` | Technical SEO |
+| 4. Theme & App Extensions | Implement OS 2.0 theme, [Theme App Extensions](/blog/shopify-theme-app-extensions-performance-guide/), and Checkout Extensibility | Shopify Engineer |
+| 5. Staging QA & Load Check | Verify `noindex` on staging, test checkout/tax/shipping, and validate JSON-LD `Product` & `BreadcrumbList` | QA + Architect |
+| 6. Cutover & Post-Launch | Flip DNS, remove password gate, submit new sitemap, and run automated 301/200 verification | Dev + SEO |
+
+Need a senior engineering team to execute your migration with zero lost URLs? [Get a fixed-scope quote in 24 hours](/contact/?service=shopify-bigcommerce-development).
+
+## Our Real Redirect-Mapping Process
+
+Shopify enforces `/products/`, `/collections/`, `/pages/`, and `/blogs/` path prefixes, which means almost every WooCommerce or Magento URL changes on migration day. Guessing redirect rules with regex wildcards alone leaves edge-case 404s on your highest-value SKUs.
+
+[PLACEHOLDER: first-hand proof — insert Cloud Consultancy's real redirect-mapping steps, CSV validation script, or anonymized migration checklist]
+
+At a minimum, make sure your redirect process covers:
+
+1. **All 200-OK Legacy URLs:** Crawl the live WooCommerce or Magento store first so you have an exact inventory of every product, category, tag, and CMS page.
+2. **Search Console & Backlink URLs:** Merge the last 12–16 months of Search Console landing pages and external backlink targets so even older seasonal URLs redirect cleanly.
+3. **Single-Hop Enforcement:** Never redirect `/old-cat/item.html` → `/products/item/` → `/products/new-handle/`. Resolve chains in your CSV so every legacy URL hits its final destination in one `301`.
+4. **Canonical & Parameter Hygiene:** Strip legacy Magento filter parameters (`?dir=`, `?order=`, `?p=`) cleanly and verify self-referencing canonicals on every new collection and product template.
+
+## Migrating Data Without Breaking Customer Experience
+
+Beyond URLs, three operational details separate smooth launches from support headaches:
+
+- **Customer Passwords & Account Activation:** Password hashes from WooCommerce (WordPress PHPass/bcrypt) and Magento cannot be imported directly into Shopify. Plan a clean bulk account-invite email sequence after launch so returning buyers activate seamlessly.
+- **Order History & Tax Reconciliation:** Import historical orders with accurate status tags and SKU references so customer service teams do not have to keep the legacy Magento admin running indefinitely.
+- **B2B & Wholesale Pricing Rules:** If you run wholesale tiers alongside DTC, structure Shopify Plus B2B catalogs and company locations cleanly before cutover rather than bolting on legacy discount scripts.
+
+## What We See in Practice
+
+Across our [Shopify & BigCommerce Development](/services/shopify-bigcommerce-development/) work—supporting US merchants in [Phoenix](/locations/arizona/phoenix/shopify-bigcommerce-development/), [Pittsburgh](/locations/pennsylvania/pittsburgh/shopify-bigcommerce-development/), and [Raleigh](/locations/north-carolina/raleigh/shopify-bigcommerce-development/)—the biggest post-migration surprises happen when legacy WordPress plugins or Magento extensions secretly controlled URLs, schema, or shipping rules that nobody documented before kickoff.
+
+Working from Kolkata, India with dedicated US-timezone overlap, our engineers run a full pre-cutover crawl diff and post-cutover HTTP verification script on launch day so your marketing and ops teams have verified 200/301 telemetry within hours of DNS propagation.
+
+## Post-Launch 72-Hour Verification Protocol
+
+Do not treat DNS propagation as the finish line. Execute these checks over the first 72 hours:
+
+1. **Verify `robots.txt` and `sitemap.xml`:** Confirm staging `noindex` tags are gone and Shopify's live `/sitemap.xml` is submitted in Google Search Console.
+2. **Run Automated Redirect & 404 Checks:** Crawl your legacy URL list against the live domain and fix any remaining 404s immediately in Shopify URL Redirects.
+3. **Inspect Live Structured Data:** Confirm `Product`, `Offer`, and `BreadcrumbList` JSON-LD render cleanly with accurate pricing and availability.
+4. **Monitor Server & Checkout Telemetry:** Watch real-time checkout completion, payment gateway webhooks, and 404 logs in Search Console for 14 days.
+
+## Technical SEO Details Often Missed During WooCommerce & Magento Moves
+
+Beyond basic product and collection redirects, five technical SEO details frequently trip up migration teams:
+
+1. **Trailing Slashes & Case Sensitivity:** WooCommerce and Magento often serve mixed-case or trailing-slash URLs (`/Category/Item/`). Normalize your redirect CSV in lowercase and test how Shopify handles trailing slashes so legacy backlinks resolve cleanly without extra redirect hops.
+2. **Blog & Editorial Content Migration:** Do not leave high-performing buying guides or educational articles behind on WordPress without a plan. Either migrate them cleanly to `/blogs/<handle>/<slug>` with 301 redirects, accurate `author` and `datePublished` metadata, and preserved internal links, or keep them cleanly routed under a reverse proxy if business rules require it.
+3. **Pagination, Faceted Filters & Search URLs:** Legacy WooCommerce `?orderby=` or Magento layered navigation URLs should never be indexed on the new Shopify store. Verify canonicals on Shopify collection pagination and filter states point cleanly to the primary collection URL.
+4. **Image Alt Text & Filename Hygiene:** Preserve descriptive `alt` attributes when importing product galleries and editorial images so Google Image Search equity transfers alongside page rankings.
+5. **App & Pixel Cleanliness:** Migration is the best moment to strip years of accumulated third-party marketing scripts and legacy tags. Use Shopify's sandboxed Web Pixels and Checkout Extensibility rather than injecting heavy inline scripts that degrade Core Web Vitals.
+
+## Common Migration Pitfalls and How to Prevent Them
+
+- **Launching with Password Protection Left Enabled or `Disallow: /` Cached:** Always verify `curl -I` and `curl -s https://yourdomain.com/robots.txt` within five minutes of DNS cutover.
+- **Forgetting ERP, 3PL, and Accounting Webhooks:** Test order creation, fulfillment sync, inventory reservation, and refund webhooks end-to-end in a staging sandbox before flipping production DNS.
+- **Skipping Redirect Testing on Top 100 Revenue Pages:** Export your top 100 organic landing pages from GA4 and Search Console and verify every single one resolves to its exact equivalent product or collection in one `301` hop.
+
+## Launching Checkout Extensibility, Taxes & Payment Gateways Safely
+
+On Shopify Plus, checkout customization runs through **Checkout Extensibility** (UI extensions, Web Pixels, and Shopify Functions) rather than editing `checkout.liquid`. During a WooCommerce or Magento migration, treat checkout verification as its own dedicated QA gate:
+
+1. **Tax & Nexus Parity:** Reconcile state-by-state sales tax rules, tax-exempt B2B customer flags, and digital vs. physical product tax codes against your legacy store's historical invoices.
+2. **Shipping Rates & Carrier Webhooks:** Test real-time carrier-calculated rates, free-shipping thresholds, and multi-origin fulfillment routing across domestic and international test addresses.
+3. **Discount & Cart Tier Rules:** Port complex Magento cart price rules or WooCommerce dynamic pricing plugins into sandboxed Rust/Wasm **Shopify Functions** so discounts execute deterministically in sub-millisecond time without fragile frontend scripts.
+4. **End-to-End Order Placement & Refunds:** Place real test orders using each payment method (card, Shop Pay, Apple Pay, and net-terms B2B checkout if applicable), confirm order confirmation emails, and verify fulfillment/refund sync back to your ERP or 3PL.
+
+## Launch-Day Cutover Runbook (60-Minute Window)
+
+Keep launch day calm by lowering DNS TTL to 300 seconds 48 hours ahead of time, freezing catalog edits on the legacy store during the final delta sync, importing final customer/order deltas, switching DNS records, disabling the Shopify storefront password, and immediately running your automated 301/200 status-code verification script.
+
+## Post-Migration Performance & Core Web Vitals Checklist
+
+After your 301 redirects and checkout flows are verified, run Lighthouse and Web Vitals checks across your new Shopify Plus home, collection, and product templates. Confirm hero images preload cleanly without layout shifts, third-party chat or review widgets defer until after main-thread hydration, and no legacy tracking pixels fire duplicate purchase events. Also verify that international currencies, hreflang tags (if using Shopify Markets), and customer account login flows render cleanly across mobile Safari and Chrome before scaling paid acquisition traffic, and keep your legacy store in read-only backup mode for 30 days.
+
+Planning a move from WooCommerce or Magento to Shopify Plus? [Get a fixed-scope quote in 24 hours](/contact/?service=shopify-bigcommerce-development) with 100% code and IP ownership.
+
+---
+
+**About the Author:** [PLACEHOLDER: confirm Anjali Das's bio/title wording]. Learn more on our [About page](/about/) or [Anjali's author profile](/authors/anjali/).
+
+**Last updated:** [Draft — unpublished]

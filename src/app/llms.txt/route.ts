@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { SITE_CONFIG } from "@/lib/seo-config";
 import { SERVICES } from "@/lib/services-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
 import { LOCATIONS } from "@/lib/locations-data";
 import { CITY_LIST } from "@/lib/cities";
 import { CITY_SERVICE_LIST } from "@/lib/city-services-data";

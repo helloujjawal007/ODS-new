@@ -11,16 +11,20 @@ export interface BlogExternalSource {
   name: string;
   url: string;
   httpStatus?: number;
+  verifiedAt?: string;
   verify?: boolean;
 }
 
 export interface BlogPost {
+  id?: string;
   slug: string;
   title: string;
   metaTitle?: string;
   excerpt: string;
   primaryQuery?: string;
   secondaryQueries?: string[];
+  status?: "draft" | "published";
+  reverseLinks?: string[];
   category:
     | "Web Development"
     | "Technical SEO"
@@ -103,6 +107,7 @@ export const PRIMARY_BLOG_AUTHOR = {
 
 export const BLOG_POSTS: BlogPost[] = ALL_BLOG_POSTS.map((post) => ({
   ...post,
+  status: "published" as const,
   author:
     post.author?.name === "Janki"
       ? AUTHOR_DIRECTORY["Janki"]
@@ -111,6 +116,7 @@ export const BLOG_POSTS: BlogPost[] = ALL_BLOG_POSTS.map((post) => ({
 })).sort((a, b) => getPostPublishTimestamp(b) - getPostPublishTimestamp(a));
 
 export function isPostPublished(post: BlogPost, referenceNow: Date = new Date()): boolean {
+  if (post.status === "draft") return false;
   return getPostPublishTimestamp(post) <= referenceNow.getTime();
 }
 

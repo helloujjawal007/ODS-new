@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RelatedReading from "@/components/seo/RelatedReading";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
@@ -680,6 +681,8 @@ export default function CityServicePage({
             </div>
           </div>
         </section>
+
+        <RelatedReading pagePath={`/locations/${stateSlug}/${citySlug}/${serviceSlug}/`} />
       </div>
 
       {/* Sticky Mobile Quote Bar */}

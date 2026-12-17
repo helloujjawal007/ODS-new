@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T00:05:00+05:30",
+  "entries": [
+    {
+      "id": "post-01",
+      "title": "Google December 2026 Spam Update: What to Check Now",
+      "slug": "google-december-2026-spam-update-what-to-check",
+      "primaryQuery": "google spam update december 2026",
+      "secondaryQueries": ["google spam update", "spam update recovery"],
+      "evidence": "Google began the spam update Dec 8, 2026 and named no tactics.",
+      "targetPages": [
+        "/services/seo/",
+        "/locations/illinois/chicago/seo-technical-seo/"
+      ],
+      "status": "drafted",
+      "author": "Anjali",
+      "suggestedDate": "2026-12-14T09:00:00-05:00",
+      "publishedAt": null,
+      "notes": "State only what Google has published; add Last checked line and [VERIFY] rollout status; [PLACEHOLDER: our GSC numbers]."
+    },
+    {
+      "id": "post-02",
+      "title": "How Much Does a Technical SEO Audit Cost in 2026?",
+      "slug": "technical-seo-audit-cost-2026",
+      "primaryQuery": "technical seo audit cost",
+      "secondaryQueries": ["technical seo audit pricing", "seo audit cost"],
+      "evidence": "US queries 'technical seo audit tampa/phoenix/chicago' and 'technical seo {city}' are our largest US query group.",
+      "targetPages": [
+        "/services/seo/",
+        "/locations/illinois/chicago/seo-technical-seo/",
+        "/locations/florida/tampa/seo-technical-seo/",
+        "/locations/arizona/phoenix/seo-technical-seo/",
+        "/locations/california/los-angeles/seo-technical-seo/"
+      ],
+      "status": "drafted",
+      "author": "Anjali",
+      "suggestedDate": "2026-12-14T13:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Include scope table [PLACEHOLDER] and pricing placeholders [PLACEHOLDER]."
+    },
+    {
+      "id": "post-03",
+      "title": "How to Choose a Salesforce Consultant: 15 Questions",
+      "slug": "how-to-choose-a-salesforce-consultant",
+      "primaryQuery": "how to choose a salesforce consultant",
+      "secondaryQueries": ["salesforce consultant", "salesforce partner vs freelancer"],
+      "evidence": "US queries for 'salesforce consultant nashville/charlotte/chicago/portland'.",
+      "targetPages": [
+        "/salesforce/",
+        "/locations/tennessee/nashville/salesforce-consulting/",
+        "/locations/north-carolina/charlotte/salesforce-consulting/",
+        "/locations/illinois/chicago/salesforce-consulting/",
+        "/locations/oregon/portland/salesforce-consulting/"
+      ],
+      "status": "drafted",
+      "author": "Vikash Kumar [PLACEHOLDER: confirm]",
+      "suggestedDate": "2026-12-15T09:00:00-05:00",
+      "publishedAt": null,
+      "notes": "15 vetting questions; confirm author Vikash Kumar."
+    },
+    {
+      "id": "post-04",
+      "title": "Salesforce Flow vs Apex: Which Automation Should You Build?",
+      "slug": "salesforce-flow-vs-apex-automation",
+      "primaryQuery": "salesforce flow vs apex",
+      "secondaryQueries": ["salesforce automation consultant"],
+      "evidence": "'salesforce automation consultant nearby' (10 US impressions).",
+      "targetPages": [
+        "/salesforce/",
+        "/locations/california/los-angeles/salesforce-consulting/"
+      ],
+      "status": "drafted",
+      "author": "Janki",
+      "suggestedDate": "2026-12-15T13:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Include decision table from our builds [PLACEHOLDER]."
+    },
+    {
+      "id": "post-05",
+      "title": "Shopify Plus Migration Checklist: WooCommerce & Magento",
+      "slug": "shopify-plus-migration-checklist-woocommerce-magento",
+      "primaryQuery": "shopify migration checklist",
+      "secondaryQueries": ["woocommerce to shopify migration", "magento to shopify"],
+      "evidence": "'shopify development company phoenix' is top US query; 'woocommerce development raleigh'.",
+      "targetPages": [
+        "/services/shopify-bigcommerce-development/",
+        "/locations/arizona/phoenix/shopify-bigcommerce-development/",
+        "/locations/pennsylvania/pittsburgh/shopify-bigcommerce-development/",
+        "/locations/north-carolina/raleigh/shopify-bigcommerce-development/"
+      ],
+      "status": "drafted",
+      "author": "Anjali Das [PLACEHOLDER: confirm]",
+      "suggestedDate": "2026-12-16T09:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Include real redirect-mapping steps [PLACEHOLDER]; confirm author Anjali Das."
+    },
+    {
+      "id": "post-06",
+      "title": "iOS App Development Cost in 2026: What Drives the Price",
+      "slug": "ios-app-development-cost-2026",
+      "primaryQuery": "ios app development cost",
+      "secondaryQueries": ["how much does it cost to build an iphone app", "ipad app development cost"],
+      "evidence": "'los angeles ca ios app development' (23 US impressions).",
+      "targetPages": [
+        "/services/ios-app-development/",
+        "/locations/california/los-angeles/ios-app-development/",
+        "/locations/texas/austin/ios-app-development/",
+        "/portfolio/telehealth-ios-consultation-app/"
+      ],
+      "status": "drafted",
+      "author": "Janki",
+      "suggestedDate": "2026-12-16T13:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Cost-driver table with [PLACEHOLDER] ranges; only timeline allowed is 6 weeks to TestFlight from telehealth case."
+    },
+    {
+      "id": "post-07",
+      "title": "DevOps Support Retainer: What's Included and What It Costs",
+      "slug": "devops-support-retainer-what-is-included",
+      "primaryQuery": "devops support retainer",
+      "secondaryQueries": ["devops managed services", "devops support nyc"],
+      "evidence": "'devops support nyc / devops support services nyc' (~30 US impressions across variants).",
+      "targetPages": [
+        "/services/cloud-devops/",
+        "/locations/new-york/new-york/devops-consulting/",
+        "/locations/texas/austin/devops-consulting/"
+      ],
+      "status": "drafted",
+      "author": "Janki",
+      "suggestedDate": "2026-12-17T09:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Only site-stated SLA facts (under 15-min critical response, 99.98% uptime, 100% IP ownership); other terms [PLACEHOLDER]."
+    },
+    {
+      "id": "post-08",
+      "title": "How to Choose a Web Development Company (RFP Checklist)",
+      "slug": "how-to-choose-a-web-development-company-checklist",
+      "primaryQuery": "how to choose a web development company",
+      "secondaryQueries": ["web development rfp template", "web development company checklist"],
+      "evidence": "US queries 'web development indianapolis / kansas city / houston / pittsburgh'.",
+      "targetPages": [
+        "/services/website-development/",
+        "/locations/indiana/indianapolis/website-development/",
+        "/locations/missouri/kansas-city/website-development/",
+        "/locations/texas/houston/website-development/",
+        "/locations/pennsylvania/pittsburgh/website-development/"
+      ],
+      "status": "drafted",
+      "author": "Anjali",
+      "suggestedDate": "2026-12-17T13:00:00-05:00",
+      "publishedAt": null,
+      "notes": "12-point checklist + copyable RFP template."
+    },
+    {
+      "id": "post-09",
+      "title": "React Native for Business Apps: When It's the Right Call",
+      "slug": "react-native-for-business-apps-when-to-choose",
+      "primaryQuery": "react native for business apps",
+      "secondaryQueries": ["react native development company", "cross platform app development"],
+      "evidence": "'kansas city react native development' and 'raleigh mobile app development' (14 US impressions).",
+      "targetPages": [
+        "/services/cross-platform-app-development/",
+        "/locations/missouri/kansas-city/cross-platform-app-development/",
+        "/locations/north-carolina/raleigh/android-app-development/",
+        "/locations/texas/austin/cross-platform-app-development/"
+      ],
+      "status": "drafted",
+      "author": "Janki",
+      "suggestedDate": "2026-12-18T09:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Include decision matrix [PLACEHOLDER]."
+    },
+    {
+      "id": "post-10",
+      "title": "Technical SEO for SaaS and Cloud Companies: 10 Priorities",
+      "slug": "technical-seo-for-saas-and-cloud-companies",
+      "primaryQuery": "technical seo for saas",
+      "secondaryQueries": ["seo for cloud computing companies", "seo consultants for cloud services"],
+      "evidence": "'seo consultants for cloud services' (14 US impressions).",
+      "targetPages": [
+        "/services/seo/",
+        "/portfolio/saas-technical-seo-architecture/"
+      ],
+      "status": "drafted",
+      "author": "Anjali",
+      "suggestedDate": "2026-12-18T13:00:00-05:00",
+      "publishedAt": null,
+      "notes": "Use only the real +160% organic search impressions metric from saas-technical-seo-architecture."
+    }
+  ]
+}

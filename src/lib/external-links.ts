@@ -38,7 +38,7 @@ const REFERENCE_CATALOG = {
   },
   owaspHeaders: {
     label: "OWASP Secure Headers Project",
-    href: "https://owasp.org/www-project-secure-headers/",
+    href: "https://owasp.org/projects/secure-headers-project",
     source: "OWASP Foundation",
     description: "Industry benchmarks for CSP, HSTS, X-Frame-Options, and header hardening."
   },
@@ -62,7 +62,7 @@ const REFERENCE_CATALOG = {
   },
   bigcommerceDocs: {
     label: "BigCommerce Developer Center",
-    href: "https://developer.bigcommerce.com",
+    href: "https://docs.bigcommerce.com/developer/docs/overview/quick-start",
     source: "BigCommerce",
     description: "Multi-storefront APIs, B2B catalog sync, and Stencil customization."
   },
@@ -80,7 +80,7 @@ const REFERENCE_CATALOG = {
   },
   mulesoftDocs: {
     label: "MuleSoft Documentation",
-    href: "https://docs.mulesoft.com",
+    href: "https://docs.mulesoft.com/general/",
     source: "MuleSoft",
     description: "API-led connectivity and enterprise ERP synchronization specs."
   },
@@ -98,7 +98,7 @@ const REFERENCE_CATALOG = {
   },
   androidKotlin: {
     label: "Android Developers & Jetpack Compose",
-    href: "https://developer.android.com/develop/ui/compose",
+    href: "https://developer.android.com/compose",
     source: "Google Android",
     description: "Modern Kotlin UI toolkit, background WorkManager, and Play standards."
   },
@@ -116,7 +116,7 @@ const REFERENCE_CATALOG = {
   },
   tailwindDocs: {
     label: "Tailwind CSS Documentation",
-    href: "https://tailwindcss.com/docs",
+    href: "https://tailwindcss.com/docs/installation/using-vite",
     source: "Tailwind Labs",
     description: "Design tokens, responsive breakpoints, and utility styling."
   },
@@ -140,7 +140,7 @@ const REFERENCE_CATALOG = {
   },
   gcpDocs: {
     label: "Google Cloud Documentation",
-    href: "https://cloud.google.com/docs",
+    href: "https://docs.cloud.google.com/docs",
     source: "Google Cloud",
     description: "Cloud Run containers, Cloud SQL, and managed observability."
   },

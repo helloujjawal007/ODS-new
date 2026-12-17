@@ -7,7 +7,8 @@ import {
   BookOpen, 
   Terminal
 } from "lucide-react";
-import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
+import { PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import BlogFilterList from "@/components/blog/BlogFilterList";

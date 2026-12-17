@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, Clock } from "lucide-react";
-import { getPostPublishTimestamp } from "@/lib/blog-data";
+import { getPostPublishTimestamp } from "@/lib/blog-utils";
 import { AUTHOR_DIRECTORY } from "@/lib/authors-data";
 
 export interface BlogPostSummary {

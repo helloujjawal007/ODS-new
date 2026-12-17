@@ -22,6 +22,7 @@ import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import CtaSection from "@/components/sections/CtaSection";
+import RelatedReading from "@/components/seo/RelatedReading";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import PublishedRelatedPosts, {
@@ -841,6 +842,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        <RelatedReading pagePath={`/services/${service.slug}/`} />
 
         {/* 12. CLOSING CTA BANNER */}
         <CtaSection

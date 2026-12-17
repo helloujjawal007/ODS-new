@@ -10,7 +10,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "node scripts/ci-check.mjs && node scripts/check-links.mjs"
+    "check": "node scripts/ci-check.mjs && node scripts/check-links.mjs",
+    "blog:plan": "node scripts/blog-plan.mjs",
+    "blog:check": "node scripts/blog-check.mjs",
+    "blog:publish": "node scripts/blog-publish.mjs",
+    "blog:unpublish": "node scripts/blog-unpublish.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.90.0",

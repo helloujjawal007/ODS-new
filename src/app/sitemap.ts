@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/services-data";
-import { getPublishedBlogPosts, getPostPublishTimestamp } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
+import { getPostPublishTimestamp } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { LOCATIONS } from "@/lib/locations-data";
 import { getAllCityServicePairs } from "@/lib/city-services-data";

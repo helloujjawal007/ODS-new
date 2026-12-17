@@ -7,9 +7,12 @@ import {
   ArrowRight, 
   Bookmark 
 } from "lucide-react";
+import type { BlogPost } from "@/lib/blog-data";
 import {
-  getPublishedBlogPosts,
-  getPublishedBlogPostBySlug,
+  getServerPublishedBlogPosts as getPublishedBlogPosts,
+  getServerPublishedBlogPostBySlug as getPublishedBlogPostBySlug
+} from "@/lib/blog-mdx-server";
+import {
   getPostPublishTimestamp,
   getRelatedPosts,
   PRIMARY_BLOG_AUTHOR
@@ -170,6 +173,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) {
     notFound();
   }
+
+  return <BlogPostArticleView post={post} />;
+}
+
+export function BlogPostArticleView({ post }: { post: BlogPost }) {
 
   const breadcrumbItems = [
     { label: "Blog", href: "/blog/" },
