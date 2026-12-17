@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "structured-data-json-ld-knowledge-graph-seo",
   "metaTitle": "Connected JSON-LD Entity SEO",
   "title": "Semantic Entity Graphs: Linking JSON-LD Schema.org Nodes for Enterprise SEO",
-  "excerpt": "Replacing fragmented standalone schema tags with unified @id-linked JSON-LD knowledge graphs connecting Organization, Services, Case Studies, Authors, and Articles.",
+  "excerpt": "Replacing fragmented schema tags with unified @id-linked JSON-LD knowledge graphs connecting Organization, Services, Authors, and Articles.",
   "category": "Technical SEO",
   "publishedAt": "November 30, 2026",
   "publishedAtIso": "2026-11-30T00:00:00+05:30",

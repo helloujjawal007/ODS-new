@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "wcag-2-2-aa-keyboard-accessibility-react-tailwind",
   "metaTitle": "WCAG 2.2 AA React Accessibility",
   "title": "Engineering WCAG 2.2 AA Keyboard Accessibility in React Design Systems",
-  "excerpt": "Building predictable roving tabindex navigation, unobscured sticky focus guards, accessible contrast tokens, and automated Playwright axe gates in React and Tailwind.",
+  "excerpt": "Building roving tabindex navigation, unobscured sticky focus guards, accessible contrast tokens, and Playwright axe gates in React.",
   "category": "Web Development",
   "publishedAt": "November 27, 2026",
   "publishedAtIso": "2026-11-27T00:00:00+05:30",

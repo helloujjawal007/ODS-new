@@ -6,7 +6,7 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "DevOps & Kubernetes Consulting in Austin, TX",
+  title: "Austin DevOps & Kubernetes Consulting | Cloud Consultancy",
   skipBrandSuffix: true,
   description:
     "Remote Kubernetes (EKS/GKE), Terraform & CI/CD DevOps engineers for Austin, TX SaaS teams. Cut cloud spend & deploy safely. Get a 24h quote.",

@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "end-to-end-type-safety-zod-openapi-typescript",
   "metaTitle": "Zod & OpenAPI Type Contracts",
   "title": "End-to-End API Type Safety with Zod Schemas and Strict OpenAPI Contracts",
-  "excerpt": "Eliminating silent JSON contract drift between Next.js backends, TypeScript web clients, and mobile apps by generating versioned OpenAPI specs from runtime Zod schemas.",
+  "excerpt": "Eliminate JSON contract drift between Next.js backends, TypeScript clients, and mobile apps by generating OpenAPI specs from Zod schemas.",
   "category": "Web Development",
   "publishedAt": "November 23, 2026",
   "publishedAtIso": "2026-11-23T00:00:00+05:30",

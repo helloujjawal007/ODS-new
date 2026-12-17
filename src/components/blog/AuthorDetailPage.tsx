@@ -28,8 +28,11 @@ export async function generateMetadata({ params }: AuthorPageProps): Promise<Met
     return { title: "Author Not Found" };
   }
 
+  const metaTitle = `${author.name} — ${author.role}`;
+
   return buildMetadata({
-    title: `${author.name} — ${author.role}`,
+    title: metaTitle,
+    skipBrandSuffix: metaTitle.length > 40,
     description: `${author.bio.slice(0, 152)}`,
     path: `/authors/${author.slug}/`,
     image: author.avatar || "/images/about_team_studio.webp"

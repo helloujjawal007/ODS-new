@@ -6,7 +6,7 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Android App Development in Los Angeles, CA",
+  title: "Los Angeles Android App Development | Cloud Consultancy",
   skipBrandSuffix: true,
   description:
     "Remote senior Kotlin & Jetpack Compose Android app engineers for Los Angeles media, Silicon Beach & logistics teams. Get a quote in 24 hours.",

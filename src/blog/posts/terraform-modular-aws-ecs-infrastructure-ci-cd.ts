@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "terraform-modular-aws-ecs-infrastructure-ci-cd",
   "metaTitle": "Modular Terraform for AWS ECS",
   "title": "Modular Terraform Infrastructure for Multi-AZ AWS ECS Services and CI/CD",
-  "excerpt": "Structuring reusable Terraform child modules with OIDC GitHub Actions credentials, remote state locking, VPC private subnets, and blue/green Fargate service rollouts.",
+  "excerpt": "Structuring reusable Terraform modules with OIDC GitHub Actions credentials, remote state locking, private VPC subnets, and ECS rollouts.",
   "category": "Performance",
   "publishedAt": "November 28, 2026",
   "publishedAtIso": "2026-11-28T00:00:00+05:30",

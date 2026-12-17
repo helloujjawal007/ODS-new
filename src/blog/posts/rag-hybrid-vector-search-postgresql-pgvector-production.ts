@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "rag-hybrid-vector-search-postgresql-pgvector-production",
   "metaTitle": "PostgreSQL pgvector Hybrid RAG",
   "title": "Production Hybrid Retrieval: Combining PostgreSQL pgvector HNSW with BM25 Ranking",
-  "excerpt": "Unifying HNSW dense semantic embeddings, GIN lexical full-text search, tenant row-level permissions, and Reciprocal Rank Fusion inside one transactional PostgreSQL query.",
+  "excerpt": "Unifying HNSW dense embeddings, GIN full-text search, tenant row-level permissions, and Reciprocal Rank Fusion in one PostgreSQL query.",
   "category": "Web Development",
   "publishedAt": "December 5, 2026",
   "publishedAtIso": "2026-12-05T00:00:00+05:30",

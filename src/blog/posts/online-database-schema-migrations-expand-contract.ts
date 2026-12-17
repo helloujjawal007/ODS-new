@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "online-database-schema-migrations-expand-contract",
   "metaTitle": "Online DB Migrations Pattern",
   "title": "Online Database Schema Migrations Using the Expand and Contract Pattern",
-  "excerpt": "Preventing PostgreSQL metadata table locks and deployment outages during rolling releases by splitting column renames and constraints into safe backwards-compatible phases.",
+  "excerpt": "Prevent PostgreSQL metadata table locks and deployment outages by splitting column renames and constraints into safe expand-contract phases.",
   "category": "Web Development",
   "publishedAt": "November 22, 2026",
   "publishedAtIso": "2026-11-22T00:00:00+05:30",

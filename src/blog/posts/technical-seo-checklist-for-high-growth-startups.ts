@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "technical-seo-checklist-for-high-growth-startups",
   "metaTitle": "Technical SEO Checklist",
   "title": "The Comprehensive 2026 Technical SEO Checklist for High-Growth Startups",
-  "excerpt": "Stop wasting crawl budget. A step-by-step master audit covering rendering budgets, sitemap hierarchies, canonical graph resolution, and schema.org rich snippets.",
+  "excerpt": "Stop wasting crawl budget. A step-by-step audit covering rendering budgets, sitemap hierarchies, canonical resolution, and schema snippets.",
   "category": "Technical SEO",
   "publishedAt": "October 5, 2026",
   "publishedModifiedIso": "2026-12-12T23:50:00+05:30",

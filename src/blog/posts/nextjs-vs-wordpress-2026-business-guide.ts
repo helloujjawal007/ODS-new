@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "nextjs-vs-wordpress-2026-business-guide",
   "metaTitle": "Next.js vs WordPress Architecture",
   "title": "Next.js vs. WordPress for Modern Business Websites: The 2026 Technical & ROI Analysis",
-  "excerpt": "Why high-growth brands are migrating from monolithic WordPress themes to headless Next.js App Router architectures to slash bounce rates and supercharge organic SEO.",
+  "excerpt": "Why high-growth brands migrate from monolithic WordPress themes to headless Next.js App Router architectures to boost speed and organic SEO.",
   "category": "Web Development",
   "publishedAt": "October 8, 2026",
   "publishedModifiedIso": "2026-12-12T23:50:00+05:30",

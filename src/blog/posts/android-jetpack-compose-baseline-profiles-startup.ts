@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "android-jetpack-compose-baseline-profiles-startup",
   "metaTitle": "Android Baseline Profiles Guide",
   "title": "Cutting Cold-Start Latency in Jetpack Compose Using Android Baseline Profiles",
-  "excerpt": "Accelerating initial screen render times on Android devices by collecting Jetpack Macrobenchmark execution traces and bundling ART AOT Baseline Profiles with R8.",
+  "excerpt": "Accelerate Android startup times by collecting Jetpack Macrobenchmark execution traces and bundling ART AOT Baseline Profiles with R8.",
   "category": "Mobile Engineering",
   "publishedAt": "December 3, 2026",
   "publishedAtIso": "2026-12-03T00:00:00+05:30",

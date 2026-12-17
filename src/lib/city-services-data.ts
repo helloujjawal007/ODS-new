@@ -215,6 +215,7 @@ export function buildCityServiceMetadata(
 
   return buildMetadata({
     title,
+    skipBrandSuffix: title.length > 40,
     description,
     path: `/locations/${stateSlug}/${citySlug}/${serviceSlug}/`,
     image: {

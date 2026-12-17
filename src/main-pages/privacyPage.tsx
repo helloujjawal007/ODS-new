@@ -9,7 +9,7 @@ import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } fro
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy & Cookie Policy",
-  description: `How ${SITE_CONFIG.name} collects, protects, and handles your data in accordance with global privacy principles.`,
+  description: `How ${SITE_CONFIG.name} collects, protects, and handles your inquiry, cookie, and project data in accordance with global privacy standards.`,
   path: "/privacy/"
 });
 

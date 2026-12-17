@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "flutter-vs-react-native-enterprise-comparison",
   "metaTitle": "Flutter vs React Native 2026",
   "title": "Flutter vs. React Native in 2026: An Enterprise Engineering Architect's Guide",
-  "excerpt": "Should your enterprise build with Flutter or React Native? We compare native compile speeds, ecosystem maturity, developer hiring availability, and long-term TCO.",
+  "excerpt": "Should your enterprise build with Flutter or React Native? Compare native compile speeds, ecosystem maturity, hiring pools, and TCO.",
   "category": "Mobile Engineering",
   "publishedAt": "September 29, 2026",
   "publishedModifiedIso": "2026-12-12T23:50:00+05:30",

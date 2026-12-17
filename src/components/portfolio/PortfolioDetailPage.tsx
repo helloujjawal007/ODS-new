@@ -9,6 +9,7 @@ import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/seo/FaqSection";
+import RelatedReading from "@/components/seo/RelatedReading";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPortfolioFaqs } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getCaseStudyJsonLd, getCaseStudyProductJsonLd, buildMetadata } from "@/lib/seo-config";
@@ -31,8 +32,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Case Study Not Found" };
   }
 
+  const metaTitle = `${project.client.replace(/\s*\(\d{4}\)$/, "")} Case Study`;
+
   return buildMetadata({
-    title: `${project.client} Case Study`,
+    title: metaTitle,
+    skipBrandSuffix: metaTitle.length > 40,
     description: project.summary,
     path: `/portfolio/${project.slug}/`,
     image: {
@@ -413,6 +417,8 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           title={`${project.client}: Project FAQs`}
           subtitle={`Technical summary of the challenge, implementation, and outcomes for ${project.client}.`}
         />
+
+        <RelatedReading pagePath={`/portfolio/${project.slug}/`} />
 
         {/* Closing CTA */}
         <CtaSection

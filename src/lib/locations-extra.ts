@@ -251,7 +251,7 @@ export const EXTRA_LOCATIONS: LocationData[] = [
     region: "Midwest",
     timezone: "Central Time (CT / CST / CDT)",
     majorCities: ["Omaha", "Lincoln", "Bellevue", "Grand Island"],
-    metaTitle: "Custom Software & FinTech Engineering Nebraska",
+    metaTitle: "Software & FinTech Engineering Nebraska",
     metaDescription:
       "Senior Next.js web apps, InsurTech portals, Salesforce CRM, and cloud infrastructure for Omaha and Lincoln, Nebraska enterprises.",
     h1: "Custom Software Development & Cloud Engineering in Nebraska",

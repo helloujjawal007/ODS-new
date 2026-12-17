@@ -41,7 +41,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
     client: "Cloud Infrastructure SaaS (2024)",
     industry: "Enterprise Software",
     category: "SEO & Growth",
-    summary: "Rebuilt the marketing and documentation site architecture with static edge pre-rendering and rich structured data.",
+    summary: "Rebuilt the marketing and documentation site architecture with static edge pre-rendering, clean canonicals, and rich JSON-LD structured data.",
     challenge: "No organic search visibility for commercial terms; documentation pages were rendered client-side and blocked Google indexing.",
     solution: "Eliminated rendering bottlenecks with static pre-rendering, implemented comprehensive JSON-LD schemas, and established a modular topic cluster.",
     impactMetrics: [
@@ -60,7 +60,7 @@ export const PORTFOLIO_PROJECTS: CaseStudy[] = [
     client: "Telehealth Clinic (2025)",
     industry: "Healthcare",
     category: "Mobile Apps",
-    summary: "Designed and engineered a native iOS patient consultation app with Apple HealthKit sync and WebRTC video consultations.",
+    summary: "Designed and engineered a native iOS patient consultation app featuring Apple HealthKit sync, Live Activities, and WebRTC video visits.",
     challenge: "Patients found appointment scheduling confusing; missed appointment rates were at 24% without lock-screen notifications.",
     solution: "Engineered a native Swift 6 and SwiftUI app with Live Activities appointment countdowns and one-tap doctor connect.",
     impactMetrics: [

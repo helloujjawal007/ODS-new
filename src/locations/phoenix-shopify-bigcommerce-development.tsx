@@ -6,7 +6,7 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Shopify Development Company in Phoenix, AZ",
+  title: "Phoenix Shopify & BigCommerce Agency | Cloud Consultancy",
   skipBrandSuffix: true,
   description:
     "Remote Shopify Plus & BigCommerce engineering for Phoenix, AZ brands. Fast Liquid, headless & ERP sync with MST overlap. Get a quote in 24 hours.",

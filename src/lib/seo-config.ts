@@ -27,8 +27,8 @@ export const SITE_CONFIG = {
     country: "India"
   },
   social: {
-    twitter: "https://twitter.com/cloudconsultin",
-    linkedin: "https://linkedin.com/company/cloudconsultancy",
+    twitter: "https://x.com/cloudconsultin",
+    linkedin: "https://www.linkedin.com/company/cloudconsultancy",
     github: "https://github.com/cloudconsultancy"
   }
 };
@@ -493,12 +493,12 @@ export interface MetadataInput {
 
 function normalizeMetaDescription(raw: string): string {
   const clean = raw.replace(/\s+/g, " ").trim();
-  if (clean.length <= 172) return clean;
+  if (clean.length <= 155) return clean;
   const firstPeriod = clean.indexOf(". ");
-  if (firstPeriod >= 75 && firstPeriod <= 165) {
+  if (firstPeriod >= 75 && firstPeriod <= 154) {
     return clean.slice(0, firstPeriod + 1);
   }
-  const cut = clean.slice(0, 165);
+  const cut = clean.slice(0, 154);
   const lastSpace = cut.lastIndexOf(" ");
   const trimmed = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\u2014\s]+$/, "");
   return trimmed.endsWith(".") ? trimmed : `${trimmed}.`;

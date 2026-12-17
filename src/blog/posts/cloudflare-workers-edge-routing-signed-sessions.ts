@@ -5,7 +5,7 @@ const post: BlogPost = {
   "slug": "cloudflare-workers-edge-routing-signed-sessions",
   "metaTitle": "Edge Routing & Signed Sessions",
   "title": "Edge Routing & Signed Session Architecture on Global Compute Workers",
-  "excerpt": "Designing low-latency HMAC-SHA256 stateless session verification, regional canary traffic splits, and fail-open health guards on globally distributed edge workers.",
+  "excerpt": "Designing low-latency HMAC-SHA256 stateless session verification, regional canary traffic splits, and fail-open guards on edge workers.",
   "category": "Performance",
   "publishedAt": "November 21, 2026",
   "publishedAtIso": "2026-11-21T00:00:00+05:30",
