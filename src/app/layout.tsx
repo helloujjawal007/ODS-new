@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 import Script from "next/script";
 import { Newsreader, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CookieConsent from "@/components/layout/CookieConsent";
-import LandingPageTracker from "@/components/analytics/LandingPageTracker";
-import ConversionTracker from "@/components/analytics/ConversionTracker";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo-config";
+
+const CookieConsent = dynamic(() => import("@/components/layout/CookieConsent"));
+const LandingPageTracker = dynamic(() => import("@/components/analytics/LandingPageTracker"));
+const ConversionTracker = dynamic(() => import("@/components/analytics/ConversionTracker"));
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -122,7 +124,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-white text-[#0F172A] selection:bg-[#2563EB] selection:text-white"
       >
-        <Script id="gtm-datalayer" strategy="beforeInteractive">
+        <Script id="gtm-datalayer" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             window.gtag = function gtag(){window.dataLayer.push(arguments);};
@@ -149,7 +151,7 @@ export default function RootLayout({
         <Script
           id="gtm-script"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-KCCXQ8TC"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <noscript>
           <iframe

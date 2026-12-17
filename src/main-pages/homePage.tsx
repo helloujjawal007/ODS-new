@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Globe2, MapPin } from "lucide-react";
@@ -8,16 +9,17 @@ import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import { LOCATIONS } from "@/lib/locations-data";
 import { CITY_LIST } from "@/lib/cities";
 import HeroBanner from "@/components/sections/HeroBanner";
-import ServicesCardCarousel from "@/components/sections/ServicesCardCarousel";
-import AboutMaintenanceSummary from "@/components/sections/AboutMaintenanceSummary";
-import CtaSection from "@/components/sections/CtaSection";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
-import FaqSection from "@/components/seo/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQS } from "@/lib/faq-data";
 import { HOME_AUTHORITY_REFERENCES } from "@/lib/external-links";
 import { SITE_CONFIG, buildMetadata, getWebPageJsonLd, getItemListJsonLd, getHomeLocalBusinessJsonLd } from "@/lib/seo-config";
+
+const ServicesCardCarousel = dynamic(() => import("@/components/sections/ServicesCardCarousel"));
+const AboutMaintenanceSummary = dynamic(() => import("@/components/sections/AboutMaintenanceSummary"));
+const CtaSection = dynamic(() => import("@/components/sections/CtaSection"));
+const FaqSection = dynamic(() => import("@/components/seo/FaqSection"));
 
 export const metadata: Metadata = buildMetadata({
   title: "Cloud Architecture & Web Engineering",
