@@ -27,7 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/",
     "/contact/",
     "/privacy/",
-    "/terms/"
+    "/terms/",
+    "/services/aws-consulting/",
+    "/services/cloud-migration/",
+    "/locations/maryland/construction-it/"
   ].map((route) => ({
     url: route === "" ? `${baseUrl}/` : `${baseUrl}${route}`,
     lastModified: stableSiteDate,

@@ -3,9 +3,9 @@ import { AUTHOR_DIRECTORY } from "@/lib/authors-data";
 
 const post: BlogPost = {
   "slug": "chrome-extension-manifest-v3-migration-guide",
-  "metaTitle": "Chrome Extension Manifest V3 Migration Guide (2026)",
+  "metaTitle": "Chrome Manifest V3 Migration Guide",
   "title": "Chrome Extension Manifest V3 Migration Guide (2026)",
-  "excerpt": "Migrate from Manifest V2 to V3 with our comparison table and error prevention guide. Boost your extension's Chrome Web Store approval chances and user trust.",
+  "excerpt": "Migrate Chrome extensions from Manifest V2 to V3 with service workers, declarativeNetRequest rules, and Chrome Web Store approval tips.",
   "category": "Plugins & Extensions",
   "publishedAt": "October 11, 2026",
   "publishedModifiedIso": "2026-12-12T23:50:00+05:30",

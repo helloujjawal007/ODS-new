@@ -20,8 +20,9 @@ import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import { getBreadcrumbJsonLd, getWebPageJsonLd, getAboutLeadershipJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Software Engineering & Cloud Consulting",
-  description: "Partner directly with senior software engineers. Cloud architecture, Next.js web platforms, and custom software consulting with 100% code ownership.",
+  title: "About Us, Cloud Consultancy",
+  skipBrandSuffix: true,
+  description: "Partner directly with our boutique engineering firm. Cloud architecture, Next.js web platforms, and custom software with 100% code ownership. Free consultation.",
   path: "/about/",
   image: "/images/about_team_studio.webp"
 });

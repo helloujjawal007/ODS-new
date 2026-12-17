@@ -20,8 +20,8 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 0,
-    question: "Need a Web Platform?",
-    statement: "Full-Stack Development That Scales",
+    question: "Cloud & Software Development",
+    statement: "Consulting Company That Scales",
     description:
       "We architect and engineer high-performance web platforms and cloud-native applications built to scale with traffic. Pay only for what your project requires with Day 1 repository access and full IP transfer upon final payment.",
     image: "/images/hero_web_engineering.webp",

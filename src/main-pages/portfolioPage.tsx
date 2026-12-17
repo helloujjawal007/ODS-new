@@ -12,8 +12,8 @@ import { PORTFOLIO_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Engineering Case Studies & Portfolio",
-  description: "Explore representative client work and measurable business outcomes across Next.js platforms, custom Shopify stores, and native mobile apps.",
+  title: "Software Development Case Studies",
+  description: "Software development case studies and production outcomes across Next.js platforms, custom Shopify stores, and native mobile apps. Free consultation.",
   path: "/portfolio/",
   image: "/images/portfolio_projects.webp"
 });
@@ -65,7 +65,7 @@ export default function PortfolioPage() {
 
               {/* High SV / Low KD SEO Title */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15]">
-                Web Application Case Studies &amp; Production Portfolio
+                Software Development Case Studies &amp; Production Portfolio
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}

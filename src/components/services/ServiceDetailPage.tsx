@@ -23,6 +23,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import CtaSection from "@/components/sections/CtaSection";
 import RelatedReading from "@/components/seo/RelatedReading";
+import QuickConsultationForm from "@/components/forms/QuickConsultationForm";
 import JsonLd from "@/components/seo/JsonLd";
 import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import PublishedRelatedPosts, {
@@ -844,6 +845,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </section>
 
         <RelatedReading pagePath={`/services/${service.slug}/`} />
+
+        <QuickConsultationForm
+          heading={`Get a free ${service.shortTitle} consultation`}
+          subheading="Share your timeline, stack, or bottleneck. A senior engineer replies within 1 business day."
+          defaultService={service.title}
+          serviceOptions={[
+            service.title,
+            "Cloud Architecture & DevOps",
+            "Custom Software & Website Development",
+            "Technical SEO & Performance",
+            "Salesforce CRM & Integrations",
+            "Mobile App Development (iOS / Android)",
+            "Website & App Maintenance / SLA Support"
+          ]}
+          submitLabel="Get a free consultation"
+        />
 
         {/* 12. CLOSING CTA BANNER */}
         <CtaSection

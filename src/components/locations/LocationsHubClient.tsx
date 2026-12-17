@@ -80,7 +80,7 @@ export default function LocationsHubPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#0F172A] tracking-tight">
-              Software Engineering &amp; Cloud Consultancy Across the United States
+              IT Consulting &amp; Software Engineering Services Across the USA
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">

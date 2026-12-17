@@ -11,6 +11,7 @@ import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import PublishedRelatedPosts, {
   type RelatedReadingItem
 } from "@/components/blog/PublishedRelatedPosts";
+import QuickConsultationForm from "@/components/forms/QuickConsultationForm";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
 import {
   getBreadcrumbJsonLd,
@@ -28,6 +29,7 @@ export function buildLocationMetadata(slug: string): Metadata {
   }
   return buildMetadata({
     title: location.metaTitle,
+    skipBrandSuffix: location.metaTitle.length > 40,
     description: location.metaDescription,
     path: `/locations/${location.slug}/`,
     image: {
@@ -781,6 +783,13 @@ export default function LocationDetailPage({
         {extraRelatedReading.length > 0 && (
           <PublishedRelatedPosts items={extraRelatedReading} />
         )}
+
+        <QuickConsultationForm
+          heading={`Get a free IT & software consultation for ${location.name}`}
+          subheading={`Work directly with senior engineers overlapping ${location.timezone}. Replies within 1 business day.`}
+          defaultService="Custom Software & Website Development"
+          submitLabel="Get a free consultation"
+        />
 
         <section className="my-16 border-t border-[#E2E8F0] pt-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">

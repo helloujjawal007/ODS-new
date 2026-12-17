@@ -23,8 +23,8 @@ import { FACTS } from "@/lib/site-metrics";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Our Senior Engineering Team",
-  description: "Share your project requirements. Our senior engineering team reviews every inquiry and replies within 1 business day with transparent scoping.",
+  title: "Hire a Cloud Consultant",
+  description: "Hire a cloud consultant or senior software engineering team. Share your tech stack for a transparent quote within 1 business day. Free consultation.",
   path: "/contact/"
 });
 
@@ -59,7 +59,7 @@ export default function ContactPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15]">
-            Discuss Your Tech Stack With Senior Software Engineers
+            Hire a Cloud &amp; Software Engineering Consultant
           </h1>
 
           <p className="w-full text-[#475569] text-base sm:text-lg mt-3 leading-relaxed">

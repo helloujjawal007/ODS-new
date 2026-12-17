@@ -22,8 +22,9 @@ const CtaSection = dynamic(() => import("@/components/sections/CtaSection"));
 const FaqSection = dynamic(() => import("@/components/seo/FaqSection"));
 
 export const metadata: Metadata = buildMetadata({
-  title: "Cloud Architecture & Web Engineering",
-  description: "Senior software engineering studio for Next.js platforms, Salesforce CRM, mobile apps, and technical SEO. Direct engineer collaboration and clean code.",
+  title: "Cloud Consulting Company | Cloud Consultancy",
+  skipBrandSuffix: true,
+  description: "Cloud & software development consulting company for Next.js web platforms, Salesforce CRM, and cloud DevOps. Free consultation.",
   path: "/"
 });
 

@@ -12,8 +12,8 @@ import { SERVICES_HUB_FAQS } from "@/lib/faq-data";
 import { getBreadcrumbJsonLd, getItemListJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Software Engineering Services",
-  description: "Full-stack web development, mobile apps, Salesforce architecture, and technical SEO by senior engineers. Transparent scoping and milestone delivery.",
+  title: "Software Development Consulting Services",
+  description: "Software development consulting services for web platforms, mobile apps, Salesforce CRM, and technical SEO. Transparent scoping. Free consultation.",
   path: "/services/",
   image: "/images/cloud_workspace_hero.webp"
 });
@@ -74,7 +74,7 @@ export default function ServicesHubPage() {
 
               {/* High SV / Low KD SEO Title */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#0F172A] tracking-tight leading-[1.15]">
-                Custom Web Development &amp; Cloud Software Engineering Services
+                Software Development Consulting &amp; Engineering Services
               </h1>
 
               {/* High-Intent Keyword-Rich Description */}
