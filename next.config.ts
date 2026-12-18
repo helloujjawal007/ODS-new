@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
     optimizePackageImports: ["lucide-react"],
   },
+  outputFileTracingIncludes: {
+    "/*": ["./content/blog/published/**/*"],
+    "/blog/preview/[slug]": ["./content/blog/drafts/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {
