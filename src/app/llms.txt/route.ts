@@ -74,6 +74,7 @@ export async function GET() {
     "",
     "## Policies & Sitemaps",
     "",
+    `- [Full Context (llms-full.txt)](${baseUrl}/llms-full.txt): Complete markdown text of services, case studies, and all published engineering articles.`,
     `- [XML Sitemap](${baseUrl}/sitemap.xml): Complete machine-readable route index of live pages and articles.`,
     `- [Robots Rules](${baseUrl}/robots.txt): Crawler directives and sitemap reference.`,
     `- [Privacy & Cookie Policy](${baseUrl}/privacy/): Data handling, mutual NDA protections, and cookie practices.`,
