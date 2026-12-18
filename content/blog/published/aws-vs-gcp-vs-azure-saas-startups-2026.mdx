@@ -21,8 +21,8 @@ schemaType: "BlogPosting"
 directAnswer: "For most B2B SaaS startups in 2026, AWS remains the default choice due to mature IAM, ECS Fargate, and enterprise buyer familiarity; GCP wins on GKE Autopilot ergonomics, Cloud Run, and BigQuery analytics; Azure wins when selling into Microsoft-centric enterprises or needing Entra ID and Azure OpenAI parity. Avoid premature multi-cloud—pick one primary cloud and standardize with Terraform."
 relatedSlugs:
   - "terraform-modular-aws-ecs-infrastructure-ci-cd"
-  - "github-actions-oidc-zero-secret-cicd"
-  - "redis-caching-stampede-protection-patterns"
+  - "eks-vs-gke-managed-kubernetes-startups"
+  - "distributed-rate-limiting-redis-token-bucket-algorithm"
 reverseLinks:
   - "/services/"
   - "/contact/"
@@ -57,12 +57,12 @@ prompt: "Three sleek architectural cloud towers linked by a balanced glowing opt
 
 # AWS vs GCP vs Azure for SaaS Startups: 2026 TCO & Scaling Trade-Offs
 
-For most B2B SaaS startups in 2026, **AWS** is the safest default for enterprise buyer trust, mature IAM, and predictable [modular ECS Fargate infrastructure](https://cloudconsultancy.in/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/); **GCP** wins on developer ergonomics with Cloud Run, GKE Autopilot, and BigQuery; and **Azure** wins when selling into Microsoft-first enterprises via Azure Marketplace and Entra ID. Never build multi-cloud on Day 1—standardize on **one cloud** with portable OCI containers, managed PostgreSQL, and Terraform.
+For most B2B SaaS startups in 2026, **AWS** is the safest default for enterprise buyer trust, mature IAM, and predictable [modular ECS Fargate infrastructure](/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/); **GCP** wins on developer ergonomics with Cloud Run, GKE Autopilot, and BigQuery; and **Azure** wins when selling into Microsoft-first enterprises via Azure Marketplace and Entra ID. Never build multi-cloud on Day 1—standardize on **one cloud** with portable OCI containers, managed PostgreSQL, and Terraform.
 
 **Key Takeaways:**
 - Raw vCPU/RAM pricing differs by less than 10%; **egress, NAT gateways, and idle Kubernetes clusters** drive 70% of unexpected cloud bills.
-- Enforce **secretless deployments** via [GitHub Actions OIDC](https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/) regardless of which cloud you pick.
-- Keep your data layer portable (PostgreSQL + [Redis stampede-safe caching](https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/)) so switching clouds remains possible without a rewrite.
+- Enforce **secretless deployments** via [managed Kubernetes (EKS vs. GKE)](/blog/eks-vs-gke-managed-kubernetes-startups/) regardless of which cloud you pick.
+- Keep your data layer portable (PostgreSQL + [Redis distributed rate limiting](/blog/distributed-rate-limiting-redis-token-bucket-algorithm/)) so switching clouds remains possible without a rewrite.
 
 ## Table of Contents
 
@@ -124,7 +124,7 @@ prompt: "Minimalist engineering comparison graphic showing three overlapping geo
 
 ## Portability Without Multi-Cloud Tax
 
-At [Cloud Consultancy](https://cloudconsultancy.in/services/), we keep startups single-cloud while preserving clean exit optionality:
+At [Cloud Consultancy](/services/), we keep startups single-cloud while preserving clean exit optionality:
 - Package every service as a standard **OCI container** with healthchecks and `SIGTERM` graceful shutdown.
 - Store infrastructure in **modular Terraform** inside your Day 1 Git repository with 100% IP transfer.
 - Use **standard PostgreSQL and Redis** protocols rather than proprietary NoSQL dialects where relational workloads fit.
@@ -159,13 +159,13 @@ Startup credits ($25k–$100k) lower Year 1 cash burn, but never let credits loc
 
 ## Related Engineering Notes
 
-- [Terraform Modular AWS ECS Infrastructure & CI/CD](https://cloudconsultancy.in/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/)
-- [Secretless CI/CD with GitHub Actions OIDC & AWS IAM](https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/)
-- [Redis Caching Patterns for High-Traffic APIs](https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/)
+- [Terraform Modular AWS ECS Infrastructure & CI/CD](/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/)
+- [Secretless CI/CD with managed Kubernetes (EKS vs. GKE) & AWS IAM](/blog/eks-vs-gke-managed-kubernetes-startups/)
+- [Distributed Rate Limiting with Redis Token Bucket](/blog/distributed-rate-limiting-redis-token-bucket-algorithm/)
 
 ---
 
-Planning a cloud migration or Series A infrastructure build? [Request a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA with fixed-milestone Terraform delivery and &lt; 15-minute critical incident SLAs.
+Planning a cloud migration or Series A infrastructure build? [Request a 1-business-day senior architect review](/contact/) under mutual NDA with fixed-milestone Terraform delivery and &lt; 15-minute critical incident SLAs.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

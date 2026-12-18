@@ -23,7 +23,7 @@ directAnswer: "Production zero-trust API authentication pairs mutual TLS (mTLS) 
 relatedSlugs:
   - "nodejs-v24-security-release-december-2026"
   - "postgresql-row-level-security-multitenant"
-  - "github-actions-oidc-zero-secret-cicd"
+  - "hardening-content-security-policy-removing-x-powered-by"
 reverseLinks:
   - "/services/"
   - "/contact/"
@@ -63,7 +63,7 @@ A production **zero-trust API authentication** stack never trusts an internal IP
 **Key Takeaways:**
 - Separate **workload identity** (mTLS X.509 certificates) from **end-user/tenant claims** (short-lived `ES256`/`EdDSA` JWTs).
 - Enforce `alg`, `iss`, `aud`, and `exp` strictly—never trust unvalidated JWT headers or `HS256` shared secrets across services.
-- Pair zero-trust API verification with [PostgreSQL Row-Level Security](https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/) and [GitHub Actions OIDC secretless CI/CD](https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/).
+- Pair zero-trust API verification with [PostgreSQL Row-Level Security](/blog/postgresql-row-level-security-multitenant/) and [Content Security Policy hardening](/blog/hardening-content-security-policy-removing-x-powered-by/).
 
 ## Table of Contents
 
@@ -80,7 +80,7 @@ A production **zero-trust API authentication** stack never trusts an internal IP
 
 ## Why Perimeter Trust and Static API Keys Fail
 
-According to the [OWASP API Security Top 10](https://owasp.org/API-Security/), broken object-level authorization and broken authentication remain the leading causes of production API breaches. Teams that rely on a VPC firewall ("everything inside `10.0.0.0/16` is trusted") plus static `x-api-key` headers face two compounding risks: any SSRF or compromised npm dependency—such as those patched in the [Node.js v24 security release](https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/)—can replay static keys indefinitely across internal services.
+According to the [OWASP API Security Top 10](https://owasp.org/API-Security/), broken object-level authorization and broken authentication remain the leading causes of production API breaches. Teams that rely on a VPC firewall ("everything inside `10.0.0.0/16` is trusted") plus static `x-api-key` headers face two compounding risks: any SSRF or compromised npm dependency—such as those patched in the [Node.js v24 security release](/blog/nodejs-v24-security-release-december-2026/)—can replay static keys indefinitely across internal services.
 
 ![Zero-trust API authentication flow with mTLS handshake and JWKS verification](/images/blog_inline_security_team_audit.webp)
 *Visual 1 Legend: Step 1 (Cyan) terminates mTLS and extracts the client certificate SHA-256 thumbprint; Step 2 (Blue) verifies the JWT signature against cached JWKS and checks `cnf.x5t#S256`; Step 3 (Emerald) propagates `tenantId` to the backend and database RLS context.*
@@ -207,7 +207,7 @@ curl -s --cert client.crt --key client.key --cacert internal-ca.crt \
   "https://api.internal.example.com/v1/tenant/profile"
 ```
 
-Our [cloud and security engineering team](https://cloudconsultancy.in/services/) implements mTLS, OIDC, and short-lived token architectures with Day 1 Git access and &lt; 15-minute critical incident SLAs.
+Our [cloud and security engineering team](/services/) implements mTLS, OIDC, and short-lived token architectures with Day 1 Git access and &lt; 15-minute critical incident SLAs.
 
 ## Production Checklist
 
@@ -239,13 +239,13 @@ Yes for high-value service-to-service or B2B APIs. Using RFC 8705 `cnf.x5t#S256`
 
 ## Related Engineering Notes
 
-- [Node.js v24 Security Release: Engineering Upgrade Guide](https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/)
-- [Multi-Tenant PostgreSQL Row-Level Security Patterns](https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/)
-- [Secretless CI/CD with GitHub Actions OIDC & AWS IAM](https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/)
+- [Node.js v24 Security Release: Engineering Upgrade Guide](/blog/nodejs-v24-security-release-december-2026/)
+- [Multi-Tenant PostgreSQL Row-Level Security Patterns](/blog/postgresql-row-level-security-multitenant/)
+- [Hardening Content Security Policy & Removing X-Powered-By](/blog/hardening-content-security-policy-removing-x-powered-by/)
 
 ---
 
-Hardening a multi-tenant API or preparing for SOC 2 / ISO 27001? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Hardening a multi-tenant API or preparing for SOC 2 / ISO 27001? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

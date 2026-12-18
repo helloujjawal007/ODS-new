@@ -59,7 +59,7 @@ Building a B2B browser companion with `chrome.sidePanel` eliminates the fragilit
 **Key Takeaways:**
 - Always run **OAuth 2.0 PKCE (`S256`)** from the MV3 service worker; never ship a `client_secret` in extension JS.
 - Use **`chrome.storage.session`** for short-lived access tokens so MV3 service-worker restarts never wipe active sessions mid-workflow.
-- Pair this reference with our [Manifest V3 migration guide](https://cloudconsultancy.in/blog/chrome-extension-manifest-v3-migration-guide/), [B2B extension cost & ROI breakdown](https://cloudconsultancy.in/blog/custom-chrome-extension-development-cost-roi/), and [zero-trust API auth guide](https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/).
+- Pair this reference with our [Manifest V3 migration guide](/blog/chrome-extension-manifest-v3-migration-guide/), [B2B extension cost & ROI breakdown](/blog/custom-chrome-extension-development-cost-roi/), and [zero-trust API auth guide](/blog/zero-trust-api-authentication-mtls-jwt/).
 
 ## Table of Contents
 
@@ -205,13 +205,13 @@ npx tsc --noEmit && npm run build
 grep -rnE "eval\(|new Function\(|https://cdn" dist/ || echo "Clean MV3 bundle"
 ```
 
-Our [extensions engineering team](https://cloudconsultancy.in/services/) ships Manifest V3 extensions with Day 1 Git access, 100% IP transfer, and a 30-day post-launch warranty.
+Our [extensions engineering team](/services/) ships Manifest V3 extensions with Day 1 Git access, 100% IP transfer, and a 30-day post-launch warranty.
 
 ## Production Checklist
 
 Before packaging your Manifest V3 extension for Chrome Web Store review or private Google Workspace rollout, verify every security, PKCE, and lifecycle check below:
 
-- [ ] Enable `openPanelOnActionClick: true` in `chrome.runtime.onInstalled`.
+- [ ] Enable `openPanelOnActionClick: true` in `chrome.runtime.onInstalled` on startup.
 - [ ] Implement OAuth 2.0 PKCE (`S256`) with cryptographic `state` validation.
 - [ ] Store short-lived tokens in `chrome.storage.session` (zero secrets in bundle).
 - [ ] Restrict `manifest.json` `permissions` and `host_permissions` to minimum required scope.
@@ -238,13 +238,13 @@ Listen to `chrome.tabs.onActivated` and `chrome.tabs.onUpdated` in your service 
 
 ## Related Engineering Notes
 
-- [Chrome Extension Manifest V3 Migration Guide](https://cloudconsultancy.in/blog/chrome-extension-manifest-v3-migration-guide/)
-- [Custom Chrome Extensions for B2B Teams: Cost & ROI Guide](https://cloudconsultancy.in/blog/custom-chrome-extension-development-cost-roi/)
-- [Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation](https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/)
+- [Chrome Extension Manifest V3 Migration Guide](/blog/chrome-extension-manifest-v3-migration-guide/)
+- [Custom Chrome Extensions for B2B Teams: Cost & ROI Guide](/blog/custom-chrome-extension-development-cost-roi/)
+- [Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation](/blog/zero-trust-api-authentication-mtls-jwt/)
 
 ---
 
-Building a Chrome Manifest V3 side-panel extension? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Building a Chrome Manifest V3 side-panel extension? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

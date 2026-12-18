@@ -54,12 +54,12 @@ prompt: "Clean engineering visual of a precision traffic-control switchboard rou
 
 # Salesforce Trigger Handler Framework: Bulkification, Recursion Guards & Testing
 
-Every high-growth Salesforce org eventually hits `System.LimitException: Too many SOQL queries: 101` or `Apex CPU time limit exceeded` when a bulk data load or [warehouse sync](https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/) hits uncoordinated triggers. The fix is architectural discipline: **one lightweight trigger per SObject** delegating to a typed `TriggerHandler` base class, **per-record-ID recursion guards** (never a global static boolean), single-query `Map<Id, SObject>` lookups, and 200-record bulk unit tests.
+Every high-growth Salesforce org eventually hits `System.LimitException: Too many SOQL queries: 101` or `Apex CPU time limit exceeded` when a bulk data load or [warehouse sync](/blog/salesforce-data-cloud-vs-warehouse-sync/) hits uncoordinated triggers. The fix is architectural discipline: **one lightweight trigger per SObject** delegating to a typed `TriggerHandler` base class, **per-record-ID recursion guards** (never a global static boolean), single-query `Map<Id, SObject>` lookups, and 200-record bulk unit tests.
 
 **Key Takeaways:**
 - Never use `static Boolean isFirstRun = true`—it breaks records 201–400 in multi-chunk transactions. Track **`Set<Id>` per trigger context** instead.
 - Collect all parent/child IDs in a `Set<Id>` first, run **one SOQL query**, and map results in memory.
-- Combine this Apex pattern with our [first 30-day Salesforce setup checklist](https://cloudconsultancy.in/blog/salesforce-setup-checklist-first-30-days/) and [B2B quoting automation architecture](https://cloudconsultancy.in/portfolio/b2b-salesforce-quoting-automation/).
+- Combine this Apex pattern with our [first 30-day Salesforce setup checklist](/blog/salesforce-setup-checklist-first-30-days/) and [B2B quoting automation architecture](/portfolio/b2b-salesforce-quoting-automation/).
 
 ## Table of Contents
 
@@ -201,13 +201,13 @@ Every trigger handler change should pass both single-record and 200-record bulk 
 sf apex run test --tests OpportunityTriggerHandlerTest --result-format human --code-coverage --wait 10
 ```
 
-Explore [Cloud Consultancy's Salesforce engineering practice](https://cloudconsultancy.in/salesforce/) for fixed-milestone Apex refactoring, Day 1 Git source control, and 100% IP transfer.
+Explore [Cloud Consultancy's Salesforce engineering practice](/salesforce/) for fixed-milestone Apex refactoring, Day 1 Git source control, and 100% IP transfer.
 
 ## Production Checklist
 
 Verify every trigger handler pull request against these governor-limit, bulkification, recursion-guard, and isolated unit-test-factory standards in your sandbox environment before deploying to production:
 
-- [ ] Maintain strictly one Apex trigger per SObject routing via `Trigger.operationType`.
+- [ ] Maintain strictly one Apex trigger per SObject routing cleanly via `Trigger.operationType` handlers.
 - [ ] Zero SOQL queries or DML statements inside any `for` loop.
 - [ ] Replace any global `static Boolean` recursion flags with `Set<Id>` tracking.
 - [ ] Include a `bypass()` mechanism for controlled ETL/migration runs.
@@ -234,13 +234,13 @@ Use Before-Save Flows for simple same-record field defaults, and use a bulkified
 
 ## Related Engineering Notes
 
-- [Salesforce Setup Checklist: Your First 30 Days](https://cloudconsultancy.in/blog/salesforce-setup-checklist-first-30-days/)
-- [Salesforce Data Cloud vs Custom Data Warehouse Sync](https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/)
-- [B2B Salesforce Quoting Automation Case Study](https://cloudconsultancy.in/portfolio/b2b-salesforce-quoting-automation/)
+- [Salesforce Setup Checklist: Your First 30 Days](/blog/salesforce-setup-checklist-first-30-days/)
+- [Salesforce Data Cloud vs Custom Data Warehouse Sync](/blog/salesforce-data-cloud-vs-warehouse-sync/)
+- [B2B Salesforce Quoting Automation Case Study](/portfolio/b2b-salesforce-quoting-automation/)
 
 ---
 
-Hitting Apex governor limits or untangling legacy triggers? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Hitting Apex governor limits or untangling legacy triggers? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

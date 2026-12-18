@@ -23,7 +23,7 @@ directAnswer: "On Next.js sites, crawl budget leaks rarely show up in synthetic 
 relatedSlugs:
   - "nextjs-16-technical-seo-audit-checklist"
   - "google-december-2026-core-update-checklist-engineering-teams"
-  - "programmatic-seo-nextjs-quality-gates"
+  - "ai-overviews-ai-mode-spam-policy-manipulation"
 reverseLinks:
   - "/services/"
   - "/contact/"
@@ -63,7 +63,7 @@ On production Next.js applications, crawl budget leaks rarely appear in Screamin
 **Key Takeaways:**
 - Always verify `Googlebot` via **IP prefix matching (`googlebot.json`) or FCrDNS**, not User-Agent strings.
 - Separate **render-required assets** (`/_next/static/*`) from **crawl waste** (faceted query strings, UTM variants, 308 chains).
-- Pair log insights with [Next.js 16 technical SEO audits](https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/) to keep &lt; 1.2s LCP and clean indexation.
+- Pair log insights with [Next.js 16 technical SEO audits](/blog/nextjs-16-technical-seo-audit-checklist/) to keep &lt; 1.2s LCP and clean indexation.
 
 ## Table of Contents
 
@@ -197,7 +197,7 @@ prompt: "Minimalist engineering telemetry chart showing two stacked horizontal d
 
 ## SQL & CLI Queries to Quantify Crawl Waste
 
-If you stream edge logs into DuckDB, BigQuery, or ClickHouse, run this SQL query weekly to catch regressions before they impact rankings—especially after algorithm rollouts covered in our [December 2026 Core Update checklist](https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/):
+If you stream edge logs into DuckDB, BigQuery, or ClickHouse, run this SQL query weekly to catch regressions before they impact rankings—especially after algorithm rollouts covered in our [December 2026 Core Update checklist](/blog/google-december-2026-core-update-checklist-engineering-teams/):
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ curl -sL -D - -o /dev/null \
   "https://cloudconsultancy.in/blog/?utm_source=test" | grep -E "HTTP/|location:"
 ```
 
-When scaling programmatic routes, pair log monitoring with strict [programmatic SEO quality gates](https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/) so low-value pages never enter the crawl queue in the first place. Our [engineering services team](https://cloudconsultancy.in/services/) embeds automated log-audit pipelines into every enterprise Next.js build.
+When scaling programmatic routes, pair log monitoring with strict [AI Overviews spam policy guidelines](/blog/ai-overviews-ai-mode-spam-policy-manipulation/) so low-value pages never enter the crawl queue in the first place. Our [engineering services team](/services/) embeds automated log-audit pipelines into every enterprise Next.js build.
 
 ## Production Checklist
 
@@ -263,13 +263,13 @@ Use canonical tags when parameters must remain crawlable for consolidation, and 
 
 ## Related Engineering Notes
 
-- [Next.js 16 Technical SEO Audit Checklist](https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/)
-- [Google December 2026 Core Update Checklist for Engineering Teams](https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/)
-- [Programmatic SEO Without Thin Content: Next.js Quality Gates](https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/)
+- [Next.js 16 Technical SEO Audit Checklist](/blog/nextjs-16-technical-seo-audit-checklist/)
+- [Google December 2026 Core Update Checklist for Engineering Teams](/blog/google-december-2026-core-update-checklist-engineering-teams/)
+- [AI Overviews & AI Mode Spam Policy: What Counts as Manipulation](/blog/ai-overviews-ai-mode-spam-policy-manipulation/)
 
 ---
 
-Seeing unexplained indexation drops or high edge compute bills from bot traffic? [Schedule a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA for a full Next.js log and Core Web Vitals audit.
+Seeing unexplained indexation drops or high edge compute bills from bot traffic? [Schedule a 1-business-day senior architect review](/contact/) under mutual NDA for a full Next.js log and Core Web Vitals audit.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

@@ -54,12 +54,12 @@ prompt: "Architectural blueprint grid transforming structured data cubes through
 
 # Programmatic SEO Without Thin Content: Next.js Architecture & Quality Gates
 
-Programmatic SEO fails when engineering teams generate 5,000 `/[city]/[service]` or `/integrations/[tool]` URLs by swapping two tokens inside identical boilerplate paragraphs. Under [Google's Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies) and the [December 2026 Core Update](https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/), surviving programmatic architectures enforce **build-time data-completeness gates** inside Next.js `generateStaticParams` and `generateMetadata` so only genuinely rich, differentiated pages enter `sitemap.xml` and the search index.
+Programmatic SEO fails when engineering teams generate 5,000 `/[city]/[service]` or `/integrations/[tool]` URLs by swapping two tokens inside identical boilerplate paragraphs. Under [Google's Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies) and the [December 2026 Core Update](/blog/google-december-2026-core-update-checklist-engineering-teams/), surviving programmatic architectures enforce **build-time data-completeness gates** inside Next.js `generateStaticParams` and `generateMetadata` so only genuinely rich, differentiated pages enter `sitemap.xml` and the search index.
 
 **Key Takeaways:**
 - Gate every programmatic route on **unique entity data thresholds** (real metrics, localized proof, unique FAQs—not mad-libs prose).
 - Exclude thin combinations from `generateStaticParams` and `sitemap.xml`, and enforce `noindex` fallback on sparse dynamic views.
-- Monitor bot behavior via [Next.js log file crawl analysis](https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/) and connect pages with [hub-and-spoke internal linking](https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/).
+- Monitor bot behavior via [Next.js log file crawl analysis](/blog/log-file-analysis-nextjs-crawl-budget/) and connect pages with [hub-and-spoke internal linking](/blog/internal-linking-architecture-topic-clusters/).
 
 ## Table of Contents
 
@@ -149,7 +149,7 @@ export async function generateMetadata({
 | **Token-swapped mad-libs copy** | Demoted as Scaled Content Abuse | Require >=120 words of entity-specific specs/context per record |
 | **Sitemap includes `noindex` URLs** | Wastes crawl budget and sends conflicting signals | Drive `sitemap.ts` from the exact `passesIndexQualityGate` filter |
 | **Duplicate H1s / `<title>` across variants** | Triggers keyword cannibalization | Enforce unique title/H1 assertions in CI build checks |
-| **Unlinked programmatic islands** | Orphan pages fail to accumulate authority | Cross-link related siblings and link up to [core service hubs](https://cloudconsultancy.in/services/) |
+| **Unlinked programmatic islands** | Orphan pages fail to accumulate authority | Cross-link related siblings and link up to [core service hubs](/services/) |
 
 ![Comparison of gated high-density programmatic pages vs ungated thin sprawl](/images/blog_inline_seo_crawl_budget.webp)
 *Publishing 200 high-density pages beats publishing 5,000 sparse template pages that dilute domain quality.*
@@ -171,13 +171,13 @@ After wiring `passesIndexQualityGate()` into your Next.js routes, add automated 
 curl -s "https://cloudconsultancy.in/sitemap.xml" | grep -oE "https://[^<]+" | head -n 20 | xargs -I{} curl -sI "{}" | grep -E "HTTP/|x-robots-tag:"
 ```
 
-Pair this with our [Next.js 16 technical SEO audit checklist](https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/) or contact [Cloud Consultancy](https://cloudconsultancy.in/services/) for production architecture support.
+Pair this with our [Next.js 16 technical SEO audit checklist](/blog/nextjs-16-technical-seo-audit-checklist/) or contact [Cloud Consultancy](/services/) for production architecture support.
 
 ## Production Checklist
 
 Before deploying a new programmatic route or expanding entity coverage, confirm all five quality, canonical, sitemap, metadata, and internal-linking gates below pass in CI and staging:
 
-- [ ] Define a single `passesIndexQualityGate()` function shared across `generateStaticParams`, `generateMetadata`, and `sitemap.ts` so indexing rules never drift.
+- [ ] Define a single `passesIndexQualityGate()` function shared cleanly across `generateStaticParams`, `generateMetadata`, and `sitemap.ts` so indexing rules never drift.
 - [ ] Enforce minimum unique entity attributes (specs, code, local proof, FAQs) before indexing.
 - [ ] Assert zero duplicate `<title>` or `<h1>` strings across all generated routes in CI.
 - [ ] Keep every programmatic page within 3 clicks via category hubs and sibling links.
@@ -204,13 +204,13 @@ Pre-render high-value combinations via `generateStaticParams` + `use cache` so T
 
 ## Related Engineering Notes
 
-- [Google December 2026 Core Update Checklist for Engineering Teams](https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/)
-- [Internal Linking Architecture for B2B SaaS Topic Clusters](https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/)
-- [Log File Analysis for Next.js Sites](https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/)
+- [Google December 2026 Core Update Checklist for Engineering Teams](/blog/google-december-2026-core-update-checklist-engineering-teams/)
+- [Internal Linking Architecture for B2B SaaS Topic Clusters](/blog/internal-linking-architecture-topic-clusters/)
+- [Log File Analysis for Next.js Sites](/blog/log-file-analysis-nextjs-crawl-budget/)
 
 ---
 
-Scaling a programmatic Next.js architecture without thin-content risk? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Scaling a programmatic Next.js architecture without thin-content risk? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

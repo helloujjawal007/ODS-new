@@ -60,7 +60,7 @@ prompt: "Clean engineering flame-graph inspired abstract visual where tangled am
 **Key Takeaways:**
 - Break every >50ms event handler into interruptible chunks with a typed **`yieldToMain()`** helper (`scheduler.yield()` + `setTimeout` fallback).
 - Use **granular `<Suspense>` boundaries** so React 19 selectively hydrates visible sections instead of blocking clicks on off-screen widgets.
-- Pair INP tuning with [Next.js 16 `use cache` boundaries](https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/) and [React 19 Server Actions](https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/).
+- Pair INP tuning with [Next.js 16 `use cache` boundaries](/blog/nextjs-16-caching-strategies-use-cache/) and [React 19 Server Actions](/blog/react-19-server-actions-optimistic-ui-patterns/).
 
 ## Table of Contents
 
@@ -91,7 +91,7 @@ prompt: "Clean architectural timeline diagram with three sequential segments (el
 
 ## Typed `scheduler.yield()` & `startTransition` Pattern (TypeScript)
 
-When an event handler must process large client-side datasets (e.g., filtering 5,000 table rows or exporting CSVs) alongside [React 19 Server Actions](https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/), yield between batches and defer non-urgent UI renders with [`startTransition`](https://react.dev/reference/react/startTransition):
+When an event handler must process large client-side datasets (e.g., filtering 5,000 table rows or exporting CSVs) alongside [React 19 Server Actions](/blog/react-19-server-actions-optimistic-ui-patterns/), yield between batches and defer non-urgent UI renders with [`startTransition`](https://react.dev/reference/react/startTransition):
 
 ```typescript
 // src/lib/yield-to-main.ts
@@ -178,7 +178,7 @@ npx lighthouse "https://your-staging-app.example.com/" \
   --only-categories=performance --throttling-method=simulate --output=json --output-path=./lh-inp.json
 ```
 
-Compare these frontend patterns with our [Shopify Core Web Vitals Liquid guide](https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/) or partner with [Cloud Consultancy's performance engineers](https://cloudconsultancy.in/services/) to hit 95+ Lighthouse and &lt; 1.2s LCP.
+Compare these frontend patterns with our [Shopify Core Web Vitals Liquid guide](/blog/shopify-core-web-vitals-liquid-speed/) or partner with [Cloud Consultancy's performance engineers](/services/) to hit 95+ Lighthouse and &lt; 1.2s LCP.
 
 ## Production Checklist
 
@@ -209,13 +209,13 @@ Yes. Wrapping expensive list re-renders in `startTransition` lets React prioriti
 
 ## Related Engineering Notes
 
-- [React 19 Server Actions & Optimistic UI Patterns](https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/)
-- [Next.js 16 Caching Architecture: use cache & Edge Tags](https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/)
-- [Fixing Shopify Core Web Vitals: Liquid Hydration & LCP](https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/)
+- [React 19 Server Actions & Optimistic UI Patterns](/blog/react-19-server-actions-optimistic-ui-patterns/)
+- [Next.js 16 Caching Architecture: use cache & Edge Tags](/blog/nextjs-16-caching-strategies-use-cache/)
+- [Fixing Shopify Core Web Vitals: Liquid Hydration & LCP](/blog/shopify-core-web-vitals-liquid-speed/)
 
 ---
 
-Struggling with mobile INP or heavy React hydration? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA with measurable Lighthouse and CrUX targets.
+Struggling with mobile INP or heavy React hydration? [Book a 1-business-day senior architect review](/contact/) under mutual NDA with measurable Lighthouse and CrUX targets.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

@@ -58,8 +58,8 @@ Design-to-code drift happens when designers tweak a spacing scale or surface con
 
 **Key Takeaways:**
 - Components should **only** consume semantic tokens (`bg-surface-elevated`, `text-fg-muted`), never raw primitives (`bg-slate-900`).
-- Use **CSS custom properties** so light/dark themes and multi-brand white-labeling require zero runtime JS overhead—keeping [React 19 INP](https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/) fast.
-- Factor design-system token automation into your initial [Next.js 16 build scope](https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/).
+- Use **CSS custom properties** so light/dark themes and multi-brand white-labeling require zero runtime JS overhead—keeping [React 19 INP](/blog/inp-optimization-react-19-hydration/) fast.
+- Factor design-system token automation into your initial [Next.js 16 build scope](/blog/nextjs-16-development-cost-2026/).
 
 ## Table of Contents
 
@@ -110,14 +110,14 @@ prompt: "Minimalist engineering comparison graphic showing misaligned multi-shad
 
 ## When to Pick Direct CSS Tokens vs. Style Dictionary
 
-- **Pick Direct Figma-to-CSS (`@theme`) when:** You only ship a Next.js / React web app (like apps using [React 19 Server Actions](https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/)) and want minimal build tooling.
+- **Pick Direct Figma-to-CSS (`@theme`) when:** You only ship a Next.js / React web app (like apps using [React 19 Server Actions](/blog/react-19-server-actions-optimistic-ui-patterns/)) and want minimal build tooling.
 - **Pick Style Dictionary when:** You share brand tokens across web, native Swift 6 iOS, and Kotlin Android apps and need automated platform transforms (`rem`, `pt`, `dp`).
 
 ## Zero-Drift Handoff & Accessibility Guardrails
 
-At [Cloud Consultancy's UI/UX and frontend practice](https://cloudconsultancy.in/services/), we pair token pipelines with CI lint rules that block raw hex literals in components, ensuring every release hits WCAG 2.2 AA contrast, 95+ Lighthouse, and &lt; 1.2s LCP. In day-to-day sprint execution, treating design tokens as versioned code artifacts eliminates ambiguous Slack threads ("is this card `#0F172A` or `#1E293B`?"): designers update semantic aliases in Figma, trigger an automated GitHub PR, and engineers review the exact CSS diff alongside visual regression snapshots before merging to main.
+At [Cloud Consultancy's UI/UX and frontend practice](/services/), we pair token pipelines with CI lint rules that block raw hex literals in components, ensuring every release hits WCAG 2.2 AA contrast, 95+ Lighthouse, and &lt; 1.2s LCP. In day-to-day sprint execution, treating design tokens as versioned code artifacts eliminates ambiguous Slack threads ("is this card `#0F172A` or `#1E293B`?"): designers update semantic aliases in Figma, trigger an automated GitHub PR, and engineers review the exact CSS diff alongside visual regression snapshots before merging to main.
 
-At [Cloud Consultancy's UI/UX and frontend practice](https://cloudconsultancy.in/services/), we pair token pipelines with CI lint rules that block raw hex literals in components, ensuring every release hits WCAG 2.2 AA contrast, 95+ Lighthouse, and &lt; 1.2s LCP.
+At [Cloud Consultancy's UI/UX and frontend practice](/services/), we pair token pipelines with CI lint rules that block raw hex literals in components, ensuring every release hits WCAG 2.2 AA contrast, 95+ Lighthouse, and &lt; 1.2s LCP.
 
 ## Design System Handoff Checklist
 
@@ -148,13 +148,13 @@ No—setting up a two-tier token contract takes 1–2 days upfront and saves wee
 
 ## Related Engineering Notes
 
-- [Next.js 16 Development Cost in 2026: Fixed-Scope Guide](https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/)
-- [React 19 Server Actions & Optimistic UI Patterns](https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/)
-- [Eliminating INP Bottlenecks in React 19](https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/)
+- [Next.js 16 Development Cost in 2026: Fixed-Scope Guide](/blog/nextjs-16-development-cost-2026/)
+- [React 19 Server Actions & Optimistic UI Patterns](/blog/react-19-server-actions-optimistic-ui-patterns/)
+- [Eliminating INP Bottlenecks in React 19](/blog/inp-optimization-react-19-hydration/)
 
 ---
 
-Ready to unify your Figma design system with a production React and Tailwind codebase? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Ready to unify your Figma design system with a production React and Tailwind codebase? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

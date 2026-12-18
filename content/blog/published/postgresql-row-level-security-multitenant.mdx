@@ -60,7 +60,7 @@ Application-level `WHERE tenant_id = $1` filters fail the moment a single develo
 **Key Takeaways:**
 - Always pass `true` (`is_local`) to `set_config()` so **PgBouncer transaction pooling** never leaks `app.tenant_id` between requests.
 - Wrap `current_setting('app.tenant_id', true)` in a scalar subselect `(SELECT ...)` so Postgres evaluates it once per statement instead of per row.
-- Pair database RLS with [zero-trust API mTLS/JWT verification](https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/) and [pgvector multi-tenant RAG](https://cloudconsultancy.in/blog/rag-hybrid-vector-search-postgresql-pgvector-production/).
+- Pair database RLS with [zero-trust API mTLS/JWT verification](/blog/zero-trust-api-authentication-mtls-jwt/) and [pgvector multi-tenant RAG](/blog/rag-hybrid-vector-search-postgresql-pgvector-production/).
 
 ## Table of Contents
 
@@ -198,13 +198,13 @@ COMMIT;
 SQL
 ```
 
-Combine database isolation with timely runtime patching covered in our [Node.js v24 security release guide](https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/) or engage [Cloud Consultancy's backend engineering team](https://cloudconsultancy.in/services/).
+Combine database isolation with timely runtime patching covered in our [Node.js v24 security release guide](/blog/nodejs-v24-security-release-december-2026/) or engage [Cloud Consultancy's backend engineering team](/services/).
 
 ## Production Checklist
 
 Before enabling Row-Level Security on production tables, run every verification item below across staging, local integration tests, and CI:
 
-- [ ] Run application traffic as a non-superuser role without `BYPASSRLS`.
+- [ ] Run application traffic as a dedicated non-superuser role without `BYPASSRLS` privileges.
 - [ ] Enable `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY` on every tenant table.
 - [ ] Use `set_config('app.tenant_id', $1, true)` inside explicit transactions for PgBouncer safety.
 - [ ] Add `tenant_id` as the leading column in composite B-tree indexes.
@@ -231,13 +231,13 @@ Yes. Filtering by `tenant_id` alongside HNSW or IVFFlat vector indexes ensures s
 
 ## Related Engineering Notes
 
-- [Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation](https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/)
-- [Node.js v24 Security Release: Engineering Upgrade Guide](https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/)
-- [Production Hybrid Vector Search with PostgreSQL pgvector](https://cloudconsultancy.in/blog/rag-hybrid-vector-search-postgresql-pgvector-production/)
+- [Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation](/blog/zero-trust-api-authentication-mtls-jwt/)
+- [Node.js v24 Security Release: Engineering Upgrade Guide](/blog/nodejs-v24-security-release-december-2026/)
+- [Production Hybrid Vector Search with PostgreSQL pgvector](/blog/rag-hybrid-vector-search-postgresql-pgvector-production/)
 
 ---
 
-Building a multi-tenant SaaS on PostgreSQL? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA for RLS schema auditing and PgBouncer tuning.
+Building a multi-tenant SaaS on PostgreSQL? [Book a 1-business-day senior architect review](/contact/) under mutual NDA for RLS schema auditing and PgBouncer tuning.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

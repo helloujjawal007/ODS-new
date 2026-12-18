@@ -54,12 +54,12 @@ prompt: "Minimalist architectural diagram of a glowing CRM hub exchanging synchr
 
 # Salesforce Data Cloud vs Custom Data Warehouse Sync: Architecture & Cost
 
-Choose **custom data warehouse sync** (Snowflake or BigQuery + Reverse ETL + [Bulk API 2.0](https://cloudconsultancy.in/blog/salesforce-bulk-api-2-high-volume-data-cloud/)) when your data team already models customer health in SQL and hourly/daily CRM updates suffice. Choose **Salesforce Data Cloud** when you need native real-time identity resolution, streaming activation inside Salesforce Flow/Agentforce, and Zero-Copy federation across tens of millions of consumer or telemetry events.
+Choose **custom data warehouse sync** (Snowflake or BigQuery + Reverse ETL + [Bulk API 2.0](/blog/salesforce-bulk-api-2-high-volume-data-cloud/)) when your data team already models customer health in SQL and hourly/daily CRM updates suffice. Choose **Salesforce Data Cloud** when you need native real-time identity resolution, streaming activation inside Salesforce Flow/Agentforce, and Zero-Copy federation across tens of millions of consumer or telemetry events.
 
 **Key Takeaways:**
 - Data Cloud is a **consumption-credit CRM activation layer**, not a replacement for Snowflake or BigQuery.
 - Under ~2M–5M B2B records, **Reverse ETL + Bulk API 2.0** typically delivers 70%+ lower annual TCO.
-- Regardless of pattern, protect your org with [bulkified Apex trigger frameworks](https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/) and [Platform Events / CDC](https://cloudconsultancy.in/blog/salesforce-platform-events-change-data-capture-kafka/).
+- Regardless of pattern, protect your org with [bulkified Apex trigger frameworks](/blog/salesforce-apex-trigger-framework-bulkification/) and [Platform Events / CDC](/blog/salesforce-platform-events-change-data-capture-kafka/).
 
 ## Table of Contents
 
@@ -124,7 +124,7 @@ prompt: "Minimalist engineering cost-comparison chart with two intersecting curv
 
 ## Hybrid Zero-Copy & Event-Driven Pattern
 
-At [Cloud Consultancy's Salesforce engineering practice](https://cloudconsultancy.in/salesforce/), we frequently pair **warehouse-modeled batch rollups** (via Bulk API 2.0) with **Change Data Capture / Platform Events** for real-time order or billing alerts. Every engagement ships with Day 1 Git access, 100% IP transfer, and fixed-milestone delivery.
+At [Cloud Consultancy's Salesforce engineering practice](/salesforce/), we frequently pair **warehouse-modeled batch rollups** (via Bulk API 2.0) with **Change Data Capture / Platform Events** for real-time order or billing alerts. Every engagement ships with Day 1 Git access, 100% IP transfer, and fixed-milestone delivery.
 
 ## CRM Data Sync Scoping Checklist
 
@@ -154,13 +154,13 @@ Batch large updates through Bulk API 2.0, stream time-sensitive state changes vi
 
 ## Related Engineering Notes
 
-- [Salesforce Bulk API 2.0 for High-Volume Data Cloud Syncs](https://cloudconsultancy.in/blog/salesforce-bulk-api-2-high-volume-data-cloud/)
-- [Salesforce Platform Events & Change Data Capture with Kafka](https://cloudconsultancy.in/blog/salesforce-platform-events-change-data-capture-kafka/)
-- [Salesforce Trigger Handler Framework: Bulkification & Testing](https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/)
+- [Salesforce Bulk API 2.0 for High-Volume Data Cloud Syncs](/blog/salesforce-bulk-api-2-high-volume-data-cloud/)
+- [Salesforce Platform Events & Change Data Capture with Kafka](/blog/salesforce-platform-events-change-data-capture-kafka/)
+- [Salesforce Trigger Handler Framework: Bulkification & Testing](/blog/salesforce-apex-trigger-framework-bulkification/)
 
 ---
 
-Evaluating Salesforce Data Cloud vs. a custom Snowflake/BigQuery sync? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Evaluating Salesforce Data Cloud vs. a custom Snowflake/BigQuery sync? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">

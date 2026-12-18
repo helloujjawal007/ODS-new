@@ -55,12 +55,12 @@ prompt: "Dynamic minimalist engineering diagram showing a surge of glowing incom
 
 # Redis Caching Patterns for High-Traffic APIs: Stampede Protection & TTL Design
 
-A **Redis cache stampede** (thundering herd) turns a routine key expiration into a cascading database outage: one hot key expires, 500 concurrent API pods miss the cache simultaneously, and all 500 hit [PostgreSQL](https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/) at once. Eliminate stampedes permanently by layering **TTL jitter**, an atomic **`SET NX PX` singleflight mutex** with Lua compare-and-delete, and **probabilistic early expiration**.
+A **Redis cache stampede** (thundering herd) turns a routine key expiration into a cascading database outage: one hot key expires, 500 concurrent API pods miss the cache simultaneously, and all 500 hit [PostgreSQL](/blog/postgresql-row-level-security-multitenant/) at once. Eliminate stampedes permanently by layering **TTL jitter**, an atomic **`SET NX PX` singleflight mutex** with Lua compare-and-delete, and **probabilistic early expiration**.
 
 **Key Takeaways:**
 - Always add **±10%–20% TTL jitter** so batch-seeded keys never expire in the same second.
 - Use **atomic `SET lockKey token NX PX`** + Lua compare-and-delete so only one pod recomputes a missed hot key.
-- Pair Redis protection with our [2026 cloud TCO architecture guide](https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/) and [24/7 SLA maintenance practices](https://cloudconsultancy.in/blog/website-maintenance-retainer-sla-guide/).
+- Pair Redis protection with our [2026 cloud TCO architecture guide](/blog/aws-vs-gcp-vs-azure-saas-startups-2026/) and [24/7 SLA maintenance practices](/blog/website-maintenance-retainer-sla-guide/).
 
 ## Table of Contents
 
@@ -174,7 +174,7 @@ After implementing singleflight locking and TTL jitter in staging, validate beha
 redis-cli INFO stats | grep -E "keyspace_hits|keyspace_misses|evicted_keys"
 ```
 
-Our [cloud & DevOps engineering team](https://cloudconsultancy.in/services/) designs resilient Redis, PostgreSQL, and AWS/GCP architectures with &lt; 15-minute critical incident SLAs and Day 1 Git ownership.
+Our [cloud & DevOps engineering team](/services/) designs resilient Redis, PostgreSQL, and AWS/GCP architectures with &lt; 15-minute critical incident SLAs and Day 1 Git ownership.
 
 ## Production Checklist
 
@@ -207,13 +207,13 @@ As a key approaches expiration, workers compute a lightweight probabilistic chec
 
 ## Related Engineering Notes
 
-- [Multi-Tenant PostgreSQL Row-Level Security Patterns](https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/)
-- [AWS vs GCP vs Azure for SaaS Startups: 2026 TCO Guide](https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/)
-- [Website Maintenance Retainer Guide: SLAs & Security](https://cloudconsultancy.in/blog/website-maintenance-retainer-sla-guide/)
+- [Multi-Tenant PostgreSQL Row-Level Security Patterns](/blog/postgresql-row-level-security-multitenant/)
+- [AWS vs GCP vs Azure for SaaS Startups: 2026 TCO Guide](/blog/aws-vs-gcp-vs-azure-saas-startups-2026/)
+- [Website Maintenance Retainer Guide: SLAs & Security](/blog/website-maintenance-retainer-sla-guide/)
 
 ---
 
-Scaling a high-traffic API and protecting your database from thundering-herd outages? [Book a 1-business-day senior architect review](https://cloudconsultancy.in/contact/) under mutual NDA.
+Scaling a high-traffic API and protecting your database from thundering-herd outages? [Book a 1-business-day senior architect review](/contact/) under mutual NDA.
 
 {/* JSON-LD SCHEMA:
 <script type="application/ld+json">
