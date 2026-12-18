@@ -1,0 +1,931 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T18:11:05.134Z",
+  "totalPosts": 24,
+  "entries": [
+    {
+      "id": "dec-2026-01",
+      "date": "2026-12-13",
+      "slot": "A",
+      "slug": "nextjs-16-development-cost-2026",
+      "title": "Next.js 16 Development Cost in 2026: Fixed-Scope Guide",
+      "titleLength": 54,
+      "description": "Compare Next.js 16 development costs in 2026 with transparent fixed-scope tiers, architecture cost drivers, and team trade-offs for CTOs and founders.",
+      "descriptionLength": 150,
+      "author": "Priya Sharma",
+      "category": "Web Development",
+      "primaryKeyword": "Next.js development cost 2026",
+      "secondaryKeywords": [
+        "Next.js 16 pricing",
+        "custom Next.js agency cost",
+        "React web app budget",
+        "fixed-scope web development"
+      ],
+      "wordCount": 1829,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/",
+        "https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/",
+        "https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/#article",
+        "https://cloudconsultancy.in/images/nextjs-16-development-cost-2026-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/nextjs-16-development-cost-2026-hero.webp",
+        "visual1": "/images/nextjs-16-development-cost-2026-architecture.webp",
+        "visual2": "/images/nextjs-16-development-cost-2026-comparison.webp"
+      },
+      "file": "content/blog/drafts/nextjs-16-development-cost-2026.mdx"
+    },
+    {
+      "id": "dec-2026-02",
+      "date": "2026-12-13",
+      "slot": "B",
+      "slug": "log-file-analysis-nextjs-crawl-budget",
+      "title": "Log File Analysis for Next.js: Finding Crawl Budget Leaks",
+      "titleLength": 57,
+      "description": "Find Googlebot crawl budget leaks on Next.js sites with server log file analysis, edge log parsing scripts, and automated status-code audit rules.",
+      "descriptionLength": 146,
+      "author": "Anjali Das",
+      "category": "Technical SEO",
+      "primaryKeyword": "log file analysis crawl budget",
+      "secondaryKeywords": [
+        "Next.js Googlebot crawl analysis",
+        "server log SEO audit",
+        "crawl waste detection",
+        "edge log parsing"
+      ],
+      "wordCount": 1544,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/",
+        "https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/",
+        "https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/blog/?utm_source=test",
+        "https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/#article",
+        "https://cloudconsultancy.in/images/log-file-analysis-nextjs-crawl-budget-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/log-file-analysis-nextjs-crawl-budget-hero.webp",
+        "visual1": "/images/log-file-analysis-nextjs-crawl-budget-architecture.webp",
+        "visual2": "/images/log-file-analysis-nextjs-crawl-budget-comparison.webp"
+      },
+      "file": "content/blog/drafts/log-file-analysis-nextjs-crawl-budget.mdx"
+    },
+    {
+      "id": "dec-2026-03",
+      "date": "2026-12-14",
+      "slot": "A",
+      "slug": "salesforce-service-cloud-vs-sales-cloud",
+      "title": "Salesforce Service Cloud vs Sales Cloud: Which Fits First?",
+      "titleLength": 58,
+      "description": "Compare Salesforce Service Cloud vs Sales Cloud by license cost, data model, and rollout order so RevOps leaders deploy the right CRM cloud first.",
+      "descriptionLength": 146,
+      "author": "Janki",
+      "category": "Enterprise CRM",
+      "primaryKeyword": "Salesforce Service Cloud vs Sales Cloud",
+      "secondaryKeywords": [
+        "Salesforce cloud selection guide",
+        "Service Cloud pricing vs Sales Cloud",
+        "CRM rollout order B2B"
+      ],
+      "wordCount": 1594,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/salesforce-service-cloud-vs-sales-cloud/",
+        "https://cloudconsultancy.in/blog/salesforce-setup-checklist-first-30-days/",
+        "https://cloudconsultancy.in/portfolio/b2b-salesforce-quoting-automation/",
+        "https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/",
+        "https://cloudconsultancy.in/salesforce/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/salesforce-service-cloud-vs-sales-cloud/#article",
+        "https://cloudconsultancy.in/images/salesforce-service-cloud-vs-sales-cloud-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/salesforce-service-cloud-vs-sales-cloud-hero.webp",
+        "visual1": "/images/salesforce-service-cloud-vs-sales-cloud-architecture.webp",
+        "visual2": "/images/salesforce-service-cloud-vs-sales-cloud-comparison.webp"
+      },
+      "file": "content/blog/drafts/salesforce-service-cloud-vs-sales-cloud.mdx"
+    },
+    {
+      "id": "dec-2026-04",
+      "date": "2026-12-14",
+      "slot": "B",
+      "slug": "nextjs-16-caching-strategies-use-cache",
+      "title": "Next.js 16 Caching: use cache, Revalidation & Edge Tags",
+      "titleLength": 55,
+      "description": "Master Next.js 16 caching with the use cache directive, cacheLife profiles, revalidateTag invalidation, and edge cache-header debugging patterns.",
+      "descriptionLength": 145,
+      "author": "Priya Sharma",
+      "category": "Web Development",
+      "primaryKeyword": "Next.js 16 caching use cache",
+      "secondaryKeywords": [
+        "Next.js revalidateTag",
+        "App Router cache invalidation",
+        "edge caching Next.js",
+        "stale-while-revalidate"
+      ],
+      "wordCount": 1542,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/",
+        "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/",
+        "https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/",
+        "https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/#article",
+        "https://cloudconsultancy.in/images/nextjs-16-caching-strategies-use-cache-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/nextjs-16-caching-strategies-use-cache-hero.webp",
+        "visual1": "/images/nextjs-16-caching-strategies-use-cache-architecture.webp",
+        "visual2": "/images/nextjs-16-caching-strategies-use-cache-comparison.webp"
+      },
+      "file": "content/blog/drafts/nextjs-16-caching-strategies-use-cache.mdx"
+    },
+    {
+      "id": "dec-2026-05",
+      "date": "2026-12-15",
+      "slot": "A",
+      "slug": "shopify-plus-migration-checklist-seo",
+      "title": "Shopify Plus Migration Checklist: Zero-Downtime SEO Guide",
+      "titleLength": 57,
+      "description": "Execute a zero-downtime Shopify Plus migration with our 301 redirect map, URL structure parity rules, data transfer sequence, and launch QA checks.",
+      "descriptionLength": 147,
+      "author": "Anjali Das",
+      "category": "E-Commerce",
+      "primaryKeyword": "Shopify Plus migration checklist",
+      "secondaryKeywords": [
+        "Shopify migration SEO redirect map",
+        "Magento to Shopify Plus",
+        "WooCommerce to Shopify Plus",
+        "zero downtime ecommerce migration"
+      ],
+      "wordCount": 1692,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/shopify-plus-migration-checklist-seo/",
+        "https://cloudconsultancy.in/blog/headless-commerce-readiness-checklist/",
+        "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/",
+        "https://cloudconsultancy.in/blog/shopify-vs-bigcommerce-b2b-ecommerce/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/shopify-plus-migration-checklist-seo/#article",
+        "https://cloudconsultancy.in/images/shopify-plus-migration-checklist-seo-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/shopify-plus-migration-checklist-seo-hero.webp",
+        "visual1": "/images/shopify-plus-migration-checklist-seo-architecture.webp",
+        "visual2": "/images/shopify-plus-migration-checklist-seo-comparison.webp"
+      },
+      "file": "content/blog/drafts/shopify-plus-migration-checklist-seo.mdx"
+    },
+    {
+      "id": "dec-2026-06",
+      "date": "2026-12-15",
+      "slot": "B",
+      "slug": "zero-trust-api-authentication-mtls-jwt",
+      "title": "Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation",
+      "titleLength": 54,
+      "description": "Implement zero-trust API authentication with mutual TLS, short-lived JWTs, automated JWKS key rotation, and Node.js/TypeScript verification code.",
+      "descriptionLength": 145,
+      "author": "Janki",
+      "category": "Security",
+      "primaryKeyword": "zero trust API authentication mTLS JWT",
+      "secondaryKeywords": [
+        "mutual TLS microservices",
+        "short-lived JWT rotation",
+        "JWKS key rotation",
+        "API gateway security"
+      ],
+      "wordCount": 1624,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/",
+        "https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/",
+        "https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/",
+        "https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/#article",
+        "https://cloudconsultancy.in/images/zero-trust-api-authentication-mtls-jwt-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/zero-trust-api-authentication-mtls-jwt-hero.webp",
+        "visual1": "/images/zero-trust-api-authentication-mtls-jwt-architecture.webp",
+        "visual2": "/images/zero-trust-api-authentication-mtls-jwt-comparison.webp"
+      },
+      "file": "content/blog/drafts/zero-trust-api-authentication-mtls-jwt.mdx"
+    },
+    {
+      "id": "dec-2026-07",
+      "date": "2026-12-16",
+      "slot": "A",
+      "slug": "ios-app-development-cost-swift-6-healthkit-2026",
+      "originalBriefSlugNote": "Brief slug ios-app-development-cost-2026 collided with existing plan.json post-06; saved under non-colliding slug.",
+      "title": "iOS App Development Cost in 2026: Swift 6 & HealthKit",
+      "titleLength": 53,
+      "description": "Budget a native iOS app in 2026 across Swift 6 concurrency, HealthKit compliance, App Store QA, and fixed-milestone agency pricing for product teams.",
+      "descriptionLength": 149,
+      "author": "Janki",
+      "category": "Mobile Engineering",
+      "primaryKeyword": "iOS app development cost 2026",
+      "secondaryKeywords": [
+        "Swift 6 app development budget",
+        "native iOS agency pricing",
+        "HealthKit app cost",
+        "App Store launch cost"
+      ],
+      "wordCount": 1536,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/ios-app-development-cost-swift-6-healthkit-2026/",
+        "https://cloudconsultancy.in/blog/swift-6-app-store-privacy-manifests/",
+        "https://cloudconsultancy.in/blog/android-jetpack-compose-baseline-profiles-startup/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/ios-app-development-cost-swift-6-healthkit-2026/#article",
+        "https://cloudconsultancy.in/images/ios-app-development-cost-swift-6-healthkit-2026-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/ios-app-development-cost-swift-6-healthkit-2026-hero.webp",
+        "visual1": "/images/ios-app-development-cost-swift-6-healthkit-2026-architecture.webp",
+        "visual2": "/images/ios-app-development-cost-swift-6-healthkit-2026-comparison.webp"
+      },
+      "file": "content/blog/drafts/ios-app-development-cost-swift-6-healthkit-2026.mdx"
+    },
+    {
+      "id": "dec-2026-08",
+      "date": "2026-12-16",
+      "slot": "B",
+      "slug": "shopify-core-web-vitals-liquid-speed",
+      "title": "Shopify Core Web Vitals: Liquid, LCP & Script Optimization",
+      "titleLength": 58,
+      "description": "Fix Shopify Core Web Vitals by cutting Liquid render blocking, preloading hero LCP images, and deferring third-party app scripts on OS 2.0 themes.",
+      "descriptionLength": 146,
+      "author": "Anjali Das",
+      "category": "E-Commerce",
+      "primaryKeyword": "Shopify Core Web Vitals optimization",
+      "secondaryKeywords": [
+        "Shopify LCP fix",
+        "Liquid render speed",
+        "Shopify third-party script bloat",
+        "OS 2.0 performance audit"
+      ],
+      "wordCount": 1531,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/",
+        "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/",
+        "https://cloudconsultancy.in/blog/shopify-plus-migration-checklist-seo/",
+        "https://cloudconsultancy.in/blog/shopify-vs-bigcommerce-b2b-ecommerce/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/#article",
+        "https://cloudconsultancy.in/images/shopify-core-web-vitals-liquid-speed-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/shopify-core-web-vitals-liquid-speed-hero.webp",
+        "visual1": "/images/shopify-core-web-vitals-liquid-speed-architecture.webp",
+        "visual2": "/images/shopify-core-web-vitals-liquid-speed-comparison.webp"
+      },
+      "file": "content/blog/drafts/shopify-core-web-vitals-liquid-speed.mdx"
+    },
+    {
+      "id": "dec-2026-09",
+      "date": "2026-12-17",
+      "slot": "A",
+      "slug": "aws-vs-gcp-vs-azure-saas-startups-2026",
+      "title": "AWS vs GCP vs Azure for SaaS Startups: 2026 TCO Guide",
+      "titleLength": 53,
+      "description": "Compare AWS, GCP, and Azure for SaaS startups in 2026 across compute TCO, managed Postgres, data egress pricing, and Kubernetes scaling trade-offs.",
+      "descriptionLength": 147,
+      "author": "Janki",
+      "category": "Cloud & DevOps",
+      "primaryKeyword": "AWS vs GCP vs Azure SaaS 2026",
+      "secondaryKeywords": [
+        "cloud provider comparison startups",
+        "AWS vs GCP pricing TCO",
+        "multi-cloud architecture SaaS"
+      ],
+      "wordCount": 1639,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/",
+        "https://cloudconsultancy.in/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/",
+        "https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/",
+        "https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/#article",
+        "https://cloudconsultancy.in/images/aws-vs-gcp-vs-azure-saas-startups-2026-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/aws-vs-gcp-vs-azure-saas-startups-2026-hero.webp",
+        "visual1": "/images/aws-vs-gcp-vs-azure-saas-startups-2026-architecture.webp",
+        "visual2": "/images/aws-vs-gcp-vs-azure-saas-startups-2026-comparison.webp"
+      },
+      "file": "content/blog/drafts/aws-vs-gcp-vs-azure-saas-startups-2026.mdx"
+    },
+    {
+      "id": "dec-2026-10",
+      "date": "2026-12-17",
+      "slot": "B",
+      "slug": "postgresql-row-level-security-multitenant",
+      "title": "Multi-Tenant PostgreSQL Row-Level Security in Production",
+      "titleLength": 56,
+      "description": "Implement multi-tenant PostgreSQL Row-Level Security safely using PgBouncer transaction pooling, set_config, and composite tenant index patterns.",
+      "descriptionLength": 145,
+      "author": "Priya Sharma",
+      "category": "Web Development",
+      "primaryKeyword": "PostgreSQL row level security multi tenant",
+      "secondaryKeywords": [
+        "Postgres RLS performance",
+        "tenant isolation SaaS database",
+        "connection pooling RLS",
+        "pgBouncer set_config"
+      ],
+      "wordCount": 1500,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/",
+        "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/",
+        "https://cloudconsultancy.in/blog/rag-hybrid-vector-search-postgresql-pgvector-production/",
+        "https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/#article",
+        "https://cloudconsultancy.in/images/postgresql-row-level-security-multitenant-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/postgresql-row-level-security-multitenant-hero.webp",
+        "visual1": "/images/postgresql-row-level-security-multitenant-architecture.webp",
+        "visual2": "/images/postgresql-row-level-security-multitenant-comparison.webp"
+      },
+      "file": "content/blog/drafts/postgresql-row-level-security-multitenant.mdx"
+    },
+    {
+      "id": "dec-2026-11",
+      "date": "2026-12-18",
+      "slot": "A",
+      "slug": "technical-seo-audit-cost-scope-2026",
+      "title": "Technical SEO Audit Pricing & Scope: 2026 SaaS Guide",
+      "titleLength": 52,
+      "description": "See what US SaaS teams pay for a technical SEO audit in 2026, covering crawl diagnostics, Core Web Vitals, log analysis, and engineering PR scope.",
+      "descriptionLength": 146,
+      "author": "Anjali Das",
+      "category": "Technical SEO",
+      "primaryKeyword": "technical SEO audit cost",
+      "secondaryKeywords": [
+        "SaaS technical SEO audit scope",
+        "enterprise SEO audit pricing",
+        "crawl audit deliverables"
+      ],
+      "wordCount": 1514,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/technical-seo-audit-cost-scope-2026/",
+        "https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/",
+        "https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/",
+        "https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/technical-seo-audit-cost-scope-2026/#article",
+        "https://cloudconsultancy.in/images/technical-seo-audit-cost-scope-2026-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/technical-seo-audit-cost-scope-2026-hero.webp",
+        "visual1": "/images/technical-seo-audit-cost-scope-2026-architecture.webp",
+        "visual2": "/images/technical-seo-audit-cost-scope-2026-comparison.webp"
+      },
+      "file": "content/blog/drafts/technical-seo-audit-cost-scope-2026.mdx"
+    },
+    {
+      "id": "dec-2026-12",
+      "date": "2026-12-18",
+      "slot": "B",
+      "slug": "inp-optimization-react-19-hydration",
+      "title": "Eliminating INP Bottlenecks in React 19: Hydration Cuts",
+      "titleLength": 55,
+      "description": "Fix React 19 Interaction to Next Paint (INP) bottlenecks using scheduler.yield, selective Suspense hydration, and main-thread profiling patterns.",
+      "descriptionLength": 145,
+      "author": "Priya Sharma",
+      "category": "Performance",
+      "primaryKeyword": "INP optimization React 19",
+      "secondaryKeywords": [
+        "Interaction to Next Paint React",
+        "scheduler.yield main thread",
+        "selective hydration React 19",
+        "INP Core Web Vitals"
+      ],
+      "wordCount": 1582,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/",
+        "https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/",
+        "https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/",
+        "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/#article",
+        "https://cloudconsultancy.in/images/inp-optimization-react-19-hydration-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/inp-optimization-react-19-hydration-hero.webp",
+        "visual1": "/images/inp-optimization-react-19-hydration-architecture.webp",
+        "visual2": "/images/inp-optimization-react-19-hydration-comparison.webp"
+      },
+      "file": "content/blog/drafts/inp-optimization-react-19-hydration.mdx"
+    },
+    {
+      "id": "dec-2026-13",
+      "date": "2026-12-19",
+      "slot": "A",
+      "slug": "salesforce-data-cloud-vs-warehouse-sync",
+      "title": "Salesforce Data Cloud vs Warehouse Sync: TCO & Trade-Offs",
+      "titleLength": 57,
+      "description": "Compare Salesforce Data Cloud against Snowflake or BigQuery warehouse sync across credit pricing, zero-copy latency, and B2B CRM architecture fit.",
+      "descriptionLength": 146,
+      "author": "Vikash Kumar",
+      "category": "Enterprise CRM",
+      "primaryKeyword": "Salesforce Data Cloud vs data warehouse",
+      "secondaryKeywords": [
+        "Snowflake Salesforce sync vs Data Cloud",
+        "zero copy Salesforce",
+        "CRM CDP TCO comparison"
+      ],
+      "wordCount": 1524,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/",
+        "https://cloudconsultancy.in/blog/salesforce-bulk-api-2-high-volume-data-cloud/",
+        "https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/",
+        "https://cloudconsultancy.in/blog/salesforce-platform-events-change-data-capture-kafka/",
+        "https://cloudconsultancy.in/salesforce/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/#article",
+        "https://cloudconsultancy.in/images/salesforce-data-cloud-vs-warehouse-sync-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/salesforce-data-cloud-vs-warehouse-sync-hero.webp",
+        "visual1": "/images/salesforce-data-cloud-vs-warehouse-sync-architecture.webp",
+        "visual2": "/images/salesforce-data-cloud-vs-warehouse-sync-comparison.webp"
+      },
+      "file": "content/blog/drafts/salesforce-data-cloud-vs-warehouse-sync.mdx"
+    },
+    {
+      "id": "dec-2026-14",
+      "date": "2026-12-19",
+      "slot": "B",
+      "slug": "github-actions-oidc-zero-secret-cicd",
+      "title": "Secretless CI/CD: GitHub Actions OIDC, AWS IAM & Previews",
+      "titleLength": 57,
+      "description": "Eliminate static AWS IAM keys using GitHub Actions OIDC federation, least-privilege IAM trust policies, and ephemeral AWS preview stacks in CI/CD.",
+      "descriptionLength": 146,
+      "author": "Janki",
+      "category": "Cloud & DevOps",
+      "primaryKeyword": "GitHub Actions OIDC AWS IAM",
+      "secondaryKeywords": [
+        "secretless CI/CD pipeline",
+        "ephemeral preview environments AWS",
+        "eliminate static IAM keys GitHub"
+      ],
+      "wordCount": 1503,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/",
+        "https://cloudconsultancy.in/blog/terraform-modular-aws-ecs-infrastructure-ci-cd/",
+        "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/",
+        "https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/github-actions-oidc-zero-secret-cicd/#article",
+        "https://cloudconsultancy.in/images/github-actions-oidc-zero-secret-cicd-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/github-actions-oidc-zero-secret-cicd-hero.webp",
+        "visual1": "/images/github-actions-oidc-zero-secret-cicd-architecture.webp",
+        "visual2": "/images/github-actions-oidc-zero-secret-cicd-comparison.webp"
+      },
+      "file": "content/blog/drafts/github-actions-oidc-zero-secret-cicd.mdx"
+    },
+    {
+      "id": "dec-2026-15",
+      "date": "2026-12-20",
+      "slot": "A",
+      "slug": "internal-linking-architecture-topic-clusters",
+      "title": "Internal Linking Architecture: B2B SaaS Topic Clusters",
+      "titleLength": 54,
+      "description": "Design a B2B SaaS internal linking architecture using hub-and-spoke topic clusters, contextual anchor rules, and automated orphan-page checks today.",
+      "descriptionLength": 148,
+      "author": "Anjali Das",
+      "category": "Technical SEO",
+      "primaryKeyword": "internal linking topic clusters B2B SaaS",
+      "secondaryKeywords": [
+        "hub and spoke SEO architecture",
+        "contextual internal linking rules",
+        "B2B topic cluster blueprint"
+      ],
+      "wordCount": 1584,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/",
+        "https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/",
+        "https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/blog/technical-seo-audit-cost-scope-2026/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/#article",
+        "https://cloudconsultancy.in/images/internal-linking-architecture-topic-clusters-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/internal-linking-architecture-topic-clusters-hero.webp",
+        "visual1": "/images/internal-linking-architecture-topic-clusters-architecture.webp",
+        "visual2": "/images/internal-linking-architecture-topic-clusters-comparison.webp"
+      },
+      "file": "content/blog/drafts/internal-linking-architecture-topic-clusters.mdx"
+    },
+    {
+      "id": "dec-2026-16",
+      "date": "2026-12-20",
+      "slot": "B",
+      "slug": "swift-6-app-store-privacy-manifests",
+      "title": "iOS Privacy Manifests & App Store Rejection Fixes (2026)",
+      "titleLength": 56,
+      "description": "Fix ITMS-91053 and iOS Privacy Manifest rejections in Swift 6 apps using exact PrivacyInfo.xcprivacy XML, Required Reason APIs, and Xcode checks.",
+      "descriptionLength": 145,
+      "author": "Janki",
+      "category": "Mobile Engineering",
+      "primaryKeyword": "iOS privacy manifest App Store rejection",
+      "secondaryKeywords": [
+        "PrivacyInfo.xcprivacy required reason API",
+        "ITMS-91053 fix",
+        "App Store submission QA checklist"
+      ],
+      "wordCount": 1508,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/swift-6-app-store-privacy-manifests/",
+        "https://cloudconsultancy.in/blog/ios-app-development-cost-swift-6-healthkit-2026/",
+        "https://cloudconsultancy.in/blog/android-jetpack-compose-baseline-profiles-startup/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/swift-6-app-store-privacy-manifests/#article",
+        "https://cloudconsultancy.in/images/swift-6-app-store-privacy-manifests-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/swift-6-app-store-privacy-manifests-hero.webp",
+        "visual1": "/images/swift-6-app-store-privacy-manifests-architecture.webp",
+        "visual2": "/images/swift-6-app-store-privacy-manifests-comparison.webp"
+      },
+      "file": "content/blog/drafts/swift-6-app-store-privacy-manifests.mdx"
+    },
+    {
+      "id": "dec-2026-17",
+      "date": "2026-12-21",
+      "slot": "A",
+      "slug": "custom-chrome-extension-development-cost-roi",
+      "title": "Custom Chrome Extensions for B2B Teams: Cost & ROI Guide",
+      "titleLength": 56,
+      "description": "Scope and budget a custom Chrome Manifest V3 extension for B2B teams, covering OAuth2, CRM side-panel workflows, Chrome Web Store QA, and real ROI.",
+      "descriptionLength": 147,
+      "author": "Anjali Das",
+      "category": "Plugins & Extensions",
+      "primaryKeyword": "custom Chrome extension development cost",
+      "secondaryKeywords": [
+        "enterprise browser extension ROI",
+        "Chrome extension agency pricing",
+        "internal workflow extension build"
+      ],
+      "wordCount": 1519,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/custom-chrome-extension-development-cost-roi/",
+        "https://cloudconsultancy.in/blog/chrome-extension-manifest-v3-migration-guide/",
+        "https://cloudconsultancy.in/blog/manifest-v3-side-panel-oauth2-patterns/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/custom-chrome-extension-development-cost-roi/#article",
+        "https://cloudconsultancy.in/images/custom-chrome-extension-development-cost-roi-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/custom-chrome-extension-development-cost-roi-hero.webp",
+        "visual1": "/images/custom-chrome-extension-development-cost-roi-architecture.webp",
+        "visual2": "/images/custom-chrome-extension-development-cost-roi-comparison.webp"
+      },
+      "file": "content/blog/drafts/custom-chrome-extension-development-cost-roi.mdx"
+    },
+    {
+      "id": "dec-2026-18",
+      "date": "2026-12-21",
+      "slot": "B",
+      "slug": "salesforce-apex-trigger-framework-bulkification",
+      "title": "Salesforce Trigger Framework: Bulkification & Testing",
+      "titleLength": 53,
+      "description": "Build a bulkified Salesforce Apex trigger handler framework with recursion guards, single-query Map lookups, and isolated unit test factories today.",
+      "descriptionLength": 148,
+      "author": "Vikash Kumar",
+      "category": "Enterprise CRM",
+      "primaryKeyword": "Salesforce trigger framework bulkification",
+      "secondaryKeywords": [
+        "Apex trigger recursion guard",
+        "one trigger per object pattern",
+        "Salesforce unit test factory"
+      ],
+      "wordCount": 1500,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/",
+        "https://cloudconsultancy.in/blog/salesforce-data-cloud-vs-warehouse-sync/",
+        "https://cloudconsultancy.in/blog/salesforce-setup-checklist-first-30-days/",
+        "https://cloudconsultancy.in/portfolio/b2b-salesforce-quoting-automation/",
+        "https://cloudconsultancy.in/salesforce/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/#article",
+        "https://cloudconsultancy.in/images/salesforce-apex-trigger-framework-bulkification-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/salesforce-apex-trigger-framework-bulkification-hero.webp",
+        "visual1": "/images/salesforce-apex-trigger-framework-bulkification-architecture.webp",
+        "visual2": "/images/salesforce-apex-trigger-framework-bulkification-comparison.webp"
+      },
+      "file": "content/blog/drafts/salesforce-apex-trigger-framework-bulkification.mdx"
+    },
+    {
+      "id": "dec-2026-19",
+      "date": "2026-12-22",
+      "slot": "A",
+      "slug": "figma-design-system-tailwind-tokens-handoff",
+      "title": "Figma Design Tokens to React & Tailwind: Zero-Drift Guide",
+      "titleLength": 57,
+      "description": "Automate Figma Variables to React and Tailwind CSS design tokens using Style Dictionary, semantic CSS variables, and automated CI drift checks now.",
+      "descriptionLength": 147,
+      "author": "Priya Sharma",
+      "category": "UI/UX Design",
+      "primaryKeyword": "Figma design tokens Tailwind CSS React",
+      "secondaryKeywords": [
+        "Figma variables to CSS custom properties",
+        "design system handoff workflow",
+        "Style Dictionary Tailwind"
+      ],
+      "wordCount": 1506,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/figma-design-system-tailwind-tokens-handoff/",
+        "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/",
+        "https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/",
+        "https://cloudconsultancy.in/blog/react-19-server-actions-optimistic-ui-patterns/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/figma-design-system-tailwind-tokens-handoff/#article",
+        "https://cloudconsultancy.in/images/figma-design-system-tailwind-tokens-handoff-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/figma-design-system-tailwind-tokens-handoff-hero.webp",
+        "visual1": "/images/figma-design-system-tailwind-tokens-handoff-architecture.webp",
+        "visual2": "/images/figma-design-system-tailwind-tokens-handoff-comparison.webp"
+      },
+      "file": "content/blog/drafts/figma-design-system-tailwind-tokens-handoff.mdx"
+    },
+    {
+      "id": "dec-2026-20",
+      "date": "2026-12-22",
+      "slot": "B",
+      "slug": "manifest-v3-side-panel-oauth2-patterns",
+      "title": "Chrome MV3 Side Panel API & OAuth2: Production Reference",
+      "titleLength": 56,
+      "description": "Build secure Chrome Manifest V3 side-panel extensions in TypeScript using chrome.sidePanel, launchWebAuthFlow PKCE, and session token storage now.",
+      "descriptionLength": 146,
+      "author": "Anjali Das",
+      "category": "Plugins & Extensions",
+      "primaryKeyword": "Chrome Manifest V3 side panel OAuth2",
+      "secondaryKeywords": [
+        "chrome.sidePanel API TypeScript",
+        "launchWebAuthFlow PKCE",
+        "extension token security MV3"
+      ],
+      "wordCount": 1500,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/manifest-v3-side-panel-oauth2-patterns/",
+        "https://cloudconsultancy.in/blog/chrome-extension-manifest-v3-migration-guide/",
+        "https://cloudconsultancy.in/blog/custom-chrome-extension-development-cost-roi/",
+        "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/manifest-v3-side-panel-oauth2-patterns/#article",
+        "https://cloudconsultancy.in/images/manifest-v3-side-panel-oauth2-patterns-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/manifest-v3-side-panel-oauth2-patterns-hero.webp",
+        "visual1": "/images/manifest-v3-side-panel-oauth2-patterns-architecture.webp",
+        "visual2": "/images/manifest-v3-side-panel-oauth2-patterns-comparison.webp"
+      },
+      "file": "content/blog/drafts/manifest-v3-side-panel-oauth2-patterns.mdx"
+    },
+    {
+      "id": "dec-2026-21",
+      "date": "2026-12-23",
+      "slot": "A",
+      "slug": "website-maintenance-retainer-sla-guide",
+      "title": "Website Maintenance Retainer Guide: SLAs & Security (2026)",
+      "titleLength": 58,
+      "description": "Compare website maintenance retainer tiers, <15-minute P1 incident SLAs, CVE security patching, and Next.js or Shopify uptime guarantees in 2026.",
+      "descriptionLength": 145,
+      "author": "Janki",
+      "category": "Web Maintenance & SLAs",
+      "primaryKeyword": "website maintenance retainer SLA",
+      "secondaryKeywords": [
+        "software maintenance contract pricing",
+        "P1 incident response SLA",
+        "ongoing Next.js Shopify maintenance"
+      ],
+      "wordCount": 1499,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/website-maintenance-retainer-sla-guide/",
+        "https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/",
+        "https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/blog/nextjs-16-development-cost-2026/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/website-maintenance-retainer-sla-guide/#article",
+        "https://cloudconsultancy.in/images/website-maintenance-retainer-sla-guide-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/website-maintenance-retainer-sla-guide-hero.webp",
+        "visual1": "/images/website-maintenance-retainer-sla-guide-architecture.webp",
+        "visual2": "/images/website-maintenance-retainer-sla-guide-comparison.webp"
+      },
+      "file": "content/blog/drafts/website-maintenance-retainer-sla-guide.mdx"
+    },
+    {
+      "id": "dec-2026-22",
+      "date": "2026-12-23",
+      "slot": "B",
+      "slug": "programmatic-seo-nextjs-quality-gates",
+      "title": "Programmatic SEO in Next.js: Architecture & Quality Gates",
+      "titleLength": 57,
+      "description": "Scale programmatic SEO in Next.js without thin content using data-completeness gates, generateStaticParams, canonical rules, and CI audit checks.",
+      "descriptionLength": 145,
+      "author": "Anjali Das",
+      "category": "Technical SEO",
+      "primaryKeyword": "programmatic SEO Next.js architecture",
+      "secondaryKeywords": [
+        "avoid thin content programmatic SEO",
+        "Next.js generateStaticParams SEO",
+        "scaled content quality gates"
+      ],
+      "wordCount": 1500,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/",
+        "https://cloudconsultancy.in/blog/google-december-2026-core-update-checklist-engineering-teams/",
+        "https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/",
+        "https://cloudconsultancy.in/blog/internal-linking-architecture-topic-clusters/",
+        "https://cloudconsultancy.in/integrations/${entity.slug}/`",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/sitemap.xml",
+        "https://cloudconsultancy.in/blog/nextjs-16-technical-seo-audit-checklist/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/programmatic-seo-nextjs-quality-gates/#article",
+        "https://cloudconsultancy.in/images/programmatic-seo-nextjs-quality-gates-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/programmatic-seo-nextjs-quality-gates-hero.webp",
+        "visual1": "/images/programmatic-seo-nextjs-quality-gates-architecture.webp",
+        "visual2": "/images/programmatic-seo-nextjs-quality-gates-comparison.webp"
+      },
+      "file": "content/blog/drafts/programmatic-seo-nextjs-quality-gates.mdx"
+    },
+    {
+      "id": "dec-2026-23",
+      "date": "2026-12-24",
+      "slot": "A",
+      "slug": "headless-commerce-readiness-checklist",
+      "title": "Headless Commerce Readiness: When to Stay on Shopify OS 2.0",
+      "titleLength": 59,
+      "description": "Decide between headless Hydrogen/Next.js and Shopify Online Store 2.0 using TCO, Core Web Vitals, engineering headcount, and a readiness checklist.",
+      "descriptionLength": 147,
+      "author": "Anjali Das",
+      "category": "E-Commerce",
+      "primaryKeyword": "headless commerce readiness checklist",
+      "secondaryKeywords": [
+        "headless vs Shopify OS 2.0 decision",
+        "Hydrogen TCO vs Liquid",
+        "when to go headless ecommerce"
+      ],
+      "wordCount": 1501,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/headless-commerce-readiness-checklist/",
+        "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/",
+        "https://cloudconsultancy.in/blog/shopify-plus-migration-checklist-seo/",
+        "https://cloudconsultancy.in/blog/shopify-vs-bigcommerce-b2b-ecommerce/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/headless-commerce-readiness-checklist/#article",
+        "https://cloudconsultancy.in/images/headless-commerce-readiness-checklist-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/headless-commerce-readiness-checklist-hero.webp",
+        "visual1": "/images/headless-commerce-readiness-checklist-architecture.webp",
+        "visual2": "/images/headless-commerce-readiness-checklist-comparison.webp"
+      },
+      "file": "content/blog/drafts/headless-commerce-readiness-checklist.mdx"
+    },
+    {
+      "id": "dec-2026-24",
+      "date": "2026-12-24",
+      "slot": "B",
+      "slug": "redis-caching-stampede-protection-patterns",
+      "title": "Redis Cache Stampede Protection: Singleflight & TTL Patterns",
+      "titleLength": 60,
+      "description": "Prevent Redis cache stampedes on high-traffic APIs with distributed singleflight mutexes, probabilistic early expiration, and TTL jitter patterns.",
+      "descriptionLength": 146,
+      "author": "Janki",
+      "category": "Cloud & DevOps",
+      "primaryKeyword": "Redis cache stampede protection patterns",
+      "secondaryKeywords": [
+        "singleflight mutex Redis cache",
+        "probabilistic early expiration",
+        "cache-aside TTL jitter",
+        "high traffic API caching"
+      ],
+      "wordCount": 1500,
+      "internalLinks": [
+        "https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/",
+        "https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/",
+        "https://cloudconsultancy.in/blog/aws-vs-gcp-vs-azure-saas-startups-2026/",
+        "https://cloudconsultancy.in/blog/website-maintenance-retainer-sla-guide/",
+        "https://cloudconsultancy.in/services/",
+        "https://cloudconsultancy.in/contact/",
+        "https://cloudconsultancy.in/#organization",
+        "https://cloudconsultancy.in/logo.png",
+        "https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/#article",
+        "https://cloudconsultancy.in/images/redis-caching-stampede-protection-patterns-hero.webp",
+        "https://cloudconsultancy.in/blog/"
+      ],
+      "images": {
+        "hero": "/images/redis-caching-stampede-protection-patterns-hero.webp",
+        "visual1": "/images/redis-caching-stampede-protection-patterns-architecture.webp",
+        "visual2": "/images/redis-caching-stampede-protection-patterns-comparison.webp"
+      },
+      "file": "content/blog/drafts/redis-caching-stampede-protection-patterns.mdx"
+    }
+  ]
+}
