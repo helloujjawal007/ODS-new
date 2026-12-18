@@ -12,7 +12,7 @@
       "titleLength": 54,
       "description": "Compare Next.js 16 development costs in 2026 with transparent fixed-scope tiers, architecture cost drivers, and team trade-offs for CTOs and founders.",
       "descriptionLength": 150,
-      "author": "Priya Sharma",
+      "author": "Anjali",
       "category": "Web Development",
       "primaryKeyword": "Next.js development cost 2026",
       "secondaryKeywords": [
@@ -52,7 +52,7 @@
       "titleLength": 57,
       "description": "Find Googlebot crawl budget leaks on Next.js sites with server log file analysis, edge log parsing scripts, and automated status-code audit rules.",
       "descriptionLength": 146,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Technical SEO",
       "primaryKeyword": "log file analysis crawl budget",
       "secondaryKeywords": [
@@ -132,7 +132,7 @@
       "titleLength": 55,
       "description": "Master Next.js 16 caching with the use cache directive, cacheLife profiles, revalidateTag invalidation, and edge cache-header debugging patterns.",
       "descriptionLength": 145,
-      "author": "Priya Sharma",
+      "author": "Anjali",
       "category": "Web Development",
       "primaryKeyword": "Next.js 16 caching use cache",
       "secondaryKeywords": [
@@ -172,7 +172,7 @@
       "titleLength": 57,
       "description": "Execute a zero-downtime Shopify Plus migration with our 301 redirect map, URL structure parity rules, data transfer sequence, and launch QA checks.",
       "descriptionLength": 147,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "E-Commerce",
       "primaryKeyword": "Shopify Plus migration checklist",
       "secondaryKeywords": [
@@ -292,7 +292,7 @@
       "titleLength": 58,
       "description": "Fix Shopify Core Web Vitals by cutting Liquid render blocking, preloading hero LCP images, and deferring third-party app scripts on OS 2.0 themes.",
       "descriptionLength": 146,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "E-Commerce",
       "primaryKeyword": "Shopify Core Web Vitals optimization",
       "secondaryKeywords": [
@@ -371,7 +371,7 @@
       "titleLength": 56,
       "description": "Implement multi-tenant PostgreSQL Row-Level Security safely using PgBouncer transaction pooling, set_config, and composite tenant index patterns.",
       "descriptionLength": 145,
-      "author": "Priya Sharma",
+      "author": "Anjali",
       "category": "Web Development",
       "primaryKeyword": "PostgreSQL row level security multi tenant",
       "secondaryKeywords": [
@@ -411,7 +411,7 @@
       "titleLength": 52,
       "description": "See what US SaaS teams pay for a technical SEO audit in 2026, covering crawl diagnostics, Core Web Vitals, log analysis, and engineering PR scope.",
       "descriptionLength": 146,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Technical SEO",
       "primaryKeyword": "technical SEO audit cost",
       "secondaryKeywords": [
@@ -450,7 +450,7 @@
       "titleLength": 55,
       "description": "Fix React 19 Interaction to Next Paint (INP) bottlenecks using scheduler.yield, selective Suspense hydration, and main-thread profiling patterns.",
       "descriptionLength": 145,
-      "author": "Priya Sharma",
+      "author": "Anjali",
       "category": "Performance",
       "primaryKeyword": "INP optimization React 19",
       "secondaryKeywords": [
@@ -490,7 +490,7 @@
       "titleLength": 57,
       "description": "Compare Salesforce Data Cloud against Snowflake or BigQuery warehouse sync across credit pricing, zero-copy latency, and B2B CRM architecture fit.",
       "descriptionLength": 146,
-      "author": "Vikash Kumar",
+      "author": "Janki",
       "category": "Enterprise CRM",
       "primaryKeyword": "Salesforce Data Cloud vs data warehouse",
       "secondaryKeywords": [
@@ -568,7 +568,7 @@
       "titleLength": 54,
       "description": "Design a B2B SaaS internal linking architecture using hub-and-spoke topic clusters, contextual anchor rules, and automated orphan-page checks today.",
       "descriptionLength": 148,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Technical SEO",
       "primaryKeyword": "internal linking topic clusters B2B SaaS",
       "secondaryKeywords": [
@@ -645,7 +645,7 @@
       "titleLength": 56,
       "description": "Scope and budget a custom Chrome Manifest V3 extension for B2B teams, covering OAuth2, CRM side-panel workflows, Chrome Web Store QA, and real ROI.",
       "descriptionLength": 147,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Plugins & Extensions",
       "primaryKeyword": "custom Chrome extension development cost",
       "secondaryKeywords": [
@@ -683,7 +683,7 @@
       "titleLength": 53,
       "description": "Build a bulkified Salesforce Apex trigger handler framework with recursion guards, single-query Map lookups, and isolated unit test factories today.",
       "descriptionLength": 148,
-      "author": "Vikash Kumar",
+      "author": "Janki",
       "category": "Enterprise CRM",
       "primaryKeyword": "Salesforce trigger framework bulkification",
       "secondaryKeywords": [
@@ -722,7 +722,7 @@
       "titleLength": 57,
       "description": "Automate Figma Variables to React and Tailwind CSS design tokens using Style Dictionary, semantic CSS variables, and automated CI drift checks now.",
       "descriptionLength": 147,
-      "author": "Priya Sharma",
+      "author": "Anjali",
       "category": "UI/UX Design",
       "primaryKeyword": "Figma design tokens Tailwind CSS React",
       "secondaryKeywords": [
@@ -761,7 +761,7 @@
       "titleLength": 56,
       "description": "Build secure Chrome Manifest V3 side-panel extensions in TypeScript using chrome.sidePanel, launchWebAuthFlow PKCE, and session token storage now.",
       "descriptionLength": 146,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Plugins & Extensions",
       "primaryKeyword": "Chrome Manifest V3 side panel OAuth2",
       "secondaryKeywords": [
@@ -839,7 +839,7 @@
       "titleLength": 57,
       "description": "Scale programmatic SEO in Next.js without thin content using data-completeness gates, generateStaticParams, canonical rules, and CI audit checks.",
       "descriptionLength": 145,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "Technical SEO",
       "primaryKeyword": "programmatic SEO Next.js architecture",
       "secondaryKeywords": [
@@ -881,7 +881,7 @@
       "titleLength": 59,
       "description": "Decide between headless Hydrogen/Next.js and Shopify Online Store 2.0 using TCO, Core Web Vitals, engineering headcount, and a readiness checklist.",
       "descriptionLength": 147,
-      "author": "Anjali Das",
+      "author": "Anjali",
       "category": "E-Commerce",
       "primaryKeyword": "headless commerce readiness checklist",
       "secondaryKeywords": [

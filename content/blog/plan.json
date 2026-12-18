@@ -7,7 +7,10 @@
       "title": "Google December 2026 Spam Update: What to Check Now",
       "slug": "google-december-2026-spam-update-what-to-check",
       "primaryQuery": "google spam update december 2026",
-      "secondaryQueries": ["google spam update", "spam update recovery"],
+      "secondaryQueries": [
+        "google spam update",
+        "spam update recovery"
+      ],
       "evidence": "Google began the spam update Dec 8, 2026 and named no tactics.",
       "targetPages": [
         "/services/seo/",
@@ -24,7 +27,10 @@
       "title": "How Much Does a Technical SEO Audit Cost in 2026?",
       "slug": "technical-seo-audit-cost-2026",
       "primaryQuery": "technical seo audit cost",
-      "secondaryQueries": ["technical seo audit pricing", "seo audit cost"],
+      "secondaryQueries": [
+        "technical seo audit pricing",
+        "seo audit cost"
+      ],
       "evidence": "US queries 'technical seo audit tampa/phoenix/chicago' and 'technical seo {city}' are our largest US query group.",
       "targetPages": [
         "/services/seo/",
@@ -44,7 +50,10 @@
       "title": "How to Choose a Salesforce Consultant: 15 Questions",
       "slug": "how-to-choose-a-salesforce-consultant",
       "primaryQuery": "how to choose a salesforce consultant",
-      "secondaryQueries": ["salesforce consultant", "salesforce partner vs freelancer"],
+      "secondaryQueries": [
+        "salesforce consultant",
+        "salesforce partner vs freelancer"
+      ],
       "evidence": "US queries for 'salesforce consultant nashville/charlotte/chicago/portland'.",
       "targetPages": [
         "/salesforce/",
@@ -54,7 +63,7 @@
         "/locations/oregon/portland/salesforce-consulting/"
       ],
       "status": "drafted",
-      "author": "Vikash Kumar [PLACEHOLDER: confirm]",
+      "author": "Janki",
       "suggestedDate": "2026-12-15T09:00:00-05:00",
       "publishedAt": null,
       "notes": "15 vetting questions; confirm author Vikash Kumar."
@@ -64,7 +73,9 @@
       "title": "Salesforce Flow vs Apex: Which Automation Should You Build?",
       "slug": "salesforce-flow-vs-apex-automation",
       "primaryQuery": "salesforce flow vs apex",
-      "secondaryQueries": ["salesforce automation consultant"],
+      "secondaryQueries": [
+        "salesforce automation consultant"
+      ],
       "evidence": "'salesforce automation consultant nearby' (10 US impressions).",
       "targetPages": [
         "/salesforce/",
@@ -81,7 +92,10 @@
       "title": "Shopify Plus Migration Checklist: WooCommerce & Magento",
       "slug": "shopify-plus-migration-checklist-woocommerce-magento",
       "primaryQuery": "shopify migration checklist",
-      "secondaryQueries": ["woocommerce to shopify migration", "magento to shopify"],
+      "secondaryQueries": [
+        "woocommerce to shopify migration",
+        "magento to shopify"
+      ],
       "evidence": "'shopify development company phoenix' is top US query; 'woocommerce development raleigh'.",
       "targetPages": [
         "/services/shopify-bigcommerce-development/",
@@ -90,7 +104,7 @@
         "/locations/north-carolina/raleigh/shopify-bigcommerce-development/"
       ],
       "status": "drafted",
-      "author": "Anjali Das [PLACEHOLDER: confirm]",
+      "author": "Anjali",
       "suggestedDate": "2026-12-16T09:00:00-05:00",
       "publishedAt": null,
       "notes": "Include real redirect-mapping steps [PLACEHOLDER]; confirm author Anjali Das."
@@ -100,7 +114,10 @@
       "title": "iOS App Development Cost in 2026: What Drives the Price",
       "slug": "ios-app-development-cost-2026",
       "primaryQuery": "ios app development cost",
-      "secondaryQueries": ["how much does it cost to build an iphone app", "ipad app development cost"],
+      "secondaryQueries": [
+        "how much does it cost to build an iphone app",
+        "ipad app development cost"
+      ],
       "evidence": "'los angeles ca ios app development' (23 US impressions).",
       "targetPages": [
         "/services/ios-app-development/",
@@ -119,7 +136,10 @@
       "title": "DevOps Support Retainer: What's Included and What It Costs",
       "slug": "devops-support-retainer-what-is-included",
       "primaryQuery": "devops support retainer",
-      "secondaryQueries": ["devops managed services", "devops support nyc"],
+      "secondaryQueries": [
+        "devops managed services",
+        "devops support nyc"
+      ],
       "evidence": "'devops support nyc / devops support services nyc' (~30 US impressions across variants).",
       "targetPages": [
         "/services/cloud-devops/",
@@ -137,7 +157,10 @@
       "title": "How to Choose a Web Development Company (RFP Checklist)",
       "slug": "how-to-choose-a-web-development-company-checklist",
       "primaryQuery": "how to choose a web development company",
-      "secondaryQueries": ["web development rfp template", "web development company checklist"],
+      "secondaryQueries": [
+        "web development rfp template",
+        "web development company checklist"
+      ],
       "evidence": "US queries 'web development indianapolis / kansas city / houston / pittsburgh'.",
       "targetPages": [
         "/services/website-development/",
@@ -157,7 +180,10 @@
       "title": "React Native for Business Apps: When It's the Right Call",
       "slug": "react-native-for-business-apps-when-to-choose",
       "primaryQuery": "react native for business apps",
-      "secondaryQueries": ["react native development company", "cross platform app development"],
+      "secondaryQueries": [
+        "react native development company",
+        "cross platform app development"
+      ],
       "evidence": "'kansas city react native development' and 'raleigh mobile app development' (14 US impressions).",
       "targetPages": [
         "/services/cross-platform-app-development/",
@@ -176,7 +202,10 @@
       "title": "Technical SEO for SaaS and Cloud Companies: 10 Priorities",
       "slug": "technical-seo-for-saas-and-cloud-companies",
       "primaryQuery": "technical seo for saas",
-      "secondaryQueries": ["seo for cloud computing companies", "seo consultants for cloud services"],
+      "secondaryQueries": [
+        "seo for cloud computing companies",
+        "seo consultants for cloud services"
+      ],
       "evidence": "'seo consultants for cloud services' (14 US impressions).",
       "targetPages": [
         "/services/seo/",
