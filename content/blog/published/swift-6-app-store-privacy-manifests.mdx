@@ -10,13 +10,13 @@ secondaryQueries:
   - "ITMS-91053 fix"
   - "App Store submission QA checklist"
 author: "Janki"
-status: "draft"
+status: "published"
 publishDate: "2026-12-20"
 dateModified: "2026-12-20"
 category: "Mobile Engineering"
 pillar: "mobile"
 readTime: "10 min read"
-ogImage: "/images/swift-6-app-store-privacy-manifests-hero.webp"
+ogImage: "/images/blog_dec01_swift_actors_concurrency.webp"
 schemaType: "TechArticle"
 directAnswer: "To eliminate `ITMS-91053` and Missing Privacy Manifest rejections on App Store Connect, add a `PrivacyInfo.xcprivacy` property list to your app target declaring every Required Reason API (`UserDefaults` CA92.1, file timestamps C617.1, system boot time 35F9.1, disk space E174.1), update all third-party SwiftPM/CocoaPods SDKs to manifest-compliant versions, and verify the merged Privacy Report inside Xcode before uploading."
 relatedSlugs:
@@ -76,7 +76,7 @@ Receiving an **`ITMS-91053: Missing API declaration`** email minutes after uploa
 
 According to [Apple's Privacy Manifest Files documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files) and [Required Reason API reference](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api), Apple restricts APIs that could be abused for device fingerprinting. During archive upload, App Store Connect inspects symbols across both your main binary and embedded `.framework`/`.xcframework` bundles—rejecting builds whenever any Required Reason API lacks a declared justification.
 
-![iOS archive privacy inspection pipeline from Xcode build to App Store Connect](/images/swift-6-app-store-privacy-manifests-architecture.webp)
+![iOS archive privacy inspection pipeline from Xcode build to App Store Connect](/images/blog_inline_mobile_device_testing.webp)
 *Visual 1 Legend: Stage 1 (Blue) bundles app `PrivacyInfo.xcprivacy` + SDK manifests into `.xcarchive`; Stage 2 (Cyan) generates Xcode's merged Privacy Report; Stage 3 (Emerald) passes App Store Connect static symbol verification.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -155,7 +155,7 @@ Place `PrivacyInfo.xcprivacy` in your app target's **Copy Bundle Resources** bui
 | `SystemBootTime` | Networking/retry timers (`ProcessInfo.systemUptime`) | `35F9.1` (measure elapsed time) | `ITMS-91053` rejection on upload |
 | `DiskSpace` | Checking free storage before offline media download | `E174.1` or `85F4.1` | `ITMS-91053` rejection on upload |
 
-![Comparison of clean SDK privacy manifest coverage vs unmanifested dependency](/images/swift-6-app-store-privacy-manifests-comparison.webp)
+![Comparison of clean SDK privacy manifest coverage vs unmanifested dependency](/images/blog_inline_mobile_native_bridges.webp)
 *Every embedded framework must ship its own signed `PrivacyInfo.xcprivacy` to avoid archive-level rejections.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -244,7 +244,7 @@ Blocked by an App Store Connect rejection or Swift 6 migration? [Book a 1-busine
       "@id": "https://cloudconsultancy.in/blog/swift-6-app-store-privacy-manifests/#article",
       "headline": "iOS Privacy Manifests & App Store Rejection Fixes (2026)",
       "description": "Fix ITMS-91053 and iOS Privacy Manifest rejections in Swift 6 apps with exact PrivacyInfo.xcprivacy XML, Required Reason APIs, and Xcode checks.",
-      "image": "https://cloudconsultancy.in/images/swift-6-app-store-privacy-manifests-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_dec01_swift_actors_concurrency.webp",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "author": {

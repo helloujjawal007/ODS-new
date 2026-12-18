@@ -11,13 +11,13 @@ secondaryQueries:
   - "selective hydration React 19"
   - "INP Core Web Vitals"
 author: "Priya Sharma"
-status: "draft"
+status: "published"
 publishDate: "2026-12-18"
 dateModified: "2026-12-18"
 category: "Performance"
 pillar: "performance"
 readTime: "10 min read"
-ogImage: "/images/inp-optimization-react-19-hydration-hero.webp"
+ogImage: "/images/blog_nextjs_hydration_debugging.webp"
 schemaType: "TechArticle"
 directAnswer: "To keep Interaction to Next Paint (INP) below 200ms in React 19 applications, split heavy client hydration with granular `<Suspense>` boundaries, mark non-urgent state updates with `startTransition`, yield back to the browser main thread during long loops using `scheduler.yield()` with a `setTimeout` fallback, and move static markup into React Server Components."
 relatedSlugs:
@@ -78,7 +78,7 @@ prompt: "Clean engineering flame-graph inspired abstract visual where tangled am
 
 Per [web.dev's INP Optimization Guide](https://web.dev/articles/optimize-inp), every interaction breaks into three phases: **Input Delay** (waiting for existing main-thread tasks to finish), **Processing Duration** (running your React event handlers and state updates), and **Presentation Delay** (style recalc, layout, and paint).
 
-![React 19 INP breakdown showing Input Delay, Processing Duration, and Presentation Delay](/images/inp-optimization-react-19-hydration-architecture.webp)
+![React 19 INP breakdown showing Input Delay, Processing Duration, and Presentation Delay](/images/blog_inline_hydration_dom_telemetry.webp)
 *Visual 1 Legend: Phase 1 (Blue) is Input Delay cleared by selective hydration; Phase 2 (Cyan) is Processing Duration split by `yieldToMain()`; Phase 3 (Emerald) is fast Presentation Delay under 16ms.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -152,7 +152,7 @@ The fastest JavaScript is the JavaScript you never hydrate. Audit `'use client'`
 | **Forced synchronous layout (`getBoundingClientRect` in loops)** | Causes layout thrashing during Presentation Delay | Batch DOM reads before writes or use CSS `content-visibility: auto` |
 | **Unthrottled third-party tag managers** | 300ms+ long tasks right after initial paint | Audit with Chrome Long Animation Frames (LoAF) and defer non-critical tags |
 
-![Before and after INP Long Animation Frames comparison](/images/inp-optimization-react-19-hydration-comparison.webp)
+![Before and after INP Long Animation Frames comparison](/images/blog_inline_hydration_pair_debug.webp)
 *Deferring heavy hydration and yielding long handlers eliminates >200ms Long Animation Frames.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -234,7 +234,7 @@ Struggling with mobile INP or heavy React hydration? [Book a 1-business-day seni
       "@id": "https://cloudconsultancy.in/blog/inp-optimization-react-19-hydration/#article",
       "headline": "Eliminating INP Bottlenecks in React 19: Hydration Cuts",
       "description": "Fix React 19 Interaction to Next Paint (INP) bottlenecks with scheduler.yield, selective Suspense hydration, and main-thread profiling patterns.",
-      "image": "https://cloudconsultancy.in/images/inp-optimization-react-19-hydration-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_nextjs_hydration_debugging.webp",
       "datePublished": "2026-12-18",
       "dateModified": "2026-12-18",
       "author": {

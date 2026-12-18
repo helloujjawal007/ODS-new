@@ -10,13 +10,13 @@ secondaryQueries:
   - "design system handoff workflow"
   - "Style Dictionary Tailwind"
 author: "Priya Sharma"
-status: "draft"
+status: "published"
 publishDate: "2026-12-22"
 dateModified: "2026-12-22"
 category: "UI/UX Design"
 pillar: "ui-ux"
 readTime: "8 min read"
-ogImage: "/images/figma-design-system-tailwind-tokens-handoff-hero.webp"
+ogImage: "/images/blog_dec10_ux_cost_cc.webp"
 schemaType: "BlogPosting"
 directAnswer: "Eliminate design-to-code drift by modeling Figma Variables in two strict tiers—primitive palette tokens and semantic UI tokens (`--color-bg-surface`, `--color-text-primary`)—exporting W3C Design Tokens JSON via GitHub Actions, compiling CSS custom properties with Style Dictionary, and referencing them directly in Tailwind CSS `@theme` so dark mode and brand updates never require manual component edits."
 relatedSlugs:
@@ -77,7 +77,7 @@ Design-to-code drift happens when designers tweak a spacing scale or surface con
 1. **Tier 1 — Primitives:** Raw palette, font, and spacing scales (`--palette-slate-950: #0B1120`, `--palette-sky-400: #38BDF8`). Never referenced directly in React JSX.
 2. **Tier 2 — Semantic Tokens:** Purpose-bound aliases (`--color-bg-canvas`, `--color-border-subtle`, `--color-accent-primary`) mapped to Tier 1 primitives per theme mode (`light` / `dark`).
 
-![Figma Variables to Tailwind CSS @theme token pipeline](/images/figma-design-system-tailwind-tokens-handoff-architecture.webp)
+![Figma Variables to Tailwind CSS @theme token pipeline](/images/blog_dec10_ux_audit_cc.webp)
 *Visual 1 Legend: Stage 1 (Blue) exports Figma Variables JSON; Stage 2 (Cyan) compiles CSS custom properties + Tailwind `@theme` in a GitHub PR; Stage 3 (Emerald) renders React Server & Client Components with zero runtime theme JS.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -97,7 +97,7 @@ prompt: "Clean architectural data-flow diagram with three stages (electric blue 
 | **Cross-Platform Parity** | Web, iOS, and Android diverge rapidly | Single JSON source compiles to CSS, Swift, and Kotlin |
 | **Setup Effort** | 0 days upfront, high ongoing UI debt | 1–2 days upfront, near-zero ongoing handoff friction |
 
-![Comparison of drifted manual UI components vs token-aligned React components](/images/figma-design-system-tailwind-tokens-handoff-comparison.webp)
+![Comparison of drifted manual UI components vs token-aligned React components](/images/blog_nov27_wcag_keyboard_a11y.webp)
 *Token-bound components stay visually consistent across releases while manual hex overrides accumulate debt.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -173,7 +173,7 @@ Ready to unify your Figma design system with a production React and Tailwind cod
       "@id": "https://cloudconsultancy.in/blog/figma-design-system-tailwind-tokens-handoff/#article",
       "headline": "Figma Design Tokens to React & Tailwind: Zero-Drift Guide",
       "description": "Automate Figma Variables to React and Tailwind CSS design tokens using Style Dictionary, semantic CSS variables, and automated CI drift checks.",
-      "image": "https://cloudconsultancy.in/images/figma-design-system-tailwind-tokens-handoff-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_dec10_ux_cost_cc.webp",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-22",
       "author": {

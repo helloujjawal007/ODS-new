@@ -11,13 +11,13 @@ secondaryQueries:
   - "cache-aside TTL jitter"
   - "high traffic API caching"
 author: "Janki"
-status: "draft"
+status: "published"
 publishDate: "2026-12-24"
 dateModified: "2026-12-24"
 category: "Cloud & DevOps"
 pillar: "cloud-devops"
 readTime: "10 min read"
-ogImage: "/images/redis-caching-stampede-protection-patterns-hero.webp"
+ogImage: "/images/blog_nov24_redis_token_bucket.webp"
 schemaType: "TechArticle"
 directAnswer: "Prevent Redis cache stampedes on hot keys by combining three safeguards: randomized TTL jitter (±15%) to stagger expirations, a distributed Redis `SET NX PX` mutex with a Lua compare-and-delete unlock so only one worker recomputes a cold key (singleflight), and probabilistic early expiration (XFetch) so hot keys refresh asynchronously before hitting zero TTL."
 relatedSlugs:
@@ -77,7 +77,7 @@ A **Redis cache stampede** (thundering herd) turns a routine key expiration into
 
 Per [Redis Command Documentation (`SET`)](https://redis.io/docs/latest/commands/set/) and [Redis Patterns](https://redis.io/docs/latest/develop/use/patterns/), standard `GET` → miss → DB query → `SET` works fine at 10 req/s, but collapses when a single hot key serves 1,000+ req/s and takes 150ms to recompute. During that 150ms window, every incoming request sees `null` in Redis and dispatches an identical expensive join or aggregation to PostgreSQL, exhausting connection pools and triggering cascading 504 timeouts across unrelated API routes. Adding singleflight mutexes and randomized TTL jitter eliminates this thundering herd completely.
 
-![Redis singleflight mutex shielding PostgreSQL from concurrent cache misses](/images/redis-caching-stampede-protection-patterns-architecture.webp)
+![Redis singleflight mutex shielding PostgreSQL from concurrent cache misses](/images/blog_inline_event_replay_telemetry.webp)
 *Visual 1 Legend: Stage 1 (Cyan) shows 500 concurrent misses hitting Redis; Stage 2 (Emerald) grants `SET NX` lock to 1 worker while 499 wait/backoff; Stage 3 (Blue) shows 1 origin PostgreSQL query populating Redis for all callers.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -154,7 +154,7 @@ export async function getWithStampedeProtection<T>(
 | **Caching `null` / 404 misses for 0 seconds** | Cache penetration attacks hammer Postgres for missing IDs | Cache negative `null` sentinels with a short 30–60s TTL |
 | **Unbounded `KEYS *` in production** | Blocks single-threaded Redis event loop | Use `SCAN` with `COUNT` or tag-key sets |
 
-![Origin DB QPS spike comparison with vs without Redis singleflight protection](/images/redis-caching-stampede-protection-patterns-comparison.webp)
+![Origin DB QPS spike comparison with vs without Redis singleflight protection](/images/blog_cloud_infrastructure.webp)
 *Singleflight locking flattens origin database QPS spikes when hot keys expire under peak load.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -232,7 +232,7 @@ Scaling a high-traffic API and protecting your database from thundering-herd out
       "@id": "https://cloudconsultancy.in/blog/redis-caching-stampede-protection-patterns/#article",
       "headline": "Redis Cache Stampede Protection: Singleflight & TTL Patterns",
       "description": "Prevent Redis cache stampedes on high-traffic APIs with distributed singleflight mutexes, probabilistic early expiration, and TTL jitter patterns.",
-      "image": "https://cloudconsultancy.in/images/redis-caching-stampede-protection-patterns-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_nov24_redis_token_bucket.webp",
       "datePublished": "2026-12-24",
       "dateModified": "2026-12-24",
       "author": {

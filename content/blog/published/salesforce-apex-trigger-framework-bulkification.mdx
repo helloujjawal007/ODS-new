@@ -10,13 +10,13 @@ secondaryQueries:
   - "one trigger per object pattern"
   - "Salesforce unit test factory"
 author: "Vikash Kumar"
-status: "draft"
+status: "published"
 publishDate: "2026-12-21"
 dateModified: "2026-12-21"
 category: "Enterprise CRM"
 pillar: "salesforce"
 readTime: "11 min read"
-ogImage: "/images/salesforce-apex-trigger-framework-bulkification-hero.webp"
+ogImage: "/images/blog_salesforce_governor_management.webp"
 schemaType: "TechArticle"
 directAnswer: "Enforce one lightweight Apex trigger per SObject that delegates immediately to a typed TriggerHandler class using `Trigger.operationType`, bulkifies all SOQL/DML via `Set<Id>` and `Map<Id, SObject>` collections outside loops, tracks processed record IDs in a per-record recursion guard (not a global static boolean), and validates 200-record batches in `Test.startTest()` / `Test.stopTest()`."
 relatedSlugs:
@@ -77,7 +77,7 @@ Every high-growth Salesforce org eventually hits `System.LimitException: Too man
 
 Per [Salesforce's Apex Trigger Documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm) and [Apex Governor Limits](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm), synchronous transactions allow at most **100 SOQL queries**, **150 DML statements**, and **10,000ms CPU time**. When multiple triggers sit on `Account` or `Opportunity` alongside record-triggered Flows, order of execution becomes unpredictable and re-entrant updates multiply SOQL calls exponentially until bulk imports fail mid-batch.
 
-![One-trigger-per-object Apex execution flow with recursion guard and bulkified DML](/images/salesforce-apex-trigger-framework-bulkification-architecture.webp)
+![One-trigger-per-object Apex execution flow with recursion guard and bulkified DML](/images/blog_inline_salesforce_governor_limits.webp)
 *Visual 1 Legend: Stage 1 (Blue) routes `Trigger.operationType` from a single SObject trigger; Stage 2 (Cyan) filters already-processed IDs via `Set<Id>` recursion guard; Stage 3 (Emerald) executes single-query `Map` enrichment and one batched DML update.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -181,7 +181,7 @@ public with sharing class OpportunityTriggerHandler extends TriggerHandler {
 | **Multiple triggers on one SObject** | Non-deterministic execution order and double updates | Enforce strict one-trigger-per-object dispatching to `TriggerHandler` |
 | **Testing with 1 record in unit tests** | Bulkification bugs ship straight to production | Assert `Limits.getQueries()` on a 200-record `Test.startTest()` batch |
 
-![Comparison of global boolean recursion guard vs per-record Set ID guard](/images/salesforce-apex-trigger-framework-bulkification-comparison.webp)
+![Comparison of global boolean recursion guard vs per-record Set ID guard](/images/blog_bug_salesforce_governor.webp)
 *Per-record `Set<Id>` guards protect every 200-record chunk without dropping records 201–400.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -259,7 +259,7 @@ Hitting Apex governor limits or untangling legacy triggers? [Book a 1-business-d
       "@id": "https://cloudconsultancy.in/blog/salesforce-apex-trigger-framework-bulkification/#article",
       "headline": "Salesforce Trigger Framework: Bulkification & Testing",
       "description": "Build a bulkified Salesforce Apex trigger handler framework using recursion guards, single-query Map lookups, and isolated unit test factories.",
-      "image": "https://cloudconsultancy.in/images/salesforce-apex-trigger-framework-bulkification-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_salesforce_governor_management.webp",
       "datePublished": "2026-12-21",
       "dateModified": "2026-12-21",
       "author": {

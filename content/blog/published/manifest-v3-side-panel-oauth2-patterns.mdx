@@ -10,13 +10,13 @@ secondaryQueries:
   - "launchWebAuthFlow PKCE"
   - "extension token security MV3"
 author: "Anjali Das"
-status: "draft"
+status: "published"
 publishDate: "2026-12-22"
 dateModified: "2026-12-22"
 category: "Plugins & Extensions"
 pillar: "plugins-extensions"
 readTime: "10 min read"
-ogImage: "/images/manifest-v3-side-panel-oauth2-patterns-hero.webp"
+ogImage: "/images/blog_inline_extension_service_worker.webp"
 schemaType: "TechArticle"
 directAnswer: "In Chrome Manifest V3, pair `chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })` with `chrome.identity.launchWebAuthFlow` using OAuth 2.0 PKCE (`S256`) inside the background service worker, exchange the authorization code via your own backend proxy (never embedding `client_secret` in the extension), and store short-lived access tokens in `chrome.storage.session` rather than `localStorage`."
 relatedSlugs:
@@ -77,7 +77,7 @@ Building a B2B browser companion with `chrome.sidePanel` eliminates the fragilit
 
 Per [Chrome's `chrome.sidePanel` API Reference](https://developer.chrome.com/docs/extensions/reference/api/sidePanel) and [Chrome OAuth2 Integration Docs](https://developer.chrome.com/docs/extensions/how-to/integrate/oauth), Side Panel UIs run in an isolated extension origin (`chrome-extension://<id>/sidepanel.html`) that persists across page navigations and bypasses host-page CSS and CSP conflicts. For B2B revenue teams working across Salesforce, HubSpot, Zendesk, or internal admin portals, a docked Side Panel eliminates the constant tab-switching tax without risking layout breakage when a third-party SaaS vendor ships a DOM redesign. You can also bind panel availability per-host using `chrome.sidePanel.setOptions({ tabId, path, enabled })` so the workspace appears only on authorized domains. Meanwhile, keeping your React or TypeScript UI inside the Side Panel means your extension never injects heavy third-party JavaScript into the host page's main thread, preserving browser responsiveness and simplifying Chrome Web Store security reviews.
 
-![Chrome MV3 Side Panel and OAuth2 PKCE flow diagram](/images/manifest-v3-side-panel-oauth2-patterns-architecture.webp)
+![Chrome MV3 Side Panel and OAuth2 PKCE flow diagram](/images/blog_browser_extension.webp)
 *Visual 1 Legend: Stage 1 (Blue) opens the docked `sidePanel` and triggers PKCE login; Stage 2 (Cyan) runs `launchWebAuthFlow` in the MV3 Service Worker; Stage 3 (Emerald) exchanges the code via your backend and caches the short-lived JWT in `chrome.storage.session`.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -182,7 +182,7 @@ The table below summarizes the four most common Manifest V3 side-panel and OAuth
 | **Hardcoding `https://<id>.chromiumapp.org` manually** | Breaks across unpacked local vs. Web Store IDs | Always compute via `chrome.identity.getRedirectURL("oauth2")` |
 | **Requesting `<all_urls>` for a single-app panel** | Triggers Chrome Web Store rejection | Scope `host_permissions` strictly to required API/target domains |
 
-![Comparison of volatile worker memory vs chrome.storage.session persistence](/images/manifest-v3-side-panel-oauth2-patterns-comparison.webp)
+![Comparison of volatile worker memory vs chrome.storage.session persistence](/images/blog_inline_extension_devtools_audit.webp)
 *Persisting session state in `chrome.storage.session` survives MV3 service-worker sleep cycles cleanly.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -263,7 +263,7 @@ Building a Chrome Manifest V3 side-panel extension? [Book a 1-business-day senio
       "@id": "https://cloudconsultancy.in/blog/manifest-v3-side-panel-oauth2-patterns/#article",
       "headline": "Chrome MV3 Side Panel API & OAuth2: Production Reference",
       "description": "Build secure Chrome Manifest V3 side-panel extensions in TypeScript using chrome.sidePanel, launchWebAuthFlow PKCE, and ephemeral token storage.",
-      "image": "https://cloudconsultancy.in/images/manifest-v3-side-panel-oauth2-patterns-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_inline_extension_service_worker.webp",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-22",
       "author": {

@@ -434,12 +434,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/technical-seo-audit-cost-scope-2026-hero.webp",
-        "visual1": "/images/technical-seo-audit-cost-scope-2026-architecture.webp",
-        "visual2": "/images/technical-seo-audit-cost-scope-2026-comparison.webp"
+        "hero": "/images/blog_technical_seo.webp",
+        "visual1": "/images/blog_inline_seo_ranking_review.webp",
+        "visual2": "/images/blog_inline_seo_schema_rich_snippets.webp"
       },
-      "file": "content/blog/drafts/technical-seo-audit-cost-scope-2026.mdx",
-      "status": "draft"
+      "file": "content/blog/published/technical-seo-audit-cost-scope-2026.mdx",
+      "status": "published"
     },
     {
       "id": "dec-2026-12",
@@ -474,12 +474,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/inp-optimization-react-19-hydration-hero.webp",
-        "visual1": "/images/inp-optimization-react-19-hydration-architecture.webp",
-        "visual2": "/images/inp-optimization-react-19-hydration-comparison.webp"
+        "hero": "/images/blog_nextjs_hydration_debugging.webp",
+        "visual1": "/images/blog_inline_hydration_dom_telemetry.webp",
+        "visual2": "/images/blog_inline_hydration_pair_debug.webp"
       },
-      "file": "content/blog/drafts/inp-optimization-react-19-hydration.mdx",
-      "status": "draft"
+      "file": "content/blog/published/inp-optimization-react-19-hydration.mdx",
+      "status": "published"
     },
     {
       "id": "dec-2026-13",
@@ -513,12 +513,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/salesforce-data-cloud-vs-warehouse-sync-hero.webp",
-        "visual1": "/images/salesforce-data-cloud-vs-warehouse-sync-architecture.webp",
-        "visual2": "/images/salesforce-data-cloud-vs-warehouse-sync-comparison.webp"
+        "hero": "/images/blog_dec04_salesforce_bulk_api2.webp",
+        "visual1": "/images/blog_inline_salesforce_mulesoft_sync.webp",
+        "visual2": "/images/blog_crm_sync.webp"
       },
-      "file": "content/blog/drafts/salesforce-data-cloud-vs-warehouse-sync.mdx",
-      "status": "draft"
+      "file": "content/blog/published/salesforce-data-cloud-vs-warehouse-sync.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-14",
@@ -552,12 +552,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/github-actions-oidc-zero-secret-cicd-hero.webp",
-        "visual1": "/images/github-actions-oidc-zero-secret-cicd-architecture.webp",
-        "visual2": "/images/github-actions-oidc-zero-secret-cicd-comparison.webp"
+        "hero": "/images/blog_nov28_terraform_aws_ecs.webp",
+        "visual1": "/images/blog_cloud_infrastructure.webp",
+        "visual2": "/images/blog_inline_security_team_audit.webp"
       },
-      "file": "content/blog/drafts/github-actions-oidc-zero-secret-cicd.mdx",
-      "status": "draft"
+      "file": "content/blog/published/github-actions-oidc-zero-secret-cicd.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-15",
@@ -591,12 +591,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/internal-linking-architecture-topic-clusters-hero.webp",
-        "visual1": "/images/internal-linking-architecture-topic-clusters-architecture.webp",
-        "visual2": "/images/internal-linking-architecture-topic-clusters-comparison.webp"
+        "hero": "/images/blog_dec09_conversational_seo_cc.webp",
+        "visual1": "/images/blog_inline_canonical_routing_graph.webp",
+        "visual2": "/images/blog_inline_seo_ranking_review.webp"
       },
-      "file": "content/blog/drafts/internal-linking-architecture-topic-clusters.mdx",
-      "status": "draft"
+      "file": "content/blog/published/internal-linking-architecture-topic-clusters.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-16",
@@ -629,12 +629,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/swift-6-app-store-privacy-manifests-hero.webp",
-        "visual1": "/images/swift-6-app-store-privacy-manifests-architecture.webp",
-        "visual2": "/images/swift-6-app-store-privacy-manifests-comparison.webp"
+        "hero": "/images/blog_dec01_swift_actors_concurrency.webp",
+        "visual1": "/images/blog_inline_mobile_device_testing.webp",
+        "visual2": "/images/blog_inline_mobile_native_bridges.webp"
       },
-      "file": "content/blog/drafts/swift-6-app-store-privacy-manifests.mdx",
-      "status": "draft"
+      "file": "content/blog/published/swift-6-app-store-privacy-manifests.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-17",
@@ -667,12 +667,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/custom-chrome-extension-development-cost-roi-hero.webp",
-        "visual1": "/images/custom-chrome-extension-development-cost-roi-architecture.webp",
-        "visual2": "/images/custom-chrome-extension-development-cost-roi-comparison.webp"
+        "hero": "/images/blog_browser_extension.webp",
+        "visual1": "/images/blog_inline_extension_service_worker.webp",
+        "visual2": "/images/blog_inline_extension_devtools_audit.webp"
       },
-      "file": "content/blog/drafts/custom-chrome-extension-development-cost-roi.mdx",
-      "status": "draft"
+      "file": "content/blog/published/custom-chrome-extension-development-cost-roi.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-18",
@@ -706,12 +706,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/salesforce-apex-trigger-framework-bulkification-hero.webp",
-        "visual1": "/images/salesforce-apex-trigger-framework-bulkification-architecture.webp",
-        "visual2": "/images/salesforce-apex-trigger-framework-bulkification-comparison.webp"
+        "hero": "/images/blog_salesforce_governor_management.webp",
+        "visual1": "/images/blog_inline_salesforce_governor_limits.webp",
+        "visual2": "/images/blog_bug_salesforce_governor.webp"
       },
-      "file": "content/blog/drafts/salesforce-apex-trigger-framework-bulkification.mdx",
-      "status": "draft"
+      "file": "content/blog/published/salesforce-apex-trigger-framework-bulkification.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-19",
@@ -745,12 +745,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/figma-design-system-tailwind-tokens-handoff-hero.webp",
-        "visual1": "/images/figma-design-system-tailwind-tokens-handoff-architecture.webp",
-        "visual2": "/images/figma-design-system-tailwind-tokens-handoff-comparison.webp"
+        "hero": "/images/blog_dec10_ux_cost_cc.webp",
+        "visual1": "/images/blog_dec10_ux_audit_cc.webp",
+        "visual2": "/images/blog_nov27_wcag_keyboard_a11y.webp"
       },
-      "file": "content/blog/drafts/figma-design-system-tailwind-tokens-handoff.mdx",
-      "status": "draft"
+      "file": "content/blog/published/figma-design-system-tailwind-tokens-handoff.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-20",
@@ -784,12 +784,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/manifest-v3-side-panel-oauth2-patterns-hero.webp",
-        "visual1": "/images/manifest-v3-side-panel-oauth2-patterns-architecture.webp",
-        "visual2": "/images/manifest-v3-side-panel-oauth2-patterns-comparison.webp"
+        "hero": "/images/blog_inline_extension_service_worker.webp",
+        "visual1": "/images/blog_browser_extension.webp",
+        "visual2": "/images/blog_inline_extension_devtools_audit.webp"
       },
-      "file": "content/blog/drafts/manifest-v3-side-panel-oauth2-patterns.mdx",
-      "status": "draft"
+      "file": "content/blog/published/manifest-v3-side-panel-oauth2-patterns.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-21",
@@ -823,12 +823,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/website-maintenance-retainer-sla-guide-hero.webp",
-        "visual1": "/images/website-maintenance-retainer-sla-guide-architecture.webp",
-        "visual2": "/images/website-maintenance-retainer-sla-guide-comparison.webp"
+        "hero": "/images/blog_nodejs_dec2026_security_cc.webp",
+        "visual1": "/images/blog_nov26_opentelemetry_tracing.webp",
+        "visual2": "/images/blog_security_headers_csp.webp"
       },
-      "file": "content/blog/drafts/website-maintenance-retainer-sla-guide.mdx",
-      "status": "draft"
+      "file": "content/blog/published/website-maintenance-retainer-sla-guide.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-22",
@@ -865,12 +865,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/programmatic-seo-nextjs-quality-gates-hero.webp",
-        "visual1": "/images/programmatic-seo-nextjs-quality-gates-architecture.webp",
-        "visual2": "/images/programmatic-seo-nextjs-quality-gates-comparison.webp"
+        "hero": "/images/blog_dec11_nextjs16_seo_cc.webp",
+        "visual1": "/images/blog_dec11_spam_policy_cc.webp",
+        "visual2": "/images/blog_inline_seo_crawl_budget.webp"
       },
-      "file": "content/blog/drafts/programmatic-seo-nextjs-quality-gates.mdx",
-      "status": "draft"
+      "file": "content/blog/published/programmatic-seo-nextjs-quality-gates.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-23",
@@ -904,12 +904,12 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/headless-commerce-readiness-checklist-hero.webp",
-        "visual1": "/images/headless-commerce-readiness-checklist-architecture.webp",
-        "visual2": "/images/headless-commerce-readiness-checklist-comparison.webp"
+        "hero": "/images/blog_shopify_headless_vs_liquid.webp",
+        "visual1": "/images/blog_inline_headless_edge_routing.webp",
+        "visual2": "/images/blog_inline_headless_liquid_benchmark.webp"
       },
-      "file": "content/blog/drafts/headless-commerce-readiness-checklist.mdx",
-      "status": "draft"
+      "file": "content/blog/published/headless-commerce-readiness-checklist.mdx",
+      "status": "scheduled"
     },
     {
       "id": "dec-2026-24",
@@ -944,13 +944,13 @@
         "https://cloudconsultancy.in/blog/"
       ],
       "images": {
-        "hero": "/images/redis-caching-stampede-protection-patterns-hero.webp",
-        "visual1": "/images/redis-caching-stampede-protection-patterns-architecture.webp",
-        "visual2": "/images/redis-caching-stampede-protection-patterns-comparison.webp"
+        "hero": "/images/blog_nov24_redis_token_bucket.webp",
+        "visual1": "/images/blog_inline_event_replay_telemetry.webp",
+        "visual2": "/images/blog_cloud_infrastructure.webp"
       },
-      "file": "content/blog/drafts/redis-caching-stampede-protection-patterns.mdx",
-      "status": "draft"
+      "file": "content/blog/published/redis-caching-stampede-protection-patterns.mdx",
+      "status": "scheduled"
     }
   ],
-  "updatedAt": "2026-12-18T02:33:05.020Z"
+  "updatedAt": "2026-12-18T02:35:05.151Z"
 }
