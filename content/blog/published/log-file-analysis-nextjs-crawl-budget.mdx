@@ -11,13 +11,13 @@ secondaryQueries:
   - "crawl waste detection"
   - "edge log parsing"
 author: "Anjali Das"
-status: "draft"
+status: "published"
 publishDate: "2026-12-13"
 dateModified: "2026-12-13"
 category: "Technical SEO"
 pillar: "technical-seo"
 readTime: "10 min read"
-ogImage: "/images/log-file-analysis-nextjs-crawl-budget-hero.webp"
+ogImage: "/images/blog_seo_crawl_budget.webp"
 schemaType: "TechArticle"
 directAnswer: "On Next.js sites, crawl budget leaks rarely show up in synthetic crawlers—they appear in edge and origin access logs as Googlebot hits on _next/data RSC payloads, un-canonicalized query strings, 308 trailing-slash loops, and 404/5xx spikes. Export 30 days of CDN/edge logs, verify Googlebot IP ranges via reverse DNS or official JSON feeds, and block or consolidate non-indexable URL patterns."
 relatedSlugs:
@@ -81,7 +81,7 @@ On production Next.js applications, crawl budget leaks rarely appear in Screamin
 
 Synthetic crawlers follow links starting from your homepage or sitemap. Googlebot, by contrast, continuously re-crawls historical URLs, third-party referral query strings, and client-side `router.push` combinations. According to [Google Search Central's Crawl Budget Guide](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget), faceted navigation, session/tracking parameters, and server errors directly reduce the crawl rate allocated to new or updated pages.
 
-![Next.js edge log pipeline separating real Googlebot hits from crawl waste](/images/log-file-analysis-nextjs-crawl-budget-architecture.webp)
+![Next.js edge log pipeline separating real Googlebot hits from crawl waste](/images/blog_inline_seo_crawl_budget.webp)
 *Visual 1 Legend: Lane 1 (Blue) ingests CDN/Edge NDJSON logs; Lane 2 (Cyan) validates IPs against `googlebot.json`; Lane 3 (Emerald) aggregates status codes, TTFB, and query-string waste by route group.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -184,7 +184,7 @@ export async function analyzeGooglebotLogs(logFilePath: string): Promise<void> {
 | **Slow SSR TTFB (&gt; 800ms)** | Rising `avgTtfbMs` paired with dropping daily crawl volume | Uncached DB queries in dynamic Server Components | Apply `use cache` or ISR with tag revalidation; keep TTFB &lt; 200ms |
 | **Soft-404 / 5xx bursts** | `404` or `500` on deleted slugs or preview URLs | Missing `notFound()` handling or leaked staging hostnames | Return HTTP `410`/`404` cleanly and enforce `X-Robots-Tag: noindex` on previews |
 
-![Comparison of healthy vs. leaking Next.js crawl distribution](/images/log-file-analysis-nextjs-crawl-budget-comparison.webp)
+![Comparison of healthy vs. leaking Next.js crawl distribution](/images/blog_bug_crawl_budget.webp)
 *Healthy Next.js sites concentrate >80% of verified Googlebot hits on 200-status canonical HTML routes.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -288,7 +288,7 @@ Seeing unexplained indexation drops or high edge compute bills from bot traffic?
       "@id": "https://cloudconsultancy.in/blog/log-file-analysis-nextjs-crawl-budget/#article",
       "headline": "Log File Analysis for Next.js: Finding Crawl Budget Leaks",
       "description": "Find Googlebot crawl budget leaks on Next.js sites with server log file analysis, edge log parsing scripts, and automated status-code audit rules.",
-      "image": "https://cloudconsultancy.in/images/log-file-analysis-nextjs-crawl-budget-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_seo_crawl_budget.webp",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
       "author": {

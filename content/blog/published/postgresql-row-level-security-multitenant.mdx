@@ -11,13 +11,13 @@ secondaryQueries:
   - "connection pooling RLS"
   - "pgBouncer set_config"
 author: "Priya Sharma"
-status: "draft"
+status: "published"
 publishDate: "2026-12-17"
 dateModified: "2026-12-17"
 category: "Web Development"
 pillar: "web-development"
 readTime: "11 min read"
-ogImage: "/images/postgresql-row-level-security-multitenant-hero.webp"
+ogImage: "/images/blog_dec05_pgvector_hybrid_rag.webp"
 schemaType: "TechArticle"
 directAnswer: "To enforce multi-tenant isolation in PostgreSQL without breaking PgBouncer transaction pooling, connect as a non-superuser role with `FORCE ROW LEVEL SECURITY` enabled, wrap every request in a transaction that executes `SELECT set_config('app.tenant_id', $1, true)` (transaction-local), and lead every table's B-tree indexes with `tenant_id` so RLS predicates stay index-backed."
 relatedSlugs:
@@ -78,7 +78,7 @@ Application-level `WHERE tenant_id = $1` filters fail the moment a single develo
 
 Per [PostgreSQL Row Security Policies documentation](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), once `ENABLE ROW LEVEL SECURITY` is active on a table, all `SELECT`, `INSERT`, `UPDATE`, and `DELETE` statements must satisfy the table's `USING` and `WITH CHECK` expressions—otherwise rows are invisibly filtered or writes throw an error. In multi-tenant SaaS architectures, this guarantees that even if a new endpoint, GraphQL resolver, or reporting export omits an explicit tenant filter in application code, the PostgreSQL query planner enforces strict row isolation before returning a single tuple.
 
-![Multi-tenant PostgreSQL RLS request flow through PgBouncer](/images/postgresql-row-level-security-multitenant-architecture.webp)
+![Multi-tenant PostgreSQL RLS request flow through PgBouncer](/images/blog_nov22_schema_expand_contract.webp)
 *Visual 1 Legend: Stage 1 (Blue) extracts verified `tenant_id` from JWT; Stage 2 (Cyan) opens a Postgres transaction via PgBouncer and calls `set_config(..., true)`; Stage 3 (Emerald) executes index-backed queries filtered by RLS.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -171,7 +171,7 @@ export async function withTenantTransaction<T>(
 | **Missing `tenant_id` leading index** | Full sequential table scans as tenant rows grow | Index `(tenant_id, ...)` on every RLS-protected table |
 | **Missing `WITH CHECK` clause** | Tenant A can `INSERT` a row stamped with Tenant B's ID | Define both `USING` and `WITH CHECK` on policies |
 
-![Index-backed RLS scan vs sequential scan comparison](/images/postgresql-row-level-security-multitenant-comparison.webp)
+![Index-backed RLS scan vs sequential scan comparison](/images/blog_inline_hydration_dom_telemetry.webp)
 *Leading composite indexes with `tenant_id` keep RLS query latency flat as multi-tenant tables scale.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -256,7 +256,7 @@ Building a multi-tenant SaaS on PostgreSQL? [Book a 1-business-day senior archit
       "@id": "https://cloudconsultancy.in/blog/postgresql-row-level-security-multitenant/#article",
       "headline": "Multi-Tenant PostgreSQL Row-Level Security in Production",
       "description": "Implement multi-tenant PostgreSQL Row-Level Security safely using PgBouncer transaction pooling, set_config, and composite tenant index patterns.",
-      "image": "https://cloudconsultancy.in/images/postgresql-row-level-security-multitenant-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_dec05_pgvector_hybrid_rag.webp",
       "datePublished": "2026-12-17",
       "dateModified": "2026-12-17",
       "author": {

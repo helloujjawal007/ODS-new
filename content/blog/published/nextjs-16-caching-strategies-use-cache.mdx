@@ -11,13 +11,13 @@ secondaryQueries:
   - "edge caching Next.js"
   - "stale-while-revalidate"
 author: "Priya Sharma"
-status: "draft"
+status: "published"
 publishDate: "2026-12-14"
 dateModified: "2026-12-14"
 category: "Web Development"
 pillar: "web-development"
 readTime: "10 min read"
-ogImage: "/images/nextjs-16-caching-strategies-use-cache-hero.webp"
+ogImage: "/images/blog_nov20_react_server_actions.webp"
 schemaType: "TechArticle"
 directAnswer: "Next.js 16 replaces implicit fetch caching with explicit opt-in caching via the `use cache` directive, paired with `cacheLife` profiles and `cacheTag` / `revalidateTag` invalidation. Isolate dynamic request headers (`cookies()`, `headers()`) outside cached functions so shared catalog or CMS reads achieve < 100ms TTFB without leaking user-specific state."
 relatedSlugs:
@@ -81,7 +81,7 @@ Next.js 16 makes caching **explicit and opt-in** through the `use cache` directi
 
 In earlier App Router releases, caching depended on `fetch()` defaults and route-segment exports (`export const revalidate`). Database ORMs (Prisma, Drizzle) required separate `unstable_cache` wrappers. According to the [Next.js Caching & Revalidating Guide](https://nextjs.org/docs/app/getting-started/caching-and-revalidating) and the [`use cache` Directive Reference](https://nextjs.org/docs/app/api-reference/directives/use-cache), `use cache` unifies HTTP and direct DB reads under one compiler-checked boundary.
 
-![Multi-tier Next.js 16 caching flow from Edge CDN to use cache to Postgres](/images/nextjs-16-caching-strategies-use-cache-architecture.webp)
+![Multi-tier Next.js 16 caching flow from Edge CDN to use cache to Postgres](/images/blog_inline_ppr_edge_hydration.webp)
 *Visual 1 Legend: Top tier (Blue) is CDN/Edge static shell; Middle tier (Cyan) is `use cache` + `cacheLife` data cache; Bottom tier (Emerald) is origin Postgres/API invalidated via `revalidateTag`.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -136,7 +136,7 @@ In the Server Component, read `cookies()` or session context **outside** the cac
 | **Over-broad `cacheTag("all-products")`** | Cache stampede after single edit | One tag invalidates thousands of unrelated pages | Scope tags to `product:${slug}` and `category:${id}` |
 | **Forgetting CDN purge on custom headers** | Stale HTML at reverse proxy | Origin revalidated, but upstream Cloudflare/ALB cached `s-maxage` | Align `cacheLife` with `Cache-Control` or trigger CDN purge webhook |
 
-![Comparison of granular cacheTag invalidation vs global purge](/images/nextjs-16-caching-strategies-use-cache-comparison.webp)
+![Comparison of granular cacheTag invalidation vs global purge](/images/blog_inline_ppr_streaming_benchmark.webp)
 *Scoped `cacheTag` keys prevent cache stampedes when individual records change.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -256,7 +256,7 @@ Debugging stale data or slow SSR TTFB in Next.js 16? [Book a 1-business-day seni
       "@id": "https://cloudconsultancy.in/blog/nextjs-16-caching-strategies-use-cache/#article",
       "headline": "Next.js 16 Caching: use cache, Revalidation & Edge Tags",
       "description": "Master Next.js 16 caching with the use cache directive, cacheLife profiles, revalidateTag invalidation, and edge cache-header debugging patterns.",
-      "image": "https://cloudconsultancy.in/images/nextjs-16-caching-strategies-use-cache-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_nov20_react_server_actions.webp",
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-14",
       "author": {

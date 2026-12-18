@@ -11,13 +11,13 @@ secondaryQueries:
   - "JWKS key rotation"
   - "API gateway security"
 author: "Janki"
-status: "draft"
+status: "published"
 publishDate: "2026-12-15"
 dateModified: "2026-12-15"
 category: "Security"
 pillar: "security"
 readTime: "11 min read"
-ogImage: "/images/zero-trust-api-authentication-mtls-jwt-hero.webp"
+ogImage: "/images/blog_nov25_passkeys_webauthn_fido2.webp"
 schemaType: "TechArticle"
 directAnswer: "Production zero-trust API authentication pairs mutual TLS (mTLS) at the transport layer to authenticate workload identity with short-lived ES256/EdDSA JWTs (5–15 minute TTL) carrying scoped user/tenant claims, backed by overlapping JWKS key rotation so compromised tokens or keys expire before lateral movement can occur."
 relatedSlugs:
@@ -82,7 +82,7 @@ A production **zero-trust API authentication** stack never trusts an internal IP
 
 According to the [OWASP API Security Top 10](https://owasp.org/API-Security/), broken object-level authorization and broken authentication remain the leading causes of production API breaches. Teams that rely on a VPC firewall ("everything inside `10.0.0.0/16` is trusted") plus static `x-api-key` headers face two compounding risks: any SSRF or compromised npm dependency—such as those patched in the [Node.js v24 security release](https://cloudconsultancy.in/blog/nodejs-v24-security-release-december-2026/)—can replay static keys indefinitely across internal services.
 
-![Zero-trust API authentication flow with mTLS handshake and JWKS verification](/images/zero-trust-api-authentication-mtls-jwt-architecture.webp)
+![Zero-trust API authentication flow with mTLS handshake and JWKS verification](/images/blog_inline_security_team_audit.webp)
 *Visual 1 Legend: Step 1 (Cyan) terminates mTLS and extracts the client certificate SHA-256 thumbprint; Step 2 (Blue) verifies the JWT signature against cached JWKS and checks `cnf.x5t#S256`; Step 3 (Emerald) propagates `tenantId` to the backend and database RLS context.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -179,7 +179,7 @@ Per [RFC 7517 (JSON Web Key)](https://datatracker.ietf.org/doc/html/rfc7517), ne
 | **Long-lived JWTs (24h+) without revocation** | Compromised tokens stay valid long after user offboarding | Cap access JWTs at 5–15 min; use rotating refresh tokens with reuse detection |
 | **Deleting old `kid` immediately on rotation** | Sudden 401 storm across active sessions | Keep retiring public key in `jwks.json` for `2 * max_jwt_ttl` |
 
-![Overlapping JWKS key rotation timeline preventing 401 errors](/images/zero-trust-api-authentication-mtls-jwt-comparison.webp)
+![Overlapping JWKS key rotation timeline preventing 401 errors](/images/blog_inline_crlf_packet_inspection.webp)
 *Overlapping key publication ensures zero 401 failures during automated JWKS rotation.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -264,7 +264,7 @@ Hardening a multi-tenant API or preparing for SOC 2 / ISO 27001? [Book a 1-busin
       "@id": "https://cloudconsultancy.in/blog/zero-trust-api-authentication-mtls-jwt/#article",
       "headline": "Zero-Trust API Auth: mTLS, Short-Lived JWTs & Rotation",
       "description": "Implement zero-trust API authentication with mutual TLS, short-lived JWTs, automated JWKS key rotation, and Node.js/TypeScript verification code.",
-      "image": "https://cloudconsultancy.in/images/zero-trust-api-authentication-mtls-jwt-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_nov25_passkeys_webauthn_fido2.webp",
       "datePublished": "2026-12-15",
       "dateModified": "2026-12-15",
       "author": {

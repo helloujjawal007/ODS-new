@@ -11,13 +11,13 @@ secondaryQueries:
   - "WooCommerce to Shopify Plus"
   - "zero downtime ecommerce migration"
 author: "Anjali Das"
-status: "draft"
+status: "published"
 publishDate: "2026-12-15"
 dateModified: "2026-12-15"
 category: "E-Commerce"
 pillar: "ecommerce"
 readTime: "9 min read"
-ogImage: "/images/shopify-plus-migration-checklist-seo-hero.webp"
+ogImage: "/images/blog_dec09_shopify_bc_cc.webp"
 schemaType: "BlogPosting"
 directAnswer: "A zero-downtime Shopify Plus migration requires locking a 1:1 301 redirect map from legacy Magento or WooCommerce URLs to `/products/` and `/collections/` handles, migrating historical orders and customer records in staged batches, lowering DNS TTL to 60 seconds 48 hours before cutover, and validating canonicals, structured data, and Core Web Vitals immediately post-launch."
 relatedSlugs:
@@ -83,7 +83,7 @@ Replatforming from WooCommerce or Magento 2 to Shopify Plus changes both your ho
 | **Magento 2 → Shopify Plus** | $45,000 – $95,000 | 10 – 14 weeks | Configurable/bundle SKU explosion, ERP sync, multi-store views | Flatten SKU matrices cleanly; use Shopify Markets + ERP middleware |
 | **Custom Legacy → Shopify Plus** | $60,000 – $120,000+ | 12 – 18 weeks | Proprietary auth hashes, custom tax/shipping logic, legacy URLs | Password reset onboarding flow; Shopify Functions for custom discounts |
 
-![Staged Shopify Plus migration architecture showing data sync and DNS cutover](/images/shopify-plus-migration-checklist-seo-architecture.webp)
+![Staged Shopify Plus migration architecture showing data sync and DNS cutover](/images/blog_inline_b2b_catalog_sync.webp)
 *Visual 1 Legend: Lane 1 (Blue) extracts legacy catalog, customers, and orders via delta sync; Lane 2 (Cyan) validates 1:1 301 redirects and Shopify Metafields; Lane 3 (Emerald) executes low-TTL DNS cutover and post-launch log monitoring.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -110,7 +110,7 @@ Shopify enforces `/products/`, `/collections/`, and `/pages/` URL prefixes. Beca
 - **Zero Redirect Chains:** Every legacy URL must point in **one 301 hop** to its exact canonical Shopify Plus destination (`/products/handle`), never through an intermediate `/collections/` redirect or trailing-slash hop.
 - **Preserve Metadata & Schema:** Port exact `<title>`, `<meta name="description">`, `<h1>`, and `Product` / `Offer` JSON-LD structured data into Shopify Metafields and Liquid templates before launch.
 
-![Comparison of clean 1-hop 301 redirects vs broken redirect chains](/images/shopify-plus-migration-checklist-seo-comparison.webp)
+![Comparison of clean 1-hop 301 redirects vs broken redirect chains](/images/blog_inline_canonical_routing_graph.webp)
 *Single-hop 301 redirects preserve link equity and crawl efficiency compared to multi-hop chains.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -183,7 +183,7 @@ Planning a Magento or WooCommerce replatform to Shopify Plus? [Request a 1-busin
       "@id": "https://cloudconsultancy.in/blog/shopify-plus-migration-checklist-seo/#article",
       "headline": "Shopify Plus Migration Checklist: Zero-Downtime SEO Guide",
       "description": "Execute a zero-downtime Shopify Plus migration with our 301 redirect map, URL structure parity rules, data transfer sequence, and launch QA checks.",
-      "image": "https://cloudconsultancy.in/images/shopify-plus-migration-checklist-seo-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_dec09_shopify_bc_cc.webp",
       "datePublished": "2026-12-15",
       "dateModified": "2026-12-15",
       "author": {

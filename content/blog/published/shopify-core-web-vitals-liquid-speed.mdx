@@ -11,13 +11,13 @@ secondaryQueries:
   - "Shopify third-party script bloat"
   - "OS 2.0 performance audit"
 author: "Anjali Das"
-status: "draft"
+status: "published"
 publishDate: "2026-12-16"
 dateModified: "2026-12-16"
 category: "E-Commerce"
 pillar: "ecommerce"
 readTime: "10 min read"
-ogImage: "/images/shopify-core-web-vitals-liquid-speed-hero.webp"
+ogImage: "/images/blog_core_web_vitals.webp"
 schemaType: "TechArticle"
 directAnswer: "To pass Core Web Vitals on Shopify Online Store 2.0 (< 2.5s LCP, < 200ms INP, < 0.1 CLS—and our < 1.2s LCP engineering target), eliminate `loading=\"lazy\"` on above-the-fold hero images, add `fetchpriority=\"high\"` with `image_tag` preloads, flatten nested Liquid `for` loops over large collections, and defer non-critical third-party app scripts until interaction or idle."
 relatedSlugs:
@@ -78,7 +78,7 @@ Passing **Shopify Core Web Vitals** on Online Store 2.0 rarely requires a headle
 
 Following [Shopify's Theme Performance Best Practices](https://shopify.dev/docs/storefronts/themes/best-practices/performance) and [web.dev's LCP Optimization Guide](https://web.dev/articles/optimize-lcp), break every slow collection or PDP URL into three budgets: server Liquid render (TTFB), resource load delay (CSS/fonts/hero image), and main-thread JS execution (INP).
 
-![Shopify OS 2.0 critical rendering path from Liquid server render to LCP paint](/images/shopify-core-web-vitals-liquid-speed-architecture.webp)
+![Shopify OS 2.0 critical rendering path from Liquid server render to LCP paint](/images/blog_inline_shopify_liquid_rendering.webp)
 *Visual 1 Legend: Stage 1 (Blue) is Liquid server render + edge TTFB; Stage 2 (Cyan) is critical CSS + `fetchpriority="high"` hero image; Stage 3 (Emerald) is deferred app scripts after first paint.*
 
 {/* IN-ARTICLE VISUAL 1 SPEC:
@@ -138,7 +138,7 @@ Use Shopify's native `image_tag` filter with `preload: true` (for the first sect
 | **CLS (&gt; 0.1)** | Announcement bars or variant swatches inject height post-paint | Reserve explicit `min-height` and `aspect-ratio` containers in CSS |
 | **TTFB (&gt; 600ms)** | Nested Liquid `for` loops over 50+ products × 10+ metafields | Paginate cleanly, cache mega-menus, and trim unused metafield lookups |
 
-![Before and after Core Web Vitals comparison on Shopify OS 2.0](/images/shopify-core-web-vitals-liquid-speed-comparison.webp)
+![Before and after Core Web Vitals comparison on Shopify OS 2.0](/images/blog_inline_headless_liquid_benchmark.webp)
 *Eliminating lazy-loaded LCP images and blocking app scripts brings OS 2.0 stores into the < 1.2s LCP zone.*
 
 {/* IN-ARTICLE VISUAL 2 SPEC:
@@ -221,7 +221,7 @@ Need to get a slow Shopify Plus storefront to 95+ Lighthouse and &lt; 1.2s LCP? 
       "@id": "https://cloudconsultancy.in/blog/shopify-core-web-vitals-liquid-speed/#article",
       "headline": "Shopify Core Web Vitals: Liquid, LCP & Script Optimization",
       "description": "Fix Shopify Core Web Vitals by cutting Liquid render blocking, preloading hero LCP images, and deferring third-party app scripts on OS 2.0 themes.",
-      "image": "https://cloudconsultancy.in/images/shopify-core-web-vitals-liquid-speed-hero.webp",
+      "image": "https://cloudconsultancy.in/images/blog_core_web_vitals.webp",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
       "author": {
