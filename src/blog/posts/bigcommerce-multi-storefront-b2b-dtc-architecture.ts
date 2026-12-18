@@ -12,7 +12,7 @@ const post: BlogPost = {
   "lastUpdatedLabel": "December 12, 2026",
   "readingTime": "2 min read",
   "featured": false,
-  "coverImage": "/images/blog_core_web_vitals.webp",
+  "coverImage": "/images/shopify-core-web-vitals-liquid-speed-hero.webp",
   "pillar": "shopify-bigcommerce-development",
   "toc": [
     {
