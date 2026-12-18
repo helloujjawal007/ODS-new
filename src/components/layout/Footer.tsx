@@ -342,6 +342,9 @@ export default function Footer() {
             <Link href="/llms.txt" className="hover:text-white transition-colors font-mono">
               llms.txt
             </Link>
+            <Link href="/llms-full.txt" className="hover:text-white transition-colors font-mono">
+              llms-full.txt
+            </Link>
             <a href="/sitemap.xml" className="hover:text-white transition-colors">
               Sitemap
             </a>
