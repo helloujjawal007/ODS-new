@@ -22,16 +22,16 @@ directAnswer: "Enforce one lightweight Apex trigger per SObject that delegates i
 relatedSlugs:
   - "salesforce-setup-checklist-first-30-days"
   - "salesforce-data-cloud-vs-warehouse-sync"
-  - "salesforce-flow-vs-apex-automation"
+  - "salesforce-crm-integration-best-practices"
 reverseLinks:
   - "/salesforce/"
   - "/portfolio/b2b-salesforce-quoting-automation/"
 externalSources:
   - name: "Salesforce Apex Developer Guide: Triggers"
-    url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm"
+    url: "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers.html"
     verifiedAt: "2026-12-21T13:00:00+05:30"
   - name: "Salesforce Apex Governor Limits"
-    url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm"
+    url: "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html"
     verifiedAt: "2026-12-21T13:00:00+05:30"
 faq:
   - q: "Why should a Salesforce object have only one Apex trigger?"
@@ -75,7 +75,7 @@ Every high-growth Salesforce org eventually hits `System.LimitException: Too man
 
 ## Why Unstructured Triggers Fail Under Bulk Loads
 
-Per [Salesforce's Apex Trigger Documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm) and [Apex Governor Limits](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm), synchronous transactions allow at most **100 SOQL queries**, **150 DML statements**, and **10,000ms CPU time**. When multiple triggers sit on `Account` or `Opportunity` alongside record-triggered Flows, order of execution becomes unpredictable and re-entrant updates multiply SOQL calls exponentially until bulk imports fail mid-batch.
+Per [Salesforce's Apex Trigger Documentation](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers.html) and [Apex Governor Limits](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html), synchronous transactions allow at most **100 SOQL queries**, **150 DML statements**, and **10,000ms CPU time**. When multiple triggers sit on `Account` or `Opportunity` alongside record-triggered Flows, order of execution becomes unpredictable and re-entrant updates multiply SOQL calls exponentially until bulk imports fail mid-batch.
 
 ![One-trigger-per-object Apex execution flow with recursion guard and bulkified DML](/images/blog_inline_salesforce_governor_limits.webp)
 *Visual 1 Legend: Stage 1 (Blue) routes `Trigger.operationType` from a single SObject trigger; Stage 2 (Cyan) filters already-processed IDs via `Set<Id>` recursion guard; Stage 3 (Emerald) executes single-query `Map` enrichment and one batched DML update.*
@@ -229,8 +229,8 @@ Use Before-Save Flows for simple same-record field defaults, and use a bulkified
 
 ## Primary Documentation & References
 
-- [Salesforce Apex Developer Guide: Triggers](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm)
-- [Salesforce Apex Governor Limits](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm)
+- [Salesforce Apex Developer Guide: Triggers](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers.html)
+- [Salesforce Apex Governor Limits](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html)
 
 ## Related Engineering Notes
 

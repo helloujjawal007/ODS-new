@@ -214,6 +214,14 @@ export function BlogPostArticleView({ post }: { post: BlogPost }) {
         })
       : getExternalLinksForBlog(post.slug, post.pillar);
 
+  const allPublished = getPublishedBlogPosts();
+  const currentPostIdx = allPublished.findIndex((p) => p.slug === post.slug);
+  const prevPost = currentPostIdx > 0 ? allPublished[currentPostIdx - 1] : null;
+  const nextPost =
+    currentPostIdx >= 0 && currentPostIdx < allPublished.length - 1
+      ? allPublished[currentPostIdx + 1]
+      : null;
+
   const relatedPosts = getRelatedPosts(post, 3);
   const matchedService = SERVICES.find((s) => s.slug === post.pillar);
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => {
@@ -795,6 +803,43 @@ export function BlogPostArticleView({ post }: { post: BlogPost }) {
             </div>
           </div>
         </div>
+
+        {/* Chronological Previous / Next Engineering Notes */}
+        {(prevPost || nextPost) && (
+          <nav
+            aria-label="Article navigation"
+            className="w-full my-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
+            {prevPost ? (
+              <Link
+                href={`/blog/${prevPost.slug}/`}
+                className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors group"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] block mb-1">
+                  Newer Note
+                </span>
+                <span className="font-serif text-sm font-medium text-[#0F172A] group-hover:text-[#2563EB] line-clamp-1">
+                  {prevPost.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+            {nextPost && (
+              <Link
+                href={`/blog/${nextPost.slug}/`}
+                className="p-4 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors group sm:text-right"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] block mb-1">
+                  Previous Note
+                </span>
+                <span className="font-serif text-sm font-medium text-[#0F172A] group-hover:text-[#2563EB] line-clamp-1">
+                  {nextPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
 
         {/* Related reading - Time-gated from relatedSlugs */}
         {relatedPosts.length > 0 && (

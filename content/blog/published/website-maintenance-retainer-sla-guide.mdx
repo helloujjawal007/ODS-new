@@ -21,7 +21,7 @@ schemaType: "BlogPosting"
 directAnswer: "A credible engineering maintenance retainer in 2026 costs $1,500–$3,500/month for baseline uptime monitoring, dependency/CVE patching, and < 15-minute P1 incident response, and $4,000–$9,500/month for revenue-critical Next.js, Shopify Plus, or SaaS platforms needing ongoing feature sprints, Core Web Vitals regression guards, and database/Redis tuning."
 relatedSlugs:
   - "nodejs-v24-security-release-december-2026"
-  - "redis-caching-stampede-protection-patterns"
+  - "cloud-devops"
   - "nextjs-16-development-cost-2026"
 reverseLinks:
   - "/services/"
@@ -31,7 +31,7 @@ externalSources:
     url: "https://sre.google/sre-book/service-level-objectives/"
     verifiedAt: "2026-12-23T09:00:00+05:30"
   - name: "OWASP Vulnerability Management Guide"
-    url: "https://owasp.org/www-community/Vulnerability_Scanning_Tools"
+    url: "https://community.owasp.org/Vulnerability_Scanning_Tools"
     verifiedAt: "2026-12-23T09:00:00+05:30"
 faq:
   - q: "What is the difference between response SLA and resolution SLA?"
@@ -58,7 +58,7 @@ A revenue-critical web platform without a formal maintenance retainer eventually
 
 **Key Takeaways:**
 - Separate **P1 outage response (&lt; 15 min)** from planned **security patching** (like [Node.js v24 security releases](/blog/nodejs-v24-security-release-december-2026/)).
-- Require **proactive reliability work** (backup restore drills, [Redis stampede protection](/blog/redis-caching-stampede-protection-patterns/), Lighthouse checks) so retainer hours prevent outages rather than just reacting to them.
+- Require **proactive reliability work** (backup restore drills, [distributed rate limiting](/blog/distributed-rate-limiting-redis-token-bucket-algorithm/), Lighthouse checks) so retainer hours prevent outages rather than just reacting to them.
 - Insist on **100% Git and cloud account ownership**—never host production inside a vendor's AWS or Vercel account.
 
 ## Table of Contents
@@ -92,7 +92,7 @@ prompt: "Clean architectural diagram with three vertical glowing pillars (emeral
 
 ## Defining P1–P3 Incident SLAs Without Ambiguity
 
-Grounded in [Google SRE Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) and [OWASP Vulnerability Management](https://owasp.org/www-community/Vulnerability_Scanning_Tools), every contract should define severity tiers explicitly:
+Grounded in [Google SRE Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) and [OWASP Vulnerability Management](https://community.owasp.org/Vulnerability_Scanning_Tools), every contract should define severity tiers explicitly:
 - **P1 (Critical — &lt; 15 min response):** Checkout down, total site 5xx outage, authentication failure, or active security breach.
 - **P2 (High — &lt; 2 hr response):** Degraded API latency, broken webhook sync, or non-blocking UI regression on key landing pages.
 - **P3 (Normal — 1 business day):** Minor visual bugs, copy/schema updates, or non-urgent dependency upgrades.
@@ -140,12 +140,12 @@ Yes, provided you run a 1-week onboarding audit first to document deployment pip
 ## Primary Documentation & References
 
 - [Google SRE Book: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
-- [OWASP Vulnerability Scanning & Management](https://owasp.org/www-community/Vulnerability_Scanning_Tools)
+- [OWASP Vulnerability Scanning & Management](https://community.owasp.org/Vulnerability_Scanning_Tools)
 
 ## Related Engineering Notes
 
 - [Node.js v24 Security Release: Engineering Upgrade Guide](/blog/nodejs-v24-security-release-december-2026/)
-- [Redis Caching Patterns for High-Traffic APIs](/blog/redis-caching-stampede-protection-patterns/)
+- [Distributed Rate Limiting with Redis Token Buckets](/blog/distributed-rate-limiting-redis-token-bucket-algorithm/)
 - [Next.js 16 Development Cost in 2026: Fixed-Scope Guide](/blog/nextjs-16-development-cost-2026/)
 
 ---

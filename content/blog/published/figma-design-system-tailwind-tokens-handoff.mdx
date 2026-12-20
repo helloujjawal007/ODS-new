@@ -31,7 +31,7 @@ externalSources:
     url: "https://tailwindcss.com/docs/theme"
     verifiedAt: "2026-12-22T09:00:00+05:30"
   - name: "Figma Developers: Variables & Design Tokens"
-    url: "https://www.figma.com/developers/api#variables"
+    url: "https://developers.figma.com/docs/rest-api/"
     verifiedAt: "2026-12-22T09:00:00+05:30"
 faq:
   - q: "Why should we separate primitive tokens from semantic tokens in Figma?"
@@ -54,7 +54,7 @@ prompt: "Split-perspective isometric studio illustration showing translucent UI 
 
 # Figma Design Systems to React & Tailwind Tokens: Handoff Without Drift
 
-Design-to-code drift happens when designers tweak a spacing scale or surface contrast in Figma while frontend engineers copy-paste hardcoded hex values into React components. Fix it permanently by enforcing a **two-tier token architecture** (Primitives → Semantic Variables), exporting W3C JSON from [Figma Variables](https://www.figma.com/developers/api#variables) into Git, and binding those CSS custom properties directly into [Tailwind CSS `@theme`](https://tailwindcss.com/docs/theme).
+Design-to-code drift happens when designers tweak a spacing scale or surface contrast in Figma while frontend engineers copy-paste hardcoded hex values into React components. Fix it permanently by enforcing a **two-tier token architecture** (Primitives → Semantic Variables), exporting W3C JSON from [Figma Variables](https://developers.figma.com/docs/rest-api/) into Git, and binding those CSS custom properties directly into [Tailwind CSS `@theme`](https://tailwindcss.com/docs/theme).
 
 **Key Takeaways:**
 - Components should **only** consume semantic tokens (`bg-surface-elevated`, `text-fg-muted`), never raw primitives (`bg-slate-900`).
@@ -144,7 +144,7 @@ No—setting up a two-tier token contract takes 1–2 days upfront and saves wee
 ## Primary Documentation & References
 
 - [Tailwind CSS Theme Variables Documentation](https://tailwindcss.com/docs/theme)
-- [Figma Developers: Variables & Design Tokens](https://www.figma.com/developers/api#variables)
+- [Figma Developers: Variables & Design Tokens](https://developers.figma.com/docs/rest-api/)
 
 ## Related Engineering Notes
 

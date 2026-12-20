@@ -31,7 +31,7 @@ externalSources:
     url: "https://developer.salesforce.com/docs/data/data-cloud-dev/guide"
     verifiedAt: "2026-12-19T09:00:00+05:30"
   - name: "Salesforce Bulk API 2.0 Documentation"
-    url: "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/"
+    url: "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch"
     verifiedAt: "2026-12-19T09:00:00+05:30"
 faq:
   - q: "Does Salesforce Data Cloud replace Snowflake or BigQuery?"
@@ -59,7 +59,7 @@ Choose **custom data warehouse sync** (Snowflake or BigQuery + Reverse ETL + [Bu
 **Key Takeaways:**
 - Data Cloud is a **consumption-credit CRM activation layer**, not a replacement for Snowflake or BigQuery.
 - Under ~2M–5M B2B records, **Reverse ETL + Bulk API 2.0** typically delivers 70%+ lower annual TCO.
-- Regardless of pattern, protect your org with [bulkified Apex trigger frameworks](/blog/salesforce-apex-trigger-framework-bulkification/) and [Platform Events / CDC](/blog/salesforce-platform-events-change-data-capture-kafka/).
+- Regardless of pattern, protect your org with [Salesforce CRM integration best practices](/blog/salesforce-crm-integration-best-practices/) and [Platform Events / CDC](/blog/salesforce-platform-events-change-data-capture-kafka/).
 
 ## Table of Contents
 
@@ -74,7 +74,7 @@ Choose **custom data warehouse sync** (Snowflake or BigQuery + Reverse ETL + [Bu
 
 ## Architecture & Cost Comparison: Data Cloud vs. Warehouse Sync
 
-Grounded in the [Salesforce Data Cloud Developer Guide](https://developer.salesforce.com/docs/data/data-cloud-dev/guide) and [Bulk API 2.0 Documentation](https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/), the table below contrasts both architectures across cost predictability, latency, and CRM storage impact:
+Grounded in the [Salesforce Data Cloud Developer Guide](https://developer.salesforce.com/docs/data/data-cloud-dev/guide) and [Bulk API 2.0 Documentation](https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch), the table below contrasts both architectures across cost predictability, latency, and CRM storage impact:
 
 | Dimension | Salesforce Data Cloud | Custom Warehouse Sync (Snowflake/BigQuery + Bulk API 2.0) |
 | --- | --- | --- |
@@ -150,13 +150,13 @@ Batch large updates through Bulk API 2.0, stream time-sensitive state changes vi
 ## Primary Documentation & References
 
 - [Salesforce Data Cloud Developer Guide](https://developer.salesforce.com/docs/data/data-cloud-dev/guide)
-- [Salesforce Bulk API 2.0 Documentation](https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/)
+- [Salesforce Bulk API 2.0 Documentation](https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch)
 
 ## Related Engineering Notes
 
 - [Salesforce Bulk API 2.0 for High-Volume Data Cloud Syncs](/blog/salesforce-bulk-api-2-high-volume-data-cloud/)
 - [Salesforce Platform Events & Change Data Capture with Kafka](/blog/salesforce-platform-events-change-data-capture-kafka/)
-- [Salesforce Trigger Handler Framework: Bulkification & Testing](/blog/salesforce-apex-trigger-framework-bulkification/)
+- [Salesforce Bulk API 2.0 & High-Volume Data Cloud](/blog/salesforce-bulk-api-2-high-volume-data-cloud/)
 
 ---
 

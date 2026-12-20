@@ -22,16 +22,16 @@ directAnswer: "To eliminate `ITMS-91053` and Missing Privacy Manifest rejections
 relatedSlugs:
   - "ios-app-development-cost-swift-6-healthkit-2026"
   - "android-jetpack-compose-baseline-profiles-startup"
-  - "react-native-for-business-apps-when-to-choose"
+  - "flutter-vs-react-native-enterprise-comparison"
 reverseLinks:
   - "/services/"
   - "/contact/"
 externalSources:
   - name: "Apple Developer: Privacy Manifest Files"
-    url: "https://developer.apple.com/documentation/bundleresources/privacy_manifest_files"
+    url: "https://developer.apple.com/documentation/bundleresources/privacy-manifest-files"
     verifiedAt: "2026-12-20T13:00:00+05:30"
   - name: "Apple Developer: Describing Use of Required Reason API"
-    url: "https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api"
+    url: "https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api"
     verifiedAt: "2026-12-20T13:00:00+05:30"
 faq:
   - q: "What triggers `ITMS-91053: Missing API declaration` during App Store upload?"
@@ -74,7 +74,7 @@ Receiving an **`ITMS-91053: Missing API declaration`** email minutes after uploa
 
 ## Why App Store Connect Rejects Builds for Privacy Manifests
 
-According to [Apple's Privacy Manifest Files documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files) and [Required Reason API reference](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api), Apple restricts APIs that could be abused for device fingerprinting. During archive upload, App Store Connect inspects symbols across both your main binary and embedded `.framework`/`.xcframework` bundles—rejecting builds whenever any Required Reason API lacks a declared justification.
+According to [Apple's Privacy Manifest Files documentation](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) and [Required Reason API reference](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), Apple restricts APIs that could be abused for device fingerprinting. During archive upload, App Store Connect inspects symbols across both your main binary and embedded `.framework`/`.xcframework` bundles—rejecting builds whenever any Required Reason API lacks a declared justification.
 
 ![iOS archive privacy inspection pipeline from Xcode build to App Store Connect](/images/blog_inline_mobile_device_testing.webp)
 *Visual 1 Legend: Stage 1 (Blue) bundles app `PrivacyInfo.xcprivacy` + SDK manifests into `.xcarchive`; Stage 2 (Cyan) generates Xcode's merged Privacy Report; Stage 3 (Emerald) passes App Store Connect static symbol verification.*
@@ -214,8 +214,8 @@ In Xcode Organizer, right-click your `.xcarchive` and select Generate Privacy Re
 
 ## Primary Documentation & References
 
-- [Apple Developer: Privacy Manifest Files](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files)
-- [Apple Developer: Describing Use of Required Reason API](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api)
+- [Apple Developer: Privacy Manifest Files](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)
+- [Apple Developer: Describing Use of Required Reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
 
 ## Related Engineering Notes
 

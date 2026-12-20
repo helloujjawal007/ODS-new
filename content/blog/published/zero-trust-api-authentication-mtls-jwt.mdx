@@ -29,7 +29,7 @@ reverseLinks:
   - "/contact/"
 externalSources:
   - name: "OWASP API Security Top 10"
-    url: "https://owasp.org/API-Security/"
+    url: "https://owasp.org/API-Security"
     verifiedAt: "2026-12-15T13:00:00+05:30"
   - name: "RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication"
     url: "https://datatracker.ietf.org/doc/html/rfc8705"
@@ -80,7 +80,7 @@ A production **zero-trust API authentication** stack never trusts an internal IP
 
 ## Why Perimeter Trust and Static API Keys Fail
 
-According to the [OWASP API Security Top 10](https://owasp.org/API-Security/), broken object-level authorization and broken authentication remain the leading causes of production API breaches. Teams that rely on a VPC firewall ("everything inside `10.0.0.0/16` is trusted") plus static `x-api-key` headers face two compounding risks: any SSRF or compromised npm dependency—such as those patched in the [Node.js v24 security release](/blog/nodejs-v24-security-release-december-2026/)—can replay static keys indefinitely across internal services.
+According to the [OWASP API Security Top 10](https://owasp.org/API-Security), broken object-level authorization and broken authentication remain the leading causes of production API breaches. Teams that rely on a VPC firewall ("everything inside `10.0.0.0/16` is trusted") plus static `x-api-key` headers face two compounding risks: any SSRF or compromised npm dependency—such as those patched in the [Node.js v24 security release](/blog/nodejs-v24-security-release-december-2026/)—can replay static keys indefinitely across internal services.
 
 ![Zero-trust API authentication flow with mTLS handshake and JWKS verification](/images/blog_inline_security_team_audit.webp)
 *Visual 1 Legend: Step 1 (Cyan) terminates mTLS and extracts the client certificate SHA-256 thumbprint; Step 2 (Blue) verifies the JWT signature against cached JWKS and checks `cnf.x5t#S256`; Step 3 (Emerald) propagates `tenantId` to the backend and database RLS context.*
@@ -233,7 +233,7 @@ Yes for high-value service-to-service or B2B APIs. Using RFC 8705 `cnf.x5t#S256`
 
 ## Primary Documentation & References
 
-- [OWASP API Security Top 10](https://owasp.org/API-Security/)
+- [OWASP API Security Top 10](https://owasp.org/API-Security)
 - [RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication](https://datatracker.ietf.org/doc/html/rfc8705)
 - [RFC 7517: JSON Web Key (JWK)](https://datatracker.ietf.org/doc/html/rfc7517)
 

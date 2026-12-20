@@ -14,7 +14,8 @@
     "blog:plan": "node scripts/blog-plan.mjs",
     "blog:check": "node scripts/blog-check.mjs",
     "blog:publish": "node scripts/blog-publish.mjs",
-    "blog:unpublish": "node scripts/blog-unpublish.mjs"
+    "blog:unpublish": "node scripts/blog-unpublish.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.90.0",

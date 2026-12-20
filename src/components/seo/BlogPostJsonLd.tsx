@@ -59,7 +59,7 @@ export function buildBlogGraph(post: BlogPost, faqs: FaqEntry[] = []) {
       worksFor: { "@id": orgId }
     },
     {
-      "@type": post.schemaType || "BlogPosting",
+      "@type": "BlogPosting",
       "@id": `${canonical}#article`,
       headline,
       description: post.excerpt,

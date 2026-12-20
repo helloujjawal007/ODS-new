@@ -29,13 +29,13 @@ reverseLinks:
   - "/contact/"
 externalSources:
   - name: "Google Search Central: Crawl Budget Management"
-    url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+    url: "https://developers.google.com/crawling/docs/crawl-budget"
     verifiedAt: "2026-12-13T13:00:00+05:30"
   - name: "Google Search Central: Verifying Googlebot"
-    url: "https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot"
+    url: "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
     verifiedAt: "2026-12-13T13:00:00+05:30"
   - name: "Next.js Middleware Documentation"
-    url: "https://nextjs.org/docs/app/building-your-application/routing/middleware"
+    url: "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
     verifiedAt: "2026-12-13T13:00:00+05:30"
 faq:
   - q: "Does Next.js App Router waste crawl budget on RSC or _next/static requests?"
@@ -79,7 +79,7 @@ On production Next.js applications, crawl budget leaks rarely appear in Screamin
 
 ## Why Synthetic Crawlers Miss Next.js Crawl Waste
 
-Synthetic crawlers follow links starting from your homepage or sitemap. Googlebot, by contrast, continuously re-crawls historical URLs, third-party referral query strings, and client-side `router.push` combinations. According to [Google Search Central's Crawl Budget Guide](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget), faceted navigation, session/tracking parameters, and server errors directly reduce the crawl rate allocated to new or updated pages.
+Synthetic crawlers follow links starting from your homepage or sitemap. Googlebot, by contrast, continuously re-crawls historical URLs, third-party referral query strings, and client-side `router.push` combinations. According to [Google Search Central's Crawl Budget Guide](https://developers.google.com/crawling/docs/crawl-budget), faceted navigation, session/tracking parameters, and server errors directly reduce the crawl rate allocated to new or updated pages.
 
 ![Next.js edge log pipeline separating real Googlebot hits from crawl waste](/images/blog_inline_seo_crawl_budget.webp)
 *Visual 1 Legend: Lane 1 (Blue) ingests CDN/Edge NDJSON logs; Lane 2 (Cyan) validates IPs against `googlebot.json`; Lane 3 (Emerald) aggregates status codes, TTFB, and query-string waste by route group.*
@@ -94,7 +94,7 @@ prompt: "Clean architectural data-flow diagram with three color-coded stages (el
 
 ## Edge Log Ingestion & Googlebot IP Verification (TypeScript)
 
-Never analyze raw `User-Agent` matches—scrapers spoof `Googlebot` constantly. Follow [Google's Verifying Googlebot documentation](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot) by checking client IPs against `https://developers.google.com/search/apis/ipranges/googlebot.json`. Below is a typed Node.js / TypeScript stream parser for NDJSON edge logs (Cloudflare Logpush, Vercel Log Drains, or AWS CloudFront):
+Never analyze raw `User-Agent` matches—scrapers spoof `Googlebot` constantly. Follow [Google's Verifying Googlebot documentation](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) by checking client IPs against `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. Below is a typed Node.js / TypeScript stream parser for NDJSON edge logs (Cloudflare Logpush, Vercel Log Drains, or AWS CloudFront):
 
 ```typescript
 import fs from "node:fs";
@@ -128,7 +128,7 @@ function isIpv4InCidr(ip: string, cidr: string): boolean {
 }
 
 export async function analyzeGooglebotLogs(logFilePath: string): Promise<void> {
-  const res = await fetch("https://developers.google.com/search/apis/ipranges/googlebot.json");
+  const res = await fetch("https://developers.google.com/static/crawling/ipranges/common-crawlers.json");
   if (!res.ok) throw new Error(`Failed to fetch googlebot.json: ${res.status}`);
   const { prefixes } = (await res.json()) as GooglebotRangeResponse;
   const ipv4Cidrs = prefixes.map((p) => p.ipv4Prefix).filter((v): v is string => Boolean(v));
@@ -180,7 +180,7 @@ export async function analyzeGooglebotLogs(logFilePath: string): Promise<void> {
 | Failure Mode | Log Signature | Root Cause in Next.js | Fix & Guardrail |
 | --- | --- | --- | --- |
 | **Trailing-slash 308 loops** | Repeated `308` before `200` on every bot hit | `trailingSlash: true` mismatch with internal links or `sitemap.xml` | Normalize all internal `<Link>` hrefs and canonicals to one convention |
-| **Query-string explosion** | High `200` volume on `?sort=`, `?utm_`, `?page=` | Unblocked faceted filters or client links leaking tracking params | Block infinite facets in `robots.txt`; strip tracking params in [Next.js Middleware](https://nextjs.org/docs/app/building-your-application/routing/middleware) |
+| **Query-string explosion** | High `200` volume on `?sort=`, `?utm_`, `?page=` | Unblocked faceted filters or client links leaking tracking params | Block infinite facets in `robots.txt`; strip tracking params in [Next.js Middleware](https://nextjs.org/docs/app/api-reference/file-conventions/proxy) |
 | **Slow SSR TTFB (&gt; 800ms)** | Rising `avgTtfbMs` paired with dropping daily crawl volume | Uncached DB queries in dynamic Server Components | Apply `use cache` or ISR with tag revalidation; keep TTFB &lt; 200ms |
 | **Soft-404 / 5xx bursts** | `404` or `500` on deleted slugs or preview URLs | Missing `notFound()` handling or leaked staging hostnames | Return HTTP `410`/`404` cleanly and enforce `X-Robots-Tag: noindex` on previews |
 
@@ -222,7 +222,7 @@ After deploying `robots.txt` rules or middleware canonicalization, verify header
 
 ```bash
 # 1. Confirm zero 308 redirect chains on canonical URLs
-curl -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" \
+curl -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +https://support.google.com/webmasters/answer/182072)" \
   "https://cloudconsultancy.in/services/" | grep -E "HTTP/|location:|x-robots-tag:"
 
 # 2. Verify tracking query parameters strip or canonicalize cleanly
@@ -257,9 +257,9 @@ Use canonical tags when parameters must remain crawlable for consolidation, and 
 
 ## Primary Documentation & References
 
-- [Google Search Central: Managing Crawl Budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
-- [Google Search Central: Verifying Googlebot](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot)
-- [Next.js Middleware Documentation](https://nextjs.org/docs/app/building-your-application/routing/middleware)
+- [Google Search Central: Managing Crawl Budget](https://developers.google.com/crawling/docs/crawl-budget)
+- [Google Search Central: Verifying Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests)
+- [Next.js Middleware Documentation](https://nextjs.org/docs/app/api-reference/file-conventions/proxy)
 
 ## Related Engineering Notes
 

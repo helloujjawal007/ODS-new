@@ -105,13 +105,19 @@ export default function LocationDetailPage({
     locationFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))
   );
 
-  const regionalPeers = LOCATIONS.filter(
-    (l) => l.slug !== location.slug && l.region === location.region
-  );
-  const otherLocations = (regionalPeers.length >= 6
-    ? regionalPeers
-    : LOCATIONS.filter((l) => l.slug !== location.slug)
-  ).slice(0, 6);
+  const currentIdx = LOCATIONS.findIndex((l) => l.slug === location.slug);
+  const rotatedLocations =
+    currentIdx >= 0
+      ? [...LOCATIONS.slice(currentIdx + 1), ...LOCATIONS.slice(0, currentIdx)]
+      : LOCATIONS.filter((l) => l.slug !== location.slug);
+  const regionalPeers = rotatedLocations.filter((l) => l.region === location.region);
+  const otherLocations =
+    regionalPeers.length >= 6
+      ? regionalPeers.slice(0, 6)
+      : [
+          ...regionalPeers,
+          ...rotatedLocations.filter((l) => l.region !== location.region)
+        ].slice(0, 6);
   const stateCityHubs = getCitiesByStateSlug(location.slug);
 
   return (

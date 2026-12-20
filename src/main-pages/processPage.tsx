@@ -18,7 +18,7 @@ import AuthorityReferences from "@/components/seo/AuthorityReferences";
 import FaqSection from "@/components/seo/FaqSection";
 import { PROCESS_FAQS } from "@/lib/faq-data";
 import { ENGINEERING_STANDARDS_REFERENCES } from "@/lib/external-links";
-import { getBreadcrumbJsonLd, getWebPageJsonLd, getProcessHowToJsonLd, buildMetadata } from "@/lib/seo-config";
+import { getBreadcrumbJsonLd, getWebPageJsonLd, buildMetadata } from "@/lib/seo-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Engineering Process & Sprints",
@@ -126,13 +126,11 @@ export default function ProcessPage() {
     path: "/process/",
     image: "/images/cloud_team_office.webp"
   });
-  const howToSchema = getProcessHowToJsonLd(steps);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
       <JsonLd id="schema-breadcrumb-process" data={breadcrumbSchema} />
       <JsonLd id="schema-webpage-process" data={processPageSchema} />
-      <JsonLd id="schema-howto-process" data={howToSchema} />
 
       <div className="w-full lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} />

@@ -287,6 +287,13 @@ export default function MarylandLocationPage() {
               <p className="text-xs text-[#475569] leading-relaxed">
                 Whether you manage commercial buildouts in Baltimore or civil projects out of Westminster, we stabilize Microsoft 365, Azure infrastructure, and custom field apps without locking you into bloated multi-year MSP contracts.
               </p>
+              <Link
+                href="/locations/maryland/construction-it/"
+                className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline pt-1"
+              >
+                <span>Explore Maryland Construction IT Services</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </section>

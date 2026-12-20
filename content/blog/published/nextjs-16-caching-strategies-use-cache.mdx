@@ -29,7 +29,7 @@ reverseLinks:
   - "/contact/"
 externalSources:
   - name: "Next.js Caching & Revalidating Guide"
-    url: "https://nextjs.org/docs/app/getting-started/caching-and-revalidating"
+    url: "https://nextjs.org/docs/app/getting-started/caching"
     verifiedAt: "2026-12-14T13:00:00+05:30"
   - name: "Next.js use cache Directive Reference"
     url: "https://nextjs.org/docs/app/api-reference/directives/use-cache"
@@ -79,7 +79,7 @@ Next.js 16 makes caching **explicit and opt-in** through the `use cache` directi
 
 ## How `use cache` Changes App Router Architecture
 
-In earlier App Router releases, caching depended on `fetch()` defaults and route-segment exports (`export const revalidate`). Database ORMs (Prisma, Drizzle) required separate `unstable_cache` wrappers. According to the [Next.js Caching & Revalidating Guide](https://nextjs.org/docs/app/getting-started/caching-and-revalidating) and the [`use cache` Directive Reference](https://nextjs.org/docs/app/api-reference/directives/use-cache), `use cache` unifies HTTP and direct DB reads under one compiler-checked boundary.
+In earlier App Router releases, caching depended on `fetch()` defaults and route-segment exports (`export const revalidate`). Database ORMs (Prisma, Drizzle) required separate `unstable_cache` wrappers. According to the [Next.js Caching & Revalidating Guide](https://nextjs.org/docs/app/getting-started/caching) and the [`use cache` Directive Reference](https://nextjs.org/docs/app/api-reference/directives/use-cache), `use cache` unifies HTTP and direct DB reads under one compiler-checked boundary.
 
 ![Multi-tier Next.js 16 caching flow from Edge CDN to use cache to Postgres](/images/blog_inline_ppr_edge_hydration.webp)
 *Visual 1 Legend: Top tier (Blue) is CDN/Edge static shell; Middle tier (Cyan) is `use cache` + `cacheLife` data cache; Bottom tier (Emerald) is origin Postgres/API invalidated via `revalidateTag`.*
@@ -225,7 +225,7 @@ Inspect the `x-nextjs-cache` or CDN cache-status response headers alongside `Cac
 
 ## Primary Documentation & References
 
-- [Next.js Caching & Revalidating Guide](https://nextjs.org/docs/app/getting-started/caching-and-revalidating)
+- [Next.js Caching & Revalidating Guide](https://nextjs.org/docs/app/getting-started/caching)
 - [Next.js `use cache` Directive Reference](https://nextjs.org/docs/app/api-reference/directives/use-cache)
 - [Next.js `revalidateTag` API Reference](https://nextjs.org/docs/app/api-reference/functions/revalidateTag)
 

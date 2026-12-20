@@ -267,6 +267,52 @@ export default function ServicesHubPage() {
           ))}
         </div>
 
+        {/* Specialized Cloud & CRM Practices */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <Link
+            href="/services/aws-consulting/"
+            className="p-5 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group"
+          >
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
+                Cloud Practice
+              </span>
+              <span className="font-serif text-base font-medium text-[#0F172A] group-hover:text-[#2563EB]">
+                AWS Consulting Services
+              </span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
+          </Link>
+          <Link
+            href="/services/cloud-migration/"
+            className="p-5 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group"
+          >
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
+                Infrastructure
+              </span>
+              <span className="font-serif text-base font-medium text-[#0F172A] group-hover:text-[#2563EB]">
+                Cloud Migration Services
+              </span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
+          </Link>
+          <Link
+            href="/salesforce/"
+            className="p-5 rounded-[8px] bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group"
+          >
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold block mb-1">
+                Enterprise CRM
+              </span>
+              <span className="font-serif text-base font-medium text-[#0F172A] group-hover:text-[#2563EB]">
+                Salesforce Architecture &amp; LWC
+              </span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
+          </Link>
+        </div>
+
         {/* Continuous Website & App Maintenance Banner */}
         <div id="maintenance" className="scroll-mt-24 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] p-6 sm:p-8 mb-16 shadow-2xs">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
