@@ -9,7 +9,7 @@ import {
 import { LOCATIONS } from "./locations-data";
 import { SITE_CONFIG, buildMetadata } from "./seo-config";
 import { PORTFOLIO_PROJECTS } from "./portfolio-data";
-import { getPublishedBlogPosts } from "./blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "./blog-mdx-server";
 
 export type CityServiceSlug =
   | "website-development"

@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
-import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
+import { PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqSection from "@/components/seo/FaqSection";
@@ -86,7 +87,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
       if (matchedService) return b.pillar === matchedService.slug || b.category.toLowerCase().includes(project.category.toLowerCase());
       return false;
     })
-    .slice(0, 2);
+    .slice(0, 3);
 
   return (
     <div className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">

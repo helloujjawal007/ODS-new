@@ -172,3 +172,61 @@ export function getPostsForReverseLink(pagePath: string, referenceNow: Date = ne
     })
   );
 }
+
+export function getServerRelatedPosts(
+  currentPost: BlogPost,
+  limit = 3,
+  referenceNow: Date = new Date()
+): BlogPost[] {
+  const published = getServerPublishedBlogPosts(referenceNow).filter(
+    (p) => p.slug !== currentPost.slug
+  );
+  const publishedMap = new Map(published.map((p) => [p.slug, p]));
+  const chosen: BlogPost[] = [];
+  const seen = new Set<string>();
+
+  if (currentPost.relatedSlugs && currentPost.relatedSlugs.length > 0) {
+    for (const slug of currentPost.relatedSlugs) {
+      const match = publishedMap.get(slug);
+      if (match && !seen.has(match.slug)) {
+        chosen.push(match);
+        seen.add(match.slug);
+        if (chosen.length >= limit) return chosen;
+      }
+    }
+  }
+
+  const remaining = published
+    .filter((candidate) => !seen.has(candidate.slug))
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.category === currentPost.category) score += 10;
+      if (candidate.pillar === currentPost.pillar) score += 8;
+      if (
+        ["Web Development", "Performance", "Plugins & Extensions"].includes(currentPost.category) &&
+        ["Web Development", "Performance", "Plugins & Extensions"].includes(candidate.category)
+      ) {
+        score += 5;
+      }
+      if (
+        (currentPost.category === "Enterprise CRM" || currentPost.pillar.includes("salesforce")) &&
+        (candidate.category === "Enterprise CRM" || candidate.pillar.includes("salesforce"))
+      ) {
+        score += 7;
+      }
+      if (
+        (currentPost.category === "Technical SEO" || currentPost.category === "Performance") &&
+        (candidate.category === "Technical SEO" || candidate.category === "Performance")
+      ) {
+        score += 5;
+      }
+      return { post: candidate, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  for (const item of remaining) {
+    if (chosen.length >= limit) break;
+    chosen.push(item.post);
+  }
+  return chosen;
+}

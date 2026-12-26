@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Clock, Globe2, ShieldCheck } from "lucide-react";
 import { AUTHOR_PROFILES, getAuthorBySlug, toAuthorSlug } from "@/lib/authors-data";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getServerPublishedBlogPosts as getPublishedBlogPosts } from "@/lib/blog-mdx-server";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import CtaSection from "@/components/sections/CtaSection";
 import JsonLd from "@/components/seo/JsonLd";

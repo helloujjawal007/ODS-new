@@ -16,7 +16,11 @@ import {
 } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/lib/services-data";
 import { FACTS } from "@/lib/site-metrics";
-import { getPublishedBlogPosts, PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
+import {
+  getServerPublishedBlogPosts as getPublishedBlogPosts,
+  getServerPublishedBlogPostBySlug
+} from "@/lib/blog-mdx-server";
+import { PRIMARY_BLOG_AUTHOR } from "@/lib/blog-data";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-data";
 import { CITY_LIST } from "@/lib/cities";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -103,7 +107,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .filter(
       (p) => p.pillar === service.slug || p.category.toLowerCase().includes(service.category.toLowerCase())
     )
-    .slice(0, 2);
+    .slice(0, 3);
 
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => {
     if (service.slug === "website-development") return p.slug === "fintech-portfolio-dashboard";
@@ -731,6 +735,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {
                 slug: "ai-overviews-ai-mode-spam-policy-manipulation",
                 anchor: "AI Overviews, AI Mode & Google Spam Policy Boundaries"
+              },
+              {
+                slug: "internal-linking-architecture-topic-clusters",
+                anchor: "Internal Linking Architecture & Topic Clusters"
+              },
+              {
+                slug: "log-file-analysis-nextjs-crawl-budget",
+                anchor: "Log File Analysis for Next.js Crawl Budget"
+              },
+              {
+                slug: "technical-seo-audit-cost-scope-2026",
+                anchor: "Technical SEO Audit Cost & Scope Guide"
+              },
+              {
+                slug: "programmatic-seo-nextjs-quality-gates",
+                anchor: "Programmatic SEO in Next.js: Architecture & Quality Gates"
               }
             ],
             "android-app-development": [
@@ -747,12 +767,44 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {
                 slug: "shopify-vs-bigcommerce-b2b-ecommerce",
                 anchor: "Shopify vs. BigCommerce for B2B E-Commerce"
+              },
+              {
+                slug: "shopify-core-web-vitals-liquid-speed",
+                anchor: "Shopify Core Web Vitals & Liquid Speed Optimization"
+              },
+              {
+                slug: "shopify-plus-migration-checklist-seo",
+                anchor: "Shopify Plus Migration SEO & Redirect Checklist"
+              },
+              {
+                slug: "headless-commerce-readiness-checklist",
+                anchor: "Headless Commerce Readiness Checklist"
               }
             ],
             "cloud-devops": [
               {
                 slug: "eks-vs-gke-managed-kubernetes-startups",
                 anchor: "EKS vs. GKE for Startups in 2026"
+              },
+              {
+                slug: "aws-vs-gcp-vs-azure-saas-startups-2026",
+                anchor: "AWS vs GCP vs Azure for SaaS Startups: TCO Guide"
+              },
+              {
+                slug: "github-actions-oidc-zero-secret-cicd",
+                anchor: "Secretless CI/CD: GitHub Actions OIDC & AWS IAM"
+              },
+              {
+                slug: "free-iac-security-scanning-tools-opentofu-trivy",
+                anchor: "Free IaC & Container Security: OpenTofu, Trivy & Checkov"
+              },
+              {
+                slug: "free-edge-caching-waf-observability-cloudflare-grafana",
+                anchor: "Free-Tier Edge Caching, WAF & OpenTelemetry Stack"
+              },
+              {
+                slug: "free-database-migration-load-testing-tools-k6-pgbench",
+                anchor: "Free Load Testing & DB Tuning: k6 & pgbench"
               }
             ],
             "ui-ux-design": [
@@ -763,6 +815,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {
                 slug: "ui-ux-design-cost-us-agency-vs-freelancer-vs-studio",
                 anchor: "UI/UX Design Cost: Agency vs. Freelancer vs. Studio"
+              },
+              {
+                slug: "figma-design-system-tailwind-tokens-handoff",
+                anchor: "Figma Design System & Tailwind Tokens Handoff"
+              },
+              {
+                slug: "free-ui-ux-accessibility-design-token-tools-2026",
+                anchor: "Free UI/UX Accessibility & Design Token Tools"
+              },
+              {
+                slug: "free-usability-testing-keyboard-audit-checklist-2027",
+                anchor: "Free Usability & Keyboard Accessibility Audit Stack"
               }
             ],
             "website-development": [
@@ -773,6 +837,40 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {
                 slug: "custom-software-vs-off-the-shelf-saas",
                 anchor: "Custom Software vs. Off-the-Shelf SaaS Framework"
+              },
+              {
+                slug: "free-core-web-vitals-profiling-tools-nextjs-2026",
+                anchor: "Free Core Web Vitals Profiling Tools for Next.js"
+              },
+              {
+                slug: "free-javascript-bundle-analysis-tree-shaking-guide",
+                anchor: "Free Bundle Analysis & Tree-Shaking for React & Next.js"
+              },
+              {
+                slug: "free-image-font-compression-tools-lcp-optimization",
+                anchor: "Free Image & Font Optimization Tools for Faster LCP"
+              },
+              {
+                slug: "inp-optimization-react-19-hydration",
+                anchor: "INP Optimization & React 19 Hydration Patterns"
+              }
+            ],
+            "plugins-extensions-development": [
+              {
+                slug: "chrome-extension-manifest-v3-migration-guide",
+                anchor: "Chrome Extension Manifest V3 Migration Guide"
+              },
+              {
+                slug: "custom-chrome-extension-development-cost-roi",
+                anchor: "Custom Chrome Extension Development Cost & ROI"
+              },
+              {
+                slug: "free-chrome-extension-testing-manifest-v3-tools",
+                anchor: "Free Tools to Build, Lint & Test Manifest V3 Extensions"
+              },
+              {
+                slug: "cross-browser-extension-packaging-free-ci-pipeline",
+                anchor: "Cross-Browser Extension Packaging with Free CI & Web-Ext"
               }
             ],
             "cross-platform-app-development": [
@@ -782,8 +880,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               }
             ]
           };
-          const items = serviceReadingMap[service.slug];
-          return items ? <PublishedRelatedPosts items={items} /> : null;
+          const items = (serviceReadingMap[service.slug] || [])
+            .map((item) => {
+              const post = getServerPublishedBlogPostBySlug(item.slug);
+              return post ? { ...item, resolvedTitle: post.title } : null;
+            })
+            .filter((x): x is NonNullable<typeof x> => x !== null);
+          return items.length > 0 ? <PublishedRelatedPosts items={items} /> : null;
         })()}
 
         {/* 11. REGIONAL DELIVERY HUBS & RELATED PRACTICES (Internal Links) */}

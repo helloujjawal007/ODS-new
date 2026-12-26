@@ -10,11 +10,11 @@ import {
 import type { BlogPost } from "@/lib/blog-data";
 import {
   getServerPublishedBlogPosts as getPublishedBlogPosts,
-  getServerPublishedBlogPostBySlug as getPublishedBlogPostBySlug
+  getServerPublishedBlogPostBySlug as getPublishedBlogPostBySlug,
+  getServerRelatedPosts as getRelatedPosts
 } from "@/lib/blog-mdx-server";
 import {
   getPostPublishTimestamp,
-  getRelatedPosts,
   PRIMARY_BLOG_AUTHOR
 } from "@/lib/blog-data";
 import { SERVICES } from "@/lib/services-data";
