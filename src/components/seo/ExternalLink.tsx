@@ -14,23 +14,23 @@ interface ExternalLinkProps
  * - "dofollow": Authoritative editorial/documentation references omit `nofollow` per HTML/Google SEO standards.
  * - "nofollow": Utility, social, chat, or non-endorsed tool links include `nofollow`.
  */
-export function buildExternalRel(policy: ExternalLinkPolicy = "dofollow"): string {
+export function buildExternalRel(policy: ExternalLinkPolicy = "nofollow"): string {
   switch (policy) {
-    case "nofollow":
-      return "noopener noreferrer nofollow";
     case "ugc":
       return "noopener noreferrer nofollow ugc";
     case "sponsored":
       return "noopener noreferrer nofollow sponsored";
     case "dofollow":
-    default:
       return "noopener noreferrer";
+    case "nofollow":
+    default:
+      return "noopener noreferrer nofollow";
   }
 }
 
 export default function ExternalLink({
   href,
-  policy = "dofollow",
+  policy = "nofollow",
   children,
   ...props
 }: ExternalLinkProps) {

@@ -135,7 +135,7 @@ function renderFormattedText(text: string): React.ReactNode {
         <ExternalLink
           key={i}
           href={cleanHref}
-          policy={isNofollow ? "nofollow" : "dofollow"}
+          policy="nofollow"
           className="text-[#2563EB] hover:text-[#1D4ED8] underline font-medium decoration-[#93C5FD] underline-offset-2 transition-colors"
         >
           {label}

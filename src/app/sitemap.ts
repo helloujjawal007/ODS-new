@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
-  const stableSiteDate = "2026-12-11T14:00:00.000Z";
+  const stableSiteDate = "2026-12-26T17:30:00.000Z";
 
   // Core static pages with trailing slash
   const staticRoutes = [

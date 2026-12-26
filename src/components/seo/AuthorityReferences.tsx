@@ -54,7 +54,7 @@ export default function AuthorityReferences({
             <ExternalLink
               key={refItem.href}
               href={refItem.href}
-              policy="dofollow"
+              policy="nofollow"
               className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB] rounded-[8px] p-4 shadow-2xs transition-colors flex flex-col justify-between"
             >
               <div>

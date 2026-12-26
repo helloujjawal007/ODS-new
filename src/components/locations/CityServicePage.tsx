@@ -250,7 +250,7 @@ export default function CityServicePage({
                 Regional reference:{" "}
                 <ExternalLink
                   href={city.wikiUrl}
-                  policy="dofollow"
+                  policy="nofollow"
                   className="text-[#2563EB] hover:underline font-medium"
                 >
                   {city.name}, {city.stateCode} overview (Wikipedia)
