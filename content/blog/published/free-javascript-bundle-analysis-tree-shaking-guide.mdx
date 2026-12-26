@@ -1,0 +1,88 @@
+---
+id: "dec-2026-29"
+title: "Free Bundle Analysis & Tree-Shaking Tools for React & Next.js"
+slug: "free-javascript-bundle-analysis-tree-shaking-guide"
+canonicalUrl: "https://cloudconsultancy.in/blog/free-javascript-bundle-analysis-tree-shaking-guide/"
+description: "Shrink client JavaScript payloads in React 19 and Next.js 16 using free tools: @next/bundle-analyzer, Bundlephobia, and Chrome DevTools Coverage."
+primaryQuery: "free JavaScript bundle analyzer Next.js"
+secondaryQueries:
+  - "Next.js bundle size optimization tools"
+  - "Bundlephobia tree shaking check"
+  - "Chrome DevTools Coverage unused JS"
+author: "Anjali"
+status: "published"
+publishDate: "2026-12-29"
+dateModified: "2026-12-29"
+category: "Performance"
+pillar: "website-development"
+readTime: "8 min read"
+ogImage: "/images/blog_inline_nextjs_benchmarks.webp"
+schemaType: "BlogPosting"
+directAnswer: "Before adding any npm dependency or shipping a Next.js release, inspect bundle weight for free with Bundlephobia (pre-install gzip size & tree-shaking check), `@next/bundle-analyzer` (interactive treemap of client chunks), and Chrome DevTools Coverage (percentage of unused JS/CSS executed on page load)."
+relatedSlugs:
+  - "free-core-web-vitals-profiling-tools-nextjs-2026"
+  - "inp-optimization-react-19-hydration"
+  - "nextjs-16-caching-strategies-use-cache"
+reverseLinks:
+  - "/services/website-development/"
+  - "/contact/"
+externalSources:
+  - name: "Next.js Docs: Package Bundling & Analyzer"
+    url: "https://nextjs.org/docs/app/guides/package-bundling"
+    verifiedAt: "2026-12-29T09:00:00+05:30"
+  - name: "Bundlephobia"
+    url: "https://bundlephobia.com/"
+    verifiedAt: "2026-12-29T09:00:00+05:30"
+  - name: "Chrome DevTools: Coverage Tab"
+    url: "https://developer.chrome.com/docs/devtools/coverage"
+    verifiedAt: "2026-12-29T09:00:00+05:30"
+faq:
+  - q: "How do I run @next/bundle-analyzer in Next.js 16 for free?"
+    a: "Install `@next/bundle-analyzer` (MIT), wrap your `next.config.ts`, and run `ANALYZE=true npm run build` to open interactive client and server chunk treemaps locally."
+  - q: "Why does tree-shaking sometimes fail on icon or utility packages?"
+    a: "Packages without `\"sideEffects\": false` in `package.json` or barrel imports (`import * from ...`) can pull entire libraries into client chunks unless `optimizePackageImports` or direct subpath imports are used."
+  - q: "What unused JavaScript percentage in Chrome Coverage is a red flag?"
+    a: "If a single route ships >40% unused JavaScript on initial load, move heavy non-critical components behind `next/dynamic` or React Server Components."
+---
+
+# Free Bundle Analysis & Tree-Shaking Tools for React & Next.js
+
+Every kilobyte of unnecessary client JavaScript delays hydration and degrades **INP** on mid-tier mobile devices. Rather than guessing which library bloated your route, you can audit and trim bundles completely free using three official tools.
+
+**Key Takeaways:**
+- Check **Bundlephobia** *before* running `npm install` to verify gzipped weight and tree-shakeability.
+- Run **`@next/bundle-analyzer`** locally to visualize exact client chunk composition per route.
+- Use **Chrome DevTools Coverage** to spot dead code and candidates for `next/dynamic` lazy loading.
+
+## 1. Pre-Install Vetting with Bundlephobia
+
+[Bundlephobia](https://bundlephobia.com/) is a free web utility that reports minified + gzipped size, transitive dependency count, and whether an npm package declares `sideEffects: false` for clean tree-shaking. Checking a package takes five seconds and prevents accidentally pulling 150 KB of locale files or polyfills into a marketing page.
+
+## 2. Visual Chunk Treemaps with `@next/bundle-analyzer`
+
+Per the [Next.js Package Bundling guide](https://nextjs.org/docs/app/guides/package-bundling), `@next/bundle-analyzer` (MIT) generates interactive HTML treemaps showing every module inside your client bundles:
+
+```bash
+ANALYZE=true npm run build
+```
+
+Look for oversized charting libraries, date formatters, or markdown parsers accidentally imported inside `"use client"` components instead of Server Components.
+
+## 3. Runtime Dead-Code Detection with Chrome Coverage
+
+Open the [Chrome DevTools Coverage tab](https://developer.chrome.com/docs/devtools/coverage) (`Cmd+Shift+P` → *Show Coverage*), reload the page, and sort by **Unused Bytes**. Any large chart, modal, or admin widget with >50% unused bytes on initial render should be split out via `next/dynamic`.
+
+## 4. How We Help US Engineering Teams Cut Bundle Bloat Minimally
+
+Knowing which chunk is bloated is half the battle—refactoring `"use client"` boundaries, replacing heavy legacy libraries with lightweight alternatives, and verifying zero functional regressions takes focused engineering time that US product teams often cannot spare mid-roadmap.
+
+At **Cloud Consultancy**, we offer **lean, minimal-cost bundle optimization sprints** for US SaaS and e-commerce teams:
+- **Actionable PRs, not PDF reports:** We run `@next/bundle-analyzer` and Chrome Coverage on your live routes and ship clean, tested pull requests that shrink First Load JS.
+- **Zero extra SaaS spend:** Everything uses built-in Next.js tooling and free Chrome DevTools—no ongoing monitoring subscriptions.
+- **US-timezone collaboration:** Work directly with senior React/Next.js engineers during US morning hours at a fraction of domestic agency rates.
+
+## Editorial & Trademark Note
+
+*All open-source packages and web tools referenced belong to their respective maintainers and owners. Cloud Consultancy is not affiliated with, sponsored by, or endorsed by these tools. Always verify package licenses and current documentation before adding dependencies to production builds.*
+
+Want senior Next.js engineers to trim your client bundle and boost Core Web Vitals at a minimal fixed cost? [Request a performance review](/contact/) within 24 hours.

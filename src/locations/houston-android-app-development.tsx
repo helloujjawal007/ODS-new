@@ -175,7 +175,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/android-app-development/",
     primaryServiceLabel: "View Full Android Practice",
-    contactUrl: "/contact/?service=mobile",
+    contactUrl: "/contact/",
     blogUrl: "/blog/offline-first-mobile-sync-crdts-sqlite-wal/",
     blogLabel: "Offline-First Mobile Sync: SQLite WAL & Conflict Resolution",
     authorityCategory: "android-app-development"

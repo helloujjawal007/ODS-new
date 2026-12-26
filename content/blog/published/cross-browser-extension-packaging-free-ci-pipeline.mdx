@@ -1,0 +1,92 @@
+---
+id: "dec-2026-30"
+title: "Cross-Browser Extension Packaging with Free CI & Web-Ext"
+slug: "cross-browser-extension-packaging-free-ci-pipeline"
+canonicalUrl: "https://cloudconsultancy.in/blog/cross-browser-extension-packaging-free-ci-pipeline/"
+description: "Package, lint, and test Chrome, Edge, and Firefox extensions automatically using GitHub Actions free tier, web-ext, and reproducible ZIP builds."
+primaryQuery: "cross-browser extension packaging CI"
+secondaryQueries:
+  - "web-ext GitHub Actions workflow"
+  - "Manifest V3 Chrome Firefox packaging"
+  - "free browser extension CI pipeline"
+author: "Janki"
+status: "published"
+publishDate: "2026-12-30"
+dateModified: "2026-12-30"
+category: "Plugins & Extensions"
+pillar: "plugins-extensions-development"
+readTime: "8 min read"
+ogImage: "/images/blog_inline_extension_devtools_audit.webp"
+schemaType: "BlogPosting"
+directAnswer: "You can automate cross-browser Manifest V3 builds for Chrome, Edge, and Firefox at zero CI cost using GitHub Actions' free runner minutes, Mozilla's `web-ext` CLI for manifest linting and deterministic ZIP archives, and `webextension-polyfill` for unified `browser.*` APIs."
+relatedSlugs:
+  - "free-chrome-extension-testing-manifest-v3-tools"
+  - "chrome-extension-manifest-v3-migration-guide"
+  - "custom-chrome-extension-development-cost-roi"
+reverseLinks:
+  - "/services/plugins-extensions-development/"
+  - "/contact/"
+externalSources:
+  - name: "Mozilla Extension Workshop: web-ext Reference"
+    url: "https://extensionworkshop.com/documentation/develop/web-ext-command-reference/"
+    verifiedAt: "2026-12-30T09:00:00+05:30"
+  - name: "GitHub Actions Documentation"
+    url: "https://docs.github.com/en/actions"
+    verifiedAt: "2026-12-30T09:00:00+05:30"
+  - name: "Chrome Web Store Publish API"
+    url: "https://developer.chrome.com/docs/webstore/using-api"
+    verifiedAt: "2026-12-30T09:00:00+05:30"
+faq:
+  - q: "Can one Manifest V3 codebase target Chrome, Edge, and Firefox?"
+    a: "Yes. With `webextension-polyfill` and a small build-time manifest merge step (for example handling Firefox `background.scripts` vs Chrome `service_worker` compatibility), one TypeScript codebase can target all three browsers."
+  - q: "Why should extension ZIP archives be built in CI instead of on a laptop?"
+    a: "Laptop builds often leak `.DS_Store`, `.env`, or `node_modules` artifacts into the ZIP, triggering store rejections. Clean CI builds produce deterministic, reproducible archives."
+---
+
+# Cross-Browser Extension Packaging with Free CI & Web-Ext
+
+Shipping a browser extension across Chrome, Edge, and Firefox manually from a developer laptop invites `.DS_Store` leaks, mismatched manifest versions, and store rejections. Our [Plugins & Browser Extensions Practice](/services/plugins-extensions-development/) automates deterministic packaging using free GitHub Actions runners and Mozilla's open-source `web-ext` CLI.
+
+**Key Takeaways:**
+- Generate separate Chromium (`service_worker`) and Firefox (`scripts` / `gecko.id`) manifests from one shared TypeScript source.
+- Run `web-ext lint` and `web-ext build` on every pull request using [GitHub Actions](https://docs.github.com/en/actions) free-tier minutes.
+- Keep OAuth tokens and store upload secrets out of source code using [free MV3 testing tools](/blog/free-chrome-extension-testing-manifest-v3-tools/).
+
+## 1. Shared Source, Browser-Specific Manifests
+
+Keep 99% of your popup, side-panel, and content scripts identical via `webextension-polyfill`, and emit two clean `manifest.json` targets during `npm run build`:
+- **Chromium (`dist/chrome`):** Uses `background.service_worker`.
+- **Firefox (`dist/firefox`):** Adds `browser_specific_settings.gecko.id` as documented in [Mozilla Extension Workshop](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/).
+
+## 2. Deterministic CI Packaging Pipeline
+
+```yaml
+name: Build & Lint Extension
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci && npm run build
+      - run: npx web-ext lint --source-dir=dist/firefox
+      - run: npx web-ext build --source-dir=dist/chrome --artifacts-dir=artifacts --overwrite-dest
+```
+
+## 3. How Cloud Consultancy Helps US Teams Automate Extension Releases Minimally
+
+For US SaaS teams shipping Chrome, Edge, and Firefox extensions, maintaining dual manifests, OAuth2 PKCE flows, and reproducible CI builds takes specialized browser-extension know-how—yet full-time extension specialists are costly to hire domestically.
+
+Our [Plugins & Browser Extensions Practice](/services/plugins-extensions-development/) helps US teams ship and maintain cross-browser extensions at **minimal fixed-scope cost**:
+- **Zero-cost CI automation:** We build your GitHub Actions + `web-ext` + Playwright pipeline using free-tier runners and open-source tools.
+- **Single-codebase Chrome, Edge & Firefox parity:** Shared TypeScript business logic with clean `webextension-polyfill` wrappers and store-ready manifest generation.
+- **US-overlap engineering, lean pricing:** Direct senior engineers overlapping EST/CST/PST hours, transparent milestone quotes, and 100% source code ownership.
+
+## Editorial & Trademark Note
+
+*All browser names, store APIs, and open-source tools referenced belong to their respective owners. Cloud Consultancy is not affiliated with, sponsored by, or endorsed by Google, Microsoft, Mozilla, or GitHub. Always verify current store review policies and CI quotas on official vendor documentation.*
+
+Need help shipping a cross-browser enterprise extension at a minimal fixed cost? [Request a scoping call](/contact/) with our extension engineers.

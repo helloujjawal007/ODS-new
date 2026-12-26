@@ -201,7 +201,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/cloud-devops/",
     primaryServiceLabel: "Cloud & DevOps Engineering Practice",
-    contactUrl: "/contact/?service=devops",
+    contactUrl: "/contact/",
     blogUrl: "/blog/salesforce-platform-events-change-data-capture-kafka/",
     blogLabel: "Distributed Event Architecture & Kafka Engineering",
     authorityCategory: "DevOps"

@@ -174,7 +174,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/seo/",
     primaryServiceLabel: "View Full Technical SEO Practice",
-    contactUrl: "/contact/?service=seo",
+    contactUrl: "/contact/",
     blogUrl: "/blog/resolving-308-redirect-loops-canonical-desync-nextjs/",
     blogLabel: "Resolving 308 Redirect Loops & Canonical Desyncs in Next.js",
     authorityCategory: "seo-technical-seo"

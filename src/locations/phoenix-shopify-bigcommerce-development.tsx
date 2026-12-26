@@ -200,7 +200,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/shopify-bigcommerce-development/",
     primaryServiceLabel: "Shopify & BigCommerce Development Practice",
-    contactUrl: "/contact/?service=ecommerce",
+    contactUrl: "/contact/",
     blogUrl: "/blog/shopify-headless-vs-liquid-os-2-architecture-guide/",
     blogLabel: "Shopify Headless Hydrogen vs. Liquid OS 2.0 Architecture Guide",
     authorityCategory: "Shopify"

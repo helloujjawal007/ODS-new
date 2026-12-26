@@ -19,7 +19,7 @@ const post: BlogPost = {
     "body": "Our Salesforce architects design resilient Change Data Capture streams, Pub/Sub API bridges, and Kafka event pipelines tailored to your org governor limits.",
     "primaryHref": "/salesforce/",
     "primaryLabel": "Explore Our Salesforce Practice",
-    "secondaryHref": "/contact/?service=salesforce",
+    "secondaryHref": "/contact/",
     "secondaryLabel": "Book an Architecture Scope"
   },
   "toc": [

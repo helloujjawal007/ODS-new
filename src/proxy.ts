@@ -57,6 +57,17 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
+  // 3b. SCRAPED CODE-BLOCK / CIDR GHOST URL REDIRECTS (DIRECT 1-HOP TO /):
+  if (
+    pathname === "/24" ||
+    pathname === "/24/" ||
+    pathname.startsWith("/services/data/")
+  ) {
+    const url = new URL("/", request.url);
+    url.search = "";
+    return NextResponse.redirect(url, 301);
+  }
+
   // 4. LEGACY QUERY PARAMETER & SITELINKS SEARCHACTION PURGE (PRIORITY BEFORE TRAILING SLASH):
   // Preserve /contact/?service=... for form prefill while canonicalizing via HTML canonical tag.
   if (

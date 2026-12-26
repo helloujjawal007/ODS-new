@@ -184,7 +184,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/salesforce/",
     primaryServiceLabel: "Visit Full Salesforce Practice",
-    contactUrl: "/contact/?service=salesforce",
+    contactUrl: "/contact/",
     blogUrl: "/blog/salesforce-platform-events-change-data-capture-kafka/",
     blogLabel: "Event-Driven Salesforce Architecture: CDC & Kafka",
     authorityCategory: "salesforce"

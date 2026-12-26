@@ -183,7 +183,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/ui-ux-design/",
     primaryServiceLabel: "View Full UI/UX Design Practice",
-    contactUrl: "/contact/?service=uiux",
+    contactUrl: "/contact/",
     blogUrl: "/blog/wcag-2-2-aa-keyboard-accessibility-react-tailwind/",
     blogLabel: "WCAG 2.2 AA Keyboard Accessibility in React & Tailwind",
     authorityCategory: "ui-ux-design"

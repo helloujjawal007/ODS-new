@@ -200,7 +200,7 @@ const PAGE_DATA: DedicatedPracticeData = {
   outboundLinks: {
     primaryServiceUrl: "/services/ios-app-development/",
     primaryServiceLabel: "iOS App Development Practice",
-    contactUrl: "/contact/?service=ios",
+    contactUrl: "/contact/",
     blogUrl: "/blog/flutter-vs-react-native-enterprise-comparison/",
     blogLabel: "Native vs. Cross-Platform Mobile Engineering Guide",
     authorityCategory: "iOS"

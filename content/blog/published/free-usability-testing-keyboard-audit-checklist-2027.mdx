@@ -1,0 +1,91 @@
+---
+id: "jan-2027-01"
+title: "Free Usability & Keyboard Accessibility Audit Stack for 2027"
+slug: "free-usability-testing-keyboard-audit-checklist-2027"
+canonicalUrl: "https://cloudconsultancy.in/blog/free-usability-testing-keyboard-audit-checklist-2027/"
+description: "Audit WCAG 2.2 AA keyboard navigation, focus traps, and screen-reader semantics for free using Chrome Accessibility Tree, NVDA, and @axe-core/playwright."
+primaryQuery: "free keyboard accessibility audit tools 2027"
+secondaryQueries:
+  - "axe-core playwright free CI"
+  - "Chrome DevTools Accessibility Tree"
+  - "WCAG 2.2 keyboard navigation checklist"
+author: "Anjali"
+status: "published"
+publishDate: "2027-01-01"
+dateModified: "2027-01-01"
+category: "UI/UX Design"
+pillar: "ui-ux-design"
+readTime: "8 min read"
+ogImage: "/images/blog_nov27_wcag_keyboard_a11y.webp"
+schemaType: "BlogPosting"
+directAnswer: "You can run comprehensive WCAG 2.2 AA accessibility audits at zero tool cost using Chrome DevTools' Accessibility Tree, `@axe-core/playwright` (MPL-2.0) in CI, and free native screen readers (macOS VoiceOver or open-source NVDA on Windows)."
+relatedSlugs:
+  - "free-ui-ux-accessibility-design-token-tools-2026"
+  - "wcag-2-2-aa-keyboard-accessibility-react-tailwind"
+  - "ux-audit-checklist-web-apps"
+reverseLinks:
+  - "/services/ui-ux-design/"
+  - "/contact/"
+externalSources:
+  - name: "Chrome DevTools: Accessibility Reference"
+    url: "https://developer.chrome.com/docs/devtools/accessibility/reference"
+    verifiedAt: "2027-01-01T09:00:00+05:30"
+  - name: "NVDA Screen Reader (Open Source)"
+    url: "https://www.nvaccess.org/"
+    verifiedAt: "2027-01-01T09:00:00+05:30"
+  - name: "W3C WCAG 2.2"
+    url: "https://www.w3.org/TR/WCAG22/"
+    verifiedAt: "2027-01-01T09:00:00+05:30"
+faq:
+  - q: "Are automated accessibility CI checks enough for WCAG 2.2 compliance?"
+    a: "No. Automated checks like `@axe-core/playwright` catch structural ARIA and contrast errors, but manual keyboard-only and screen-reader walkthroughs are required to verify focus order and modal behavior."
+  - q: "Which free screen readers should web teams test with?"
+    a: "Test with built-in VoiceOver (`Cmd+F5`) on macOS/Safari and free open-source NVDA on Windows/Chrome or Firefox."
+---
+
+# Free Usability & Keyboard Accessibility Audit Stack for 2027
+
+Accessible interfaces convert better and reduce legal and support risk—and auditing them costs nothing. Our [UI/UX Design Practice](/services/ui-ux-design/) combines browser-native inspection, automated CI checks, and free screen readers to verify [WCAG 2.2 AA compliance](/blog/wcag-2-2-aa-keyboard-accessibility-react-tailwind/).
+
+**Key Takeaways:**
+- Inspect computed ARIA names and roles directly in **Chrome DevTools Accessibility Tree**.
+- Run **`@axe-core/playwright`** in CI to block contrast and label regressions on pull requests.
+- Perform a 5-minute manual **Tab / Shift+Tab / Escape** pass with **VoiceOver** or **NVDA**.
+
+## 1. Chrome DevTools Accessibility Tree
+
+In [Chrome DevTools](https://developer.chrome.com/docs/devtools/accessibility/reference), switch the Elements panel to the **Accessibility Tree** view to verify that icon-only buttons expose meaningful `aria-label` text and headings follow a logical `h1 → h2 → h3` outline.
+
+## 2. Automated CI Gates with `@axe-core/playwright`
+
+```typescript
+import AxeBuilder from "@axe-core/playwright";
+import { test, expect } from "@playwright/test";
+
+test("homepage has no critical WCAG 2.2 AA violations", async ({ page }) => {
+  await page.goto("/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+```
+
+## 3. Free Screen Reader Verification
+
+Pair automated runs with built-in **macOS VoiceOver** or open-source **[NVDA](https://www.nvaccess.org/)** on Windows to confirm that modals announce their title, trap focus cleanly, and return focus to the trigger button on `Escape`.
+
+## 4. How Cloud Consultancy Helps US Teams Remediate WCAG 2.2 AA Minimally
+
+For US SaaS, healthcare, and e-commerce companies, **ADA Title III and WCAG 2.2 AA** accessibility is both a commercial requirement for enterprise procurement and a legal risk-reduction priority—yet traditional accessibility consultancies often charge $10,000+ just for a spreadsheet of violations without fixing a single line of React code.
+
+Our [UI/UX Design & Frontend Practice](/services/ui-ux-design/) fixes the actual codebase at **minimal fixed-scope pricing**:
+- **Audit + code remediation together:** We run `@axe-core/playwright`, keyboard walkthroughs, and screen-reader checks, then submit clean React/Tailwind PRs fixing focus traps, contrast, and ARIA semantics.
+- **Zero recurring tool fees:** Your CI keeps the free Playwright accessibility suite so regressions stay blocked after handoff.
+- **Direct US-overlap collaboration:** Fast turnaround with senior UI/UX engineers during US business hours.
+
+## Editorial & Trademark Note
+
+*All product names, trademarks, and open-source projects belong to their respective owners. Cloud Consultancy is not affiliated with, sponsored by, or endorsed by Google, Deque, or NV Access. Automated tools do not constitute legal certification—consult qualified accessibility specialists for formal compliance audits.*
+
+Want our team to run a full WCAG 2.2 AA & UX remediation sprint at a minimal fixed cost? [Request a UI/UX audit](/contact/).

@@ -248,9 +248,7 @@ export function BlogPostArticleView({ post }: { post: BlogPost }) {
     .toUpperCase();
 
   const contentBlocks = tokenizeContentBlocks(post.content);
-  const bottomCtaHref = post.midCta
-    ? `/contact/?service=${encodeURIComponent(post.midCta.serviceParam)}`
-    : "/contact/";
+  const bottomCtaHref = "/contact/";
 
   return (
     <article className="py-8 bg-white text-[#0F172A] font-sans selection:bg-[#2563EB] selection:text-white">
@@ -488,7 +486,7 @@ export function BlogPostArticleView({ post }: { post: BlogPost }) {
                       </p>
                     </div>
                     <Link
-                      href={`/contact/?service=${encodeURIComponent(ctaSvc)}`}
+                      href="/contact/"
                       className="px-4 py-2.5 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center space-x-1.5 shrink-0"
                     >
                       <span>{post.midCta?.label || "Get a fixed-scope quote in 24 hours"}</span>

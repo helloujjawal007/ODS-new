@@ -23,7 +23,7 @@ const post: BlogPost = {
     "body": "We rewrite legacy MV2 background pages into strict TypeScript Manifest V3 service workers, migrate webRequest rules to declarativeNetRequest, and manage Chrome Web Store reviews.",
     "primaryHref": "/services/plugins-extensions-development/",
     "primaryLabel": "Explore Browser Extension Services",
-    "secondaryHref": "/contact/?service=plugins",
+    "secondaryHref": "/contact/",
     "secondaryLabel": "Request MV3 Migration Scope"
   },
   "toc": [
